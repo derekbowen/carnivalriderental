@@ -1,5 +1,7 @@
 # Company-account import (Carnival_Host_Import.xlsx → Sharetribe users)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. These scripts wrote to Sharetribe and are retired. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Status: **built, dry run verified, nothing written to Sharetribe.** Live writes are blocked until a claim-email domain we control is configured (see Blockers). Scope: **company accounts only.** Listings ("Sharetribe Listings" sheet, 3,721 rows) are a later phase.
 
 Code: `scripts/company-import-extract.py` (xlsx → JSON), `src/lib/imports/company-accounts.ts` (validation, payloads, idempotent loop), `scripts/company-import.ts` (CLI, API, guards). Tests: `tests/company-import.test.ts`.

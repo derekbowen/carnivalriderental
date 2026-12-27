@@ -91,7 +91,7 @@ export function contactFromUser(u: { attributes: { email?: string; profile?: { p
   };
 }
 
-function directorySource(): OperatorSource {
+export function directorySource(): OperatorSource {
   return {
     kind: "directory",
     async authorsFor(listingIds) {

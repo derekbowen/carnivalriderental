@@ -17,7 +17,7 @@ The funnel is **Find → Evaluate → Connect**:
 3. They start Event Access with their event (date, city, state, ride type). Before any payment the server counts the unique, contactable, relevant operators and says so honestly.
 4. They pay Carnival Ride Rental through our own standard Stripe account (Checkout; no Stripe Connect; no operator payout).
 5. A server-verified payment creates a durable **access pass** (two products, founder decision 2026-10-12: **Event Access $99** and **Ferris Wheel Event Access $199** for requests whose resolved ride type is any Ferris wheel variant; each covers one event, up to 5 distinct operators, 30 days; all figures live in `access_products`, the tier is resolved server-side by `src/lib/access/pricing.ts` from the same validated ride requirement that drives matching).
-6. On the pass page they unlock operators one at a time. The server retrieves the operator's contact details from Sharetribe (Integration API) and records exactly what was revealed.
+6. On the pass page they unlock operators one at a time. The server retrieves the operator's contact details from our private operator directory and records exactly what was revealed.
 7. The customer and operator deal directly. We are not a party to the rental.
 
 ### What Carnival Ride Rental does not do
@@ -32,12 +32,14 @@ The funnel is **Find → Evaluate → Connect**:
 
 | System | Role |
 |---|---|
-| **Sharetribe** | catalog and operator-management infrastructure: operator accounts, company ownership and claims, ride listings, listing fields, photos, service geography, listing approval, operator self-management, and the private operator contact record (`privateData`/`protectedData`, server-readable only). **Not** our rental payment processor. Its transaction and payment layer is unused. |
+| **Inventory snapshot (this repo)** | the public ride catalog: `src/lib/inventory/rides.json` and photos in `public/ride-photos/`. No operator identity. |
 | **Our Next.js app** | SEO pages, search, discovery, matching, the Event Access funnel, contact reveal. |
 | **Stripe (our standard account)** | the customer's access-fee payment. No Connect, no payouts, no commission. |
-| **Access ledger (Postgres, Supabase)** | product configuration, event requests, purchases, passes, unlock limit and count, unlocked operators with an immutable reveal snapshot, expiration, refund and revocation, Stripe webhook idempotency, audit. References Sharetribe IDs; mirrors nothing else. See `docs/PAID_ACCESS_ARCHITECTURE.md`. |
+| **Access ledger (Postgres, Supabase)** | product configuration, event requests, purchases, passes, unlock limit and count, unlocked operators with an immutable reveal snapshot, expiration, refund and revocation, Stripe webhook idempotency, audit. Since 2026-12-26 also the private operator directory (company name and contact). References operators by our opaque operator key. See `docs/PAID_ACCESS_ARCHITECTURE.md`. |
 
-**Future sessions must not reintroduce Stripe Connect, marketplace checkout, operator payouts, booking transactions or a mirror of the Sharetribe catalog without a new, explicit founder decision recorded here.**
+**Future sessions must not reintroduce Stripe Connect, marketplace checkout, operator payouts, booking transactions or Sharetribe without a new, explicit founder decision recorded here.**
+
+**Founder decision 2026-12-26:** the site runs without Sharetribe. The Sharetribe marketplace was shut off and its credentials are refused, so the committed inventory snapshot, our own copies of the ride photos and the private `operator_directory` table replaced it. The product is unchanged: free browsing, then Event Access through our own Stripe checkout.
 
 ## Non-negotiable product rules
 
@@ -57,12 +59,11 @@ The funnel is **Find → Evaluate → Connect**:
 | Event Access fee | Carnival Ride Rental (100%) |
 | Rental price, delivery, crew, permits, insurance | agreed directly between customer and operator; never shown as ours |
 | Stripe processing on the access fee | Carnival Ride Rental |
-| Sharetribe plan and API usage | Carnival Ride Rental |
 
 ## Entities
 
 ```
-Equipment (ride listing, Sharetribe)  ──owned by──►  Operator (Sharetribe user / company)
+Equipment (ride, inventory snapshot)  ──listed by──►  Operator (operator directory)       
       │                                                     │
       └──located/serves──► Geography (home state, service states, approximate base)
       └──fits──► Event type (taxonomy)

@@ -1,81 +1,58 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ipLocation, listingPhotos, milesBetween, parseNear, rideFacts, toOperatorCard } from "@/lib/catalog/operator-search";
+import { ipLocation, milesBetween, parseNear, PER_PAGE, rideFacts } from "@/lib/catalog/operator-search";
+import { operatorKeyFor, RIDES } from "@/lib/inventory";
+import { rideClassShowcase, rideDetail, searchRides } from "@/lib/inventory/listings";
 import { paths } from "@/lib/seo/routes";
 
-const listing = (over: Record<string, unknown> = {}, pd: Record<string, unknown> = {}, md: Record<string, unknown> = {}) => ({
-  id: "6ac255a8-e335-44cc-93e0-5e60a95b017c",
-  type: "listing",
-  attributes: {
-    title: "Grand Carousel",
-    state: "published",
-    deleted: false,
-    geolocation: { lat: 29.5, lng: -98.5 },
-    publicData: { listingType: "operator-ride-rental", rideClass: "family", homeState: "tx", location: { address: "San Antonio, TX" }, ...pd },
-    metadata: { claimStatus: "unclaimed", ...md },
-    ...over,
-  },
-  relationships: { author: { data: { id: "u1" } }, images: { data: [{ id: "i1" }] } },
-});
-const included = [
-  { id: "u1", type: "user", attributes: { profile: { displayName: "Alamo Attractions" } } },
-  { id: "i1", type: "image", attributes: { variants: { "landscape-crop": { url: "https://sharetribe.imgix.net/x/i1" } } } },
-];
+const austin = { lat: 30.27, lng: -97.74 };
 
-describe("operator search cards", () => {
-  it("keeps every listing photo in order, excludes unrelated images, and uses private-free alt text", () => {
-    const l = listing();
-    l.relationships.images.data = [{ id: "i2" }, { id: "i1" }, { id: "i2" }, { id: "external" }];
-    const photos = listingPhotos(l, [...included,
-      { id: "i2", type: "image", attributes: { variants: { "landscape-crop": { url: "https://sharetribe.imgix.net/x/i2" }, "landscape-crop2x": { url: "https://sharetribe.imgix.net/x/i2-large" } } } },
-      { id: "other-listing", type: "image", attributes: { variants: { "landscape-crop": { url: "https://sharetribe.imgix.net/x/unrelated" } } } },
-      { id: "external", type: "image", attributes: { variants: { "landscape-crop": { url: "https://operator.example/photos/company.jpg" } } } },
-    ]);
-    expect(photos.map((p) => p.src)).toEqual(["https://sharetribe.imgix.net/x/i2-large", "https://sharetribe.imgix.net/x/i1"]);
-    expect(photos.map((p) => p.alt)).toEqual(["Grand Carousel — photo 1", "Grand Carousel — photo 2"]);
-    expect(JSON.stringify(photos)).not.toMatch(/Alamo|San Antonio|unrelated|operator.example/);
-    expect(listingPhotos({ ...l, relationships: {} }, included)).toEqual([]);
-  });
-  it("maps public fields and distance; no approved rate means no price (Request a quote)", () => {
-    const c = toOperatorCard(listing(), included, { lat: 30.27, lng: -97.74 })!;
-    expect(c).toMatchObject({ title: "Grand Carousel", rideClassLabel: "Family ride", homeState: "TX" });
-    expect("bookable" in c).toBe(false);
-    expect(c.photo?.src).toBe("https://sharetribe.imgix.net/x/i1");
-    expect(c.miles).toBeGreaterThan(60);
-    expect(c.miles).toBeLessThan(90);
-    expect(c.price).toBeNull();
+describe("ride search (committed snapshot, no live catalog)", () => {
+  it("lists rides nearest first, a page at a time, without repeats", () => {
+    const one = searchRides({ origin: austin });
+    const two = searchRides({ origin: austin, page: 2 });
+    expect(one.cards).toHaveLength(PER_PAGE);
+    expect(one.totalItems).toBeGreaterThan(4000);
+    expect(one.totalPages).toBe(Math.ceil(one.totalItems / PER_PAGE));
+    const miles = [...one.cards, ...two.cards].map((c) => c.miles!);
+    expect(miles).toEqual([...miles].sort((a, b) => a - b));
+    expect(new Set([...one.cards, ...two.cards].map((c) => c.id)).size).toBe(PER_PAGE * 2);
   });
 
-  it("never exposes the operator's company name or city (no bypassing the marketplace)", () => {
-    const c = toOperatorCard(listing(), included, { lat: 30.27, lng: -97.74 })!;
-    const text = JSON.stringify(c);
-    expect(text).not.toMatch(/Alamo|San Antonio/);
-    expect(c.photo?.alt).toBe("Grand Carousel");
+  it("filters by ride class, and out-of-range pages stay in range", () => {
+    const family = searchRides({ origin: austin, rideClass: "family", page: 9999 });
+    expect(family.page).toBe(family.totalPages);
+    expect(family.cards.length).toBeGreaterThan(0);
+    expect(family.cards.every((c) => c.rideClass === "family")).toBe(true);
+    expect(searchRides({ origin: austin, rideClass: "nope", page: -3 }).page).toBe(1);
+  });
+
+  it("cards and details show no price and no operator identity", () => {
+    const id = RIDES.find((r) => r.photo)!.id;
+    const d = rideDetail(id)!;
+    expect(d.price).toBeNull();
+    expect(d.photos).toHaveLength(1);
+    const key = operatorKeyFor(id)!;
+    expect(key).toMatch(/^[0-9a-f]{12}$/);
+    expect(JSON.stringify([d, searchRides({ origin: austin })])).not.toContain(key);
+    for (const k of ["operator", "operatorId", "operatorKey", "companyName", "author", "lat", "lng"]) expect(Object.keys(d)).not.toContain(k);
+    expect(rideDetail("00000000-0000-0000-0000-000000000000")).toBeNull();
+  });
+
+  it("the homepage showcase counts real rides with a real photo each", () => {
+    const show = rideClassShowcase();
+    expect(show.length).toBeGreaterThan(2);
+    for (const c of show) {
+      expect(c.count).toBe(RIDES.filter((r) => r.rideClass === c.id).length);
+      expect(fs.existsSync(path.join("public", c.photo!.src))).toBe(true);
+    }
   });
 
   it("detail facts: approved public fields only", () => {
     const f = rideFacts({ manufacturer: "Chance", minRiderHeightIn: 42, footprintLengthFt: 50, footprintWidthFt: 40, serviceStates: ["tx", "ok"], companyName: "Alamo", description: "x" });
     expect(f.map((x) => x.label)).toEqual(["Manufacturer", "Minimum rider height", "Space needed (operator's figure)", "States served"]);
     expect(JSON.stringify(f)).not.toMatch(/Alamo/);
-  });
-
-
-  it("never renders other listing types, unpublished or deleted listings", () => {
-    expect(toOperatorCard(listing({}, { listingType: "managed-ride-rental" }), included, null)).toBeNull();
-    expect(toOperatorCard(listing({ state: "pendingApproval" }), included, null)).toBeNull();
-    expect(toOperatorCard(listing({ deleted: true }), included, null)).toBeNull();
-  });
-
-  it("shows a number only for a claimed listing with an operator-approved rate and unit", () => {
-    const priced = (md: Record<string, unknown>, pd: Record<string, unknown> = { unitType: "day" }) =>
-      toOperatorCard({ ...listing({}, pd, md), attributes: { ...listing({}, pd, md).attributes, price: { amount: 125000, currency: "USD" } } }, included, null)!.price;
-    expect(priced({ claimStatus: "claimed", priceApproved: true })).toBe("$1,250 per day");
-    expect(priced({ claimStatus: "claimed" })).toBeNull(); // no approval provenance
-    expect(priced({ priceApproved: true })).toBeNull(); // unclaimed: price is ours, not the operator's
-    expect(priced({ claimStatus: "claimed", priceApproved: true }, {})).toBeNull(); // no rental duration
-  });
-
-  it("unconfirmed ride sizes show no price", () => {
-    expect(toOperatorCard(listing({ title: "Zipper" }, { rideClass: "major" }), included, null)!.price).toBeNull();
   });
 });
 
@@ -104,29 +81,5 @@ describe("routes", () => {
     expect(paths.connectListing("6ac255a8-e335-44cc-93e0-5e60a95b017c")).toBe("/connect?listing=6ac255a8-e335-44cc-93e0-5e60a95b017c");
     expect(paths.rideListing("6ac255a8-e335-44cc-93e0-5e60a95b017c")).toBe("/s/6ac255a8-e335-44cc-93e0-5e60a95b017c");
     expect(() => paths.connectListing("../x")).toThrow();
-  });
-});
-
-describe("listingAuthorIds", () => {
-  it("asks the public API to include the author (the relationship is absent otherwise) and keeps only ids", async () => {
-    const { listingAuthorIds } = await import("@/lib/catalog/operator-search");
-    const calls: string[] = [];
-    const realFetch = globalThis.fetch;
-    globalThis.fetch = (async (url: string | URL | Request) => {
-      const u = String(url);
-      calls.push(u);
-      if (u.includes("/auth/token")) return new Response(JSON.stringify({ access_token: "t", expires_in: 3600 }), { status: 200 });
-      return new Response(JSON.stringify({ data: [{ id: "6ac25d13-69ba-4a14-9d1d-6c5ef96615c4", type: "listing", attributes: { title: "x" }, relationships: { author: { data: { id: "6ac24bee-b28b-4b87-be6c-28f463b32e77", type: "user" } } } }] }), { status: 200 });
-    }) as typeof fetch;
-    try {
-      process.env.SHARETRIBE_CLIENT_ID ||= "test-client";
-      const m = await listingAuthorIds(["6ac25d13-69ba-4a14-9d1d-6c5ef96615c4"]);
-      expect(m.get("6ac25d13-69ba-4a14-9d1d-6c5ef96615c4")).toBe("6ac24bee-b28b-4b87-be6c-28f463b32e77");
-      const q = calls.find((c) => c.includes("/listings/query"))!;
-      expect(q).toContain("include=author");
-      expect(q).toContain("fields.user=");
-    } finally {
-      globalThis.fetch = realFetch;
-    }
   });
 });

@@ -1,5 +1,7 @@
 # Paid access architecture: where the ledger lives (decision, 2026-10-06)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. The ledger decision below stands; the catalog is the committed snapshot and operator contacts are the ledger database's private `operator_directory` table. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Companion to `PAID-CONTACT-MODEL-AUDIT.md` (the feasibility audit) and `PAID_ACCESS_IMPLEMENTATION.md` (what was built). This file records the storage decision for the Event Access product and why.
 
 ## The rule

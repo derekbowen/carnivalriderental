@@ -1,5 +1,7 @@
 # Operator program (founder decision 2026-10-06: discovery and access, not a payment marketplace)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. Operator accounts and claims through Sharetribe are retired. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 This file replaces the earlier "operators list rides, set prices, get paid through Stripe Connect" program. That model is retired. Anything below about payouts, commission, Stripe Connect, booking acceptance or payment-ready badges that survives elsewhere in the repo is stale and should be removed when found.
 
 ## The offer to operators

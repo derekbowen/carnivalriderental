@@ -1,5 +1,7 @@
 # Sharetribe Live cutover (done 2026-10-14)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. This runbook is history; the marketplace is shut off. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Status: **production runs on the Live marketplace "CarnivalRental"** (verified by API on 2026-10-14:
 the Live Integration API and the Live Marketplace API both answer `marketplace/show` with
 "CarnivalRental"; the Test marketplace is "CarnivalRental Test"). The earlier note that Live did not

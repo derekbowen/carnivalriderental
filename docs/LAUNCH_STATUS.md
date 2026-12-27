@@ -1,5 +1,7 @@
 # Launch status (2026-10-14: Sharetribe Live cutover and first indexing cohort)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. Everything below about Sharetribe is history. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Read `PROJECT_BRIEF.md` for the model, `SHARETRIBE_LIVE_CUTOVER.md` for the migration,
 `PSEO_INDEXING_PLAN.md` §7 for indexing and `ROLLBACK_2026-10-14.md` for the rollback record.
 Sections 1–6 below are the history before the cutover.

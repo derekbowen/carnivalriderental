@@ -1,5 +1,7 @@
 # Listing data contract — v1.1.0 (approved for Test)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. The contracts still define field ids and options; the Sharetribe Console steps are history. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Source of truth: [`contract/listing-contract.json`](../contract/listing-contract.json) · code `src/lib/contract`, `src/lib/catalog` · tests `tests/contract.test.ts`, `tests/catalog.test.ts`, `e2e/catalog-preview.spec.ts`.
 
 Commands:

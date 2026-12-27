@@ -8,7 +8,7 @@ import { getCategory, getContent } from "@/lib/content";
 import { appEnv } from "@/lib/config";
 import { paths } from "@/lib/seo/routes";
 
-// Live Sharetribe-backed preview: rendered per request from the cached catalog snapshot.
+// Managed catalog preview: rendered per request from the catalog source (test harness only).
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Catalog preview", robots: { index: false, follow: false } };
 

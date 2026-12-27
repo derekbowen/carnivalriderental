@@ -14,7 +14,7 @@ import { STATE_CENTERS } from "../taxonomy/state-centers";
  * Gates for the taxonomy-driven page families (state hub, occasion hub, occasion + state).
  *
  * These pages exist for every combination, but a page is INDEXABLE only when it carries real,
- * live supply from the Sharetribe catalog. Test samples never count. Thresholds are deliberate:
+ * live supply from the managed catalog (empty in production since 2026-12-26). Test samples never count. Thresholds are deliberate:
  * a page whose only difference from its siblings is a swapped place or occasion name is a
  * doorway page, which search engines demote — and can demote the whole site for.
  */

@@ -13,7 +13,7 @@ vi.mock("@/lib/access/holds", async (orig) => {
 
 const { fixtureSource } = await import("@/lib/access/contacts");
 const { matchOperators, memoryContactCache } = await import("@/lib/access/matching");
-const { OPERATOR_HOLDS, operatorKey } = await import("@/lib/access/holds");
+const { OPERATOR_HOLDS } = await import("@/lib/access/holds");
 const { cityBySlugs } = await import("@/lib/inventory");
 
 describe("operator holds", () => {
@@ -24,7 +24,6 @@ describe("operator holds", () => {
       expect(k).toMatch(/^[0-9a-f]{12}$/);
       expect(reason.length).toBeGreaterThan(10);
     }
-    expect(operatorKey("abc")).toMatch(/^[0-9a-f]{12}$/);
   });
 
   it("a held operator drops out of the match and its count; the others are unchanged", async () => {

@@ -40,7 +40,7 @@ export const paths = {
   rides: () => "/rides",
   ride: (ride: string) => `/rides/${seg(ride)}`,
   rideCity: (ride: string, state: string, city: string) => `/${seg(state)}/${seg(city)}/${seg(ride)}`,
-  /** Development previews of Sharetribe-backed catalog records (always noindex). */
+  /** Development previews of managed catalog records (always noindex). */
   previewRide: (ride: string) => `/preview/rides/${seg(ride)}`,
   previewRideCity: (ride: string, state: string, city: string) => `/preview/rides/${seg(ride)}/${seg(state)}/${seg(city)}`,
   category: (category: string) => `/categories/${seg(category)}`,

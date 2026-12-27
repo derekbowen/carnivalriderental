@@ -146,7 +146,8 @@ export async function lifecycleVars(db: AccessDb, c: Candidate, cfg: EmailConfig
     operators: event.matchedOperators,
     nearestMiles: event.operators.length ? Math.min(...event.operators.map((o) => o.miles)) : null,
     radiusMiles: origin?.offer.kind === "radius" ? origin.offer.radiusMiles : MATCH_RADIUS_MILES,
-    listings: event.operators.slice(0, 3).flatMap((o) => (o.listings[0] ? [{ title: o.listings[0].title, rideLabel: o.listings[0].rideType ? rideTypeFor(o.listings[0].rideType)?.name ?? null : null, miles: o.listings[0].miles, thumb: o.listings[0].thumb, operatorLabel: o.label }] : [])),
+    // Photos are paths on this site; mail clients need the absolute URL.
+    listings: event.operators.slice(0, 3).flatMap((o) => (o.listings[0] ? [{ title: o.listings[0].title, rideLabel: o.listings[0].rideType ? rideTypeFor(o.listings[0].rideType)?.name ?? null : null, miles: o.listings[0].miles, thumb: o.listings[0].thumb && new URL(o.listings[0].thumb, siteUrl).toString(), operatorLabel: o.label }] : [])),
     nearby,
     product: quote.product ? { name: quote.product.name, price: priceLabel(quote.product), unlockLimit: quote.product.unlockLimit, validityDays: quote.product.validityDays } : null,
     pass: pass ? { unlockLimit: Number(pass.unlock_limit), expiresOn: longDate(String(pass.expires_at).slice(0, 10)) } : null,

@@ -36,7 +36,7 @@ describe("environment safety", () => {
     expect(accessStorageMode({ APP_ENV: "development" }).kind).toBe("sqlite");
     expect(accessStorageMode({ APP_ENV: "production" }).kind).toBe("disabled");
     expect(accessStorageMode({ APP_ENV: "production", ACCESS_DATABASE_URL: "postgres://x" }).kind).toBe("postgres");
-    const prodEnv = { APP_ENV: "production", ACCESS_DATABASE_URL: "postgres://x", ACCESS_SESSION_SECRET: "0123456789abcdef0123", SHARETRIBE_INTEGRATION_CLIENT_ID: "a", SHARETRIBE_INTEGRATION_CLIENT_SECRET: "b" };
+    const prodEnv = { APP_ENV: "production", ACCESS_DATABASE_URL: "postgres://x", ACCESS_SESSION_SECRET: "0123456789abcdef0123" };
     expect(accessAvailability({ ...prodEnv, STRIPE_SECRET_KEY: "sk_live_x" }).enabled).toBe(true);
     // A test key on production keeps the funnel at "opening soon" (no test checkout on the public site).
     expect(accessAvailability({ ...prodEnv, STRIPE_SECRET_KEY: "sk_test_x" })).toMatchObject({ enabled: false, stripe: "disabled" });

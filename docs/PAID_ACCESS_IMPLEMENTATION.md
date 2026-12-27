@@ -1,5 +1,7 @@
 # Paid access implementation (2026-10-06)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. Contacts are read from `operator_directory` instead of the Integration API; matching, checkout and unlocking are unchanged. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 What was built for the pivot from marketplace checkout to discovery + paid operator access. Model: `PROJECT_BRIEF.md`. Storage decision: `PAID_ACCESS_ARCHITECTURE.md`. Status and owner actions: `LAUNCH_STATUS.md`.
 
 ## 1. Architecture selected

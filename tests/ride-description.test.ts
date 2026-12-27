@@ -1,22 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { approvedRideDescription, rideExcerpt, rideOverview, ridePlanning } from "@/lib/catalog/ride-description";
 import { UNCLAIMED_NOTICE } from "@/lib/operators/claim";
-import { toOperatorCard } from "@/lib/catalog/operator-search";
 
 const imported = { claimStatus: "unclaimed", importBatch: "2026-10-18" };
-const listing = (description: string, metadata: Record<string, unknown> = imported) => ({
-  id: "6ac255a8-e335-44cc-93e0-5e60a95b017c",
-  type: "listing",
-  attributes: {
-    title: "Bumper Cars",
-    state: "published",
-    description,
-    publicData: { listingType: "operator-ride-rental", rideClass: "family", homeState: "ok" },
-    metadata,
-  },
-  relationships: { images: { data: [] } },
-});
-
 describe("public ride description safeguards", () => {
   it("uses actual specifications in planning guidance without inventing experience or site requirements", () => {
     const ride = { title: "Black Widow", facts: [
@@ -43,9 +29,7 @@ describe("public ride description safeguards", () => {
     const reviewed = { ...imported, publicDescriptionReviewedText: source };
     const safe = approvedRideDescription(source, reviewed);
     expect(safe).toBe(original);
-    const card = toOperatorCard(listing(source, reviewed), [], null)!;
-    expect(card.description).toBe(original);
-    expect(JSON.stringify(card)).not.toContain("has not joined");
+    expect(rideOverview({ title: "Bumper Cars", description: safe })).not.toContain("has not joined");
   });
 
   it.each([
@@ -95,7 +79,7 @@ describe("public ride description safeguards", () => {
   });
 
   it("does not expose rejected source prose through fallback cards", () => {
-    const card = toOperatorCard(listing("Operated by Scenic Star Shows at our office."), [], null)!;
+    const card = { title: "Bumper Cars", description: approvedRideDescription("Operated by Scenic Star Shows at our office.", imported) };
     expect(card.description).toBeNull();
     expect(rideExcerpt(card)).toContain("Bumper Cars");
     expect(rideOverview(card)).not.toContain("Scenic Star Shows");

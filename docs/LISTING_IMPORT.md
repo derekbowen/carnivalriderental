@@ -1,5 +1,7 @@
 # Operator ride listings import (Carnival_Host_Import.xlsx → Sharetribe listings)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. These scripts wrote to Sharetribe and are retired. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Status (2026-10-04): built and proven on Test with one listing (A&A Attractions, Berry Go Round, `6ac25490-def4-44f9-b32e-8aea9002ecfb`): created `pendingApproval`, no images, approved public keys only, public API returns 404. A rerun returns `exists`. Founder approval: "approved as recommended" (2026-10-04), recorded in `contract/operator-listing-contract.json`.
 
 Code:

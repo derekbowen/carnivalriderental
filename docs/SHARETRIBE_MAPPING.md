@@ -1,5 +1,7 @@
 # Sharetribe mapping for a managed marketplace
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. This mapping is history. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Status: **design, verified against official Sharetribe documentation on 2026-10-01. Not connected.**
 Update 2026-10-01: Integration API read access to the new **CarnivalRental Dev** marketplace is verified (empty marketplace). The transaction mapping below is still unexercised.
 

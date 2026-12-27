@@ -1,5 +1,7 @@
 # National gap audit import (2026-10-06 audit, founder go 2026-10-18)
 
+> **Superseded in part, 2026-12-26 (founder decision):** the site no longer uses Sharetribe. These scripts wrote to Sharetribe and are retired. See `CLAUDE.md` (NO SHARETRIBE) and `PROJECT_BRIEF.md`.
+
 Founder go 2026-10-18: "All missing equipment, with photos, and full descriptions." Also: hold the possibly inactive live operator from matching (done: `src/lib/access/holds.ts`).
 
 Code:

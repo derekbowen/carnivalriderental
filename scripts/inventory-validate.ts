@@ -15,7 +15,7 @@ import rideTypesFile from "../src/lib/taxonomy/ride-types.json";
 import { matchingRideTypes, MATCHED_RIDE_TYPES } from "../src/lib/inventory/match";
 import { publicRideTextSafe } from "../src/lib/catalog/ride-description";
 
-type Ride = { id: string; title: string; description?: string | null; rideClass: string | null; rideType: string | null; rateKey: string; homeState: string | null; serviceStates: string[]; lat: number; lng: number; photo: string | null; facts: { label: string; value: string }[]; claimed: boolean };
+type Ride = { id: string; title: string; description?: string | null; rideClass: string | null; rideType: string | null; rateKey: string; homeState: string | null; serviceStates: string[]; lat: number; lng: number; photo: string | null; thumb: string | null; facts: { label: string; value: string }[]; claimed: boolean };
 const snap = JSON.parse(fs.readFileSync("src/lib/inventory/rides.json", "utf8")) as { rides: Ride[]; count: number };
 const raw = fs.readFileSync("src/lib/inventory/rides.json", "utf8");
 const problems: string[] = [];
@@ -41,11 +41,11 @@ for (const r of snap.rides) {
   if (Math.round(r.lat * 10) !== r.lat * 10 || Math.round(r.lng * 10) !== r.lng * 10) problems.push(`coordinates more precise than 0.1° on ${r.id}`);
   for (const k of Object.keys(r)) if (IDENT_KEYS.includes(k)) problems.push(`identity key ${k} on ${r.id}`);
   if (r.description != null && !publicRideTextSafe(r.description)) problems.push(`unsafe ride description on ${r.id}`);
-  if (r.photo && !r.photo.startsWith("https://sharetribe.imgix.net/")) problems.push(`photo not on Sharetribe CDN: ${r.id}`);
+  for (const url of [r.photo, r.thumb]) if (url && !(/^\/ride-photos\/[0-9a-f-]{36}\.webp$/.test(url) && fs.existsSync(`public${url}`))) problems.push(`photo is not one of our files: ${r.id}`);
 }
 if (snap.count !== snap.rides.length) problems.push("count mismatch");
 if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(raw)) problems.push("email-like string in snapshot");
-if (/https?:\/\/(?!sharetribe\.imgix\.net\/)/.test(raw)) problems.push("non-image URL in snapshot");
+if (/https?:\/\//.test(raw)) problems.push("external URL in snapshot");
 if (/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/.test(raw.replace(/"(photo|thumb)":"[^"]*"/g, ""))) problems.push("phone-like string in snapshot");
 
 // Transactional side only: the private workbook is gitignored and never deployed.

@@ -143,6 +143,8 @@ describe("lifecycle sending", () => {
     expect(await sendPlan(db, plan, ok.d)).toMatchObject({ outcome: "sent", template: "search_abandonment_1h" });
     expect(ok.sent[0]).toMatchObject({ to: [EMAIL], subject: "Still looking for a kiddie train in Riverside?", headers: { "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } });
     expect(String(ok.sent[0].html)).not.toMatch(FIXTURE_IDENTITY);
+    // Ride photos are paths on this site; a mail client can only load absolute URLs.
+    for (const [, src] of String(ok.sent[0].html).matchAll(/<img[^>]*src="([^"]*)"/g)) expect(src).toMatch(/^https?:\/\//);
     expect(String(ok.sent[0].text)).toContain("PO Box 1, Austin, TX 78701");
     // Never twice, and no other sales email for 20 hours.
     expect(await sendPlan(db, plan, ok.d)).toMatchObject({ outcome: "skipped" });
