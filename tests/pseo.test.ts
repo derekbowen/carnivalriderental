@@ -25,7 +25,7 @@ const rec = (over: Partial<CatalogRecord> = {}): CatalogRecord => ({
   withheld: [],
   ...over,
 });
-const snap = (records: CatalogRecord[], source: CatalogSnapshot["source"] = "sharetribe-marketplace-api"): CatalogSnapshot => ({ records, rejected: [], fetchedAt: "", source });
+const snap = (records: CatalogRecord[], source: CatalogSnapshot["source"] = "live-catalog"): CatalogSnapshot => ({ records, rejected: [], fetchedAt: "", source });
 const live = (n: number, over: Partial<CatalogRecord> = {}) => Array.from({ length: n }, () => rec(over));
 const approved = (id: string): Occasion => ({ ...occasionById(id)!, reviewStatus: "approved" });
 const TX = stateBySlug("texas")!;

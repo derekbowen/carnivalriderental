@@ -26,7 +26,7 @@ process.env.SITE_URL = SITE;
 
   const { sitemapRoutes } = await import("../src/lib/seo/sitemap-routes");
   const { canonicalUrl } = await import("../src/lib/seo/routes");
-  const empty = { records: [], rejected: [], fetchedAt: new Date().toISOString(), source: "sharetribe-marketplace-api" as const };
+  const empty = { records: [], rejected: [], fetchedAt: new Date().toISOString(), source: "live-catalog" as const };
   const routes = sitemapRoutes(empty).filter((r) => r.gate.indexable);
   const urls = [...new Set(routes.map((r) => canonicalUrl(r.path)))];
   const byFamily = routes.reduce<Record<string, number>>((a, r) => ((a[r.family] = (a[r.family] ?? 0) + 1), a), {});

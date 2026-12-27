@@ -441,7 +441,7 @@ async function cohort() {
   for (const p of PSEO_PILOT.corePaths) {
     if (p.startsWith("/categories/")) {
       const page = categoryPageById(p.split("/")[2])!;
-      const g = categoryHubGate(page, { records: [], rejected: [], fetchedAt: "", source: "sharetribe-marketplace-api" });
+      const g = categoryHubGate(page, { records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
       const types = new Set(inv.rideTypesInCategory(page.id).map((t) => t.id));
       const pool = inv.RIDES.filter((r) => r.rideType && types.has(r.rideType));
       const d = distinct(pool);

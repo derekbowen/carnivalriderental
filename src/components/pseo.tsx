@@ -51,7 +51,7 @@ export function SupplyList({ cards, emptyText, requestHref }: { cards: ListingCa
 }
 
 export function SupplySource({ snap }: { snap: CatalogSnapshot }) {
-  if (snap.source === "sharetribe-marketplace-api") return null;
+  if (snap.source === "live-catalog" || snap.source === "none") return null;
   return (
     <p data-testid="supply-source" className="mt-3 text-xs text-muted">
       Development note — supply source: <strong>{snap.source}</strong>

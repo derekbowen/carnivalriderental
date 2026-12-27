@@ -4,12 +4,12 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { accessPriceCopy } from "@/lib/access/copy";
 import { accessProductsForDisplay } from "@/lib/access/runtime";
-import { getOperatorListing, type OperatorRideDetail } from "@/lib/catalog/operator-search";
 import { rideExcerpt, rideOverview, ridePlanning } from "@/lib/catalog/ride-description";
 import { RideGallery } from "@/components/search/RideGallery";
 import { Breadcrumbs, JsonLd, LinkGrid } from "@/components/pseo";
 import { RideResult } from "@/components/search/RideResult";
 import { linkedNearbyCities, linkedRideCities, liveListingIdFor, operatorCount, PSEO_INVENTORY, RIDES, rideHome, rideListingGate, ridesNear, similarRides, toCard } from "@/lib/inventory";
+import { rideDetail } from "@/lib/inventory/listings";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { BRAND } from "@/lib/config";
@@ -26,18 +26,10 @@ function redirectIfMoved(id: string) {
   if (live) permanentRedirect(paths.rideListing(live));
 }
 
-/** Live listing, or the public inventory snapshot when the marketplace API is unreachable. */
-async function loadRide(id: string): Promise<OperatorRideDetail | null> {
-  const live = await getOperatorListing(id);
-  if (live) return live;
-  const r = RIDES.find((x) => x.id === id);
-  return r ? { ...toCard(r), facts: r.facts } : null;
-}
-
 export async function generateMetadata({ params }: { params: Promise<P> }): Promise<Metadata> {
   const { id } = await params;
   redirectIfMoved(id);
-  const ride = await loadRide(id);
+  const ride = rideDetail(id);
   return {
     title: ride ? `${ride.title} | ${BRAND.name}` : BRAND.name,
     description: ride ? rideExcerpt(ride, 155) : undefined,
@@ -79,7 +71,7 @@ function placement(id: string) {
 export default async function RideListingPage({ params }: { params: Promise<P> }) {
   const id = (await params).id;
   redirectIfMoved(id);
-  const ride = await loadRide(id);
+  const ride = rideDetail(id);
   if (!ride) notFound();
   const place = placement(id);
   const snap = RIDES.find((x) => x.id === id) ?? null;
@@ -87,7 +79,6 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
   const similar = snap ? similarRides(snap) : [];
   const otherOperators = operatorCount(similar);
   const pricing = accessPriceCopy(await accessProductsForDisplay(), snap?.rideType ?? null);
-  const photos = ride.photos ?? (ride.photo ? [ride.photoLarge ?? ride.photo] : []);
   const crumbs = [...(place?.crumbs ?? [{ name: "Home", path: paths.home() }, { name: "Find a ride", path: paths.search() }]), { name: ride.title, path: paths.rideListing(id) }];
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -95,7 +86,7 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
       <Breadcrumbs items={crumbs} />
     <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_340px]">
       <div>
-        <RideGallery key={ride.id} photos={photos} title={ride.title} />
+        <RideGallery key={ride.id} photos={ride.photos} title={ride.title} />
         <div className="mt-7 flex flex-wrap items-center gap-2">
           {ride.rideClassLabel && <span className="rounded-full bg-accent-wash px-3 py-1 text-xs font-semibold text-accent-strong">{ride.rideClassLabel}</span>}
           <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-muted">Independent operator listing</span>

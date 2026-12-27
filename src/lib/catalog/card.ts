@@ -84,7 +84,7 @@ export function cardFromFixture(ride: RideOffering): ListingCardModel {
 
 /** Real supply only: live catalog source, not a test sample. Fixtures never count. */
 export function isRealSupply(card: ListingCardModel, snap: Pick<CatalogSnapshot, "source">): boolean {
-  return card.source === "catalog" && card.sampleLabel === null && snap.source === "sharetribe-marketplace-api";
+  return card.source === "catalog" && card.sampleLabel === null && snap.source === "live-catalog";
 }
 
 /**

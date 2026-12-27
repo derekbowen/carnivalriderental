@@ -1,7 +1,6 @@
 import { accessDb } from "../access/db";
 import { stripeCheck, stripeMode } from "../access/stripe";
 import { emailConfig } from "../email/config";
-import { sharetribeConnection } from "./sharetribe";
 
 /**
  * Honest integration status for the internal console. "Connected" is reported only
@@ -25,12 +24,13 @@ const when = (iso: unknown) => (iso ? `${String(iso).slice(0, 16).replace("T", "
 async function ledgerEvidence() {
   try {
     const db = await accessDb();
-    const [hook, sales, mail] = await Promise.all([
+    const [hook, sales, mail, ops] = await Promise.all([
       db.query(`SELECT COUNT(*) AS n, MAX(received_at) AS last FROM access_stripe_events`),
       db.query(`SELECT COUNT(*) AS n FROM access_purchases WHERE status IN ('paid', 'partially_refunded') AND stripe_checkout_session_id LIKE 'cs_live_%'`),
       db.query(`SELECT COUNT(*) AS n, MAX(updated_at) AS last FROM access_lifecycle_emails WHERE status = 'sent'`),
+      db.query(`SELECT COUNT(*) AS n, SUM(CASE WHEN phone IS NOT NULL OR email IS NOT NULL OR website IS NOT NULL THEN 1 ELSE 0 END) AS reachable FROM operator_directory`),
     ]);
-    return { webhooks: Number(hook[0]?.n) || 0, lastWebhook: hook[0]?.last ?? null, liveSales: Number(sales[0]?.n) || 0, followUps: Number(mail[0]?.n) || 0, lastFollowUp: mail[0]?.last ?? null };
+    return { webhooks: Number(hook[0]?.n) || 0, lastWebhook: hook[0]?.last ?? null, liveSales: Number(sales[0]?.n) || 0, followUps: Number(mail[0]?.n) || 0, lastFollowUp: mail[0]?.last ?? null, operators: Number(ops[0]?.n) || 0, reachable: Number(ops[0]?.reachable) || 0 };
   } catch {
     return null;
   }
@@ -61,22 +61,16 @@ function emailStatus(ev: Awaited<ReturnType<typeof ledgerEvidence>>, production:
   return { name, label: `${provider} · live`, tone: "ok", detail: `Pass, sign-in and follow-up emails go to customers from ${cfg.fromTransactional}.${cfg.postalAddress ? "" : " No postal address set, so follow-ups are held."}${evidence}` };
 }
 
+/** The contacts Event Access sells live in our own database (operator_directory). */
+function contactsStatus(ev: Awaited<ReturnType<typeof ledgerEvidence>>, production: boolean): IntegrationStatus {
+  const name = "Operator contacts";
+  if (!ev) return { name, label: "database unreachable", tone: production ? "bad" : "neutral", detail: "The ledger database did not answer, so operator contacts can't be read." };
+  if (!ev.reachable) return { name, label: "none loaded", tone: production ? "bad" : "neutral", detail: "The operator directory is empty: no search can reach the minimum matches. Load it with npm run operators:directory." };
+  return { name, label: `${ev.reachable} operators`, tone: "ok", detail: `${ev.reachable} of ${ev.operators} operators in our own directory have a phone, email or website and can be sold. Operators without one are never counted.` };
+}
+
 export async function integrationStatuses(): Promise<IntegrationStatus[]> {
   const production = process.env.APP_ENV === "production";
-  const [st, ev] = await Promise.all([sharetribeConnection(), ledgerEvidence()]);
-  return [
-    {
-      name: "Sharetribe",
-      label:
-        st.state === "connected-readonly"
-          ? `read-only connected · ${st.marketplaceName}${st.marketplaceApi === "verified" ? " · both APIs" : ""}`
-          : st.state === "not-configured"
-            ? "not configured"
-            : "check failed",
-      tone: st.state === "connected-readonly" ? "ok" : st.state === "error" ? "bad" : "neutral",
-      detail: `${st.detail} Marketplace API client: ${st.marketplaceApi}. (checked ${st.checkedAt.slice(0, 16).replace("T", " ")} UTC)`,
-    },
-    await paymentsStatus(ev, production),
-    emailStatus(ev, production),
-  ];
+  const ev = await ledgerEvidence();
+  return [contactsStatus(ev, production), await paymentsStatus(ev, production), emailStatus(ev, production)];
 }

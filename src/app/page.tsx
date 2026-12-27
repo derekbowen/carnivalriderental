@@ -10,9 +10,10 @@ import { bothTiersSentence } from "@/lib/access/copy";
 import { accessProductsForDisplay } from "@/lib/access/runtime";
 
 type ProductLimits = Pick<AccessProduct, "unlockLimit" | "validityDays">;
-import { getOperatorListing, ipLocation, rideClassShowcase, searchOperatorListings, US_CENTER } from "@/lib/catalog/operator-search";
+import { ipLocation, US_CENTER } from "@/lib/catalog/operator-search";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/config";
 import { coreHubGate, operatorCount, RIDES } from "@/lib/inventory";
+import { rideClassShowcase, searchRides } from "@/lib/inventory/listings";
 import { FOOTER_CITIES, FOOTER_EVENTS } from "@/lib/seo/footer-links";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -93,20 +94,15 @@ function heroShowcase(): { id: string; label: string; photo: { src: string; alt:
 export default async function HomePage() {
   const approx = ipLocation(await headers());
   const where = approx ?? US_CENTER;
-  const classes = await rideClassShowcase();
-  const nearby = await searchOperatorListings({ origin: where });
+  const classes = rideClassShowcase();
+  const nearby = searchRides({ origin: where });
   const products = await accessProductsForDisplay();
   const product: ProductLimits = products.standard ?? DEFAULT_PRODUCT;
   const FAQ = faqFor(products);
   const total = classes.reduce((n, c) => n + c.count, 0) || RIDES.length;
   const operators = operatorCount(RIDES);
-  const heroPhotos = await Promise.all(
-    heroShowcase().map(async (h) => {
-      const live = await getOperatorListing(h.id).catch(() => null);
-      return live?.photoLarge ? { ...h, photo: { src: live.photoLarge.src, alt: h.photo.alt } } : h;
-    }),
-  );
-  const nearbyCards = nearby.error ? [] : nearby.cards.filter((c) => c.photo).slice(0, 8);
+  const heroPhotos = heroShowcase();
+  const nearbyCards = nearby.cards.filter((c) => c.photo).slice(0, 8);
   const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <>

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { NearMeButton } from "@/components/search/NearMeButton";
 import { RideResult } from "@/components/search/RideResult";
-import { ipLocation, isRideClass, parseNear, RIDE_CLASSES, searchOperatorListings, US_CENTER, type OperatorCard } from "@/lib/catalog/operator-search";
+import { ipLocation, isRideClass, parseNear, RIDE_CLASSES, US_CENTER, type OperatorCard } from "@/lib/catalog/operator-search";
 import { RIDE_TYPES, rideTypeFor, snapshotSearch } from "@/lib/inventory";
+import { searchRides } from "@/lib/inventory/listings";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { STATE_CENTERS } from "@/lib/taxonomy/state-centers";
 import { US_STATES } from "@/lib/taxonomy";
@@ -46,7 +47,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const near = exact ? sp.near : undefined;
   const loc = { near, state: stateSlug };
   const filter = { ...loc, rideType: rideType?.id, rideClass };
-  const res = rideType ? { ...snapshotSearch({ origin, page, rideType: rideType.id }), error: undefined as string | undefined } : await searchOperatorListings({ origin, page, rideClass });
+  const res = rideType ? snapshotSearch({ origin, page, rideType: rideType.id }) : searchRides({ origin, page, rideClass });
   const typeLabel = rideType ? rideTypeCopy(rideType.id, rideType.name).label : null;
   const heading = approx || exact || picked ? `${typeLabel ? `${typeLabel} rentals` : "Carnival rides"} near ${where}` : `${typeLabel ? `${typeLabel} rentals` : "Carnival rides"} across the United States`;
 
@@ -91,9 +92,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         </p>
       )}
 
-      {res.error ? (
-        <p role="alert" className="card mt-8 p-6 text-ink-soft">Ride search is unavailable right now. Please try again in a minute.</p>
-      ) : res.cards.length === 0 ? (
+      {res.cards.length === 0 ? (
         <p className="card mt-8 p-6 text-ink-soft">No rides found for this filter yet.</p>
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

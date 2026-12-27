@@ -1,18 +1,17 @@
 import Link from "next/link";
-import { searchOperatorListings } from "@/lib/catalog/operator-search";
+import { searchRides } from "@/lib/inventory/listings";
 import { paths } from "@/lib/seo/routes";
 import { STATE_CENTERS } from "@/lib/taxonomy/state-centers";
 import { RideResult } from "./RideResult";
 
 /**
- * "Rides near …" on state and city pages: the same nearest-first search as /s (one cached query of
- * the first page, never the whole inventory), from the state's centre. Not part of structured data.
+ * "Rides near …" on state and city pages: the same nearest-first search as /s (the first page), from the state's centre. Not part of structured data.
  */
-export async function NearbyRides({ stateCode, stateSlug, label, limit = 8 }: { stateCode: string; stateSlug: string; label: string; limit?: number }) {
+export function NearbyRides({ stateCode, stateSlug, label, limit = 8 }: { stateCode: string; stateSlug: string; label: string; limit?: number }) {
   const c = STATE_CENTERS[stateCode];
   if (!c) return null;
-  const res = await searchOperatorListings({ origin: { lat: c[0], lng: c[1] } });
-  if (res.error || res.cards.length === 0) return null;
+  const res = searchRides({ origin: { lat: c[0], lng: c[1] } });
+  if (res.cards.length === 0) return null;
   return (
     <section className="mt-12" aria-labelledby="nearby-rides">
       <div className="flex flex-wrap items-end justify-between gap-3">

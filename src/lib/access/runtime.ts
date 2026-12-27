@@ -1,6 +1,6 @@
 /**
  * Request-side glue for Event Access: which engines this process may use, cookie session helpers
- * and a small in-memory rate limiter. Server only (imports the ledger and the Integration client).
+ * and a small in-memory rate limiter. Server only (imports the ledger and the operator directory).
  */
 import { appEnv, siteUrl } from "../config";
 import { activeProduct, activeProducts, DEFAULT_PRODUCT, FERRIS_PRODUCT, type AccessProduct, type AccessProducts } from "./config";
@@ -24,7 +24,6 @@ export function accessAvailability(env: Record<string, string | undefined> = pro
   if (s.kind === "disabled") reasons.push(s.reason);
   if (d.kind === "disabled") reasons.push(d.reason);
   if (env.ACCESS_OPERATOR_SOURCE === "fixture" && (env.APP_ENV || "development") !== "development") reasons.push("fixture operator source outside development");
-  if ((env.APP_ENV || "development") !== "development" && !(env.SHARETRIBE_INTEGRATION_CLIENT_ID && env.SHARETRIBE_INTEGRATION_CLIENT_SECRET) && env.ACCESS_OPERATOR_SOURCE !== "fixture") reasons.push("Integration API credentials missing (operator contacts unreadable)");
   try {
     sessionSecret(env);
   } catch (e) {

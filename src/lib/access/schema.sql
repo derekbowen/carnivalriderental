@@ -1,5 +1,5 @@
 -- Event Access ledger. Portable SQL: runs unchanged on Postgres (production) and SQLite (local, e2e).
--- Text ids, ISO-8601 text timestamps, integer flags, JSON as text. References Sharetribe ids only;
+-- Text ids, ISO-8601 text timestamps, integer flags, JSON as text. References listings by id only;
 -- never a copy of listing content. See docs/PAID_ACCESS_ARCHITECTURE.md.
 
 CREATE TABLE IF NOT EXISTS access_products (
@@ -111,8 +111,27 @@ CREATE TABLE IF NOT EXISTS access_magic_links (
   last_used_at TEXT
 );
 
--- Cache of "does this operator have a usable contact channel" so the pre-payment count doesn't call
--- the Integration API for every candidate on every visit. Flags only; never contact values.
+-- Operator contacts: the locked data Event Access sells (founder decision 2026-12-26: our own database
+-- instead of Sharetribe). Keyed by the opaque operator key of src/lib/inventory/operators.json. On Postgres
+-- it was created by a migration with row-level security, no policies and no anon grants (directory.ts).
+CREATE TABLE IF NOT EXISTS operator_directory (
+  operator_key TEXT PRIMARY KEY,
+  company_id TEXT NOT NULL,
+  company_name TEXT,
+  contact_name TEXT,
+  phone TEXT,
+  email TEXT,
+  website TEXT,
+  hq_city TEXT,
+  hq_state TEXT,
+  claimed INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+-- Cache of "does this operator have a usable contact channel" for the pre-payment count. Flags only,
+-- never contact values. Here and in access_unlocks the column sharetribe_operator_id holds the operator
+-- key (it held a Sharetribe id until 2026-12-26; the column name is kept).
 CREATE TABLE IF NOT EXISTS operator_contact_status (
   sharetribe_operator_id TEXT PRIMARY KEY,
   has_phone INTEGER NOT NULL,

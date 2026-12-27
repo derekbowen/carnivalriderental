@@ -150,7 +150,7 @@ describe("open indexing (founder 2026-10-27)", () => {
     const { operatorPageGate } = await import("@/lib/seo/publication");
     const { sitemapRoutes } = await import("@/lib/seo/sitemap-routes");
     const { stateBySlug, occasionById } = await import("@/lib/taxonomy");
-    const empty = { records: [], rejected: [], fetchedAt: "", source: "sharetribe-marketplace-api" as const };
+    const empty = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
     expect(sitemapRoutes(empty).filter((r) => r.gate.indexable)).toEqual([]);
     production();
     // A near-duplicate of a nearby city page is now indexable, self-canonical.
@@ -180,7 +180,7 @@ describe("open indexing (founder 2026-10-27)", () => {
     production();
     const inv = await import("@/lib/inventory");
     const { sitemapRoutes } = await import("@/lib/seo/sitemap-routes");
-    const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "sharetribe-marketplace-api" });
+    const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
     const open = routes.filter((r) => r.gate.indexable).map((r) => r.path);
     expect(new Set(open).size).toBe(open.length);
     expect(open.length).toBeLessThanOrEqual(50_000); // the sitemap protocol limit per file
@@ -204,7 +204,7 @@ describe("rollback: with open indexing off, only the waves are approved", () => 
     const { operatorPageGate } = await import("@/lib/seo/publication");
     const { categoryPageById } = await import("@/lib/content/category-pages");
     const { stateBySlug, occasionById } = await import("@/lib/taxonomy");
-    const empty = { records: [], rejected: [], fetchedAt: "", source: "sharetribe-marketplace-api" as const };
+    const empty = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
     expect(inv.inventoryCityGate(inv.cityBySlugs("texas", "dallas")!).reasons.join(" ")).toMatch(/not founder-approved/);
     expect(inv.rideListingGate(inv.RIDES[0].id).indexable).toBe(false);
     expect(inv.directoryGate().reasons).toContain("directory not founder-approved");

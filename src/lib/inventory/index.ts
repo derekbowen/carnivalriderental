@@ -6,7 +6,6 @@
  * are computed, never written. Operator identity is not in the snapshot at all.
  */
 import { milesBetween, type OperatorCard } from "../catalog/operator-search";
-import { isHiddenImage } from "../catalog/hidden-images";
 import { publicIndexingEnabled } from "../config";
 import type { GateResult } from "../seo/publication";
 import { canonicalUrl, paths } from "../seo/routes";
@@ -53,8 +52,7 @@ export interface RideType {
   categoryId?: string;
 }
 
-// A hidden image (a placeholder graphic copied as the photo, or one naming the operator) reads as no photo.
-export const RIDES = (ridesFile as { rides: InventoryRide[] }).rides.map((r) => (isHiddenImage(r.photo) || isHiddenImage(r.thumb) ? { ...r, photo: null, thumb: null } : r));
+export const RIDES = (ridesFile as { rides: InventoryRide[] }).rides;
 
 /**
  * Listing ids from the Test marketplace (the catalog before the 2026-10-14 Live cutover) → the same
@@ -81,6 +79,8 @@ export const CLASS_LABELS: ReadonlyMap<string, string> = CLASS_LABEL;
  */
 const OPERATOR_KEY: Record<string, string> = (operatorsFile as { byListing: Record<string, string> }).byListing;
 export const operatorKey = (listingId: string): string => OPERATOR_KEY[listingId] ?? `listing:${listingId}`;
+/** The listing's operator key, or null for a listing outside the snapshot (operator matching). */
+export const operatorKeyFor = (listingId: string): string | null => OPERATOR_KEY[listingId] ?? null;
 /** Distinct operators behind a set of rides. */
 export function operatorCount(rides: { id: string }[]): number {
   return new Set(rides.map((r) => operatorKey(r.id))).size;
@@ -154,7 +154,7 @@ export function ridesForCategory(categoryId: string, limit = 12): InventoryRide[
 }
 
 export const SNAPSHOT_PAGE_SIZE = 24;
-/** Ride search by canonical ride type, nearest to a point first, from the inventory snapshot (the live API has no ride-type field). */
+/** Ride search by canonical ride type, nearest to a point first, from the inventory snapshot (rides.json). */
 export function snapshotSearch(q: { origin: { lat: number; lng: number }; rideType: string; page?: number }): { cards: OperatorCard[]; totalItems: number; totalPages: number; page: number } {
   const all = RIDES.filter((r) => r.rideType === q.rideType)
     .map((r) => ({ ...r, miles: Math.round(milesBetween(q.origin, r)) }))
@@ -210,12 +210,10 @@ export function toCard(r: NearRide | InventoryRide): OperatorCard {
     rideClassLabel: r.rideClass ? CLASS_LABEL.get(r.rideClass) ?? null : null,
     homeState: r.homeState?.toUpperCase() ?? null,
     photo: r.photo ? { src: r.photo, alt: r.title } : null,
-    photoLarge: null,
     miles: "miles" in r ? r.miles : null,
     // The snapshot holds no operator-approved prices yet, so every card reads "Priced by the operator".
     price: null,
     claimed: r.claimed,
-    detailsReady: true,
   };
 }
 

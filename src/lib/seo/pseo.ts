@@ -45,7 +45,7 @@ export function supplyFor(snap: CatalogSnapshot, f: SupplyFilter = {}): CatalogR
 
 /** Offerings that COUNT toward indexability: live source, not a test sample. */
 function countable(snap: CatalogSnapshot, f: SupplyFilter): number {
-  if (snap.source !== "sharetribe-marketplace-api") return 0;
+  if (snap.source !== "live-catalog") return 0;
   return supplyFor(snap, f).filter((r) => !r.isTestSample).length;
 }
 

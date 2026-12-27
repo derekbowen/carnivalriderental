@@ -21,7 +21,7 @@ const rec = (over: Partial<CatalogRecord> = {}): CatalogRecord => ({
   withheld: [],
   ...over,
 });
-const snap = (records: CatalogRecord[], source: CatalogSnapshot["source"] = "sharetribe-marketplace-api"): CatalogSnapshot => ({ records, rejected: [], fetchedAt: "", source });
+const snap = (records: CatalogRecord[], source: CatalogSnapshot["source"] = "live-catalog"): CatalogSnapshot => ({ records, rejected: [], fetchedAt: "", source });
 const env = { ...process.env };
 afterEach(() => {
   process.env = { ...env };

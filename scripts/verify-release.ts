@@ -56,7 +56,7 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   Object.assign(process.env, { APP_ENV: "production", PUBLIC_INDEXING: "true", SITE_URL: CANONICAL });
   const { sitemapRoutes } = await import("../src/lib/seo/sitemap-routes");
   const { inventoryRoutes } = await import("../src/lib/inventory");
-  const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "sharetribe-marketplace-api" });
+  const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
   // robots.txt
   const robots = (await get("/robots.txt")).text;
   check("robots.txt has no blanket Disallow", !/^Disallow: \/\s*$/m.test(robots));

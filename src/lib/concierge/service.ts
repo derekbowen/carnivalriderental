@@ -4,8 +4,9 @@ import { hashToken, newToken } from "../access/session";
 import { AccessError, eventRequestInput, getEventRequest, passView, startEventRequest, unlockOperator as accessUnlock, type EventRequest } from "../access/service";
 import type { AccessRuntime } from "../access/runtime";
 import { geocode } from "../access/matching";
-import { getOperatorListing, milesBetween, US_CENTER } from "../catalog/operator-search";
+import { milesBetween, US_CENTER } from "../catalog/operator-search";
 import { RIDES, rideTypeFor, toCard } from "../inventory";
+import { rideDetail } from "../inventory/listings";
 import { paths } from "../seo/routes";
 import { leadSchema, type Lead } from "./schema";
 import { emptyLead } from "./defaults";
@@ -60,7 +61,7 @@ export function searchRides(details: Lead, rideType: string | null) {
     .sort((a, b) => a.miles - b.miles || a.id.localeCompare(b.id));
   return { cards: rides.slice(0, 12).map(toCard), total: rides.length, locationPrecision: "resolved" in origin ? origin.resolved : "national", availability: "Matching inventory only. Availability for your event date has not been confirmed." };
 }
-export const getRideDetails = (id: string) => getOperatorListing(id);
+export const getRideDetails = (id: string) => rideDetail(id);
 /** A public operator profile is an anonymous aggregate, never the privileged user resource. */
 export function getPublicOperatorProfile(op: { label: string; homeState: string | null; miles: number; claimed: boolean }) {
   return { label: op.label, homeState: op.homeState, miles: op.miles, claimed: op.claimed };

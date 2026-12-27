@@ -1,17 +1,17 @@
 /**
- * Operator identity and contact: the locked layer. Read server-side only, from Sharetribe
- * (Integration API user privateData/protectedData), and only inside an entitlement check
+ * Operator identity and contact: the locked layer. Read server-side only, from our own operator
+ * directory (directory.ts, in the ledger database), and only inside an entitlement check
  * (service.ts → unlockOperator) or to compute contactability flags (never values) before payment.
  *
- * Listing → operator mapping comes from the public Marketplace API (author ids; authors are
- * anonymised there). A fixture source stands in for both when ACCESS_OPERATOR_SOURCE=fixture
- * (local development and e2e only; refused outside APP_ENV=development).
+ * Listing → operator mapping is the committed public snapshot's opaque keys (operators.json). A fixture
+ * source stands in for both when ACCESS_OPERATOR_SOURCE=fixture (local development and e2e only;
+ * refused outside APP_ENV=development).
  */
 import crypto from "node:crypto";
-import { listingAuthorIds } from "../catalog/operator-search";
 import { appEnv } from "../config";
-import { integrationGet } from "../integrations/sharetribe";
-import { RIDES } from "../inventory";
+import { operatorKeyFor, RIDES } from "../inventory";
+import { accessDb } from "./db";
+import { readOperator } from "./directory";
 
 export interface OperatorContact {
   companyName: string | null;
@@ -30,13 +30,13 @@ export interface ContactChannels {
   claimed: boolean;
 }
 export interface OperatorSource {
-  kind: "sharetribe" | "fixture";
-  /** Listing id → Sharetribe operator (author) id. Missing ids are left out. */
+  kind: "directory" | "fixture";
+  /** Listing id → operator key. Missing ids are left out. */
   authorsFor(listingIds: string[]): Promise<Map<string, string>>;
   contact(operatorId: string): Promise<OperatorContact | null>;
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
 
 /** Addresses on our own domains are placeholders we created, never an operator's contact. */
@@ -70,7 +70,7 @@ export function normalizePhone(p: string | null): string | null {
 export const channelsOf = (c: OperatorContact): ContactChannels => ({ hasPhone: !!c.phone, hasEmail: !!c.email, hasWebsite: !!c.website, claimed: c.claimed });
 export const isContactable = (ch: ContactChannels) => ch.hasPhone || ch.hasEmail || ch.hasWebsite;
 
-/** Integration API user → contact record. Only these fields ever leave this module. */
+/** Operator account record (the import workbook's user rows) → contact record. Only these fields are kept. */
 export function contactFromUser(u: { attributes: { email?: string; profile?: { publicData?: Record<string, unknown>; protectedData?: Record<string, unknown>; privateData?: Record<string, unknown>; metadata?: Record<string, unknown> } } }, env = process.env): OperatorContact {
   const p = u.attributes.profile ?? {};
   const priv = p.privateData ?? {};
@@ -91,18 +91,14 @@ export function contactFromUser(u: { attributes: { email?: string; profile?: { p
   };
 }
 
-function sharetribeSource(): OperatorSource {
+function directorySource(): OperatorSource {
   return {
-    kind: "sharetribe",
-    authorsFor: listingAuthorIds,
+    kind: "directory",
+    async authorsFor(listingIds) {
+      return new Map(listingIds.flatMap((id) => { const key = operatorKeyFor(id); return key ? [[id, key] as const] : []; }));
+    },
     async contact(operatorId) {
-      if (!/^[0-9a-f-]{36}$/.test(operatorId)) return null;
-      try {
-        const r = await integrationGet<{ data: Parameters<typeof contactFromUser>[0] }>("/users/show", { id: operatorId });
-        return contactFromUser(r.data);
-      } catch {
-        return null;
-      }
+      return readOperator(await accessDb(), operatorId);
     },
   };
 }
@@ -144,7 +140,7 @@ export function operatorSource(env: Record<string, string | undefined> = process
     if ((env.APP_ENV || "development") !== "development") throw new Error("ACCESS_OPERATOR_SOURCE=fixture is only allowed in development");
     return fixtureSource();
   }
-  return sharetribeSource();
+  return directorySource();
 }
 
 /** The permitted reveal: the whole contact record is the product, nothing else is added. */
