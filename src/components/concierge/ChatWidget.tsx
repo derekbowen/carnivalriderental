@@ -85,6 +85,7 @@ export function ChatWidget() {
         <p className="mt-2 text-[10px] text-muted">AI can make mistakes. Event details are saved; messages use AI Gateway and a model provider. <Link className="underline" href={paths.privacy()}>Privacy</Link> · <Link className="underline" href={paths.contact()}>Human help</Link></p>
       </div>
     </section>}
-    <button className="btn-primary float-right shadow-lg" aria-expanded={open} onClick={() => { setOpen(!open); if (!open) void run({ action: "status" }); }}>{open ? "Close chat" : "Chat with us"}</button>
+    {/* Short on a phone, where the full label covered page buttons. */}
+    <button className="btn-primary float-right shadow-lg max-sm:!px-4 max-sm:!py-2" aria-label={open ? "Close chat" : "Chat with us"} aria-expanded={open} onClick={() => { setOpen(!open); if (!open) void run({ action: "status" }); }}>{open ? "Close chat" : <>Chat<span className="max-sm:hidden">&nbsp;with us</span></>}</button>
   </aside>;
 }

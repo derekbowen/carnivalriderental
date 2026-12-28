@@ -36,6 +36,51 @@ export function magicLinkEmail(p: { passUrl: string; productName: string }): { s
   return { subject: `Open your ${p.productName} pass`, html: `<p>Here is the link to open your ${esc(p.productName)} pass on ${esc(BRAND.name)}:</p><p><a href="${esc(p.passUrl)}">${esc(p.passUrl)}</a></p><p>If you didn't ask for this, ignore this email.</p>`, text };
 }
 
+/** Where the team's own notifications go: EMAIL_ADMIN_RECIPIENT when set, else support@. */
+export const teamAddress = () => emailConfig().adminRecipient ?? `support@${BRAND.domain}`;
+
+/** One-paragraph notice plus a label/value table, for the team's notifications. */
+function teamNotice(subject: string, intro: string, rows: [string, string][], link?: { label: string; url: string }): { subject: string; html: string; text: string } {
+  const text = [intro, ...rows.map(([k, v]) => `${k}: ${v}`), ...(link ? [`${link.label}: ${link.url}`] : [])].join("\n");
+  const html = `<p>${esc(intro)}</p><table>${rows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>${link ? `<p><a href="${esc(link.url)}">${esc(link.label)}</a></p>` : ""}`;
+  return { subject, html, text };
+}
+
+/** Team notification: someone searched (their own request details; no operator data). */
+export function searchAlertEmail(p: { ride: string; city: string; state: string; eventDate: string | null; customerEmail: string; matched: number; offer: string | null; via: "chat" | "web"; leadsUrl: string }): { subject: string; html: string; text: string } {
+  return teamNotice(
+    `New search: ${p.ride} near ${p.city}, ${p.state} (${p.eventDate ?? "date not set"})`,
+    `Someone searched for operators on ${BRAND.name}. Write to them at ${p.customerEmail} if you want to help them along.`,
+    [
+      ["Ride", p.ride],
+      ["Where", `${p.city}, ${p.state}`],
+      ["Event date", p.eventDate ?? "Not set yet"],
+      ["Customer email", p.customerEmail],
+      ["Operators found", String(p.matched)],
+      ["Offer shown", p.offer ?? "None: too few operators to sell"],
+      ["Came from", p.via === "chat" ? "The chat" : "The search form"],
+    ],
+    { label: "All searches", url: p.leadsUrl },
+  );
+}
+
+/** Team notification: a paid purchase (no operator data). */
+export function saleAlertEmail(p: { productName: string; amountLabel: string; test: boolean; ride: string; city: string; state: string; eventDate: string | null; customerEmail: string; contacts: number; leadsUrl: string }): { subject: string; html: string; text: string } {
+  return teamNotice(
+    `${p.test ? "Test sale" : "Sale"}: ${p.amountLabel} ${p.productName}, ${p.ride} near ${p.city}, ${p.state}`,
+    p.test ? "A test-mode payment went through. No real money moved." : `${p.customerEmail} bought ${p.productName}. Their pass was created and emailed to them; there is nothing you need to do.`,
+    [
+      ["Paid", p.amountLabel],
+      ["Ride", p.ride],
+      ["Where", `${p.city}, ${p.state}`],
+      ["Event date", p.eventDate ?? "Not set yet"],
+      ["Customer email", p.customerEmail],
+      ["Operator contacts included", String(p.contacts)],
+    ],
+    { label: "All searches and sales", url: p.leadsUrl },
+  );
+}
+
 /** Team notification: a customer asked for a manual search (their own request details; no operator data). */
 export function manualSearchEmail(p: { ride: string; city: string; state: string; zip: string | null; eventDate: string | null; eventType: string | null; attendance: number | null; budgetCents: number | null; customerEmail: string; requestId: string; exactOperators: number; offersShown: number }): { subject: string; html: string; text: string } {
   const rows: [string, string][] = [
@@ -50,10 +95,7 @@ export function manualSearchEmail(p: { ride: string; city: string; state: string
     ["Alternatives shown", String(p.offersShown)],
     ["Request id", p.requestId],
   ];
-  const subject = `Manual search: ${p.ride} near ${p.city}, ${p.state} (${p.eventDate ?? "date not set"})`;
-  const text = [`A customer asked us to search by hand (free). Reply to them at ${p.customerEmail}.`, ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
-  const html = `<p>A customer asked us to search by hand (free).</p><table>${rows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
-  return { subject, html, text };
+  return teamNotice(`Manual search: ${p.ride} near ${p.city}, ${p.state} (${p.eventDate ?? "date not set"})`, `A customer asked us to search by hand (free). Reply to them at ${p.customerEmail}.`, rows);
 }
 
 export async function sendNow(to: string, content: { subject: string; html: string; text: string }, idempotencyKey: string): Promise<{ sent: boolean; deliveredTo: string | null; error?: string }> {

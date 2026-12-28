@@ -20,11 +20,12 @@ import { isContactable, revealFields, type OperatorSource, type ContactChannels 
 import type { AccessDb, Row, Sql } from "./db";
 import { nowIso } from "./db";
 import { BRAND } from "../config";
-import { magicLinkEmail, manualSearchEmail, passEmail, sendNow } from "./email";
+import { magicLinkEmail, manualSearchEmail, passEmail, saleAlertEmail, sendNow, teamAddress } from "./email";
 import { CONCIERGE_SOURCE_PATH, recordLifecycleEvent, sourceOfPath } from "../lifecycle/events";
 import { conciergeEnabled } from "../concierge/flags";
 import { computeFallbacks, matchForSpec, requirementNoun, sameOffer, specForOffer, type FallbackOffer } from "./fallback";
-import { geocode, matchOperators, type ContactStatusCache, type MatchedOperator } from "./matching";
+import { isHeldOperator } from "./holds";
+import { contactFlags, geocode, matchOperators, type ContactStatusCache, type MatchedOperator } from "./matching";
 import { resolveCriteria, tierForRideType, type AccessTier } from "./pricing";
 import { hashToken, newToken } from "./session";
 import { stripeMode, type CheckoutSession, type StripeEvent, type StripeGateway } from "./stripe";
@@ -122,7 +123,7 @@ export function dbContactCache(db: AccessDb, ttlMs = 24 * 3600e3): ContactStatus
 
 // ------------------------------------------------------------------------------ 1. event request + preflight
 export class AccessError extends Error {
-  constructor(public code: "invalid" | "geocode" | "unavailable" | "not_found" | "not_sellable" | "forbidden" | "limit" | "expired" | "revoked", message: string) {
+  constructor(public code: "invalid" | "geocode" | "unavailable" | "not_found" | "not_sellable" | "changed" | "forbidden" | "limit" | "expired" | "revoked", message: string) {
     super(message);
   }
 }
@@ -270,8 +271,37 @@ export async function requestManualSearch(db: AccessDb, eventId: string, opts: {
   if (view.manualRequested) return { created: false };
   await recordFunnel(db, { name: "manual_search_requested", eventRequestId: event.id, requestedRideType: event.rideType, requestedRideClass: event.rideClass, detail: { exactOperators: event.matchedOperators, offersShown: view.offers.length } });
   const content = manualSearchEmail({ ride: requirementNoun(event.rideType, event.rideClass), city: event.city, state: event.state, zip: event.zip, eventDate: event.eventDate, eventType: event.eventType, attendance: event.attendance, budgetCents: event.budgetCents, customerEmail: event.email, requestId: event.id, exactOperators: event.matchedOperators, offersShown: view.offers.length });
-  await (opts.send ?? sendNow)(`support@${BRAND.domain}`, content, `manual-search:${event.id}`);
+  await (opts.send ?? sendNow)(teamAddress(), content, `manual-search:${event.id}`);
   return { created: true };
+}
+
+/**
+ * A saved search is only ever offered on operators a buyer can still reach. Requests keep the match
+ * list they were created with, but operators drop out of the directory and the ids themselves changed
+ * when Sharetribe was retired (2026-12-26), so the list is checked whenever it is shown or sold and
+ * matched again when any operator on it is unreachable, or when the search couldn't be sold before
+ * (contacts may have been added since). A request that already has a pass keeps its list, because the
+ * pass unlocks from it; it is just not for sale again.
+ */
+export async function refreshMatches(db: AccessDb, source: OperatorSource, event: EventRequest, opts: { cache?: ContactStatusCache } = {}): Promise<EventRequest> {
+  const cache = opts.cache ?? dbContactCache(db);
+  if (event.status === "matched") {
+    const flags = await contactFlags(event.operators.map((o) => o.operatorId), source, cache);
+    if (event.operators.length > 0 && event.operators.every((o) => isContactable(flags.get(o.operatorId)!) && !isHeldOperator(o.operatorId))) return event;
+  }
+  if ((await db.query(`SELECT id FROM access_passes WHERE event_request_id = ?`, [event.id])).length) return { ...event, operators: [], matchedOperators: 0, status: "insufficient" };
+  const product = await productForTier(db, event.tier);
+  if (!product) return event;
+  const at = { lat: event.lat, lng: event.lng, state: event.state };
+  const { origin } = await fallbackView(db, event.id);
+  // The entry listing only counts while it still resolves to the ride this request was priced for.
+  const listingId = event.listingId && resolveCriteria({ listingId: event.listingId, rideType: event.rideType, rideClass: event.rideClass }).rideType === event.rideType ? event.listingId : null;
+  const m = origin
+    ? await matchForSpec({ ...at, rideType: origin.requestedRideType, rideClass: origin.requestedRideClass }, specForOffer(origin.offer), source, cache)
+    : await matchOperators({ ...at, listingId, rideType: event.rideType, rideClass: event.rideClass }, source, cache);
+  const status = m.contactableCount >= product.minimumMatches ? "matched" : "insufficient";
+  await db.query(`UPDATE access_event_requests SET match_json = ?, matched_operators = ?, status = ? WHERE id = ? AND NOT EXISTS (SELECT 1 FROM access_passes WHERE event_request_id = ?)`, [JSON.stringify(m.operators), m.contactableCount, status, event.id, event.id]);
+  return (await getEventRequest(db, event.id))!;
 }
 
 export interface Quote {
@@ -352,15 +382,19 @@ export async function getPurchase(db: Sql, id: string): Promise<Purchase | null>
  * can only ever be charged at its own tier: a Ferris request is never sold at the standard price and
  * a standard request is never upgraded by anything the client posts. Older unpaid quotes for the
  * same request at a different product or amount are expired (ledger and Stripe) and the request is
- * requoted at the current terms, which the matches page shows before this step.
+ * requoted at the current terms, which the matches page shows before this step. With `opts.source`
+ * (always passed by the checkout route) the match list is re-checked first; if that changed how many
+ * contacts the customer would get, nothing is charged and they see the new offer instead.
  */
-export async function createCheckout(db: AccessDb, gateway: StripeGateway, eventRequestId: string, siteUrl: string): Promise<{ purchase: Purchase; url: string }> {
-  const event = await getEventRequest(db, eventRequestId);
-  if (!event) throw new AccessError("not_found", "Unknown event request");
+export async function createCheckout(db: AccessDb, gateway: StripeGateway, eventRequestId: string, siteUrl: string, opts: { source?: OperatorSource } = {}): Promise<{ purchase: Purchase; url: string }> {
+  const saved = await getEventRequest(db, eventRequestId);
+  if (!saved) throw new AccessError("not_found", "Unknown event request");
+  const event = opts.source ? await refreshMatches(db, opts.source, saved) : saved;
   const quote = await quoteForEvent(db, event);
   const product = quote.product;
   if (!product) throw tierUnavailable(quote.tier);
   if (!quote.sellable) throw new AccessError("not_sellable", "Not enough contactable operators for this event");
+  if (contactsIncluded(product.unlockLimit, event.matchedOperators) !== contactsIncluded(product.unlockLimit, saved.matchedOperators)) throw new AccessError("changed", "The number of contacts for this search changed");
   const id = crypto.randomUUID();
   const t = nowIso();
   const stale = (await db.query(`SELECT * FROM access_purchases WHERE event_request_id = ? AND status = 'pending'`, [event.id])).map(rowToPurchase);
@@ -455,6 +489,14 @@ export async function activatePurchase(db: AccessDb, purchaseId: string, verifie
       passEmail({ passUrl: `${opts.siteUrl}/pass/open?t=${link.token}`, productName: product?.name ?? "Event Access", amountLabel: formatPrice(result.purchase.amountCents, result.purchase.currency), unlockLimit: result.pass.unlockLimit, matched: event?.matchedOperators ?? 0, expiresOn: result.pass.expiresAt.slice(0, 10), eventSummary: event ? `${event.city}, ${event.state}${event.eventDate ? ` on ${event.eventDate}` : ""}` : "" }),
       `pass:${result.pass.id}:welcome`,
     );
+    if (event) {
+      const sessionId = result.purchase.stripeCheckoutSessionId ?? verified.sessionId;
+      await sendNow(
+        teamAddress(),
+        saleAlertEmail({ productName: product?.name ?? "Event Access", amountLabel: formatPrice(result.purchase.amountCents, result.purchase.currency), test: !sessionId?.startsWith("cs_live_"), ride: requirementNoun(event.rideType, event.rideClass), city: event.city, state: event.state, eventDate: event.eventDate, customerEmail: result.pass.email, contacts: contactsIncluded(result.pass.unlockLimit, event.matchedOperators), leadsUrl: `${opts.siteUrl}/internal/leads` }),
+        `sale:${result.purchase.id}`,
+      );
+    }
   }
   return { pass: result.pass, created: result.created };
 }

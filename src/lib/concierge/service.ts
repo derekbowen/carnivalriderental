@@ -12,7 +12,7 @@ import { leadSchema, type Lead } from "./schema";
 import { emptyLead } from "./defaults";
 import { CONCIERGE_SOURCE_PATH, recordLifecycleEvent, sessionHasEvent } from "../lifecycle/events";
 import { savedSearchSent, sendSavedSearch, type LifecycleDeps } from "../lifecycle/engine";
-import { sendNow } from "../access/email";
+import { sendNow, teamAddress } from "../access/email";
 import { BRAND } from "../config";
 import { availabilityRequestEmail } from "./notify";
 import { publicEventFacts } from "./extract";
@@ -219,7 +219,7 @@ export async function requestAvailability(db: AccessDb, session: Conversation, l
     await db.query(`INSERT INTO concierge_requests (id, session_id, listing_id, details_json, status, created_at) VALUES (?, ?, ?, ?, 'received', ?)`, [id, session.id, listingId, JSON.stringify(session.details), nowIso()]);
   }
   // A failed email never loses the saved request; it is retried the next time the customer presses.
-  const r = await (opts.send ?? sendNow)(`support@${BRAND.domain}`, availabilityRequestEmail({ requestId: id, details: session.details, listing: listing ? { id: listing.id, title: listing.title } : null }), `availability:${id}`);
+  const r = await (opts.send ?? sendNow)(teamAddress(), availabilityRequestEmail({ requestId: id, details: session.details, listing: listing ? { id: listing.id, title: listing.title } : null }), `availability:${id}`);
   if (!r.sent) return { id, status: "received", message: AVAILABILITY_SAVED };
   await db.query(`UPDATE concierge_requests SET status = ? WHERE id = ?`, [REQUEST_WITH_TEAM, id]);
   return { id, status: REQUEST_WITH_TEAM, message: AVAILABILITY_SENT };

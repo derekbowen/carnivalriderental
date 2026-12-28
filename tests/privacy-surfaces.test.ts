@@ -36,6 +36,8 @@ describe("public surfaces carry no operator identity", () => {
     for (const k of ["companyName", "contactName", "email", "phone", "website", "hqCity"]) expect([...keys]).not.toContain(k);
     const op: MatchedOperator = r.operators[0];
     expect(op.label).toMatch(/^Operator [A-Z]/);
+    // Which kinds of contact we hold may be stored and shown; the values may not.
+    for (const o of r.operators) for (const c of o.channels!) expect(["phone", "email", "website"]).toContain(c);
     expect(JSON.stringify(r.operators)).not.toMatch(/Fixture Amusements|555 010|example\.test/);
   });
 });

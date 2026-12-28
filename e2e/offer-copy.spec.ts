@@ -65,6 +65,15 @@ test("phone layouts: connect, offer, ride page and guide fit the screen", async 
   await expect(offer).toContainText(/Includes contact details for (5 of the \d+ matching operators, chosen by you|all \d+ matching operators)/);
   await expect(page.getByTestId("offer-contacts")).toHaveText(/^for [1-5] matching Ferris wheel operator contacts?$/);
   await expect(offer).toContainText("No commission or markup on the rental price.");
+  // The price and the pay button come before the operator cards on a phone, and again after the last one.
+  const y = async (id: string) => (await page.getByTestId(id).boundingBox())!.y;
+  expect(await y("pay-button")).toBeLessThan(await y("match-list"));
+  expect(await y("pay-button-end")).toBeGreaterThan(await y("match-list"));
+  await expect(page.getByTestId("pay-button-end")).toContainText("$199");
+  // Each locked operator says what kind of contact we hold, never the contact.
+  expect(await page.getByTestId("contact-kinds").count()).toBe(await page.getByTestId("operator-match").count());
+  await expect(page.getByTestId("contact-kinds").first()).toHaveText(/^We have their (phone|email|website)/);
+  await expect(page.getByTestId("offer-assurances")).toContainText("Full refund within 14 days if you haven’t opened any contact");
   await noSideScroll(page, "/connect/[id]");
   await offer.screenshot({ path: "test-results/mobile-offer.png" });
   await ctx.close();
@@ -80,6 +89,23 @@ test("the Connect form asks only for the email, ride, city, state and date, emai
   // A page that already chose the ride doesn't ask again.
   await page.goto("/connect?type=carousel");
   expect(await page.getByTestId("connect-form").locator("input:not([type=hidden]), select").evaluateAll((els) => els.map((e) => e.id))).toEqual(["email", "city", "state", "eventDate"]);
+});
+
+test("a form mistake or an odd link never breaks the Connect page", async ({ page, request }) => {
+  // The form's error redirect carries what the customer typed; the page says what to fix and keeps the place.
+  const post = (form: Record<string, string>) => request.post("/api/access/start", { form: { email: "buyer@example.com", city: "St. Louis", state: "MO", ...form }, maxRedirects: 0 });
+  const bad = (await post({ eventDate: "2020-01-01" })).headers()["location"];
+  expect(bad).toContain("error=invalid&field=eventDate");
+  expect((await post({ email: "nope" })).headers()["location"]).not.toContain("nope");
+  await page.goto(bad);
+  await expect(page.getByTestId("connect-form").getByRole("alert")).toHaveText("Choose a date from today on, or leave the date blank.");
+  await expect(page.locator("#city")).toHaveValue("St. Louis");
+  await expect(page.locator("#state")).toHaveValue("MO");
+  for (const q of ["state=OH", "state=OH&city=Columbus", "state=ohio&city=New%20York", "state=zz&city=x", "state=%3Cb%3E", "state=ohio&state=texas", "error=invalid&field=constructor"]) expect((await request.get(`/connect?${q}`)).status(), q).toBe(200);
+  // A link from a city page still says which page it came from.
+  await page.goto("/connect?state=ohio&city=columbus");
+  await expect(page.locator('input[name="sourcePath"]')).toHaveValue("/ohio/columbus");
+  await expect(page.locator("#city")).toHaveValue("Columbus");
 });
 
 test("phone autofill: the email, city and state carry the hints phones use to fill them in", async ({ page }) => {

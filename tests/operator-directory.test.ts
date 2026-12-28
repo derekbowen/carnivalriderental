@@ -54,6 +54,36 @@ describe("operator directory", () => {
     expect((await dir.directoryReport(db)).reachable).toBe(0);
   });
 
+  it("one operator can be typed in by hand; blanks keep what is stored; bad input saves nothing", async () => {
+    const { db, dir, route } = await setup();
+    const put = (body: unknown, headers: Record<string, string> = {}) => route.PUT(new Request("http://localhost/internal/api/contacts", { method: "PUT", headers: { "Content-Type": "application/json", authorization: auth, ...headers }, body: JSON.stringify(body) }));
+    const typed = { operatorKey: KEYS[4], companyName: "Hand Typed Rides", contactName: "", phone: "(614) 555-0133", email: "", website: "" };
+    expect((await put(typed, { authorization: "" })).status).toBe(401);
+    expect((await put(typed, { "Content-Type": "text/plain" })).status).toBe(415);
+    for (const [bad, message] of [
+      [{ ...typed, phone: "555-0133" }, /area code/],
+      [{ ...typed, phone: "", email: "nope" }, /email/],
+      [{ ...typed, phone: "" }, /phone number, an email or a website/],
+      [{ ...typed, companyName: " " }, /company name/],
+      [{ ...typed, operatorKey: "000000000000" }, /No ride/],
+      [{ ...typed, operatorKey: "x" }, /Check the form/],
+    ] as const) {
+      const res = await put(bad);
+      expect(res.status).toBe(400);
+      expect(((await res.json()) as { error: string }).error).toMatch(message);
+    }
+    expect((await dir.directoryReport(db)).reachable).toBe(0);
+    const ok = await put(typed);
+    expect(await ok.text()).toBe('{"ok":true}'); // never echoes the contact
+    expect(ok.headers.get("cache-control")).toBe("no-store");
+    expect(await dir.readOperator(db, KEYS[4])).toMatchObject({ companyName: "Hand Typed Rides", phone: "(614) 555-0133", email: null });
+    expect((await put({ ...typed, companyName: "", phone: "", website: "hand-typed.example.com" })).status).toBe(200);
+    expect(await dir.readOperator(db, KEYS[4])).toMatchObject({ companyName: "Hand Typed Rides", phone: "(614) 555-0133", website: "https://hand-typed.example.com" });
+    const r = await dir.directoryReport(db);
+    expect(r.reachable).toBe(1);
+    expect(r.missing[0].example).toMatchObject({ id: expect.any(String), title: expect.any(String) });
+  });
+
   it("the production contact source reads the directory by operator key", async () => {
     const { db, dir } = await setup();
     await dir.loadDirectory(db, [row(KEYS[2])], "test");

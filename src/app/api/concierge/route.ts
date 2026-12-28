@@ -1,13 +1,14 @@
 import { isBotRequest } from "@/lib/access/bot";
 import { accessDb } from "@/lib/access/db";
 import { AccessError, priceLabel } from "@/lib/access/service";
-import { accessProductsForDisplay, accessRuntime, clientIp, parseCookie, passCookieName, passIdsFromCookie, rateLimited } from "@/lib/access/runtime";
+import { accessProductsForDisplay, accessRuntime, clientIp, inBackground, parseCookie, passCookieName, passIdsFromCookie, rateLimited } from "@/lib/access/runtime";
 import { ipHash, sessionSecret } from "@/lib/access/session";
 import { emptyLead } from "@/lib/concierge/defaults";
 import { actionSchema } from "@/lib/concierge/schema";
 import { captureEmail, conversation, conversationState, createEventRequest, getPassStatus, getRequestStatus, getUnlockedOperators, recordListingView, recordSearch, requestAvailability, saveLead, searchRides, sendPendingOptions, SESSION_COOKIE, unlockOperator, type Conversation } from "@/lib/concierge/service";
 import { conciergeEnabled } from "@/lib/concierge/flags";
 import { lifecycleDeps } from "@/lib/lifecycle/runtime";
+import { alertTeamOfSearch } from "@/lib/lifecycle/team-alerts";
 import { paths } from "@/lib/seo/routes";
 import { customerHelp } from "@/lib/concierge/help";
 import { extractLead } from "@/lib/concierge/extract";
@@ -75,6 +76,7 @@ export async function POST(req: Request) {
     const c = await conversation(db, parseCookie(req.headers.get("cookie"), SESSION_COOKIE));
     token = c.token;
     s = c.session;
+    const eventBefore = s.eventId;
     // Missing access-session config should not disable anonymous search/lead capture.
     const ids = parseCookie(req.headers.get("cookie"), passCookieName) ? passIdsFromCookie(parseCookie(req.headers.get("cookie"), passCookieName)) : [];
     let result: Record<string, unknown> = {};
@@ -175,6 +177,8 @@ export async function POST(req: Request) {
     }
     // The campaign that brought this visitor, recorded once against the event request this turn made or reused.
     if (s.eventId) await recordAttribution(db, s.eventId, decodeAttribution(parseCookie(req.headers.get("cookie"), ATTRIBUTION_COOKIE)));
+    const newEvent = s.eventId !== eventBefore ? s.eventId : null;
+    if (newEvent) inBackground(() => alertTeamOfSearch(db, newEvent));
     return response({ ...result, details: s.details }, 200, token);
   } catch (e) {
     if (e instanceof AccessError) return response({ error: e.code === "invalid" ? invalidMessage(e.message, action, s?.details) : e.message }, e.code === "forbidden" ? 403 : 400, token);

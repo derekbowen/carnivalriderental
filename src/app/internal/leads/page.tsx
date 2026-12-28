@@ -43,6 +43,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   let leads: Lead[] | null = null;
   try { leads = await leadsReport(await accessDb(), days); } catch { /* no ledger on this environment */ }
   const shown = (leads ?? []).filter((l) => showTeam || !l.team);
+  const today = new Date().toISOString().slice(0, 10);
   const hiddenTeam = (leads ?? []).length - shown.length;
   const href = (d: number, team: boolean) => `/internal/leads?days=${d}${team ? "&team=1" : ""}`;
   return (
@@ -71,7 +72,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                   <td className="whitespace-nowrap px-4 py-3 tabular-nums">{day(l.createdAt)}{l.team && <span className="ml-1 text-xs text-muted">(test)</span>}</td>
                   <td className="px-4 py-3"><a href={replyHref(l)} className="font-medium underline">{l.email}</a><p className="text-xs text-muted">via {l.via}</p></td>
                   <td className="px-4 py-3">
-                    <p>{l.eventType ? l.eventType.charAt(0).toUpperCase() + l.eventType.slice(1) : "Event"} · {l.eventDate ? eventDay(l.eventDate) : "Date not set"}</p>
+                    <p>{l.eventType ? l.eventType.charAt(0).toUpperCase() + l.eventType.slice(1) : "Event"} · {l.eventDate ? eventDay(l.eventDate) : "Date not set"}{l.eventDate && l.eventDate >= today && <span className="ml-2 rounded-full bg-accent-wash px-2 py-0.5 text-xs font-semibold" data-testid="event-ahead">Still ahead</span>}</p>
                     <p className="text-xs text-muted">{l.city}, {l.state}{l.zip ? ` ${l.zip}` : ""}{l.attendance ? ` · ${l.attendance.toLocaleString("en-US")} people` : ""}{l.budgetCents ? ` · budget ${formatPrice(l.budgetCents, "usd")}` : ""}</p>
                   </td>
                   <td className="px-4 py-3">{l.ride}</td>

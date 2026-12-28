@@ -2,6 +2,7 @@
  * Request-side glue for Event Access: which engines this process may use, cookie session helpers
  * and a small in-memory rate limiter. Server only (imports the ledger and the operator directory).
  */
+import { after } from "next/server";
 import { appEnv, siteUrl } from "../config";
 import { activeProduct, activeProducts, DEFAULT_PRODUCT, FERRIS_PRODUCT, type AccessProduct, type AccessProducts } from "./config";
 import { operatorSource, type OperatorSource } from "./contacts";
@@ -85,6 +86,16 @@ export async function accessRuntime(): Promise<AccessRuntime> {
   if (!a.enabled) throw new Error(`Event Access unavailable: ${a.reasons.join("; ")}`);
   const site = siteUrl();
   return { db: await accessDb(), gateway: stripeGateway(site), source: operatorSource(), siteUrl: site };
+}
+
+/** Run something after the response is sent (Vercel keeps the function alive for it). Outside a request, run it now. */
+export function inBackground(task: () => Promise<unknown>): void {
+  const safe = () => task().catch((e) => console.error("[access] background task failed:", (e as Error).message));
+  try {
+    after(safe);
+  } catch {
+    void safe();
+  }
 }
 
 // ------------------------------------------------------------------------------ cookies

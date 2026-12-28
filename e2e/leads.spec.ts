@@ -32,6 +32,7 @@ test("leads: login required; a search shows with its event, outcome and reply li
   await expect(row).toContainText("Ferris wheel");
   await expect(row).toContainText("google / cpc / crr-search");
   await expect(row).toContainText("Didn't buy");
+  await expect(row.getByTestId("event-ahead")).toBeVisible();
   await expect(row.getByRole("link", { name: "e2e-lead@fastmail.com" })).toHaveAttribute("href", /^mailto:e2e-lead@fastmail\.com\?subject=/);
   expect(await team.content()).not.toMatch(FIXTURE_CONTACT);
   // The console's status pills describe the real Event Access setup (here the local fake), and tap open.

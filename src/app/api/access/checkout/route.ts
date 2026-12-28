@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (!/^[0-9a-f-]{36}$/.test(eventRequestId)) return refuse(req, 400, "Bad request");
   try {
     const rt = await accessRuntime();
-    const { url } = await createCheckout(rt.db, rt.gateway, eventRequestId, requestOrigin(req));
+    const { url } = await createCheckout(rt.db, rt.gateway, eventRequestId, requestOrigin(req), { source: rt.source });
     return respond(req, url);
   } catch (e) {
     if (e instanceof AccessError) return respond(req, `${paths.connectMatches(eventRequestId)}?error=${e.code}`);

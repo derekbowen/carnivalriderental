@@ -1,12 +1,13 @@
 import { accessDb } from "@/lib/access/db";
 import { directoryReport, type DirectoryReport } from "@/lib/access/directory";
 import { ContactsUpload } from "./ContactsUpload";
+import { MissingOperators } from "./MissingOperators";
 
 export const dynamic = "force-dynamic";
 
 /**
- * The contacts Event Access sells: how many operators can be sold, which can't yet, and loading a
- * contacts file. Shows counts and internal company ids, never a contact.
+ * The contacts Event Access sells: how many operators can be sold, which can't yet, loading a
+ * contacts file and typing one in by hand. Shows counts and internal company ids, never a contact.
  */
 export default async function ContactsPage() {
   let r: DirectoryReport | null = null;
@@ -23,26 +24,7 @@ export default async function ContactsPage() {
         </p>
       )}
       <ContactsUpload />
-      {r && r.missing.length > 0 && (
-        <div className="card mt-4 overflow-x-auto">
-          <h2 className="px-4 pt-4 text-lg">No contact yet ({r.missing.length})</h2>
-          <table className="mt-2 w-full text-left text-sm" data-testid="contacts-missing">
-            <thead className="border-b border-line bg-canvas text-xs uppercase tracking-wide text-muted">
-              <tr>{["Operator key", "Company", "State", "Rides"].map((h) => <th key={h} className="px-4 py-2 font-semibold">{h}</th>)}</tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {r.missing.map((m) => (
-                <tr key={m.operatorKey}>
-                  <td className="px-4 py-2 font-mono text-xs">{m.operatorKey}</td>
-                  <td className="px-4 py-2">{m.companyId ?? "not identified"}</td>
-                  <td className="px-4 py-2">{m.homeState ?? "—"}</td>
-                  <td className="px-4 py-2 tabular-nums">{m.rides}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {r && <MissingOperators rows={r.missing} />}
     </section>
   );
 }

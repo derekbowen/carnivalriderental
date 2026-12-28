@@ -83,7 +83,7 @@ Outreach gates, all enforced in code:
 | `RESEND_API_KEY` | send/receive (set) |
 | `EMAIL_MODE` | `test` (default) or `live` |
 | `EMAIL_TEST_RECIPIENT` | default `qa@carnivalriderental.us` |
-| `EMAIL_ADMIN_RECIPIENT` | founder alert on paid requests (optional) |
+| `EMAIL_ADMIN_RECIPIENT` | where team notices go: each new search (one per customer per day, `src/lib/lifecycle/team-alerts.ts`), each sale, manual searches and chat availability requests. Unset = support@carnivalriderental.us |
 | `EMAIL_FROM_TRANSACTIONAL` / `EMAIL_FROM_OUTREACH` / `EMAIL_REPLY_TO` | defaults on `carnivalriderental.us` |
 | `EMAIL_UNSUBSCRIBE_SECRET` | HMAC for unsubscribe links (set) |
 | `BUSINESS_POSTAL_ADDRESS` | required for commercial email (CAN-SPAM footer); set on production 2026-10-17 |

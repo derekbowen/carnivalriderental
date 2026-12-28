@@ -14,7 +14,7 @@ import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
-import { occasionById, stateBySlug } from "@/lib/taxonomy";
+import { occasionById, stateByCode, stateBySlug } from "@/lib/taxonomy";
 
 export const dynamic = "force-dynamic";
 
@@ -23,15 +23,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type SP = { listing?: string; type?: string; class?: string; state?: string; city?: string; occasion?: string; category?: string; error?: string };
+type SP = Partial<Record<"listing" | "type" | "class" | "state" | "city" | "occasion" | "category" | "error" | "field", string>>;
+/** The query as single strings: a repeated parameter arrives as an array. */
+const single = (q: Record<string, string | string[] | undefined>): SP => Object.fromEntries(Object.entries(q).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
  * Step 1 of Event Access. The ride requirement shown here (listing → canonical type → category) is
  * only a preview of what the server will resolve from the posted form; the tier that is charged is
  * decided server-side from the same rules (lib/access/pricing), never from this URL.
  */
-export default async function ConnectPage({ searchParams }: { searchParams: Promise<SP> }) {
-  const sp = await searchParams;
+export default async function ConnectPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = single(await searchParams);
   // A pre-cutover (Test) listing id from an old link resolves to the same listing in Live (same ride, same tier).
   const listingId = sp.listing && /^[0-9a-f-]{36}$/.test(sp.listing) ? (RIDES.some((r) => r.id === sp.listing) ? sp.listing : liveListingIdFor(sp.listing) ?? sp.listing) : null;
   const listing = listingId ? RIDES.find((r) => r.id === listingId) ?? null : null;
@@ -48,11 +51,14 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
   const pricing = products ? { standard: products.standard ? formatPrice(products.standard.priceCents, products.standard.currency) : null, ferris: products.ferris ? formatPrice(products.ferris.priceCents, products.ferris.currency) : null, ferrisTypes: [...FERRIS_RIDE_TYPES] } : null;
   const crumbs = [{ name: "Home", path: paths.home() }, { name: "Connect with operators", path: "/connect" }];
   const typeLabel = rideType ? rideTypeCopy(rideType, rideTypeFor(rideType)?.name ?? rideType).label : null;
-  const sourcePath = [listingId && paths.rideListing(listingId), sp.category && categoryPageById(sp.category) && paths.category(sp.category), sp.occasion && occasion && paths.occasion(occasion.id), sp.state && sp.city && paths.city(sp.state, sp.city), sp.state && !sp.city && paths.state(sp.state)].find(Boolean) as string | undefined;
+  // Our own links carry slugs ("ohio", "columbus"); the form's error redirect carries what was typed ("OH", "St. Louis").
+  const stateRow = sp.state ? stateBySlug(sp.state.toLowerCase()) ?? stateByCode(sp.state) : undefined;
+  const fromStatePage = stateRow && sp.state === stateRow.slug ? stateRow.slug : null;
+  const sourcePath = [listingId && paths.rideListing(listingId), sp.category && categoryPageById(sp.category) && paths.category(sp.category), sp.occasion && occasion && paths.occasion(occasion.id), fromStatePage && (sp.city && SLUG.test(sp.city) ? paths.city(fromStatePage, sp.city) : !sp.city && paths.state(fromStatePage))].find(Boolean) as string | undefined;
   const productName = product?.name ?? (tier === "ferris" ? "Ferris Wheel Event Access" : "Event Access");
   // Where the event is: the page's own place first, else the visitor's approximate location.
-  const pageState = sp.state ? (sp.state.length === 2 ? sp.state.toUpperCase() : stateAbbr(sp.state)) : null;
-  const pageCity = sp.city ? sp.city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : null;
+  const pageState = stateRow?.abbr ?? null;
+  const pageCity = sp.city ? (SLUG.test(sp.city) ? sp.city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : sp.city.slice(0, 80)) : null;
   const here = pageCity ? { city: null, state: null } : visitorPlace(await headers());
   const prefillState = pageState ?? here.state;
   const prefillCity = pageCity ?? (!pageState || pageState === here.state ? here.city : null);
@@ -86,7 +92,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
             </div>
           ) : (
             <div className="mt-8">
-              <ConnectForm prefill={{ listingId: listing?.id ?? null, rideType, rideClass, state: prefillState, city: prefillCity, locationGuess, eventType: occasion ? occasionToEventType(occasion.id) : null, sourcePath }} today={new Date().toISOString().slice(0, 10)} error={sp.error ?? null} pricing={pricing} />
+              <ConnectForm prefill={{ listingId: listing?.id ?? null, rideType, rideClass, state: prefillState, city: prefillCity, locationGuess, eventType: occasion ? occasionToEventType(occasion.id) : null, sourcePath }} today={new Date().toISOString().slice(0, 10)} error={sp.error ?? null} errorField={sp.field ?? null} pricing={pricing} />
             </div>
           )}
         </div>
@@ -125,8 +131,6 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
     </div>
   );
 }
-
-const stateAbbr = (slug: string): string | null => stateBySlug(slug.toLowerCase())?.abbr.toUpperCase() ?? null;
 
 function occasionToEventType(id: string): string | null {
   if (/school|pta|field-day|end-of-school|after-prom|project-graduation|homecoming|summer-camp|youth|college/.test(id)) return "school-carnival";

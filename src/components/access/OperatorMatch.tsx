@@ -14,6 +14,8 @@ const websiteHost = (url: string) => {
   }
 };
 
+const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
 export function OperatorMatch({ op, unlock, passId, usable, remaining, reported }: { op: MatchedOperator; unlock?: Unlock | null; passId?: string; usable?: boolean; remaining?: number; reported?: boolean }) {
   const c = unlock?.contact ?? null;
   return (
@@ -23,6 +25,7 @@ export function OperatorMatch({ op, unlock, passId, usable, remaining, reported 
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{c ? "Unlocked" : op.label}</p>
           <h3 className="mt-1 text-xl">{c ? c.companyName ?? "Operator" : `Carnival operator${op.homeState ? ` based in ${op.homeState}` : ""}`}</h3>
           <p className="mt-1 flex items-center gap-1 text-sm text-ink-soft"><MapPinIcon className="h-4 w-4" aria-hidden="true" />~{op.miles.toLocaleString("en-US")} mi from your event{op.servesState ? " · serves your state" : ""}{c?.hqCity ? ` · ${c.hqCity}${c.hqState ? `, ${c.hqState}` : ""}` : ""}</p>
+          {!c && !!op.channels?.length && <p className="mt-1 flex items-center gap-1 text-sm text-ink-soft" data-testid="contact-kinds"><LockIcon className="h-4 w-4" aria-hidden="true" />We have their {listOf(op.channels)}</p>}
         </div>
         {c ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-wash px-2.5 py-1 text-xs font-semibold text-ok"><CheckIcon className="h-3.5 w-3.5" aria-hidden="true" /> Contact revealed</span> : <span className="inline-flex items-center gap-1 rounded-full bg-canvas px-2.5 py-1 text-xs font-semibold text-muted"><LockIcon className="h-3.5 w-3.5" aria-hidden="true" /> Locked</span>}
       </div>

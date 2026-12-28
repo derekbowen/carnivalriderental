@@ -29,6 +29,14 @@ export interface ConnectPricing {
   ferrisTypes: string[];
 }
 
+/** What to fix, by the field the server refused (ConnectForm's `errorField`). */
+const FIELD_ERRORS: Record<string, string> = {
+  email: "Check your email address and try again.",
+  eventDate: "Choose a date from today on, or leave the date blank.",
+  city: "Enter the event's city.",
+  state: "Choose the event's state.",
+};
+
 /**
  * Event form → POST /api/access/start (fetch via ProtectedForm for BotID; still posts natively without
  * JS). Founder 2026-10-18: only what matching and the pass need, quickest on a phone. The email comes
@@ -38,13 +46,13 @@ export interface ConnectPricing {
  * and an optional date (blank is stored as NULL). Event type, ZIP, attendance and budget stay optional
  * on the server and are no longer asked for; an occasion page still passes its event type along.
  */
-export function ConnectForm({ prefill, today, error, pricing }: { prefill: ConnectPrefill; today: string; error?: string | null; pricing?: ConnectPricing | null }) {
+export function ConnectForm({ prefill, today, error, errorField, pricing }: { prefill: ConnectPrefill; today: string; error?: string | null; errorField?: string | null; pricing?: ConnectPricing | null }) {
   const lockedType = prefill.listingId || prefill.rideType;
   return (
     <ProtectedForm action="/api/access/start" className="space-y-5" testId="connect-form">
       {error && (
         <p role="alert" className="rounded-lg border border-pop/40 bg-pop/10 px-4 py-3 text-sm">
-          {error === "invalid" ? "Please check the highlighted fields." : error === "geocode" ? "We couldn't place that city. Check the spelling and state." : error === "expired" ? "That checkout session expired. Start again below." : "Event Access isn't available right now. Nothing was charged."}
+          {error === "invalid" ? (errorField && Object.hasOwn(FIELD_ERRORS, errorField) ? FIELD_ERRORS[errorField] : "Something in the form isn't right. Please check it and try again.") : error === "geocode" ? "We couldn't place that city. Check the spelling and state." : error === "expired" ? "That checkout session expired. Start again below." : "Event Access isn't available right now. Nothing was charged."}
         </p>
       )}
       {prefill.listingId && <input type="hidden" name="listingId" value={prefill.listingId} />}

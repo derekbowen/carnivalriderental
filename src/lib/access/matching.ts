@@ -39,8 +39,13 @@ export interface MatchedOperator {
   servesState: boolean;
   claimed: boolean;
   contactable: boolean;
+  /** Which kinds of contact we hold (never the values). Absent on requests saved before 2026-12-28. */
+  channels?: ContactKind[];
   listings: MatchedListing[];
 }
+export type ContactKind = "phone" | "email" | "website";
+const kindsOf = (ch: ContactChannels): ContactKind[] => [...(ch.hasPhone ? (["phone"] as const) : []), ...(ch.hasEmail ? (["email"] as const) : []), ...(ch.hasWebsite ? (["website"] as const) : [])];
+
 export interface MatchResult {
   operators: MatchedOperator[];
   contactableCount: number;
@@ -58,6 +63,19 @@ export const memoryContactCache = (): ContactStatusCache => {
   const m = new Map<string, ContactChannels>();
   return { async get(ids) { return new Map(ids.filter((i) => m.has(i)).map((i) => [i, m.get(i)!])); }, async put(id, ch) { m.set(id, ch); } };
 };
+
+/** Contactability flags for these operators: the cache first, then the operator source. */
+export async function contactFlags(ids: string[], source: OperatorSource, cache: ContactStatusCache): Promise<Map<string, ContactChannels>> {
+  const flags = new Map(await cache.get(ids));
+  for (const id of ids) {
+    if (flags.has(id)) continue;
+    const c = await source.contact(id);
+    const ch = c ? channelsOf(c) : { hasPhone: false, hasEmail: false, hasWebsite: false, claimed: false };
+    flags.set(id, ch);
+    await cache.put(id, ch);
+  }
+  return flags;
+}
 
 const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -100,15 +118,7 @@ export async function matchOperators(input: MatchInput, source: OperatorSource, 
   // Held operators (holds.ts) keep their public listings but are never counted or sold.
   for (const op of [...byOperator.keys()]) if (isHeldOperator(op)) byOperator.delete(op);
   const ids = [...byOperator.keys()];
-  const cached = await cache.get(ids);
-  const flags = new Map(cached);
-  for (const id of ids) {
-    if (flags.has(id)) continue;
-    const c = await source.contact(id);
-    const ch = c ? channelsOf(c) : { hasPhone: false, hasEmail: false, hasWebsite: false, claimed: false };
-    flags.set(id, ch);
-    await cache.put(id, ch);
-  }
+  const flags = await contactFlags(ids, source, cache);
 
   const eventState = input.state.toLowerCase();
   const ranked = ids
@@ -123,6 +133,7 @@ export async function matchOperators(input: MatchInput, source: OperatorSource, 
         servesState: rides.some((r) => r.serviceStates.map((s) => s.toLowerCase()).includes(eventState) || r.homeState?.toLowerCase() === eventState),
         claimed: ch.claimed,
         contactable: isContactable(ch),
+        channels: kindsOf(ch),
         listings: rides.slice(0, 6).map(toMatched),
       };
     })
