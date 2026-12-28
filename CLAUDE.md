@@ -19,4 +19,6 @@ Read `docs/PROJECT_BRIEF.md` first. It is the business model; do not drift from 
 - Email goes through `src/lib/email` (`docs/EMAIL.md`). `EMAIL_MODE` stays `test` (everything to qa@) until the founder flips it. Outreach needs an approved campaign, unsubscribe, suppression and a real postal address.
 - Secrets live in `.env.local` (gitignored) and Vercel env. Never commit or log them. The Stripe secret and database URL are server-only.
 
+Releasing: a push to `main` only builds a Vercel preview. The live site changes when a deployment of that commit is created with target `production` (built fresh, not promoted: preview and production settings differ). Check afterwards that `carnivalriderental.us` points at it.
+
 Checks before pushing: `npm run typecheck && npm test && npm run build && npm run inventory:validate && npm run pseo:report && npm run pseo:duplicates && npm run test:e2e`.
