@@ -23,6 +23,7 @@
     "catalog:seed": "tsx --env-file-if-exists=.env.local scripts/catalog-seed.ts",
     "import:companies": "tsx --env-file-if-exists=.env.local scripts/company-import.ts",
     "import:listings": "tsx --env-file-if-exists=.env.local scripts/listing-import.ts",
+    "ai:check": "tsx --env-file-if-exists=.env.local scripts/ai-check.ts",
     "email:dispatch": "tsx --env-file-if-exists=.env.local scripts/email-dispatch.ts",
     "email:claim-invites": "tsx --env-file-if-exists=.env.local scripts/claim-invites.ts",
     "import:photos": "tsx --env-file-if-exists=.env.local scripts/photo-import.ts",
@@ -46,9 +47,10 @@
     "lifecycle:preview": "tsx scripts/lifecycle-preview.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/oidc": "^3.8.10",
     "@vercel/speed-insights": "^2.0.0",
-    "ai": "^7.0.140",
     "botid": "^1.5.11",
     "lucide-react": "^0.522.0",
     "next": "15.5",

@@ -4,17 +4,16 @@
  * what was saved, emailed and requested, and every "I need more" message names exactly what.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { isExtraction, stubModel } from "./model-stub";
 
 let extraction: Record<string, unknown> = {}, failReply = false, reply = "Happy to help.";
 const systems: string[] = [];
-vi.mock("ai", () => ({
-  generateText: vi.fn(async (args: { system?: string }) => {
-    if (String(args.system).startsWith("Extract event planning")) return { text: JSON.stringify(extraction) };
-    systems.push(String(args.system));
-    if (failReply) throw new Error("model unavailable");
-    return { text: reply };
-  }),
-}));
+stubModel((body) => {
+  if (isExtraction(body)) return JSON.stringify(extraction);
+  systems.push(String(body.system));
+  if (failReply) throw new Error("model unavailable");
+  return reply;
+});
 
 import { DEFAULT_PRODUCT, FERRIS_PRODUCT } from "@/lib/access/config";
 import { emptyLead } from "@/lib/concierge/defaults";

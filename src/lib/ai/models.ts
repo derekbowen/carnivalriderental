@@ -1,7 +1,7 @@
 /**
  * The one AI model this site uses through Vercel AI Gateway (founder decision 2026-10-14): Claude,
- * the same model as lifecycle email (LIFECYCLE_AI_MODEL). On Vercel the gateway authenticates with
- * the deployment's OIDC token; AI_GATEWAY_API_KEY works elsewhere. No other provider is a default.
+ * the same model as lifecycle email (LIFECYCLE_AI_MODEL). No other provider is a default. The call
+ * itself is in messages.ts.
  */
 export const DEFAULT_GATEWAY_MODEL = "anthropic/claude-haiku-5.5";
 

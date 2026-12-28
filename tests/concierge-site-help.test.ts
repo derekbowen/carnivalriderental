@@ -5,11 +5,10 @@
  * offers once to email the options, sending them when the chat completes the details.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { isExtraction, stubModel } from "./model-stub";
 
 let extraction = "{}", reply = "Happy to help.";
-vi.mock("ai", () => ({
-  generateText: vi.fn(async (args: { system?: string }) => ({ text: String(args.system).startsWith("Extract event planning") ? extraction : reply })),
-}));
+stubModel((body) => (isExtraction(body) ? extraction : reply));
 
 import { DEFAULT_PRODUCT, FERRIS_PRODUCT } from "@/lib/access/config";
 import { faqAnswer } from "@/lib/concierge/faq";

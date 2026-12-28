@@ -5,11 +5,10 @@
  * unless it passes validIntro(): no numbers that aren't in the facts, no prices, availability,
  * booking, guarantee or urgency claims, no links or contact details. Any failure → default copy.
  *
- * Enabled by LIFECYCLE_AI_MODEL (e.g. "anthropic/claude-haiku-5.5"). On Vercel the gateway
- * authenticates with the deployment's OIDC token; AI_GATEWAY_API_KEY works elsewhere.
+ * Enabled by LIFECYCLE_AI_MODEL (e.g. "anthropic/claude-haiku-5.5"). Endpoint and sign-in: ../ai/messages.
  */
-import { generateText, Output } from "ai";
 import { z } from "zod";
+import { askModel } from "../ai/messages";
 import type { Personalizer } from "./engine";
 import { defaultIntro, longDate, type LifecycleTemplate, type LifecycleVars } from "./templates";
 
@@ -54,19 +53,24 @@ export function gatewayPersonalizer(env: Record<string, string | undefined> = pr
   return async ({ options }) => {
     const templates = options.map((o) => o.template) as [LifecycleTemplate, ...LifecycleTemplate[]];
     const facts = factsFor(options[0].vars);
-    const { output } = await generateText({
+    const reply = await askModel({
       model,
+      maxTokens: 300,
       maxRetries: 0,
-      abortSignal: AbortSignal.timeout(6000),
-      output: Output.object({ schema: z.object({ template: z.enum(templates), intro: z.string() }) }),
+      timeoutMs: 6000,
+      schema: { type: "object", additionalProperties: false, required: ["template", "intro"], properties: { template: { type: "string", enum: templates }, intro: { type: "string" } } },
       system:
         "You help a carnival ride rental directory follow up with a customer by email. The email body is a fixed, approved template; you only choose which of the offered templates fits best and write its first sentence. " +
         "Write one warm, plain sentence (under 200 characters) in US English. Use only the facts given. Do not add numbers, prices, availability, booking, guarantees, urgency, discounts, links or contact details. Operators are independent companies; we only provide their contact details.",
-      prompt: JSON.stringify({
-        facts,
-        options: options.map((o) => ({ template: o.template, purpose: PURPOSE[o.template], defaultFirstSentence: defaultIntro(o.template, o.vars) })),
-      }),
+      messages: [{
+        role: "user",
+        content: JSON.stringify({
+          facts,
+          options: options.map((o) => ({ template: o.template, purpose: PURPOSE[o.template], defaultFirstSentence: defaultIntro(o.template, o.vars) })),
+        }),
+      }],
     });
+    const output = z.object({ template: z.enum(templates), intro: z.string() }).parse(JSON.parse(reply));
     const pick = options.find((o) => o.template === output.template) ?? options[0];
     return { template: pick.template, intro: validIntro(output.intro, pick.vars) ? output.intro.trim() : null };
   };

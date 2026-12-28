@@ -60,7 +60,7 @@ To turn the concierge on, in this order:
 
 SQLite (development, tests, e2e) applies the concierge schema automatically. Lifecycle-event writes are best effort and happen after the checkout, activation and unlock transactions commit, so a missing table never breaks a payment or an unlock.
 
-No new required production secret is introduced. Reuse `ACCESS_DATABASE_URL`, Sharetribe, Stripe and signed pass-session configuration. **Model:** the concierge uses the same Claude model as lifecycle email through Vercel AI Gateway (`src/lib/ai/models.ts`): `CONCIERGE_MODEL` if set, else `LIFECYCLE_AI_MODEL`, else `anthropic/claude-haiku-5.5`. There is no other provider default. On Vercel the AI SDK authenticates to the gateway with the deployment's OIDC token; `AI_GATEWAY_API_KEY` works elsewhere.
+No new required production secret is introduced. Reuse `ACCESS_DATABASE_URL`, Sharetribe, Stripe and signed pass-session configuration. **Model:** the concierge uses the same Claude model as lifecycle email through Vercel AI Gateway (`src/lib/ai/models.ts`): `CONCIERGE_MODEL` if set, else `LIFECYCLE_AI_MODEL`, else `anthropic/claude-haiku-5.5`. There is no other provider default. The endpoint and sign-in are described under "AI endpoint (2026-12-28)" below.
 
 A **functional preview requires isolated Preview values** for the ledger, Stripe test mode, pass signing and appropriate catalog connections. The current Vercel config has the sensitive access/Stripe/Integration settings in Production only. Do not copy production credentials into public files or create test purchases in the production ledger just to make a preview work. A fail-closed preview can render the interface but cannot certify persistence/checkout.
 
@@ -99,7 +99,7 @@ See `reports/concierge-validation.md` for the final command outcomes and limitat
 Fixed before switching the concierge on (`tests/concierge-review.test.ts`):
 
 - **No duplicate requests after chatting.** Every chat turn used to clear the session's link to its event request, so pressing "Email me these options" or "See access offer" again after more chat created a new request, and could send another saved-search email. The link now stays; `reusableRequest` reuses it only while the email, date, place and ride still match.
-- **Tolerant AI extraction.** The model fills a loose schema (US states and ride types as fixed lists). `mergeLead` validates each field on its own and keeps the previous value for anything missing or malformed, so one bad field no longer fails the whole turn. Uses `generateText` with structured output (`generateObject` is deprecated in AI SDK 7).
+- **Tolerant AI extraction.** The model fills a loose schema (US states and ride types as fixed lists). `mergeLead` validates each field on its own and keeps the previous value for anything missing or malformed, so one bad field no longer fails the whole turn.
 - **Well-formed history for Claude.** `chatMessages` drops the widget's leading greeting, merges repeated roles, keeps the newest 6,000 characters and ends on the customer's message.
 - **Availability requests reach the team.** They are emailed to support@, like a manual search. A request is marked `with_team` only once the email provider accepts the notice; if it fails, the customer is told so and pressing again retries the same request (no duplicate row, same idempotency key). The same request pressed again within a day is not duplicated.
 - **No dead end on a no-match search.** The chat links to the request's matches page, where the no-match alternatives and the free manual search live.
@@ -119,6 +119,15 @@ Lifecycle hooks (`src/lib/lifecycle/events.ts`, table `access_lifecycle_events`)
 The PR's original follow-up jobs (`concierge_followup_jobs`, `concierge_events`, `scripts/concierge-followups.ts`, the resume and unsubscribe routes) were removed in favour of the above. Unsubscribe is the lifecycle `/api/email/unsubscribe` link in every commercial email.
 
 Not implemented: per-person browsing/UTM profiles tied to an email (needs a consent decision first), lead scoring and email open/click webhooks. Aggregate traffic and the funnel dashboard are below (2026-10-17).
+
+## AI endpoint (2026-12-28)
+
+Founder decision: the site calls AI through an endpoint compatible with Anthropic Messages. `src/lib/ai/messages.ts` is the only place that talks to a model: the official `@anthropic-ai/sdk` posting to `https://ai-gateway.vercel.sh/v1/messages` (Vercel AI Gateway's Messages endpoint). It replaced the Vercel AI SDK (`ai`).
+
+- The model names are unchanged (`src/lib/ai/models.ts`), and the endpoint also serves other providers' models, so `CONCIERGE_MODEL=openai/gpt-4o-mini` keeps working. To move the chat to Claude, add paid AI Gateway credit, then delete `CONCIERGE_MODEL` and redeploy.
+- Sign-in is a bearer token: `AI_GATEWAY_API_KEY` when set, else the deployment's Vercel OIDC token. No `ANTHROPIC_*` variable is read for the key or the address.
+- Text only, no tools. A refused call or a refused, cut-off or empty reply is an error, and the chat and the emails then take their no-AI path.
+- `npm run ai:check` runs the real extraction step and a structured reply against the configured models (or the ones named after `--`). `tests/ai-messages.test.ts` checks the request itself; the other AI tests stand in for the endpoint at the network edge (`tests/model-stub.ts`).
 
 ## Model and running without AI (2026-10-15)
 

@@ -1,25 +1,14 @@
 /**
- * What the AI model sees (Vercel AI Gateway, Claude by default) and what it can do. Every model call
- * is captured: after a paid pass with unlocked operator contacts, no prompt carries operator identity
+ * What the AI model sees (Vercel AI Gateway, Claude by default) and what it can do. Every request to
+ * the model is captured as it leaves the server: after a paid pass with unlocked operator contacts, no prompt carries operator identity
  * or contact data, the customer's email, or a Sharetribe credential; the model gets no tools; and
  * nothing it says can unlock a contact. Unlocks happen only through the pass-cookie-checked action.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { stubModel } from "./model-stub";
 
-const calls: Record<string, unknown>[] = [];
 let reply = "Here are a few kiddie trains near Riverside.";
-vi.mock("ai", () => ({
-  generateText: vi.fn(async (args: Record<string, unknown>) => {
-    calls.push(args);
-    return { text: reply, output: { template: "search_abandonment_1h", intro: null } };
-  }),
-  generateObject: vi.fn(async (args: Record<string, unknown>) => {
-    calls.push(args);
-    const input = JSON.parse(String(args.prompt));
-    return { object: { contactName: null, email: null, phone: null, ...input.previous } };
-  }),
-  Output: { object: (o: unknown) => o },
-}));
+const calls = stubModel((body) => (body.output_config ? JSON.stringify({ template: "search_abandonment_1h", intro: "" }) : reply));
 
 import { fixtureSource } from "@/lib/access/contacts";
 import { accessDb } from "@/lib/access/db";
@@ -84,7 +73,7 @@ describe("the concierge model", () => {
     // The consented 1 h reminder runs through the Claude personalizer (template choice + intro line).
     const personalize = gatewayPersonalizer({ LIFECYCLE_AI_MODEL: "anthropic/claude-haiku-5.5" });
     await runLifecycle(db, { ...lifecycle, now: () => new Date(Date.now() + 61 * 60e3), personalize });
-    expect(calls.filter((c) => "output" in c)).toHaveLength(1);
+    expect(calls.filter((c) => c.body.output_config)).toHaveLength(1);
     const checkout = await createCheckout(db, rt.gateway, captured.eventId!, SITE);
     rt.gateway.complete(checkout.purchase.stripeCheckoutSessionId!, "paid");
     const paid = await activateFromSession(db, rt.gateway, checkout.purchase.id, checkout.purchase.stripeCheckoutSessionId!, SITE);
@@ -100,15 +89,15 @@ describe("the concierge model", () => {
     expect((await post({ action: "chat", message: "Which of these trains suits a school carnival?", history: [{ role: "assistant", content: "Hi!" }] }, cookie)).status).toBe(200);
 
     expect(calls).toHaveLength(3); // lifecycle choice + extraction + answer
-    const seen = JSON.stringify(calls);
+    const seen = JSON.stringify(calls.map((c) => [c.url, [...c.headers], c.body]));
     expect(seen).not.toMatch(CONTACT);
     expect(seen).not.toContain(EMAIL);
     expect(seen).not.toContain(PHONE);
     expect(seen).not.toContain(SHARETRIBE_SECRET);
     expect(seen).not.toContain(SECRET);
     for (const c of calls) {
-      expect(c.tools).toBeUndefined();
-      expect(String(c.model)).toMatch(/^anthropic\/claude-/);
+      expect(c.body.tools).toBeUndefined();
+      expect(String(c.body.model)).toMatch(/^anthropic\/claude-/);
     }
   });
 

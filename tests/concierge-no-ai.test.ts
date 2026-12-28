@@ -5,15 +5,14 @@
  * reads plain JSON, so models without structured output (GPT-3.5) work too.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { isExtraction, stubModel } from "./model-stub";
 
 let failExtraction = true, failReply = true, reply = "Happy to help with that.";
-vi.mock("ai", () => ({
-  generateText: vi.fn(async (args: { system?: string }) => {
-    const extraction = String(args.system).startsWith("Extract event planning");
-    if (extraction ? failExtraction : failReply) throw new Error("Free tier users do not have access to this model.");
-    return { text: extraction ? '```json\n{"city":"Columbus","state":"oh","eventDate":"2030-06-15","requestedRides":[{"rideType":"ferris-wheel","quantity":1}]}\n```' : reply };
-  }),
-}));
+stubModel((body) => {
+  const extraction = isExtraction(body);
+  if (extraction ? failExtraction : failReply) throw new Error("Free tier users do not have access to this model.");
+  return extraction ? '```json\n{"city":"Columbus","state":"oh","eventDate":"2030-06-15","requestedRides":[{"rideType":"ferris-wheel","quantity":1}]}\n```' : reply;
+});
 
 import { DEFAULT_PRODUCT, FERRIS_PRODUCT } from "@/lib/access/config";
 import { emptyLead } from "@/lib/concierge/defaults";

@@ -16,6 +16,7 @@ Read `docs/PROJECT_BRIEF.md` first. It is the business model; do not drift from 
 - Listing data follows `contract/operator-listing-contract.json` (operator inventory) and `contract/listing-contract.json` (legacy managed catalog, now always empty in production). Never invent field IDs/options in components; every listing read goes through `src/lib/inventory` or `src/lib/catalog`. Run `npm run inventory:validate` after any change to the snapshot.
 - RETIRED SCRIPTS (Sharetribe only, kept for reference; they cannot run): `sharetribe:*`, `contract:diff`, `catalog:seed`, `import:companies|listings|photos|gap-audit`, `ops:*`, `qa:*`, `inventory:export|operators`, `migrate:live`. No mass imports or outreach without a founder go.
 - Demo fixtures live only in `src/lib/content/demo/`; publishable records only in `src/lib/content/published/`. Don't weaken `integrity.ts` or `publication.ts` gates.
+- AI goes through `src/lib/ai/messages.ts` only (founder decision 2026-12-28): Anthropic Messages format via Vercel AI Gateway, text in and text out, no tools (`docs/CONCIERGE_MVP.md`, "AI endpoint"). Test it with `npm run ai:check`.
 - Email goes through `src/lib/email` (`docs/EMAIL.md`). `EMAIL_MODE` stays `test` (everything to qa@) until the founder flips it. Outreach needs an approved campaign, unsubscribe, suppression and a real postal address.
 - Secrets live in `.env.local` (gitignored) and Vercel env. Never commit or log them. The Stripe secret and database URL are server-only.
 

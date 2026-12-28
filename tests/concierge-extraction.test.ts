@@ -5,10 +5,11 @@
  * are now resolved however they are written, the customer's own words are the safety net, and no reply
  * can assert availability.
  */
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
+import { stubModel } from "./model-stub";
 
 let modelReply = "{}";
-vi.mock("ai", () => ({ generateText: vi.fn(async () => ({ text: modelReply })) }));
+stubModel(() => modelReply);
 
 import { emptyLead } from "@/lib/concierge/defaults";
 import { extractLead, mergeLead, resolveRideType, rideTypesMentioned } from "@/lib/concierge/extract";
