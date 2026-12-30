@@ -58,6 +58,12 @@ describe("Cloudflare limits", () => {
     expect(fs.readFileSync("open-next.config.ts", "utf8")).toContain("withRegionalCache(kvIncrementalCache");
   });
 
+  it("a site search engines may list, or on the real domain, never runs on test payments", () => {
+    const { APP_ENV, PUBLIC_INDEXING, SITE_URL } = wrangler.vars;
+    if (PUBLIC_INDEXING === "true" || SITE_URL === "https://carnivalriderental.us") expect(APP_ENV).toBe("production");
+    expect(["preview", "production"]).toContain(APP_ENV);
+  });
+
   it("pages with a refresh time are stored, not rebuilt on every visit", () => {
     for (const f of fs.readdirSync("src/app", { recursive: true }) as string[]) {
       if (!/\[\w+\]\/page\.tsx$/.test(f)) continue;

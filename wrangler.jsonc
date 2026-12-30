@@ -20,14 +20,15 @@
   // Errors and our own log lines only: request logs would record private pass links.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
 
-  // TRIAL: not indexable, no scheduled email, customer email goes to the test inbox. Going live changes
-  // PUBLIC_INDEXING to "true", EMAIL_MODE to "live", crons to ["*/10 * * * *"] and adds the domain.
+  // TRIAL: test payments (APP_ENV "preview" accepts a Stripe test key; "production" refuses one), not indexable, no
+  // scheduled email, customer email goes to the test inbox. Going live changes APP_ENV to "production" together with
+  // the live Stripe key, PUBLIC_INDEXING to "true", EMAIL_MODE to "live", crons to ["*/10 * * * *"] and adds the domain.
   "workers_dev": true,
   "preview_urls": false,
   "triggers": { "crons": [] },
   // Public settings only. Secrets are set with `wrangler secret put` or in the Cloudflare dashboard.
   "vars": {
-    "APP_ENV": "production",
+    "APP_ENV": "preview",
     "SITE_URL": "https://carnivalriderental.derekbowencorp.workers.dev",
     "PUBLIC_INDEXING": "false",
     "ALLOW_DEMO_CONTENT": "false",

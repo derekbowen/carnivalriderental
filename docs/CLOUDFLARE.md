@@ -81,6 +81,7 @@ the saved API token on every request, and the file upload needs its own one-time
 schedule, all email to the test inbox. `SITE_URL` is that address during the trial, so Stripe returns to it.
 
 **Going live** (needs the founder's yes): in `wrangler.jsonc` set `SITE_URL` to `https://carnivalriderental.us`,
+`APP_ENV` to `"production"` (with the live Stripe key; the trial runs as `"preview"`, which takes test keys),
 `PUBLIC_INDEXING` to `"true"`, `EMAIL_MODE` to `"live"`, `crons` to `["*/10 * * * *"]`, `workers_dev` to `false`, and add
 `"routes": [{ "pattern": "carnivalriderental.us", "custom_domain": true }, { "pattern": "www.carnivalriderental.us", "custom_domain": true }]`.
 Then push, and check the release, a Stripe webhook delivery and the first scheduled run. The domain's DNS is
