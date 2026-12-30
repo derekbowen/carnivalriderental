@@ -29,9 +29,11 @@ export interface AccessDb extends Sql {
 
 export type StorageMode = { kind: "postgres"; url: string } | { kind: "sqlite"; file: string } | { kind: "disabled"; reason: string };
 
+const hyperdriveUrl = () => cloudflare()?.env.HYPERDRIVE?.connectionString;
+
 /** Which engine this process may use. The paid flow is disabled rather than silently unsafe. */
 export function accessStorageMode(env: Record<string, string | undefined> = process.env): StorageMode {
-  const url = env.ACCESS_DATABASE_URL || (env === process.env ? cloudflare()?.env.HYPERDRIVE?.connectionString : undefined);
+  const url = env.ACCESS_DATABASE_URL || (env === process.env ? hyperdriveUrl() : undefined);
   if (url) return { kind: "postgres", url };
   if ((env.APP_ENV || "development") === "development") return { kind: "sqlite", file: env.DATABASE_PATH || databasePath() };
   return { kind: "disabled", reason: "ACCESS_DATABASE_URL is not set; the access ledger needs Postgres outside development" };
@@ -108,8 +110,11 @@ export function pgConnectionString(url: string): string {
   return u.toString().replace(/\?$/, "");
 }
 
-/** Everything but this machine and Hyperdrive, which encrypts its own side of the connection. */
-const needsTls = (url: string) => !/^(localhost|127\.0\.0\.1|.*\.hyperdrive\.local)$/.test(new URL(url).hostname);
+/**
+ * Encrypted, except to this machine and to Hyperdrive: that is a connector inside Cloudflare which refuses TLS and
+ * encrypts the way to the database itself. Told by where the address came from, because its host name varies.
+ */
+const needsTls = (url: string) => url !== hyperdriveUrl() && !/^(localhost|127\.0\.0\.1)$/.test(new URL(url).hostname);
 
 async function postgresDb(url: string, createTables: boolean): Promise<AccessDb> {
   const { Pool } = await import("pg");

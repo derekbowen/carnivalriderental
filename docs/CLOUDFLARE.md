@@ -3,10 +3,10 @@
 Founder decision 2026-12-30: the site moves from Vercel to Cloudflare Workers, because of the cost (Vercel was
 about $55 in December, mostly bots; Workers Paid is $5 a month and includes 10 million requests).
 
-**Status (2026-12-30):** built and tested locally in Cloudflare's own runtime. Cloudflare has the project (connected to
-this repo), the page store, the database login and the three generated secrets (`ACCESS_SESSION_SECRET`,
-`REQUEST_TOKEN_SECRET`, `CRON_SECRET`). `carnivalriderental.us` still points at Vercel. Update this section when that
-changes.
+**Status (2026-12-30):** the trial runs at `https://carnivalriderental.derekbowencorp.workers.dev`, released by pushes to
+`main`. Set: page store, database login, and the generated secrets `ACCESS_SESSION_SECRET`, `REQUEST_TOKEN_SECRET` and
+`CRON_SECRET`. Still to set: Stripe, email, the console password and the postal address (table below).
+`carnivalriderental.us` still points at Vercel. Update this section when that changes.
 
 ## How it fits together
 
@@ -25,6 +25,8 @@ Rules that differ from an ordinary Node server:
 - **No project files at run time.** The local SQLite request queue does not exist there; its pages answer 404. The
   ledger's tables are created by `npm run access:migrate -- --concierge`, never by the running site.
 - **A database connection belongs to one request.** `db.ts` opens a pool per request; Hyperdrive keeps the real ones.
+- **Hyperdrive refuses TLS**; it encrypts the way to the database itself. `db.ts` decides by where the address came from,
+  never by its host name, which differs between Cloudflare and a local run.
 - **Hyperdrive query caching must be off.** With it on, a customer could see an old unlock count or pass status.
 - **128 MB of memory in all**, for the program and its data. Never cache copies of rides per place or per page. The
   site used 112 MB and growing before `ridesNear` stopped caching, 40 MB after. `tests/cloudflare.test.ts` guards this.
