@@ -39,14 +39,19 @@ Rules that differ from an ordinary Node server:
 2. `npx wrangler r2 bucket create carnivalriderental-cache`. Pages are stored per build and old builds stay (a few
    hundred MB each at most; 10 GB is free). Delete old builds' folders by hand if it fills up; no expiry rule, because
    that would also delete the running build's pages.
-3. Hyperdrive: `npx wrangler hyperdrive create carnivalriderental-ledger --caching-disabled --connection-string=…`
-   with Supabase's direct connection, or the session pooler (port 5432) if Hyperdrive cannot reach that. Put the id
-   it prints in `wrangler.jsonc` as `"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "…" }]`. The password is entered
-   there only, never in the repo.
+3. The database login and Hyperdrive. The site signs in as `crr_site`, which has only the rights the site uses
+   (`src/lib/access/site-login.sql`, applied to the live database 2026-12-30; **locked: no password and no right to log
+   in yet**). To activate it, once the Cloudflare token has Account → Hyperdrive → Edit: make a random password, set it
+   with `ALTER ROLE crr_site LOGIN PASSWORD '…'` (give the database the SCRAM verifier, not the password), and in the
+   same sitting create the Hyperdrive config `carnivalriderental-ledger` with `--caching-disabled` and at most 15
+   connections (the database allows 60 in all). Use Supabase's direct connection, or the session pooler (port 5432) if
+   Hyperdrive cannot reach that. Put the id in `wrangler.jsonc` as `"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "…" }]`.
+   The password exists only in Hyperdrive; if it is ever needed again, set a new one.
 4. Connect the repo: Workers & Pages → Create → Import a repository → `carnivalriderental`. Project name
    `carnivalriderental` (it must match `wrangler.jsonc`), branch `main`, build command `npm run cf:build`, deploy
    command `npm run cf:deploy`, builds for other branches off.
-5. The ledger needs every table in `src/lib/access/schema.sql`. The live database has them all, including
+5. The ledger needs every table in `src/lib/access/schema.sql`. A new table also needs a line in
+   `site-login.sql`, run again on the live database, or the site cannot read it. The live database has them all, including
    `operator_applications` (added 2026-12-30).
 6. Secrets, in the dashboard (Worker → Settings → Variables and Secrets) or with `npx wrangler secret put NAME`. Choose the type "Secret":
    a plain variable added there is removed by the next release.

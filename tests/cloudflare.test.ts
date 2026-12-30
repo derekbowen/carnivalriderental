@@ -38,6 +38,16 @@ describe("Cloudflare limits", () => {
     expect(wrangler.minify).toBe(true);
   });
 
+  it("the live site's database login covers every table of the ledger, and cannot change prices", () => {
+    const sql = (f: string) => fs.readFileSync(`src/lib/access/${f}.sql`, "utf8");
+    const tables = [...(sql("schema") + sql("schema-concierge")).matchAll(/CREATE TABLE IF NOT EXISTS (\w+)/g)].map((m) => m[1]).sort();
+    const login = sql("site-login");
+    const granted = [...login.slice(login.indexOf("ARRAY["), login.indexOf("] LOOP")).matchAll(/'(\w+)'/g)].map((m) => m[1]).sort();
+    expect(granted).toEqual(tables);
+    expect(login).toMatch(/IF t <> 'access_products' THEN\s+EXECUTE format\('GRANT UPDATE/);
+    expect(login).not.toMatch(/PASSWORD '[^…]/);
+  });
+
   it("pages with a refresh time are stored, not rebuilt on every visit", () => {
     for (const f of fs.readdirSync("src/app", { recursive: true }) as string[]) {
       if (!/\[\w+\]\/page\.tsx$/.test(f)) continue;
