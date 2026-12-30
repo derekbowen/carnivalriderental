@@ -20,17 +20,21 @@
   // Errors and our own log lines only: request logs would record private pass links.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
 
-  // TRIAL: test payments (APP_ENV "preview" accepts a Stripe test key; "production" refuses one), not indexable, no
-  // scheduled email, customer email goes to the test inbox. Going live changes APP_ENV to "production" together with
-  // the live Stripe key, PUBLIC_INDEXING to "true", EMAIL_MODE to "live", crons to ["*/10 * * * *"] and adds the domain.
+  // LIVE on the domain and open to search engines (founder's yes 2026-12-30). Checkout says "opening soon" until a live
+  // Stripe key is set: "production" refuses a test key. Still waiting for the founder's yes: EMAIL_MODE "live" and
+  // crons ["*/10 * * * *"]; until then customer email goes to the test inbox and nothing is sent on a schedule.
+  "routes": [
+    { "pattern": "carnivalriderental.us", "custom_domain": true },
+    { "pattern": "www.carnivalriderental.us", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "triggers": { "crons": [] },
   // Public settings only. Secrets are set with `wrangler secret put` or in the Cloudflare dashboard.
   "vars": {
-    "APP_ENV": "preview",
-    "SITE_URL": "https://carnivalriderental.derekbowencorp.workers.dev",
-    "PUBLIC_INDEXING": "false",
+    "APP_ENV": "production",
+    "SITE_URL": "https://carnivalriderental.us",
+    "PUBLIC_INDEXING": "true",
     "ALLOW_DEMO_CONTENT": "false",
     "PAYMENTS_MODE": "demo",
     "EMAIL_MODE": "test",

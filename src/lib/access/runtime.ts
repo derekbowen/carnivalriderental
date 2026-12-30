@@ -2,6 +2,7 @@
  * Request-side glue for Event Access: which engines this process may use, cookie session helpers
  * and a small in-memory rate limiter. Server only (imports the ledger and the operator directory).
  */
+import { emailConfig } from "../email/config";
 import { after } from "next/server";
 import { appEnv, siteUrl } from "../config";
 import { activeProduct, activeProducts, DEFAULT_PRODUCT, FERRIS_PRODUCT, type AccessProduct, type AccessProducts } from "./config";
@@ -24,6 +25,13 @@ export function accessAvailability(env: Record<string, string | undefined> = pro
   const reasons: string[] = [];
   if (s.kind === "disabled") reasons.push(s.reason);
   if (d.kind === "disabled") reasons.push(d.reason);
+  if (s.kind === "real" && s.live) {
+    // Real money is taken only when the buyer is sure to get the pass: from Stripe's notice if the page is closed
+    // early, and by email on any other device.
+    if (!s.webhookSecret) reasons.push("live Stripe key without STRIPE_WEBHOOK_SECRET: checkout stays closed");
+    const mail = emailConfig(env);
+    if (!mail.apiKey || mail.mode !== "live") reasons.push("live Stripe key while pass emails don't reach customers (email key and EMAIL_MODE=live): checkout stays closed");
+  }
   if (env.ACCESS_OPERATOR_SOURCE === "fixture" && (env.APP_ENV || "development") !== "development") reasons.push("fixture operator source outside development");
   try {
     sessionSecret(env);

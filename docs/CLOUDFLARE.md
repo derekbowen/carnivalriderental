@@ -80,12 +80,16 @@ the saved API token on every request, and the file upload needs its own one-time
 **Trial first.** `wrangler.jsonc` is set for a trial on the Worker's `workers.dev` address: not indexable, no
 schedule, all email to the test inbox. `SITE_URL` is that address during the trial, so Stripe returns to it.
 
-**Going live** (needs the founder's yes): in `wrangler.jsonc` set `SITE_URL` to `https://carnivalriderental.us`,
-`APP_ENV` to `"production"` (with the live Stripe key; the trial runs as `"preview"`, which takes test keys),
-`PUBLIC_INDEXING` to `"true"`, `EMAIL_MODE` to `"live"`, `crons` to `["*/10 * * * *"]`, `workers_dev` to `false`, and add
-`"routes": [{ "pattern": "carnivalriderental.us", "custom_domain": true }, { "pattern": "www.carnivalriderental.us", "custom_domain": true }]`.
-Then push, and check the release, a Stripe webhook delivery and the first scheduled run. The domain's DNS is
-already at Cloudflare; its records for Vercel have to be removed first. Email (MX, SPF, DKIM) records stay.
+**The domain** (moved with the founder's yes, 2026-12-30): `routes` in `wrangler.jsonc` names `carnivalriderental.us` and
+its `www`; a release points both at the site, replacing any older web record for them. Email (MX, SPF, DKIM) records
+stay. `www` and plain http are sent to the main address by `cloudflare/home-address.ts`. The records it replaced, for a
+way back to Vercel: `carnivalriderental.us` A `216.150.1.1` and `216.150.16.1`; `www` CNAME
+`04a1d810912a99d1.vercel-dns-017.com`.
+
+**Opening checkout** (needs the founder's yes): with a live Stripe key the site keeps saying "opening soon" until all of
+this is there (`accessAvailability()`): `STRIPE_SECRET_KEY` (live) and `STRIPE_WEBHOOK_SECRET` (endpoint
+`https://carnivalriderental.us/api/access/webhook`), `EMAILIT_API_KEY`, and `EMAIL_MODE` `"live"` in `wrangler.jsonc`.
+Set `crons` to `["*/10 * * * *"]` in the same release. Then check a webhook delivery and the first scheduled run.
 
 ## Testing
 

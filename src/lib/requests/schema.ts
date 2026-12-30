@@ -46,9 +46,7 @@ export const eventBriefSchema = z
 
 export const createRequestSchema = z.object({
   idempotencyKey: z.string().uuid(),
-  acknowledgedNotABooking: z.literal(true, {
-    errorMap: () => ({ message: "Please confirm you understand this is a request, not a booking" }),
-  }),
+  acknowledgedNotABooking: z.literal(true, { error: "Please confirm you understand this is a request, not a booking" }),
   brief: eventBriefSchema,
 });
 

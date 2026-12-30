@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { homeAddress } from "../cloudflare/home-address";
 import { CITIES, countNear, PSEO_INVENTORY, ridesNear } from "@/lib/inventory";
 
 /** What keeps the site inside a Cloudflare Worker's 128 MB and its processor time (docs/CLOUDFLARE.md). */
@@ -62,6 +63,16 @@ describe("Cloudflare limits", () => {
     const { APP_ENV, PUBLIC_INDEXING, SITE_URL } = wrangler.vars;
     if (PUBLIC_INDEXING === "true" || SITE_URL === "https://carnivalriderental.us") expect(APP_ENV).toBe("production");
     expect(["preview", "production"]).toContain(APP_ENV);
+  });
+
+  it("www and plain http go to the main address, with path and query; nothing else is moved", () => {
+    const home = "https://carnivalriderental.us";
+    expect(homeAddress("https://www.carnivalriderental.us/rides/carousel?a=1&b=%20", home)).toBe(`${home}/rides/carousel?a=1&b=%20`);
+    expect(homeAddress("http://carnivalriderental.us/", home)).toBe(`${home}/`);
+    expect(homeAddress("http://www.carnivalriderental.us//evil.example/x", home)).toBe(`${home}//evil.example/x`);
+    for (const url of [`${home}/connect`, "https://carnivalriderental.derekbowencorp.workers.dev/", "https://www.example.com/"]) expect(homeAddress(url, home), url).toBeNull();
+    expect(homeAddress("http://localhost:3000/", "http://localhost:3000")).toBeNull();
+    expect(wrangler.routes.map((r: { pattern: string }) => r.pattern)).toEqual(["carnivalriderental.us", "www.carnivalriderental.us"]);
   });
 
   it("pages with a refresh time are stored, not rebuilt on every visit", () => {

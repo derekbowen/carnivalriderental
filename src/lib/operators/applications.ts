@@ -25,10 +25,10 @@ export const operatorApplicationSchema = z
     email: z.string().trim().toLowerCase().email().max(200),
     phone: z.string().trim().regex(/^\+?[0-9 ().-]{7,25}$/, "enter a phone number"),
     homeState: stateCode,
-    statesServed: stateList.optional().default(""),
+    statesServed: stateList.prefault(""),
     rides: text(3, 2000),
     website: z.string().trim().max(200).optional().default(""),
-    consent: z.literal(true, { errorMap: () => ({ message: "consent is required" }) }),
+    consent: z.literal(true, { error: "consent is required" }),
     /** Honeypot: hidden from people, filled by bots. */
     fax: z.string().max(200).optional().default(""),
   })

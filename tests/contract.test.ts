@@ -74,7 +74,7 @@ describe("contract manifest integrity", () => {
 
 describe("one source of truth across the app", () => {
   it("request-form event types are the contract's event types", () => {
-    const formOptions = (eventBriefSchema as unknown as { _def: { schema: { shape: { eventType: { options: string[] } } } } })._def.schema.shape.eventType.options;
+    const formOptions = eventBriefSchema.shape.eventType.options;
     expect([...formOptions].sort()).toEqual([...EVENT_TYPE_IDS].sort());
   });
 
