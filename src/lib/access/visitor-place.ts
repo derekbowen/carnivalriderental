@@ -1,5 +1,6 @@
 /**
- * The visitor's approximate city and state from Vercel's IP geolocation headers, to prefill the
+ * The visitor's approximate city and state from their IP address (Cloudflare's location, which OpenNext
+ * passes on under the x-vercel-ip-* header names), to prefill the
  * Connect form on phones (founder 2026-10-18: fewer taps). US only; the state only when it is a real
  * US state, the city only when our geocoder places it, so a guess never causes a "couldn't place
  * that city" error. Read per request and never stored unless the visitor submits the form.

@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:cloudflare": "APP_ENV=development ALLOW_DEMO_CONTENT=true SITE_URL=http://localhost:3000 npm run cf:build && playwright test -c playwright.cloudflare.config.ts",
     "content:check": "tsx scripts/check-content.ts",
     "setup": "tsx scripts/setup.ts",
     "db:seed-demo": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts",
@@ -44,22 +45,22 @@
     "seo:indexnow": "tsx scripts/indexnow.ts",
     "access:migrate": "tsx --env-file-if-exists=.env.local scripts/access-migrate.ts",
     "migrate:live": "tsx --env-file-if-exists=.env.local scripts/live-migration.ts",
-    "lifecycle:preview": "tsx scripts/lifecycle-preview.ts"
+    "lifecycle:preview": "tsx scripts/lifecycle-preview.ts",
+    "cf:build": "tsx scripts/cloudflare.ts build",
+    "cf:preview": "tsx scripts/cloudflare.ts preview",
+    "cf:deploy": "tsx scripts/cloudflare.ts deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/oidc": "^3.8.10",
-    "@vercel/speed-insights": "^2.0.0",
-    "botid": "^1.5.11",
     "lucide-react": "^0.522.0",
-    "next": "15.5",
+    "next": "~15.5.31",
     "pg": "^8.23.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@playwright/test": "1.56",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.3",
@@ -69,6 +70,7 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "5.9",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "wrangler": "^4.177.0"
   }
 }

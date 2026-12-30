@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/internal/ActionButton";
 import { AddCandidateForm, CustomerQuoteForm, SupplierQuoteForm } from "@/components/internal/Forms";
 import { getRide } from "@/lib/content";
-import { getRequestService } from "@/lib/requests";
+import { requestServiceOrNull } from "@/lib/requests";
 import { statusPath } from "@/lib/requests/access";
 import { briefDates, FULFILMENT_LABELS, formatUsd, notSure, OPTION_LABELS, PAYMENT_LABELS, QUOTE_PRICE_LABEL } from "@/lib/requests/labels";
 import { projectMargin } from "@/lib/requests/margin";
@@ -16,9 +16,9 @@ const money = (c: number | null) => (c === null ? <span className="italic text-w
 
 export default async function InternalRequestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const svc = getRequestService();
-  const r = svc.getRequest(id);
-  if (!r) notFound();
+  const svc = requestServiceOrNull();
+  const r = svc?.getRequest(id);
+  if (!svc || !r) notFound();
   const quotes = svc.listQuotes(id);
   const candidates = svc.listCandidates(id);
   const supplierQuotes = svc.listSupplierQuotes(id);

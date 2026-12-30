@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
 import { HARNESS_FILE, writeCategorySamples } from "./harness";
+import { NEEDS_LOCAL_FILES, ON_CLOUDFLARE } from "./ledger";
 
 /**
  * Five pilot category hubs on one template. Supply is the operator inventory snapshot (real
@@ -40,6 +41,7 @@ test("all five hubs render the shared template, noindex, with themed hero and se
 });
 
 test("cards: real inventory first, test samples labelled, no demo fixtures, pricing and sourcing text, destinations resolve", async ({ page, request }) => {
+  test.skip(ON_CLOUDFLARE, NEEDS_LOCAL_FILES);
   await page.goto("/categories/ferris-wheels");
   // Inventory: real operator listings of the category, linking to our own listing pages.
   const inventory = page.getByTestId("inventory-cards").getByTestId("ride-result");
@@ -77,6 +79,7 @@ test("no empty-inventory messaging: thrill rides has no managed-catalog supply b
 });
 
 test("JSON-LD graph mirrors the visible page: breadcrumbs, cards (order + URLs) and FAQs", async ({ page }) => {
+  test.skip(ON_CLOUDFLARE, NEEDS_LOCAL_FILES);
   await page.goto("/categories/carousels");
   const g = await graphOf(page);
   const byType = (t: string) => g.find((n) => n["@type"] === t && !String(n["@id"]).endsWith("/operators#service"))!;

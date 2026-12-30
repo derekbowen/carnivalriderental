@@ -3,12 +3,10 @@
  * through Vercel AI Gateway, with the official Anthropic SDK (founder decision 2026-12-28). The same
  * endpoint serves every gateway model, so CONCIERGE_MODEL may name a Claude or another provider's.
  *
- * Sign-in is a bearer token: AI_GATEWAY_API_KEY when set, else the deployment's own Vercel OIDC token.
- * Both are passed explicitly, so a stray ANTHROPIC_* variable can neither replace them nor move the
- * request to another host. Models get text only, never tools. Every failure throws: callers have a no-AI path.
+ * Sign-in is AI_GATEWAY_API_KEY. It is passed explicitly, so a stray ANTHROPIC_* variable can neither
+ * replace it nor move the request to another host. Models get text only, never tools. Every failure throws: callers have a no-AI path.
  */
 import Anthropic from "@anthropic-ai/sdk";
-import { getVercelOidcToken } from "@vercel/oidc";
 
 export const MESSAGES_BASE_URL = "https://ai-gateway.vercel.sh";
 
@@ -30,8 +28,10 @@ export interface AskInput {
 
 /** The model's reply as text. Throws when the call fails, or the reply is refused, cut off or empty. */
 export async function askModel({ model, system, messages, maxTokens, timeoutMs, maxRetries, schema }: AskInput): Promise<string> {
+  const apiKey = process.env.AI_GATEWAY_API_KEY;
+  if (!apiKey) throw new Error("AI_GATEWAY_API_KEY is not set");
   const signal = AbortSignal.timeout(timeoutMs);
-  const client = new Anthropic({ baseURL: MESSAGES_BASE_URL, apiKey: process.env.AI_GATEWAY_API_KEY || (await getVercelOidcToken()) });
+  const client = new Anthropic({ baseURL: MESSAGES_BASE_URL, apiKey });
   const reply = await client.messages.create(
     {
       model,

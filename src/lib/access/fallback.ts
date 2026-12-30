@@ -108,7 +108,7 @@ const EXTRA_ALIASES: Record<string, readonly string[]> = {
   "trackless-train": ["train ride", "trackless ride", "children's train", "childrens train", "kids train", "locomotive ride", "party train"],
 };
 
-const norm = (s: string) => ` ${s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim()} `;
+const norm = (s: string) => ` ${s.toLowerCase().replace(/[\u2019']/g, "").replace(/[^a-z0-9]+/g, " ").trim()} `;
 const phraseOf = (searchPhrase: string) =>
   searchPhrase
     .toLowerCase()

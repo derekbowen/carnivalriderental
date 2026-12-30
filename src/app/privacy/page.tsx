@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <JsonLd nodes={pageGraph({ path: paths.privacy(), name: "Privacy policy", description: `How ${BRAND.name} handles personal data.`, type: "WebPage", crumbs })} />
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-6 text-4xl">Privacy policy</h1>
-      <p className="mt-3 text-ink-soft">Last updated 2026-10-18. Controller: {BRAND.legalEntity}, operating {BRAND.domain}. Contact: <a className="underline" href={`mailto:support@${BRAND.domain}`}>support@{BRAND.domain}</a>.</p>
+      <p className="mt-3 text-ink-soft">Last updated 2026-12-30. Controller: {BRAND.legalEntity}, operating {BRAND.domain}. Contact: <a className="underline" href={`mailto:support@${BRAND.domain}`}>support@{BRAND.domain}</a>.</p>
 
       <h2 className="mt-10 text-2xl">What we collect, and why</h2>
       <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
@@ -24,14 +24,14 @@ export default function PrivacyPage() {
         <li><strong>Concierge visitors:</strong> event details, ride quantities, setup constraints and contact information you provide are saved in our private ledger even if you do not purchase. Event requests are saved for review, not automatically sent to operators. When you use automatic interpretation, your message and prior event details are processed through Vercel AI Gateway and the configured model provider. Operator contact records and credentials are never sent to the model. You can use the structured form without AI. If you ask us to email your options, we send them once. We send reminders about a chat search only if you also tick “remind me”: at most two over the following two days, through the same email system as the rest of the site. They stop after a purchase or when you unsubscribe, and unticking the box on a later request withdraws it. Emailed links never grant operator contact access.</li>
         <li><strong>Operators:</strong> company and contact details you publish or give us, and details collected from your public website when we indexed your rides (with the source recorded). Used to list your inventory and, with Event Access, to put customers in touch with you. You can correct or remove them at any time: <a className="underline" href={`mailto:claims@${BRAND.domain}`}>claims@{BRAND.domain}</a>.</li>
         <li><strong>Visitors:</strong> standard server logs (IP address, user agent, pages requested) kept briefly for security and to run the site. To save typing, the Connect form fills in your approximate city and state from your IP address (as our host reports it); you can change them, and nothing is stored unless you submit the form. No advertising trackers.</li>
-        <li><strong>Site analytics:</strong> Vercel Web Analytics counts page views, the site that referred you, campaign tags in the link (utm_source and similar), country and device type, without cookies and without identifying you. Pass, match and request pages are counted without their private links, and other link parameters are dropped.</li>
+        <li><strong>Site analytics:</strong> Cloudflare, which hosts the site, counts requests by page, country and device type. No analytics script runs in your browser and no cookies are used for it.</li>
       </ul>
 
       <h2 className="mt-8 text-2xl">Who sees what</h2>
       <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
         <li>Operator contact details are shown only to customers with a valid, paid pass, one operator at a time, and never to search engines or anonymous visitors.</li>
         <li>Customer details are never shown to operators by us; you choose what to tell an operator when you contact them.</li>
-        <li>Processors we use: Stripe (payments), Supabase (our access ledger and operator directory), Vercel (hosting and site analytics), and our email provider (pass emails). Each receives only what its job needs.</li>
+        <li>Processors we use: Stripe (payments), Supabase (our access ledger and operator directory), Cloudflare (hosting and visit counts), and our email provider (pass emails). Each receives only what its job needs.</li>
         <li>We don&rsquo;t sell personal data and we don&rsquo;t share it for advertising.</li>
       </ul>
 

@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { withBotId } from "botid/next/config";
 
 /**
  * Security headers on every response (scan 2026-10-15, docs/SECURITY_SCAN_2026-10-15.md). Only the
@@ -37,5 +36,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-// Vercel BotID: proxies its challenge scripts through our domain so blockers don't break it (src/lib/access/bot.ts).
-export default withBotId(nextConfig);
+export default nextConfig;

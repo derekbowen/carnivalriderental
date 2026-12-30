@@ -8,7 +8,7 @@ import type { CatalogSnapshot } from "@/lib/catalog/source";
 import type { CategoryPage, CategoryTheme } from "@/lib/content/category-pages";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { guideById } from "@/lib/content/guides";
-import { cityBySlugs, PSEO_INVENTORY, rideTypesInCategory, ridesNear, type TypeStats } from "@/lib/inventory";
+import { cityBySlugs, countNear, PSEO_INVENTORY, rideTypesInCategory, type TypeStats } from "@/lib/inventory";
 import { PSEO_PILOT } from "@/lib/inventory/pilot";
 import { CATEGORY_CONTEXT } from "@/lib/access/pricing";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
@@ -125,7 +125,7 @@ export function CategoryHub({
   for (const p of PSEO_PILOT.paths) {
     const [, st, slug, type] = p.split("/");
     const c = type && hubTypes.has(type) ? cityBySlugs(st, slug) : null;
-    if (!c || ridesNear(c.lat, c.lng).filter((r) => r.rideType === type).length < PSEO_INVENTORY.rideCityMinRides) continue;
+    if (!c || countNear(c, type) < PSEO_INVENTORY.rideCityMinRides) continue;
     byType.set(type, [...(byType.get(type) ?? []), { href: paths.rideCity(type, c.stateSlug, c.slug), label: `${rideTypeCopy(type, page.singular).label} rentals near ${c.name}, ${c.stateAbbr}` }]);
   }
   const cohortRideCities: { href: string; label: string }[] = [];

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getRide } from "@/lib/content";
-import { getRequestService } from "@/lib/requests";
+import { requestServiceOrNull } from "@/lib/requests";
 import { briefDates, FULFILMENT_LABELS, PAYMENT_LABELS } from "@/lib/requests/labels";
 import { outreachAllowed } from "@/lib/requests/state";
 import type { FulfilmentStatus } from "@/lib/requests/types";
@@ -19,7 +20,10 @@ const NEXT_ACTION: Record<FulfilmentStatus, string> = {
 };
 
 export default function QueuePage() {
-  const requests = getRequestService().listRequests();
+  const svc = requestServiceOrNull();
+  // The live site has no such queue: its console opens on the leads instead.
+  if (!svc) redirect("/internal/leads");
+  const requests = svc.listRequests();
   return (
     <section className="card overflow-x-auto">
       <table className="w-full min-w-[820px] text-left text-sm">

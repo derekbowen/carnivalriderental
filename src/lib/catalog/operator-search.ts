@@ -91,7 +91,7 @@ export function parseNear(v: string | undefined): LatLng | null {
   return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
 }
 
-/** Vercel's IP geolocation headers (approximate, US visitors only). */
+/** The visitor's approximate place (US only). Cloudflare's location, which OpenNext passes on under these header names. */
 export function ipLocation(h: { get(name: string): string | null }): (LatLng & { label: string }) | null {
   if (h.get("x-vercel-ip-country") !== "US") return null;
   const lat = Number(h.get("x-vercel-ip-latitude"));

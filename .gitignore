@@ -1,5 +1,9 @@
 node_modules/
 .next/
+.open-next/
+.wrangler/
+wrangler.e2e.jsonc
+.dev.vars*
 out/
 data/*.sqlite*
 .env

@@ -187,18 +187,47 @@ export interface NearRide extends InventoryRide {
   miles: number;
 }
 
-const nearCache = new Map<string, NearRide[]>();
-/** All rides within the radius of a point, nearest first (memoised per point). */
+// Distances are asked for millions of times when a page works out its links, and a Cloudflare Worker starts
+// from nothing often, with 128 MB in all (docs/CLOUDFLARE.md). So: points as unit vectors, where a
+// multiplication rules out nearly everything, the exact distance only for what is left, and nothing cached
+// (cached copies of nearby rides had grown past 50 MB after a few hundred pages).
+type Vec = readonly [number, number, number];
+const RAD = Math.PI / 180;
+const vec = (p: { lat: number; lng: number }): Vec => [Math.cos(p.lat * RAD) * Math.cos(p.lng * RAD), Math.cos(p.lat * RAD) * Math.sin(p.lng * RAD), Math.sin(p.lat * RAD)];
+/** Larger = nearer. */
+const closeness = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** Anything within `miles` is at least this close. The spare mile leaves the edge to the exact distance. */
+const minCloseness = (miles: number) => (miles + 1 >= 12000 ? -2 : Math.cos((miles + 1) / 3958.8));
+
+interface Placed {
+  ride: InventoryRide;
+  at: Vec;
+  /** Place in id order: the tie-break between rides at the same distance. */
+  rank: number;
+}
+const placed: Placed[] = [...RIDES].sort((a, b) => a.id.localeCompare(b.id)).map((ride, rank) => ({ ride, at: vec(ride), rank }));
+const placedByType = new Map<string, Placed[]>();
+for (const p of placed) if (p.ride.rideType) placedByType.set(p.ride.rideType, [...(placedByType.get(p.ride.rideType) ?? []), p]);
+
+/** All rides within the radius of a point, nearest first. */
 export function ridesNear(lat: number, lng: number, radius: number = PSEO_INVENTORY.radiusMiles): NearRide[] {
-  const key = `${lat},${lng},${radius}`;
-  const hit = nearCache.get(key);
-  if (hit) return hit;
-  const out = RIDES.map((r) => ({ ...r, miles: Math.round(milesBetween({ lat, lng }, r)) }))
-    .filter((r) => r.miles <= radius)
-    .sort((a, b) => a.miles - b.miles || a.id.localeCompare(b.id));
-  if (nearCache.size > 3000) nearCache.clear();
-  nearCache.set(key, out);
-  return out;
+  const from = vec({ lat, lng });
+  const min = minCloseness(radius);
+  const near: { p: Placed; miles: number }[] = [];
+  for (const p of placed) {
+    if (!(closeness(from, p.at) >= min)) continue;
+    const miles = Math.round(milesBetween({ lat, lng }, p.ride));
+    if (miles <= radius) near.push({ p, miles });
+  }
+  return near.sort((a, b) => a.miles - b.miles || a.p.rank - b.p.rank).map(({ p, miles }) => ({ ...p.ride, miles }));
+}
+/** How many rides (of one type, when given) are within the page radius of a point, without building the list. */
+export function countNear(at: { lat: number; lng: number }, rideType?: string): number {
+  const from = vec(at);
+  const min = minCloseness(PSEO_INVENTORY.radiusMiles);
+  let n = 0;
+  for (const p of rideType ? placedByType.get(rideType) ?? [] : placed) if (closeness(from, p.at) >= min && Math.round(milesBetween(at, p.ride)) <= PSEO_INVENTORY.radiusMiles) n++;
+  return n;
 }
 
 export function toCard(r: NearRide | InventoryRide): OperatorCard {
@@ -265,20 +294,25 @@ const withSlug = (c: City) => ({ ...c, stateSlug: US_STATES.find((s) => s.code =
 const NEAR_K = 12;
 
 function symmetricNeighbours(nodes: City[], k: number): Map<string, City[]> {
-  const nearest = new Map<string, City[]>();
-  for (const c of nodes) {
-    nearest.set(cityKey(c), nodes.filter((x) => x !== c).map((x) => ({ x, d: milesBetween(c, x) })).sort((a, b) => a.d - b.d).slice(0, k).map((o) => o.x));
-  }
+  const at = nodes.map(vec);
+  const nearest = nodes.map((_, i) => {
+    // The k closest so far, best first (an insertion, not a sort of every city for every city).
+    const best: { j: number; c: number }[] = [];
+    for (let j = 0; j < nodes.length; j++) {
+      if (j === i) continue;
+      const c = closeness(at[i], at[j]);
+      if (best.length === k && c <= best[k - 1].c) continue;
+      let pos = best.length;
+      while (pos > 0 && best[pos - 1].c < c) pos--;
+      best.splice(pos, 0, { j, c });
+      if (best.length > k) best.pop();
+    }
+    return best.map((b) => b.j);
+  });
+  const linked = nearest.map((list) => new Set(list));
+  nearest.forEach((list, i) => list.forEach((j) => linked[j].add(i)));
   const out = new Map<string, City[]>();
-  for (const c of nodes) out.set(cityKey(c), [...nearest.get(cityKey(c))!]);
-  for (const c of nodes) for (const n of nearest.get(cityKey(c))!) {
-    const back = out.get(cityKey(n))!;
-    if (!back.includes(c)) back.push(c);
-  }
-  for (const [kk, list] of out) {
-    const me = nodes.find((x) => cityKey(x) === kk)!;
-    list.sort((a, b) => milesBetween(me, a) - milesBetween(me, b));
-  }
+  linked.forEach((set, i) => out.set(cityKey(nodes[i]), [...set].sort((a, b) => closeness(at[i], at[b]) - closeness(at[i], at[a])).map((j) => nodes[j])));
   return out;
 }
 
@@ -294,7 +328,7 @@ const rideGraphs = new Map<string, Map<string, City[]>>();
 export function linkedRideCities(c: City, rideType: string): (City & { stateSlug: string })[] {
   let g = rideGraphs.get(rideType);
   if (!g) {
-    const nodes = CITIES.filter((x) => ridesNear(x.lat, x.lng).filter((r) => r.rideType === rideType).length >= PSEO_INVENTORY.rideCityMinRides);
+    const nodes = CITIES.filter((x) => countNear(x, rideType) >= PSEO_INVENTORY.rideCityMinRides);
     g = symmetricNeighbours(nodes, NEAR_K);
     rideGraphs.set(rideType, g);
   }
@@ -309,13 +343,13 @@ export function linkedRideCities(c: City, rideType: string): (City & { stateSlug
 export function rideHome(r: { lat: number; lng: number; homeState: string | null; rideType: string | null }) {
   const st = r.homeState ? US_STATES.find((s) => s.code === r.homeState!.toLowerCase()) : undefined;
   if (!st) return null;
-  const inState = CITIES.filter((c) => c.state === st.code && ridesNear(c.lat, c.lng).length >= PSEO_INVENTORY.cityMinRides)
+  const inState = CITIES.filter((c) => c.state === st.code && countNear(c) >= PSEO_INVENTORY.cityMinRides)
     .map((c) => ({ c, d: milesBetween(c, r) }))
     .sort((a, b) => a.d - b.d);
   const pick = inState.find((x) => !duplicateGateReason(inventoryCityPath(x.c))) ?? inState[0];
   if (!pick) return { state: st, city: null, rideCityPath: null };
   const city = withSlug(pick.c);
-  const hasRideCity = !!r.rideType && ridesNear(city.lat, city.lng).filter((x) => x.rideType === r.rideType).length >= PSEO_INVENTORY.rideCityMinRides;
+  const hasRideCity = !!r.rideType && countNear(city, r.rideType) >= PSEO_INVENTORY.rideCityMinRides;
   return { state: st, city, rideCityPath: hasRideCity ? inventoryRideCityPath(city, r.rideType!) : null };
 }
 
@@ -348,7 +382,7 @@ export function inventoryCityGate(c: City): GateResult {
   const reasons: string[] = [];
   if (!publicIndexingEnabled()) reasons.push("public indexing disabled in this environment");
   if (!PSEO_INVENTORY.copyApproved && !approvedForIndexing(inventoryCityPath(c))) reasons.push("city template copy not founder-approved");
-  const total = ridesNear(c.lat, c.lng).length;
+  const total = countNear(c);
   if (total < PSEO_INVENTORY.cityMinRides) reasons.push(`only ${total} rides within ${PSEO_INVENTORY.radiusMiles} mi`);
   else if (!OPEN_INDEXING.enabled) {
     const dup = duplicateGateReason(inventoryCityPath(c));
@@ -361,7 +395,7 @@ export function inventoryRideCityGate(c: City, rideType: string): GateResult {
   const reasons: string[] = [];
   if (!publicIndexingEnabled()) reasons.push("public indexing disabled in this environment");
   if (!PSEO_INVENTORY.copyApproved && !approvedForIndexing(inventoryRideCityPath(c, rideType))) reasons.push("ride + city template copy not founder-approved");
-  const n = ridesNear(c.lat, c.lng).filter((r) => r.rideType === rideType).length;
+  const n = countNear(c, rideType);
   if (n < PSEO_INVENTORY.rideCityMinRides) reasons.push(`only ${n} matching rides within ${PSEO_INVENTORY.radiusMiles} mi`);
   else if (!OPEN_INDEXING.enabled) {
     const dup = duplicateGateReason(inventoryRideCityPath(c, rideType));

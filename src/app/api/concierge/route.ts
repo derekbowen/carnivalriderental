@@ -1,4 +1,4 @@
-import { isBotRequest } from "@/lib/access/bot";
+import { isFlood } from "@/lib/access/flood";
 import { accessDb } from "@/lib/access/db";
 import { AccessError, priceLabel } from "@/lib/access/service";
 import { accessProductsForDisplay, accessRuntime, clientIp, inBackground, parseCookie, passCookieName, passIdsFromCookie, rateLimited } from "@/lib/access/runtime";
@@ -39,7 +39,7 @@ function invalidMessage(internal: string, action: string, details: Lead | undefi
 export async function POST(req: Request) {
   // Off until the founder runs `npm run access:migrate -- --concierge` and sets CONCIERGE_ENABLED=true.
   if (!conciergeEnabled()) return response({ error: "Not found" }, 404);
-  if (await isBotRequest()) return response({ error: "Request blocked" }, 403);
+  if (await isFlood(req)) return response({ error: "Too many requests. Please try again in a few minutes." }, 429);
   // All cookie-authenticated mutations require a same-origin JSON request.
   if (req.headers.get("origin") !== new URL(req.url).origin) return response({ error: "Forbidden" }, 403);
   if (!req.headers.get("content-type")?.startsWith("application/json")) return response({ error: "JSON required" }, 415);

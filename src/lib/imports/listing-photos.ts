@@ -259,7 +259,7 @@ const GENERIC = new Set(["ride", "rides", "rental", "rentals", "the", "a", "an",
 
 /** Lowercase title words that identify the ride ("Ferris Wheel 20 ft" → ferris, wheel, 20). */
 export function rideTokens(title: string): string[] {
-  return [...new Set(title.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !GENERIC.has(t)))];
+  return [...new Set(title.toLowerCase().replace(/['\u2019]/g, "").split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !GENERIC.has(t)))];
 }
 
 /** Images that are never a photo of a ride: site furniture, social icons, payment marks. */
@@ -286,7 +286,7 @@ const largestFromSrcset = (srcset: string): string | null =>
     .filter((p) => p[0])
     .map((p) => ({ url: p[0], w: Number.parseFloat(p[1] ?? "0") || 0 }))
     .sort((a, b) => b.w - a.w)[0]?.url ?? null;
-const words = (s: string) => decode(s).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ");
+const words = (s: string) => decode(s).toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ");
 const hasToken = (text: string, t: string) => new RegExp(`(^|\\s)${t}`).test(text);
 
 /**

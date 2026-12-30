@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
+import { NEEDS_LOCAL_FILES, ON_CLOUDFLARE } from "./ledger";
+
+test.skip(ON_CLOUDFLARE, NEEDS_LOCAL_FILES);
 
 /**
  * Renders Sharetribe-shaped listings through the shared catalog adapter → preview pages.

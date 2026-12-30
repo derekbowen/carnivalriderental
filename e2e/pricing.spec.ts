@@ -1,15 +1,14 @@
 import fs from "node:fs";
-import { DatabaseSync } from "node:sqlite";
 import { expect, test, type Page } from "@playwright/test";
 import { hashToken, newToken } from "../src/lib/access/session";
+import { ledger } from "./ledger";
 
 /**
- * Two-tier Event Access, end to end and offline (fake Stripe, SQLite ledger, fixture operators):
+ * Two-tier Event Access, end to end and offline (fake Stripe, a throwaway ledger, fixture operators):
  * every Ferris entry point is priced at the Ferris tier, standard stays standard, nothing the client
  * posts changes the tier, thin supply is never sold, refunds use the purchased amount, and the
  * emailed pass link opens the pass on a fresh device.
  */
-const LEDGER = "data/e2e.sqlite";
 // Listings come from the inventory snapshot, not hard-coded ids, so the suite survives a re-import
 // (Test → Live listing ids differ).
 type SnapRide = { id: string; rideType: string | null; homeState: string | null };
@@ -181,9 +180,7 @@ test("refunds use the purchased amount: $99 back on a $199 pass is partial, $199
 
   // A second "payment completed" for the same session creates no second entitlement.
   expect(await (await hook(`evt_again_${cs}`, { type: "checkout.session.completed", data: { object: { id: cs, object: "checkout.session", payment_status: "paid", status: "complete", payment_intent: pi } } })).json()).toMatchObject({ result: "already active" });
-  const db = new DatabaseSync(LEDGER);
-  expect((db.prepare(`SELECT COUNT(*) AS n FROM access_passes p JOIN access_purchases pu ON pu.id = p.purchase_id WHERE pu.stripe_checkout_session_id = ?`).get(cs) as { n: number }).n).toBe(1);
-  db.close();
+  expect(await ledger(`SELECT p.id FROM access_passes p JOIN access_purchases pu ON pu.id = p.purchase_id WHERE pu.stripe_checkout_session_id = ?`, [cs])).toHaveLength(1);
 
   expect(await (await refund(`evt_part_${cs}`, 9900)).json()).toMatchObject({ result: "partial refund" });
   await page.reload();
@@ -202,9 +199,7 @@ test("the emailed pass link opens the pass in a fresh browser; re-opening an unl
 
   // The email carries /pass/open?t=<token>; the ledger stores only the token's hash. Issue one exactly as the service does.
   const token = newToken();
-  const db = new DatabaseSync(LEDGER);
-  db.prepare(`INSERT INTO access_magic_links (token_hash, pass_id, expires_at, created_at) VALUES (?, ?, ?, ?)`).run(hashToken(token), passId, new Date(Date.now() + 864e5).toISOString(), new Date().toISOString());
-  db.close();
+  await ledger(`INSERT INTO access_magic_links (token_hash, pass_id, expires_at, created_at) VALUES (?, ?, ?, ?)`, [hashToken(token), passId, new Date(Date.now() + 864e5).toISOString(), new Date().toISOString()]);
 
   const fresh = await browser.newContext();
   const device = await fresh.newPage();
@@ -233,10 +228,8 @@ test("requote: a Ferris request stored at the old standard product shows and cha
   await page.getByTestId("pay-button").click(); // a $199 pending checkout exists; now simulate the pre-change state
   await expect(page).toHaveURL(/\/api\/access\/dev-checkout\?cs=/);
   const cs = new URL(page.url()).searchParams.get("cs")!;
-  const db = new DatabaseSync(LEDGER);
-  db.prepare(`UPDATE access_event_requests SET product_id = 'prod_event_access_v1' WHERE id = ?`).run(id);
-  db.prepare(`UPDATE access_purchases SET product_id = 'prod_event_access_v1', amount_cents = 9900 WHERE stripe_checkout_session_id = ?`).run(cs);
-  db.close();
+  await ledger(`UPDATE access_event_requests SET product_id = 'prod_event_access_v1' WHERE id = ?`, [id]);
+  await ledger(`UPDATE access_purchases SET product_id = 'prod_event_access_v1', amount_cents = 9900 WHERE stripe_checkout_session_id = ?`, [cs]);
 
   await page.goto(`/connect/${id}`);
   await expect(page.getByTestId("requoted")).toContainText("Ferris Wheel Event Access at $199");
@@ -244,11 +237,9 @@ test("requote: a Ferris request stored at the old standard product shows and cha
   const paid = await payAndOpenPass(page);
   await expect(page.getByTestId("pass-product")).toContainText("Ferris Wheel Event Access · $199 paid");
 
-  const after = new DatabaseSync(LEDGER);
-  expect((after.prepare(`SELECT product_id FROM access_event_requests WHERE id = ?`).get(id) as { product_id: string }).product_id).toBe("prod_ferris_wheel_access_v1");
-  expect(after.prepare(`SELECT status, amount_cents FROM access_purchases WHERE stripe_checkout_session_id = ?`).get(cs)).toEqual({ status: "expired", amount_cents: 9900 });
-  expect(after.prepare(`SELECT status, amount_cents, product_id FROM access_purchases WHERE stripe_checkout_session_id = ?`).get(paid.cs)).toEqual({ status: "paid", amount_cents: 19900, product_id: "prod_ferris_wheel_access_v1" });
-  after.close();
+  expect(await ledger(`SELECT product_id FROM access_event_requests WHERE id = ?`, [id])).toEqual([{ product_id: "prod_ferris_wheel_access_v1" }]);
+  expect(await ledger(`SELECT status, amount_cents FROM access_purchases WHERE stripe_checkout_session_id = ?`, [cs])).toEqual([{ status: "expired", amount_cents: 9900 }]);
+  expect(await ledger(`SELECT status, amount_cents, product_id FROM access_purchases WHERE stripe_checkout_session_id = ?`, [paid.cs])).toEqual([{ status: "paid", amount_cents: 19900, product_id: "prod_ferris_wheel_access_v1" }]);
   // The stale $99 session can no longer be paid.
   await page.goto(`/api/access/dev-checkout?cs=${cs}&outcome=paid`);
   await expect(page).not.toHaveURL(/\/pass\/[0-9a-f-]{36}$/);

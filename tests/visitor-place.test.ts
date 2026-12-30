@@ -1,5 +1,5 @@
 /**
- * Connect form prefill from Vercel's IP geolocation headers (founder 2026-10-18: fewer taps on a
+ * Connect form prefill from the visitor's IP location headers (founder 2026-10-18: fewer taps on a
  * phone). US only, a real state, and a city only when the geocoder places it, so a guess never
  * trips the "couldn't place that city" error.
  */

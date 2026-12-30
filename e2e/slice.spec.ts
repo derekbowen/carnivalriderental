@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_INTERNAL } from "../playwright.config";
+import { NEEDS_LOCAL_FILES, ON_CLOUDFLARE } from "./ledger";
 
 function futureDate(days = 150) {
   return new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
@@ -26,6 +27,7 @@ async function createLegacyRequest(page: Page, city: string): Promise<string> {
 }
 
 test("internal console is protected, and status updates reach the customer without leaking supplier data", async ({ page, request }) => {
+  test.skip(ON_CLOUDFLARE, NEEDS_LOCAL_FILES);
   expect((await request.get("/internal")).status()).toBe(401);
   expect((await request.post("/internal/api/requests/00000000-0000-0000-0000-000000000000/actions", { data: {} })).status()).toBe(401);
 
@@ -112,6 +114,7 @@ test("SEO surfaces: canonicals, noindex, empty sitemap, valid internal links", a
 });
 
 test("full managed flow: pay first → quote → customer accepts → supplier commits → payment collected → confirmed", async ({ page }) => {
+  test.skip(ON_CLOUDFLARE, NEEDS_LOCAL_FILES);
   page.on("dialog", (d) => d.accept());
   const statusUrl = await createLegacyRequest(page, "Confirmton");
 

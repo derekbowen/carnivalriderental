@@ -8,4 +8,13 @@ export function getRequestService(): RequestService {
   return globalForSvc.__bacSvc;
 }
 
+/** Null where there is no local file to keep it in (the live site): the queue predates Event Access and was never live. */
+export function requestServiceOrNull(): RequestService | null {
+  try {
+    return getRequestService();
+  } catch {
+    return null;
+  }
+}
+
 export { DomainError, RequestService } from "./service";

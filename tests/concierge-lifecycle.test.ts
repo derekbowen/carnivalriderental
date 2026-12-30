@@ -230,7 +230,9 @@ describe("merging PR #13 enables nothing by itself", () => {
       for (const f of ["src/lib/concierge/followup.ts", "src/lib/concierge/analytics.ts", "scripts/concierge-followups.ts"]) expect(fs.existsSync(f)).toBe(false);
       const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
       expect(Object.keys(pkg.scripts).filter((k) => /followup/i.test(k))).toEqual([]);
-      expect(JSON.parse(fs.readFileSync("vercel.json", "utf8")).crons).toEqual([{ path: "/api/lifecycle/run", schedule: "*/10 * * * *" }]);
+      // One scheduled job at most, and the worker's schedule calls the lifecycle run and nothing else.
+      expect((fs.readFileSync("wrangler.jsonc", "utf8").match(/^\s*"crons"|"crons": \[/gm) ?? []).length).toBe(1);
+      expect(fs.readFileSync("cloudflare/worker.ts", "utf8").match(/"\/api\/[^"]+"/g)).toEqual(['"/api/lifecycle/run"']);
     });
   });
 });

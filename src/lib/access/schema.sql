@@ -186,7 +186,7 @@ CREATE TABLE IF NOT EXISTS access_lifecycle_emails (
 );
 CREATE INDEX IF NOT EXISTS access_lifecycle_emails_email ON access_lifecycle_emails (email, updated_at);
 
--- Unsubscribed addresses (durable; the app's SQLite suppression list is not durable on Vercel).
+-- Unsubscribed addresses (durable; the app's SQLite suppression list exists only on a development machine).
 CREATE TABLE IF NOT EXISTS access_email_suppressions (
   email TEXT PRIMARY KEY,
   reason TEXT NOT NULL,
@@ -199,4 +199,16 @@ CREATE TABLE IF NOT EXISTS access_job_runs (
   started_at TEXT NOT NULL,
   finished_at TEXT,
   result TEXT
+);
+
+-- "List your rides" applications (one row per email; resubmits update it). Until 2026-12-30 they went to the
+-- app's SQLite file, which the live host threw away.
+CREATE TABLE IF NOT EXISTS operator_applications (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  payload_json TEXT NOT NULL,
+  status TEXT NOT NULL,
+  submissions INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
 );

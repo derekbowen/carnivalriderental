@@ -4,7 +4,7 @@ import { CTA_BODY, RequestCta } from "@/components/RequestCta";
 import { accessFaq, accessPriceCopy } from "@/lib/access/copy";
 import { accessProductsForDisplay } from "@/lib/access/runtime";
 import { RideResult } from "@/components/search/RideResult";
-import { cityStats, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
+import { cityStats, countNear, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
 import { countNoun, rideTypeCopy, titleCase } from "@/lib/inventory/ride-type-copy";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -140,7 +140,7 @@ export async function InventoryCityPage({ c }: { c: PlaceCity }) {
 
 export function rideCityCopy(c: PlaceCity, t: RideType) {
   const copy = rideTypeCopy(t.id, t.name);
-  const n = ridesNear(c.lat, c.lng).filter((r) => r.rideType === t.id).length;
+  const n = countNear(c, t.id);
   return {
     title: `${titleCase(copy.label)} Rentals Near ${c.name}, ${c.stateAbbr}`,
     description: fitDescription([`${copy.label} rental near ${c.name}, ${c.stateAbbr}: ${countNoun(n, copy)} from operators within ${R} miles.`, "See how many match your event for free, then contact them directly."]),

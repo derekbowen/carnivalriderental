@@ -8,7 +8,7 @@ import { rideExcerpt, rideOverview, ridePlanning } from "@/lib/catalog/ride-desc
 import { RideGallery } from "@/components/search/RideGallery";
 import { Breadcrumbs, JsonLd, LinkGrid } from "@/components/pseo";
 import { RideResult } from "@/components/search/RideResult";
-import { linkedNearbyCities, linkedRideCities, liveListingIdFor, operatorCount, PSEO_INVENTORY, RIDES, rideHome, rideListingGate, ridesNear, similarRides, toCard } from "@/lib/inventory";
+import { countNear, linkedNearbyCities, linkedRideCities, liveListingIdFor, operatorCount, PSEO_INVENTORY, RIDES, rideHome, rideListingGate, similarRides, toCard } from "@/lib/inventory";
 import { rideDetail } from "@/lib/inventory/listings";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -16,9 +16,14 @@ import { BRAND } from "@/lib/config";
 import { REQUEST_A_QUOTE } from "@/lib/pricing/public-price";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 
-export const revalidate = 60;
+export const revalidate = 600;
 
 type P = { id: string };
+
+/** None built ahead; each ride page is stored after its first visit. Without this, every visit rebuilds the page. */
+export function generateStaticParams(): P[] {
+  return [];
+}
 
 /** A pre-cutover (Test) listing id moves permanently to the same listing in Live; unknown ids 404 as before. */
 function redirectIfMoved(id: string) {
@@ -62,7 +67,7 @@ function placement(id: string) {
   }
   if (home.city) {
     links.push({ href: paths.city(home.city.stateSlug, home.city.slug), label: `Carnival rides near ${home.city.name}` });
-    for (const x of linkedNearbyCities(home.city).filter((x) => ridesNear(x.lat, x.lng).length >= PSEO_INVENTORY.cityMinRides).slice(0, 3)) links.push({ href: paths.city(x.stateSlug, x.slug), label: `Carnival rides near ${x.name}, ${x.state.toUpperCase()}` });
+    for (const x of linkedNearbyCities(home.city).filter((x) => countNear(x) >= PSEO_INVENTORY.cityMinRides).slice(0, 3)) links.push({ href: paths.city(x.stateSlug, x.slug), label: `Carnival rides near ${x.name}, ${x.state.toUpperCase()}` });
   }
   links.push({ href: paths.directoryState(home.state.slug), label: `All ride listings from operators based in ${home.state.name}` });
   return { crumbs, links };

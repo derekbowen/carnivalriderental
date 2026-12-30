@@ -1,5 +1,5 @@
 import { AccessError, startEventRequest } from "@/lib/access/service";
-import { isBotRequest } from "@/lib/access/bot";
+import { isFlood } from "@/lib/access/flood";
 import { accessRuntime, clientIp, inBackground, parseCookie, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { ATTRIBUTION_COOKIE, decodeAttribution, recordAttribution } from "@/lib/attribution";
 import { alertTeamOfSearch } from "@/lib/lifecycle/team-alerts";
@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 /** Step 1: save the event, count contactable operators, show the result before any payment. */
 export async function POST(req: Request) {
-  if (await isBotRequest()) return refuse(req, 403, "Request blocked");
+  if (await isFlood(req)) return refuse(req, 429, "Too many requests");
   if (rateLimited(`start:${clientIp(req) ?? "anon"}`, 20, 10 * 60e3)) return refuse(req, 429, "Too many requests");
   const form = await req.formData();
   const raw = Object.fromEntries([...form.entries()].map(([k, v]) => [k, typeof v === "string" ? v : ""]));

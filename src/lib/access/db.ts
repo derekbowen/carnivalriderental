@@ -7,10 +7,15 @@
  * transactions). See docs/PAID_ACCESS_ARCHITECTURE.md for why there are two engines.
  *
  * Production never runs on SQLite: accessStorageMode() refuses it unless APP_ENV=development.
+ *
+ * On Cloudflare the address comes from the HYPERDRIVE binding, a connection never outlives its request
+ * (Workers forbid sharing one between requests), and tables are never created at runtime: run
+ * `npm run access:migrate` before deploying code that needs a new one.
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
+import { cloudflare } from "../cloudflare";
 import { appEnv, databasePath } from "../config";
 
 export type Row = Record<string, unknown>;
@@ -26,17 +31,18 @@ export type StorageMode = { kind: "postgres"; url: string } | { kind: "sqlite"; 
 
 /** Which engine this process may use. The paid flow is disabled rather than silently unsafe. */
 export function accessStorageMode(env: Record<string, string | undefined> = process.env): StorageMode {
-  const url = env.ACCESS_DATABASE_URL;
+  const url = env.ACCESS_DATABASE_URL || (env === process.env ? cloudflare()?.env.HYPERDRIVE?.connectionString : undefined);
   if (url) return { kind: "postgres", url };
   if ((env.APP_ENV || "development") === "development") return { kind: "sqlite", file: env.DATABASE_PATH || databasePath() };
   return { kind: "disabled", reason: "ACCESS_DATABASE_URL is not set; the access ledger needs Postgres outside development" };
 }
 
-const SCHEMA = fs.readFileSync(path.join(process.cwd(), "src/lib/access/schema.sql"), "utf8");
+/** Read when needed, never on import: a Cloudflare Worker has no project files. */
+const readSql = (file: string) => split(fs.readFileSync(path.join(process.cwd(), "src/lib/access", file), "utf8"));
+const statements = () => readSql("schema.sql");
 /** Concierge + lifecycle-event tables: applied automatically only on SQLite; Postgres needs applyConciergeSchema(). */
-const CONCIERGE_SCHEMA = fs.readFileSync(path.join(process.cwd(), "src/lib/access/schema-concierge.sql"), "utf8");
+const conciergeStatements = () => readSql("schema-concierge.sql");
 const split = (sql: string) => sql.split(/;\s*\n/).map((s) => s.replace(/^\s*--.*$/gm, "").trim()).filter(Boolean);
-const statements = () => split(SCHEMA);
 /**
  * Postgres-only changes to tables that already exist (CREATE TABLE IF NOT EXISTS never alters them).
  * Each is idempotent and best effort: a failure is logged, never fatal to the connection.
@@ -44,6 +50,8 @@ const statements = () => split(SCHEMA);
 const PG_ALTERS = [
   // 2026-10-18: the event date is optional on the Connect form.
   "ALTER TABLE access_event_requests ALTER COLUMN event_date DROP NOT NULL",
+  // 2026-12-30: applications hold names and phone numbers; no policies, so only the server role reads them.
+  "ALTER TABLE operator_applications ENABLE ROW LEVEL SECURITY",
 ];
 /** Tables created by schema-concierge.sql (RLS on, no PUBLIC grants on Postgres). */
 export const CONCIERGE_TABLES = ["concierge_sessions", "concierge_requests", "access_lifecycle_events", "access_attribution"] as const;
@@ -54,7 +62,7 @@ function sqliteDb(file: string): AccessDb {
   if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
   const db: DatabaseSync = new DatabaseSync(file);
   db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
-  for (const s of [...statements(), ...split(CONCIERGE_SCHEMA)]) db.exec(s);
+  for (const s of [...statements(), ...conciergeStatements()]) db.exec(s);
   const run = async <T extends Row>(text: string, params: unknown[] = []): Promise<T[]> => {
     const stmt = db.prepare(text);
     const norm = params.map((p) => (typeof p === "boolean" ? (p ? 1 : 0) : p === undefined ? null : p)) as Parameters<typeof stmt.all>;
@@ -100,15 +108,22 @@ export function pgConnectionString(url: string): string {
   return u.toString().replace(/\?$/, "");
 }
 
-async function postgresDb(url: string): Promise<AccessDb> {
+/** Everything but this machine and Hyperdrive, which encrypts its own side of the connection. */
+const needsTls = (url: string) => !/^(localhost|127\.0\.0\.1|.*\.hyperdrive\.local)$/.test(new URL(url).hostname);
+
+async function postgresDb(url: string, createTables: boolean): Promise<AccessDb> {
   const { Pool } = await import("pg");
-  const pool = new Pool({ connectionString: pgConnectionString(url), max: 4, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
-  const client = await pool.connect();
-  try {
-    for (const s of statements()) await client.query(s);
-    for (const s of PG_ALTERS) await client.query(s).catch((e: Error) => console.error("[access] schema alter failed:", e.message));
-  } finally {
-    client.release();
+  const pool = new Pool({ connectionString: pgConnectionString(url), max: 4, ssl: needsTls(url) ? { rejectUnauthorized: false } : undefined });
+  // An idle connection the server closes is an event, not a crash: the next query opens another.
+  pool.on("error", (e) => console.error("[access] idle database connection lost:", e.message));
+  if (createTables) {
+    const client = await pool.connect();
+    try {
+      for (const s of statements()) await client.query(s);
+      for (const s of PG_ALTERS) await client.query(s).catch((e: Error) => console.error("[access] schema alter failed:", e.message));
+    } finally {
+      client.release();
+    }
   }
   const q = (c: { query: (t: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }) =>
     async <T extends Row>(text: string, params: unknown[] = []) => (await c.query(toPg(text), params.map((p) => (p === undefined ? null : p)))).rows as T[];
@@ -134,14 +149,22 @@ async function postgresDb(url: string): Promise<AccessDb> {
 
 // ------------------------------------------------------------------------------ singleton
 const g = globalThis as unknown as { __accessDb?: Promise<AccessDb>; __accessDbKey?: string };
+/** Cloudflare: one pool per request, dropped with it. */
+const perRequest = new WeakMap<object, Promise<AccessDb>>();
 
 export async function accessDb(): Promise<AccessDb> {
   const mode = accessStorageMode();
   if (mode.kind === "disabled") throw new Error(mode.reason);
+  const request = mode.kind === "postgres" ? cloudflare()?.ctx : undefined;
+  if (request && mode.kind === "postgres") {
+    let db = perRequest.get(request);
+    if (!db) perRequest.set(request, (db = postgresDb(mode.url, false)));
+    return db;
+  }
   const key = mode.kind === "postgres" ? `pg:${mode.url}` : `sqlite:${mode.file}`;
   if (!g.__accessDb || g.__accessDbKey !== key) {
     g.__accessDbKey = key;
-    g.__accessDb = mode.kind === "postgres" ? postgresDb(mode.url) : Promise.resolve(sqliteDb(mode.file));
+    g.__accessDb = mode.kind === "postgres" ? postgresDb(mode.url, true) : Promise.resolve(sqliteDb(mode.file));
   }
   return g.__accessDb;
 }
@@ -152,7 +175,7 @@ export async function accessDb(): Promise<AccessDb> {
  * the tables get row-level security with no policies and no PUBLIC grants, like the rest of the ledger.
  */
 export async function applyConciergeSchema(db: AccessDb): Promise<void> {
-  for (const s of split(CONCIERGE_SCHEMA)) await db.query(s);
+  for (const s of conciergeStatements()) await db.query(s);
   if (db.engine === "postgres") {
     for (const table of CONCIERGE_TABLES) {
       await db.query(`ALTER TABLE ${table} ENABLE ROW LEVEL SECURITY`);

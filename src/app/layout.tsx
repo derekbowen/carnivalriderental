@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { EnvBanner, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { appEnv, BRAND, publicIndexingEnabled, SITE_DESCRIPTION, siteUrl } from "@/lib/config";
+import { BRAND, publicIndexingEnabled, SITE_DESCRIPTION, siteUrl } from "@/lib/config";
 import "./globals.css";
 import { ChatWidget } from "@/components/concierge/ChatWidget";
-import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { conciergeEnabled } from "@/lib/concierge/flags";
 
 export function generateMetadata(): Metadata {
@@ -47,9 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <SpeedInsights />
-        {/* Production only: previews and local runs are never counted (and load no third-party script). */}
-        {appEnv() === "production" && <SiteAnalytics />}
         {conciergeEnabled() && <ChatWidget />}
       </body>
     </html>

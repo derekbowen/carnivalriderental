@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { PricingNotice } from "@/components/PricingNotice";
 import { NearbyRides } from "@/components/search/NearbyRides";
 import { InventoryTypeGrid } from "@/components/InventoryTypeGrid";
-import { CITIES, ridesNear, PSEO_INVENTORY, typeStatsForState } from "@/lib/inventory";
+import { CITIES, countNear, PSEO_INVENTORY, typeStatsForState } from "@/lib/inventory";
 import { HOW_IT_WORKS, RequestCta } from "@/components/RequestCta";
 import { Breadcrumbs, FaqSection, JsonLd, LinkGrid, SupplyList, SupplySource } from "@/components/pseo";
 import { cardFromCatalog, structuredDataCards } from "@/lib/catalog/card";
@@ -87,7 +87,7 @@ export default async function StatePage({ params }: { params: Promise<P> }) {
 
       <LinkGrid
         title={`Carnival rides by city in ${s.name}`}
-        links={CITIES.filter((c) => c.state === s.code && ridesNear(c.lat, c.lng).length >= PSEO_INVENTORY.cityMinRides)
+        links={CITIES.filter((c) => c.state === s.code && countNear(c) >= PSEO_INVENTORY.cityMinRides)
           .sort((a, b) => b.pop - a.pop)
           .slice(0, 60)
           .map((c) => ({ href: paths.city(s.slug, c.slug), label: c.name }))}

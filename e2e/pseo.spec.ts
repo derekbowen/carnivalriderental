@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
+import { NEEDS_LOCAL_FILES, ON_CLOUDFLARE } from "./ledger";
 
 /**
  * Taxonomy-driven page families: state hubs, occasion hubs, occasion + state.
@@ -45,6 +46,7 @@ test("state hub renders for every state, noindex, with structured data and occas
 });
 
 test("occasion + state lists live supply in suggested categories first, labelled, and 404s unknown slugs", async ({ page, request }) => {
+  test.skip(ON_CLOUDFLARE, NEEDS_LOCAL_FILES);
   expect((await request.get("/atlantis/bar-mitzvahs")).status()).toBe(404);
   expect((await request.get("/texas/unicorn-parties")).status()).toBe(404);
 

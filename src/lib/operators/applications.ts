@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { US_STATE_CODES } from "../contract";
-import type { Db } from "../requests/db";
+import type { Sql } from "../access/db";
 
 /**
  * Early-access applications from ride operators. Internal only (shown in the team console);
@@ -47,39 +47,34 @@ export interface StoredApplication {
 }
 
 export class OperatorApplications {
-  constructor(private db: Db) {}
+  constructor(private db: Sql) {}
 
   /** Upsert by email: a resubmission updates the same row instead of duplicating it. */
-  save(app: OperatorApplication): StoredApplication {
+  async save(app: OperatorApplication): Promise<StoredApplication> {
     const now = new Date().toISOString();
-    this.db
-      .prepare(
-        `INSERT INTO operator_applications (id, email, payload_json, status, submissions, created_at, updated_at)
-         VALUES (?, ?, ?, 'new', 1, ?, ?)
-         ON CONFLICT(email) DO UPDATE SET payload_json = excluded.payload_json, submissions = submissions + 1, updated_at = excluded.updated_at`,
-      )
-      .run(randomUUID(), app.email, JSON.stringify(app), now, now);
-    return this.byEmail(app.email)!;
+    const [row] = await this.db.query<Row>(
+      `INSERT INTO operator_applications (id, email, payload_json, status, submissions, created_at, updated_at)
+       VALUES (?, ?, ?, 'new', 1, ?, ?)
+       ON CONFLICT (email) DO UPDATE SET payload_json = excluded.payload_json, submissions = operator_applications.submissions + 1, updated_at = excluded.updated_at
+       RETURNING *`,
+      [randomUUID(), app.email, JSON.stringify(app), now, now],
+    );
+    return toStored(row);
   }
 
-  byEmail(email: string): StoredApplication | undefined {
-    const row = this.db.prepare(`SELECT * FROM operator_applications WHERE email = ?`).get(email) as Row | undefined;
-    return row && toStored(row);
-  }
-
-  list(): StoredApplication[] {
-    return (this.db.prepare(`SELECT * FROM operator_applications ORDER BY created_at DESC`).all() as unknown as Row[]).map(toStored);
+  async list(): Promise<StoredApplication[]> {
+    return (await this.db.query<Row>(`SELECT * FROM operator_applications ORDER BY created_at DESC`)).map(toStored);
   }
 }
 
-interface Row {
+type Row = {
   id: string;
   payload_json: string;
   status: "new";
   submissions: number;
   created_at: string;
   updated_at: string;
-}
+};
 
 const toStored = (r: Row): StoredApplication => ({
   id: r.id,
@@ -95,7 +90,7 @@ export type SubmitResult =
   | { status: 400; body: { ok: false; error: "validation"; fields: Record<string, string> } };
 
 /** HTTP-shaped handler (kept framework-free for unit tests). */
-export function submitOperatorApplication(body: unknown, store: OperatorApplications): SubmitResult {
+export async function submitOperatorApplication(body: unknown, store: OperatorApplications): Promise<SubmitResult> {
   const parsed = operatorApplicationSchema.safeParse(body);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
@@ -104,6 +99,6 @@ export function submitOperatorApplication(body: unknown, store: OperatorApplicat
   }
   const { fax, consent: _consent, ...app } = parsed.data;
   // Bots get the same success response, and nothing is stored.
-  if (!fax) store.save(app);
+  if (!fax) await store.save(app);
   return { status: 201, body: { ok: true } };
 }

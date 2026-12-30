@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 
 /**
- * A form that posts with fetch so Vercel BotID can attach its headers (it cannot to native form posts),
+ * A form that posts with fetch, so a refusal shows here instead of on a blank page,
  * then follows the route's answer: the routes reply `{ location }` to `Accept: application/json`
  * requests and keep their 303 redirects for everything else. Without JavaScript the form still posts
  * natively to the same action.

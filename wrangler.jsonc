@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // docs/CLOUDFLARE.md explains each part and how to release.
+  "name": "carnivalriderental",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The program is held in memory next to the pages it makes (128 MB in all), so it is kept small.
+  "minify": true,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "carnivalriderental" }],
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "carnivalriderental-cache" }],
+  "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  // Posts per visitor, per form, per minute (src/lib/access/flood.ts).
+  "ratelimits": [{ "name": "FORM_LIMITER", "namespace_id": "4710", "simple": { "limit": 30, "period": 60 } }],
+  // Errors and our own log lines only: request logs would record private pass links.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+
+  // TRIAL: not indexable, no scheduled email, customer email goes to the test inbox. Going live changes
+  // PUBLIC_INDEXING to "true", EMAIL_MODE to "live", crons to ["*/10 * * * *"] and adds the domain.
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": [] },
+  // Public settings only. Secrets are set with `wrangler secret put` or in the Cloudflare dashboard.
+  "vars": {
+    "APP_ENV": "production",
+    "SITE_URL": "https://carnivalriderental.us",
+    "PUBLIC_INDEXING": "false",
+    "ALLOW_DEMO_CONTENT": "false",
+    "PAYMENTS_MODE": "demo",
+    "EMAIL_MODE": "test",
+    "EMAIL_APPROVED_CAMPAIGNS": "lifecycle-v1",
+    "CONCIERGE_ENABLED": "true",
+    "CONCIERGE_MODEL": "openai/gpt-4o-mini",
+    "LIFECYCLE_AI_MODEL": "anthropic/claude-haiku-5.5"
+  }
+}

@@ -1,11 +1,11 @@
 import { OperatorApplications } from "@/lib/operators/applications";
-import { getDb } from "@/lib/requests/db";
+import { accessDb } from "@/lib/access/db";
 
 export const dynamic = "force-dynamic";
 
 /** Early-access applications from the /operators page. Contact details are third-party data: team only. */
-export default function OperatorApplicationsPage() {
-  const apps = new OperatorApplications(getDb()).list();
+export default async function OperatorApplicationsPage() {
+  const apps = await new OperatorApplications(await accessDb()).list();
   return (
     <section>
       <h1 className="text-2xl">Operator applications</h1>

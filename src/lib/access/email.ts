@@ -1,6 +1,6 @@
 /**
  * Pass emails: sent immediately through the configured provider (not the SQLite outbox, which is
- * not durable on Vercel). EMAIL_MODE=test redirects to the test inbox exactly like the outbox does.
+ * not durable on the server). EMAIL_MODE=test redirects to the test inbox exactly like the outbox does.
  * Failures are logged, never thrown: a paid pass must not depend on email delivery.
  */
 import crypto from "node:crypto";

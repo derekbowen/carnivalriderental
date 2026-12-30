@@ -1,8 +1,8 @@
 /**
  * Does the AI endpoint answer? `npm run ai:check [-- model ...]` (default: the models the site is set
  * to use). Runs the real extraction step and a structured reply against each model with a made-up
- * event, so it costs a fraction of a cent. Needs AI_GATEWAY_API_KEY, or a Vercel build, which signs in
- * by itself. Never prints a credential.
+ * event, so it costs a fraction of a cent. Needs AI_GATEWAY_API_KEY. Never
+ * prints a credential.
  */
 import { askModel } from "../src/lib/ai/messages";
 import { conciergeModel } from "../src/lib/ai/models";

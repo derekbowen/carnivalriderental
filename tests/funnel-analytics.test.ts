@@ -1,6 +1,6 @@
 /**
- * Tracking (2026-10-17): cookieless Vercel Web Analytics that never sees per-customer identifiers or
- * tokens, and a private funnel dashboard built from what the ledger already records, aggregates only.
+ * Tracking: no analytics script on any page (2026-12-30: visits are counted by Cloudflare from the requests
+ * themselves), and a private funnel dashboard built from what the ledger already records, aggregates only.
  */
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -8,7 +8,6 @@ import { fixtureSource } from "@/lib/access/contacts";
 import { memoryAccessDb } from "@/lib/access/db";
 import { activateFromSession, createCheckout } from "@/lib/access/service";
 import { fakeStripe } from "@/lib/access/stripe";
-import { analyticsUrl } from "@/lib/analytics";
 import { emptyLead } from "@/lib/concierge/defaults";
 import { captureEmail, conversation, recordSearch, saveLead, searchRides } from "@/lib/concierge/service";
 import { emailConfig } from "@/lib/email/config";
@@ -16,29 +15,15 @@ import { funnelReport } from "@/lib/lifecycle/report";
 
 const SITE = "https://carnivalriderental.us";
 
-describe("analytics URLs", () => {
-  it("keeps campaign tags, drops every other parameter and the hash", () => {
-    expect(analyticsUrl(`${SITE}/rides?utm_source=google&utm_medium=cpc&utm_campaign=fall&gclid=abc&near=43215#top`)).toBe(`${SITE}/rides?utm_source=google&utm_medium=cpc&utm_campaign=fall`);
-    expect(analyticsUrl(`${SITE}/s?type=ferris-wheel&near=Columbus%2C%20OH`)).toBe(`${SITE}/s`);
+describe("page views", () => {
+  it("no page loads an analytics or advertising script, so no outside service sees a private address", () => {
+    expect(fs.readFileSync("src/app/layout.tsx", "utf8")).not.toMatch(/<Script|<script|Analytics|SpeedInsights/);
+    const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")) as { dependencies: Record<string, string> };
+    expect(Object.keys(pkg.dependencies).filter((d) => /analytics|insights|gtag|segment|posthog/.test(d))).toEqual([]);
   });
 
-  it("counts private pages by route, never by id or token, and skips the console", () => {
-    expect(analyticsUrl(`${SITE}/pass/0b7c2a7e-1111-4222-8333-444455556666`)).toBe(`${SITE}/pass/[id]`);
-    expect(analyticsUrl(`${SITE}/pass/open?token=secret-magic-token`)).toBe(`${SITE}/pass/open`);
-    expect(analyticsUrl(`${SITE}/pass/recover`)).toBe(`${SITE}/pass/recover`);
-    expect(analyticsUrl(`${SITE}/connect/0b7c2a7e-1111-4222-8333-444455556666?paid=1`)).toBe(`${SITE}/connect/[id]`);
-    expect(analyticsUrl(`${SITE}/requests/CR-1234`)).toBe(`${SITE}/requests/[reference]`);
-    expect(analyticsUrl(`${SITE}/internal/funnel`)).toBeNull();
-    expect(analyticsUrl(`${SITE}/api/concierge`)).toBeNull();
-    expect(analyticsUrl("not a url")).toBeNull();
-  });
-
-  it("is rendered on production only, through the plain React integration", () => {
-    expect(fs.readFileSync("src/app/layout.tsx", "utf8")).toMatch(/appEnv\(\) === "production" && <SiteAnalytics \/>/);
-    const component = fs.readFileSync("src/components/SiteAnalytics.tsx", "utf8");
-    expect(component).toContain('from "@vercel/analytics/react"');
-    expect(component).toContain("beforeSend={beforeSend}");
-    expect(fs.readFileSync("src/app/privacy/page.tsx", "utf8")).toContain("Vercel Web Analytics");
+  it("Cloudflare's own request log stays off: it would record private pass links", () => {
+    expect(fs.readFileSync("wrangler.jsonc", "utf8")).toContain('"invocation_logs": false');
   });
 });
 

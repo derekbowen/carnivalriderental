@@ -20,7 +20,7 @@ export const NO_AI_REPLY = `I can't answer that automatically right now. To find
 
 const DEAD_CONTACT = /\b(disconnected|wrong number|not in service|out of service|bounced?|bouncing|undeliverable|(number|email|phone|contact|website|site|link) (is )?(dead|down|gone|(does ?n'?t|doesnt|did ?n'?t|didnt|is ?n'?t|is not) work(ing)?))\b/;
 const NO_REPLY = /\b((did ?n'?t|didnt|did not|does ?n'?t|doesnt|won'?t|wont|not|never|nobody|no one)\b[^.?!]{0,30}\b(answer(ing)?|respond(ing)?|repl(y|ying|ied)|pick(ing|ed)? up|call(ed)? (me )?back|get back to me)|no (answer|reply|response)|voice ?mail|unanswered)\b/;
-const normalise = (message: string) => message.toLowerCase().replace(/[’‘]/g, "'");
+const normalise = (message: string) => message.toLowerCase().replace(/[\u2019\u2018]/g, "'");
 
 /** A report that an unlocked operator didn't reply or a contact didn't work: support, not a request to reveal contacts. */
 export const isContactProblem = (message: string) => DEAD_CONTACT.test(normalise(message)) || NO_REPLY.test(normalise(message));

@@ -27,7 +27,7 @@ export function parseCsv(text: string): CsvRow[] {
   let row: string[] = [];
   let field = "";
   let quoted = false;
-  const s = text.replace(/^﻿/, "");
+  const s = text.replace(/^\ufeff/, "");
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (quoted) {
@@ -73,7 +73,7 @@ export type Geocode = (city: string, state: string) => { lat: number; lng: numbe
 export const IMPORT_SOURCE = "gap-audit-2026-10-06";
 const STATE = /^[A-Z]{2}$/;
 const J = (s: string): Record<string, unknown> => JSON.parse(s) as Record<string, unknown>;
-export const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const states = (v: string) => [...new Set(v.split(/[|,;/]/).map((x) => x.trim().toUpperCase()).filter((x) => STATE.test(x)))];
 
 /** "60 ft" → 60, "42 in" → 3.5 when feet are asked for; null when absent or unreadable. */

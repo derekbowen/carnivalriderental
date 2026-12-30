@@ -24,14 +24,11 @@ describe("the AI endpoint", () => {
     expect(body).toEqual({ model: "openai/gpt-4o-mini", system: "Be brief.", messages: [{ role: "user", content: "Hello" }], max_tokens: 50 });
   });
 
-  it("signs in with the deployment's own Vercel token when no key is set", async () => {
+  it("makes no request without a key", async () => {
     const calls = stubModel(() => "Hi");
-    const part = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
-    const token = `${part({ alg: "none" })}.${part({ exp: Math.floor(Date.now() / 1000) + 3600 })}.x`;
     vi.stubEnv("AI_GATEWAY_API_KEY", "");
-    vi.stubEnv("VERCEL_OIDC_TOKEN", token);
-    await askModel(ask);
-    expect(calls[0].headers.get("authorization")).toBe(`Bearer ${token}`);
+    await expect(askModel(ask)).rejects.toThrow("AI_GATEWAY_API_KEY is not set");
+    expect(calls).toHaveLength(0);
   });
 
   it("stray ANTHROPIC_* settings can't redirect the request or replace the credential", async () => {

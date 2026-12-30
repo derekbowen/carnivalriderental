@@ -4,7 +4,7 @@ import { InventoryRideCityPage, rideCityCopy } from "@/components/InventoryPages
 import { accessPriceCopy } from "@/lib/access/copy";
 import { CATEGORY_CONTEXT } from "@/lib/access/pricing";
 import { accessProductsForDisplay } from "@/lib/access/runtime";
-import { cityBySlugs, inventoryMetadata, inventoryRideCityGate, PSEO_INVENTORY, ridesNear, rideTypeFor } from "@/lib/inventory";
+import { cityBySlugs, countNear, inventoryMetadata, inventoryRideCityGate, PSEO_INVENTORY, rideTypeFor } from "@/lib/inventory";
 import { getCategory, getContent, getLocation, getRide, getVerifiedCoverage } from "@/lib/content";
 import { seoMetadata } from "@/lib/seo/metadata";
 import { rideCityGate } from "@/lib/seo/publication";
@@ -27,7 +27,7 @@ function loadInventory(p: P) {
   const c = cityBySlugs(p.state, p.slug);
   const t = rideTypeFor(p.ride);
   if (!c || !t) return null;
-  const n = ridesNear(c.lat, c.lng).filter((r) => r.rideType === t.id).length;
+  const n = countNear(c, t.id);
   return n >= PSEO_INVENTORY.rideCityMinRides ? { c, t } : null;
 }
 

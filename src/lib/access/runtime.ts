@@ -88,7 +88,7 @@ export async function accessRuntime(): Promise<AccessRuntime> {
   return { db: await accessDb(), gateway: stripeGateway(site), source: operatorSource(), siteUrl: site };
 }
 
-/** Run something after the response is sent (Vercel keeps the function alive for it). Outside a request, run it now. */
+/** Run something after the response is sent (the host keeps the request alive for it). Outside a request, run it now. */
 export function inBackground(task: () => Promise<unknown>): void {
   const safe = () => task().catch((e) => console.error("[access] background task failed:", (e as Error).message));
   try {
@@ -121,12 +121,11 @@ export const passCookieName = PASS_COOKIE;
 
 // ------------------------------------------------------------------------------ rate limit
 const buckets = new Map<string, { n: number; reset: number }>();
-/**
- * Fixed-window limiter per key (process-local; enough to blunt abuse of the public endpoints).
- * `ACCESS_RATE_LIMIT=off` switches it off for local/e2e runs only (never outside APP_ENV=development).
- */
+/** `ACCESS_RATE_LIMIT=off` switches the limits off for local/e2e runs only (never outside APP_ENV=development). */
+export const rateLimitsOff = () => process.env.ACCESS_RATE_LIMIT === "off" && appEnv() === "development";
+/** Fixed-window limiter per key, counted inside one running copy of the site (flood.ts counts across copies). */
 export function rateLimited(key: string, max: number, windowMs: number, now = Date.now()): boolean {
-  if (process.env.ACCESS_RATE_LIMIT === "off" && appEnv() === "development") return false;
+  if (rateLimitsOff()) return false;
   const b = buckets.get(key);
   if (!b || b.reset < now) {
     buckets.set(key, { n: 1, reset: now + windowMs });
@@ -139,7 +138,7 @@ export function rateLimited(key: string, max: number, windowMs: number, now = Da
 
 /**
  * Public origin of the request (for Stripe success/cancel URLs). Prefers the forwarded host so the
- * app behind Vercel's proxy, a preview deployment or the e2e server all return to themselves.
+ * live site, a trial address or the e2e server all return to themselves.
  */
 export function requestOrigin(req: Request): string {
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
@@ -147,8 +146,9 @@ export function requestOrigin(req: Request): string {
   return host ? `${proto}://${host}` : siteUrl();
 }
 
+/** Cloudflare's own header first: a visitor can put anything at the front of x-forwarded-for. */
 export function clientIp(req: Request): string | null {
-  const h = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip");
+  const h = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip");
   return h ? h.split(",")[0].trim() : null;
 }
 

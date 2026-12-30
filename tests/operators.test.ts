@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { OperatorApplications, operatorApplicationSchema, submitOperatorApplication } from "@/lib/operators/applications";
 import { OPERATOR_PROGRAM } from "@/lib/operators/program";
-import { openDb } from "@/lib/requests/db";
+import { memoryAccessDb } from "@/lib/access/db";
 import { operatorPageGate } from "@/lib/seo/publication";
 
 const valid = {
@@ -14,7 +14,7 @@ const valid = {
   rides: "1 Ferris wheel, 2 kiddie rides",
   consent: true,
 };
-const store = () => new OperatorApplications(openDb(":memory:"));
+const store = () => new OperatorApplications(memoryAccessDb());
 
 describe("operator applications", () => {
   it("normalises email, state codes and the served-states list", () => {
@@ -32,24 +32,24 @@ describe("operator applications", () => {
     expect(operatorApplicationSchema.safeParse({ ...valid, isVerified: true }).success).toBe(false);
   });
 
-  it("stores one row per email; a resubmission updates it", () => {
+  it("stores one row per email; a resubmission updates it", async () => {
     const s = store();
-    expect(submitOperatorApplication(valid, s).status).toBe(201);
-    expect(submitOperatorApplication({ ...valid, rides: "1 Ferris wheel, 1 carousel" }, s).status).toBe(201);
-    const all = s.list();
+    expect((await submitOperatorApplication(valid, s)).status).toBe(201);
+    expect((await submitOperatorApplication({ ...valid, rides: "1 Ferris wheel, 1 carousel" }, s)).status).toBe(201);
+    const all = await s.list();
     expect(all).toHaveLength(1);
     expect(all[0].submissions).toBe(2);
     expect(all[0].application.rides).toBe("1 Ferris wheel, 1 carousel");
     expect(all[0].application).not.toHaveProperty("consent");
   });
 
-  it("reports field errors and never stores invalid or honeypot submissions", () => {
+  it("reports field errors and never stores invalid or honeypot submissions", async () => {
     const s = store();
-    const bad = submitOperatorApplication({ ...valid, email: "x" }, s);
+    const bad = await submitOperatorApplication({ ...valid, email: "x" }, s);
     expect(bad.status).toBe(400);
     expect(bad.body).toMatchObject({ ok: false, fields: { email: expect.any(String) } });
-    expect(submitOperatorApplication({ ...valid, fax: "buy now" }, s)).toEqual({ status: 201, body: { ok: true } });
-    expect(s.list()).toHaveLength(0);
+    expect(await submitOperatorApplication({ ...valid, fax: "buy now" }, s)).toEqual({ status: 201, body: { ok: true } });
+    expect(await s.list()).toHaveLength(0);
   });
 });
 

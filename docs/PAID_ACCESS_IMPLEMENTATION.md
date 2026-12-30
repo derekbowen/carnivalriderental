@@ -108,6 +108,8 @@ No canonical URL changed. pSEO counts unchanged: 17,511 renderable, 0 indexable,
 
 ## 5. Environment variables
 
+Since 2026-12-30 "Vercel production" below means the Cloudflare Worker's settings and secrets (`docs/CLOUDFLARE.md`), and the ledger is reached through Hyperdrive instead of `ACCESS_DATABASE_URL`.
+
 | Variable | Where | Purpose |
 |---|---|---|
 | `ACCESS_DATABASE_URL` | Vercel production (and preview if the funnel should work there) | Postgres connection string. Unset outside `APP_ENV=development` disables Event Access ("opening soon"). **Connection mode:** use the Supabase *transaction pooler* URI (Supavisor, port 6543) **without** an `sslmode` parameter (the driver strips it and sets TLS itself; `pg` treats `sslmode=require` as verify-full, which fails on the pooler chain), not the direct `db.<ref>.supabase.co:5432` host: Vercel functions open a fresh `pg.Pool` per instance and the direct host runs out of connections. The ledger only uses parameterised queries and single-client `BEGIN … COMMIT`, both supported in transaction mode. |
@@ -149,7 +151,7 @@ Coverage added: pricing from configuration; minimum-match refusal; input validat
 - Stripe webhook delivery to a preview or local environment is impossible without a tunnel; the return-URL verification covers the customer path, the webhook covers refunds/disputes. A daily reconciliation job is not built yet (Stripe retries webhooks for 3 days).
 - Contact data quality (see `LAUNCH_STATUS.md` §5) is the main chargeback exposure. The access policy's refund rules and the unlock audit are the mitigations.
 - In-memory rate limits reset per instance.
-- Bot protection is Vercel BotID on the form endpoints (`src/lib/access/bot.ts`, `src/instrumentation-client.ts`); it fails open on errors, so a BotID outage leaves only the rate limits.
+- Bot protection on the form endpoints is a per-visitor limit counted by Cloudflare (`src/lib/access/flood.ts`, since 2026-12-30; before that Vercel BotID). It fails open, which leaves the in-memory limits above. Turnstile can be added if bots get through.
 - The claim script now keeps profiles anonymous, but an operator editing their own profile in the hosted app could publish their name; the private-marketplace Console setting is the backstop.
 
 ## 11. Rollback

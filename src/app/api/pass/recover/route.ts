@@ -1,5 +1,5 @@
 import { sendRecoveryLinks } from "@/lib/access/service";
-import { isBotRequest } from "@/lib/access/bot";
+import { isFlood } from "@/lib/access/flood";
 import { accessRuntime, clientIp, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { paths } from "@/lib/seo/routes";
 
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 /** Lost link: always answers the same way, so it can't be used to probe which emails bought a pass. */
 export async function POST(req: Request) {
-  if (await isBotRequest()) return refuse(req, 403, "Request blocked");
+  if (await isFlood(req)) return refuse(req, 429, "Too many requests");
   if (rateLimited(`recover:${clientIp(req) ?? "anon"}`, 5, 10 * 60e3)) return refuse(req, 429, "Too many requests");
   const form = await req.formData();
   const email = String(form.get("email") ?? "").trim().toLowerCase();

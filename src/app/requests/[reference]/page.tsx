@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AcceptQuoteButton } from "@/components/status/AcceptQuoteButton";
 import { getRide } from "@/lib/content";
-import { getRequestService } from "@/lib/requests";
+import { requestServiceOrNull } from "@/lib/requests";
 import { verifyCustomerToken } from "@/lib/requests/access";
 import { briefDates, FULFILMENT_LABELS, FULFILMENT_STEPS, formatUsd, notSure, OPTION_LABELS, PAYMENT_LABELS, QUOTE_PRICE_LABEL } from "@/lib/requests/labels";
 import { toPublicView } from "@/lib/requests/projection";
@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Your event request", robots: { index
 export default async function StatusPage({ params, searchParams }: { params: Promise<{ reference: string }>; searchParams: Promise<{ t?: string; new?: string }> }) {
   const { reference } = await params;
   const { t, new: isNew } = await searchParams;
-  const svc = getRequestService();
-  const req = svc.getByReference(decodeURIComponent(reference));
-  if (!req || !verifyCustomerToken(req.id, t)) notFound();
+  const svc = requestServiceOrNull();
+  const req = svc?.getByReference(decodeURIComponent(reference));
+  if (!svc || !req || !verifyCustomerToken(req.id, t)) notFound();
   const view = toPublicView(req, svc.listQuotes(req.id), svc.listEvents(req.id));
   const label = FULFILMENT_LABELS[view.fulfilmentStatus];
   const stepIdx = FULFILMENT_STEPS.indexOf(view.fulfilmentStatus);

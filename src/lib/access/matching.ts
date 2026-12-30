@@ -77,7 +77,7 @@ export async function contactFlags(ids: string[], source: OperatorSource, cache:
   return flags;
 }
 
-const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** City + state → coordinates from the Census city list, else the state centre. */
 export function geocode(city: string, state: string): { lat: number; lng: number; resolved: "city" | "state" } | null {

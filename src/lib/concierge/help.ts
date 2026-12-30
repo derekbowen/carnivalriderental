@@ -39,8 +39,8 @@ export function chatMessages(history: Turn[], message: string, budget = HISTORY_
 }
 
 /** A reply that asserts availability ("the Ferris wheel is available for your date"). */
-const AVAILABILITY_CLAIM = /\b(is|are|'s|’s|'re|have|has|got)\b[^.!?\n]{0,60}\bavailable\b/i;
-const ALREADY_HEDGED = /\b(not|never|cannot|can'?t|can’t|isn'?t|aren'?t|hasn'?t|haven'?t)\b[\s\w'’]{0,14}\bconfirm|unconfirmed/i;
+const AVAILABILITY_CLAIM = /\b(is|are|'s|\u2019s|'re|have|has|got)\b[^.!?\n]{0,60}\bavailable\b/i;
+const ALREADY_HEDGED = /\b(not|never|cannot|can'?t|can\u2019t|isn'?t|aren'?t|hasn'?t|haven'?t)\b[\s\w'\u2019]{0,14}\bconfirm|unconfirmed/i;
 export const AVAILABILITY_NOTE = "To be clear, no availability has been confirmed for your date: press Request Availability on a ride and our team will look into it.";
 /** Nothing here ever confirms availability, whatever the model wrote. */
 export function withAvailabilityGuard(text: string): string {

@@ -16,7 +16,7 @@ Data flows one way from Sharetribe to the public pages (export → snapshot, val
 
 ## Deployment
 
-One Next.js deployment on Vercel. Paid routes (`/connect`, `/pass`, `/api/access`, `/api/pass`) are dynamic, `private, no-store`, noindex and disallowed in `robots.txt`. Public pages remain static or ISR. The Integration secret and Stripe secrets exist only in Vercel's production environment; previews run with the fake Stripe gateway and SQLite and cannot take money.
+One Next.js deployment (Cloudflare Workers since 2026-12-30, `docs/CLOUDFLARE.md`; before that Vercel). Paid routes (`/connect`, `/pass`, `/api/access`, `/api/pass`) are dynamic, `private, no-store`, noindex and disallowed in `robots.txt`. Public pages remain static or ISR. The Integration secret and Stripe secrets exist only in Vercel's production environment; previews run with the fake Stripe gateway and SQLite and cannot take money.
 
 ## Hardening rules that stay
 

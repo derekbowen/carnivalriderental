@@ -53,7 +53,7 @@ export default async function FunnelPage({ searchParams }: { searchParams: Promi
         </nav>
       </div>
       <p className="mt-1 text-sm text-muted">
-        From the access ledger: lifecycle events, availability requests, purchases and lifecycle emails. Visits, traffic sources and campaign (utm) tags are in Vercel → Analytics.
+        From the access ledger: lifecycle events, availability requests, purchases and lifecycle emails. Visits, countries and top pages are in Cloudflare → carnivalriderental.us → Analytics.
         {" "}Stripe: <strong>{stripe.kind === "real" ? (stripe.live ? "live" : "test mode") : stripe.kind === "fake" ? "fake (development)" : "checkout closed"}</strong>.
       </p>
       {!report && <p className="card mt-4 p-4 text-sm">The access ledger is not configured on this environment.</p>}

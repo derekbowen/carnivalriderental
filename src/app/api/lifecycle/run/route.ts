@@ -8,10 +8,10 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
- * Scheduled lifecycle pass: Vercel Cron calls it every 10 minutes (vercel.json; docs/EMAIL.md). It
+ * Scheduled lifecycle pass: cloudflare/worker.ts calls it on the schedule in wrangler.jsonc (docs/EMAIL.md). It
  * only sends what the rules make due, once per logical email, and a run lock skips calls less than
  * 4 minutes apart, so an extra call can't send anything earlier or twice. LIFECYCLE_RUN_TOKEN or CRON_SECRET, when set, is required as
- * a bearer token (Vercel Cron sends CRON_SECRET automatically).
+ * a bearer token (the worker sends CRON_SECRET).
  */
 async function handle(req: Request) {
   const token = process.env.LIFECYCLE_RUN_TOKEN || process.env.CRON_SECRET;
