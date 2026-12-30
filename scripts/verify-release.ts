@@ -6,7 +6,7 @@
  *   npx tsx scripts/verify-release.ts http://localhost:3200                       # local production build
  *
  * Checks, and writes reports/release-verification-<host>.json:
- * - robots.txt: no blanket Disallow, private paths disallowed, the real sitemap advertised;
+ * - robots.txt: open to everyone but the blocked crawlers, private paths disallowed, the real sitemap advertised;
  * - sitemap.xml lists exactly the indexable set the gates compute for production (sitemapRoutes, with
  *   the retired managed catalog empty), as canonical production URLs, no query strings, no lastmod;
  * - every sitemap URL, or every Nth with --sample N (fetched 8 at a time): 200, indexable in HTML and
@@ -17,6 +17,7 @@
  * - Event Access is open on production (live Stripe keys): the event form renders, no "opening soon".
  */
 import fs from "node:fs";
+import { BLOCKED_CRAWLERS } from "../src/lib/seo/blocked-crawlers";
 
 const base = (process.argv[2] ?? "https://carnivalriderental.us").replace(/\/$/, "");
 const CANONICAL = "https://carnivalriderental.us";
@@ -59,7 +60,11 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
   // robots.txt
   const robots = (await get("/robots.txt")).text;
-  check("robots.txt has no blanket Disallow", !/^Disallow: \/\s*$/m.test(robots));
+  // One group per blank line; the blanket Disallow belongs to the blocked crawlers only.
+  const groups = robots.split(/\n\s*\n/);
+  const everyone = groups.find((g) => /^User-agent: \*\s*$/im.test(g)) ?? "";
+  check("robots.txt has no blanket Disallow for everyone", /^Allow: \/\s*$/m.test(everyone) && !/^Disallow: \/\s*$/m.test(everyone));
+  check("robots.txt turns the blocked crawlers away", BLOCKED_CRAWLERS.every((n) => groups.some((g) => g.includes(`User-Agent: ${n}`) && /^Disallow: \/\s*$/m.test(g))));
   for (const p of ["/pass", "/connect/", "/api", "/internal"]) check(`robots.txt disallows ${p}`, robots.includes(`Disallow: ${p}`));
   check("robots.txt advertises the production sitemap", robots.includes(`Sitemap: ${CANONICAL}/sitemap.xml`));
 

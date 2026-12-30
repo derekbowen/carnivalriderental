@@ -186,6 +186,8 @@ crawlable so crawlers can read its `noindex`; its private result pages, passes, 
 console are disallowed and are also `noindex`, `no-store`, and entitlement- or auth-checked
 (robots.txt is not access control). Preview deployments keep `APP_ENV=preview`: blanket
 `Disallow: /` and `X-Robots-Tag: noindex, nofollow`.
+Since 2026-12-30 a second group disallows everything for the six heavy crawlers in
+`src/lib/seo/blocked-crawlers.ts` (hosting cost), and `src/middleware.ts` answers them 403.
 
 **Internal links.** The Ferris wheel hub links first to its cohort ride + city pages (Columbus and
 Chicago Ferris wheel rentals) before the general state and city lists; the Columbus and Chicago city

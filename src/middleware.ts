@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ATTRIBUTION_COOKIE, ATTRIBUTION_MAX_AGE, attributionFromUrl, encodeAttribution } from "./lib/attribution";
 import { checkInternalAuth, checkSiteAccess } from "./lib/auth";
+import { isBlockedCrawler } from "./lib/seo/blocked-crawlers";
 
 const isInternal = (p: string) => p === "/internal" || p.startsWith("/internal/") || p.startsWith("/api/internal/");
 /** Event Access funnel and passes: never cached by anyone, never indexed. */
@@ -13,6 +14,11 @@ function indexingAllowed(): boolean {
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
   const auth = req.headers.get("authorization");
+
+  // Turned away before any page is rendered; robots.txt stays readable so they can learn to stop asking.
+  if (path !== "/robots.txt" && isBlockedCrawler(req.headers.get("user-agent"))) {
+    return new NextResponse("This crawler is not allowed here. See /robots.txt.", { status: 403 });
+  }
 
   if (isInternal(path)) {
     const r = checkInternalAuth(auth);
