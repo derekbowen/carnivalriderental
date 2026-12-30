@@ -3,9 +3,10 @@
 Founder decision 2026-12-30: the site moves from Vercel to Cloudflare Workers, because of the cost (Vercel was
 about $55 in December, mostly bots; Workers Paid is $5 a month and includes 10 million requests).
 
-**Status (2026-12-30):** built and tested locally in Cloudflare's own runtime; the repo is ready to connect. Not
-deployed yet: R2 is not turned on in the Cloudflare account. `carnivalriderental.us` still points at Vercel. Update
-this section when that changes.
+**Status (2026-12-30):** built and tested locally in Cloudflare's own runtime. Cloudflare has the project (connected to
+this repo), the database login and the three generated secrets (`ACCESS_SESSION_SECRET`, `REQUEST_TOKEN_SECRET`,
+`CRON_SECRET`). No release yet: R2 is not turned on in the account, so the build stops at storing the pages.
+`carnivalriderental.us` still points at Vercel. Update this section when that changes.
 
 ## How it fits together
 
