@@ -3,8 +3,9 @@
 Founder decision 2026-12-30: the site moves from Vercel to Cloudflare Workers, because of the cost (Vercel was
 about $55 in December, mostly bots; Workers Paid is $5 a month and includes 10 million requests).
 
-**Status:** built and tested locally in Cloudflare's own runtime. Not deployed yet: it needs the Cloudflare account
-(below). `carnivalriderental.us` still points at Vercel. Update this section when that changes.
+**Status (2026-12-30):** built and tested locally in Cloudflare's own runtime; the repo is ready to connect. Not
+deployed yet: R2 is not turned on in the Cloudflare account. `carnivalriderental.us` still points at Vercel. Update
+this section when that changes.
 
 ## How it fits together
 
@@ -42,8 +43,13 @@ Rules that differ from an ordinary Node server:
    with Supabase's direct connection, or the session pooler (port 5432) if Hyperdrive cannot reach that. Put the id
    it prints in `wrangler.jsonc` as `"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "…" }]`. The password is entered
    there only, never in the repo.
-4. The ledger needs every table in `src/lib/access/schema.sql`, including `operator_applications` (added 2026-12-30).
-5. Secrets, in the dashboard (Worker → Settings → Variables and Secrets) or with `npx wrangler secret put NAME`:
+4. Connect the repo: Workers & Pages → Create → Import a repository → `carnivalriderental`. Project name
+   `carnivalriderental` (it must match `wrangler.jsonc`), branch `main`, build command `npm run cf:build`, deploy
+   command `npm run cf:deploy`, builds for other branches off.
+5. The ledger needs every table in `src/lib/access/schema.sql`. The live database has them all, including
+   `operator_applications` (added 2026-12-30).
+6. Secrets, in the dashboard (Worker → Settings → Variables and Secrets) or with `npx wrangler secret put NAME`. Choose the type "Secret":
+   a plain variable added there is removed by the next release.
 
 | Secret | Needed for |
 |---|---|
@@ -56,22 +62,21 @@ Rules that differ from an ordinary Node server:
 
 ## Releasing
 
-```
-npm run cf:build     # uses the public settings in wrangler.jsonc `vars`
-npm run cf:preview   # runs that build here, in Cloudflare's runtime
-npm run cf:deploy    # releases it
-npx tsx scripts/verify-release.ts https://carnivalriderental.us --sample 25
-```
+**A push to `main` releases**, once the repo is connected: Cloudflare builds it with the public settings in
+`wrangler.jsonc` and deploys it. Before pushing, run it here with `npm run cf:build && npm run cf:preview`. Afterwards:
+`npx tsx scripts/verify-release.ts https://carnivalriderental.us --sample 25`. To go back: Worker → Deployments → roll
+back, or `npx wrangler rollback`.
 
-A push to `main` releases nothing. To go back to an earlier release: `npx wrangler rollback`.
+`npm run cf:deploy` also works from an ordinary computer, but not from a Claude cloud session: the session's proxy puts
+the saved API token on every request, and the file upload needs its own one-time token (answer: 401).
 
 **Trial first.** `wrangler.jsonc` is set for a trial on the Worker's `workers.dev` address: not indexable, no
-schedule, all email to the test inbox. Set `SITE_URL` to that address during the trial, so Stripe returns to it.
+schedule, all email to the test inbox. `SITE_URL` is that address during the trial, so Stripe returns to it.
 
 **Going live** (needs the founder's yes): in `wrangler.jsonc` set `SITE_URL` to `https://carnivalriderental.us`,
 `PUBLIC_INDEXING` to `"true"`, `EMAIL_MODE` to `"live"`, `crons` to `["*/10 * * * *"]`, `workers_dev` to `false`, and add
 `"routes": [{ "pattern": "carnivalriderental.us", "custom_domain": true }, { "pattern": "www.carnivalriderental.us", "custom_domain": true }]`.
-Then build, deploy, and check the release, a Stripe webhook delivery and the first scheduled run. The domain's DNS is
+Then push, and check the release, a Stripe webhook delivery and the first scheduled run. The domain's DNS is
 already at Cloudflare; its records for Vercel have to be removed first. Email (MX, SPF, DKIM) records stay.
 
 ## Testing

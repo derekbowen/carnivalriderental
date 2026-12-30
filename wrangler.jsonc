@@ -25,7 +25,7 @@
   // Public settings only. Secrets are set with `wrangler secret put` or in the Cloudflare dashboard.
   "vars": {
     "APP_ENV": "production",
-    "SITE_URL": "https://carnivalriderental.us",
+    "SITE_URL": "https://carnivalriderental.derekbowencorp.workers.dev",
     "PUBLIC_INDEXING": "false",
     "ALLOW_DEMO_CONTENT": "false",
     "PAYMENTS_MODE": "demo",

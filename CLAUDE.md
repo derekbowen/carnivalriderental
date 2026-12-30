@@ -22,6 +22,6 @@ Read `docs/PROJECT_BRIEF.md` first. It is the business model; do not drift from 
 - Email goes through `src/lib/email` (`docs/EMAIL.md`). `EMAIL_MODE` stays `test` (everything to qa@) until the founder flips it. Outreach needs an approved campaign, unsubscribe, suppression and a real postal address.
 - Secrets live in `.env.local` (gitignored) and in the Cloudflare Worker's secrets (never in `wrangler.jsonc`, which is public settings only). Never commit or log them. The Stripe secret and database URL are server-only.
 
-Releasing: `npm run cf:build` then `npm run cf:deploy` (`docs/CLOUDFLARE.md`); a push to `main` releases nothing. Moving `carnivalriderental.us` or turning on indexing, live email or the schedule in `wrangler.jsonc` needs the founder's yes.
+Releasing (`docs/CLOUDFLARE.md`): once the repo is connected in Cloudflare, a push to `main` builds and releases the site, so push there only what may go out. Moving `carnivalriderental.us` or turning on indexing, live email or the schedule in `wrangler.jsonc` needs the founder's yes.
 
 Checks before pushing: `npm run typecheck && npm test && npm run build && npm run inventory:validate && npm run pseo:report && npm run pseo:duplicates && npm run test:e2e`. Before a release also `npm run test:e2e:cloudflare`.
