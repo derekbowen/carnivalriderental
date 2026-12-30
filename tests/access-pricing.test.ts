@@ -130,6 +130,23 @@ describe("two-tier Event Access ledger", () => {
     expect(s.productName).toBe("Event Access");
   });
 
+  it("a price with cents set in the database is what the customer reads, pays and gets back", async () => {
+    await activeProducts(db);
+    await db.query(`UPDATE access_products SET price_cents = 1999 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
+    const products = await activeProducts(db);
+    expect(bothTiersSentence(products)).toBe("Event Access is $19.99. Ferris Wheel Event Access is $199.");
+    expect(accessPriceCopy(products, "carousel").headline).toBe("Event Access — $19.99");
+    const { event } = await startEventRequest(db, source, standard, cache());
+    const { purchase } = await pay(db, stripe, event.id);
+    expect(purchase).toMatchObject({ status: "paid", amountCents: 1999 });
+    expect(stripe.sessions.get(purchase.stripeCheckoutSessionId!)!.amountTotal).toBe(1999);
+    // A request made at the old price is charged the new one, never the old.
+    await db.query(`UPDATE access_products SET price_cents = 2499 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
+    const later = await startEventRequest(db, source, { ...standard, email: "second@example.com" }, cache());
+    await db.query(`UPDATE access_products SET price_cents = 1999 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
+    expect((await createCheckout(db, stripe, later.event.id, SITE)).purchase.amountCents).toBe(1999);
+  });
+
   it("a Ferris request is quoted and charged at the Ferris product, with Stripe's line item named accordingly", async () => {
     const { event, product, sellable } = await startEventRequest(db, source, ferris, cache());
     expect(sellable).toBe(true);

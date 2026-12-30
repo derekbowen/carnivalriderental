@@ -28,7 +28,7 @@ export interface AccessProduct {
   active: boolean;
 }
 
-/** Founder's initial commercial configuration (2026-10-06). Changeable in the database. */
+/** Founder's initial commercial configuration (2026-10-06). The live price is the database's: $19.99 since 2026-12-30. */
 export const DEFAULT_PRODUCT: Omit<AccessProduct, "active"> = {
   id: "prod_event_access_v1",
   slug: "event-access",
