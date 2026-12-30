@@ -9,7 +9,8 @@
   "minify": true,
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "carnivalriderental" }],
-  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "carnivalriderental-cache" }],
+  // Stored pages (KV namespace `carnivalriderental-cache`).
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "37fcd423a57744f2a02b91c01f3e267c" }],
   // The ledger database. Query caching is off there: a customer must never see an old pass or unlock count.
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e2a52f6a04714f70a51d27146526bd2a" }],
   "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },

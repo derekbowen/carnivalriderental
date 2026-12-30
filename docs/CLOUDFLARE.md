@@ -4,9 +4,9 @@ Founder decision 2026-12-30: the site moves from Vercel to Cloudflare Workers, b
 about $55 in December, mostly bots; Workers Paid is $5 a month and includes 10 million requests).
 
 **Status (2026-12-30):** built and tested locally in Cloudflare's own runtime. Cloudflare has the project (connected to
-this repo), the database login and the three generated secrets (`ACCESS_SESSION_SECRET`, `REQUEST_TOKEN_SECRET`,
-`CRON_SECRET`). No release yet: R2 is not turned on in the account, so the build stops at storing the pages.
-`carnivalriderental.us` still points at Vercel. Update this section when that changes.
+this repo), the page store, the database login and the three generated secrets (`ACCESS_SESSION_SECRET`,
+`REQUEST_TOKEN_SECRET`, `CRON_SECRET`). `carnivalriderental.us` still points at Vercel. Update this section when that
+changes.
 
 ## How it fits together
 
@@ -14,7 +14,7 @@ this repo), the database login and the three generated secrets (`ACCESS_SESSION_
 |---|---|---|
 | Worker `carnivalriderental` | The Next.js site, converted by OpenNext | `open-next.config.ts`, `cloudflare/worker.ts` |
 | Static files | Photos, scripts and styles, served without running the Worker (not billed) | `wrangler.jsonc` `assets`, `public/_headers` |
-| R2 bucket `carnivalriderental-cache` | Stored pages. A page older than its `revalidate` time is refreshed in the background | `open-next.config.ts` |
+| KV namespace `carnivalriderental-cache` | Stored pages. A page older than its `revalidate` time is refreshed in the background | `open-next.config.ts` |
 | Durable Object `DOQueueHandler` | One refresh per page at a time | `wrangler.jsonc` |
 | Hyperdrive `HYPERDRIVE` | Connection pool to the ledger (Supabase Postgres) | `src/lib/access/db.ts` |
 | Rate limit `FORM_LIMITER` | 30 posts per visitor, form and minute, on every public form | `src/lib/access/flood.ts` |
@@ -36,10 +36,12 @@ Rules that differ from an ordinary Node server:
 
 ## Setting it up (once)
 
-1. Cloudflare account: turn on **Workers Paid** ($5/month) and **R2** (free at this size; it asks for a card).
-2. `npx wrangler r2 bucket create carnivalriderental-cache`. Pages are stored per build and old builds stay (a few
-   hundred MB each at most; 10 GB is free). Delete old builds' folders by hand if it fills up; no expiry rule, because
-   that would also delete the running build's pages.
+1. Cloudflare account: turn on **Workers Paid** ($5/month).
+2. The KV namespace `carnivalriderental-cache` for stored pages (done 2026-12-30; its id is in `wrangler.jsonc`). A
+   release writes about 200 pages, 50 MB; 1 GB and a million writes a month are included. Pages are stored per build and
+   old builds stay: delete keys of old builds if it fills up, with no expiry, because that would also delete the running
+   build's pages. KV was chosen over R2, which OpenNext prefers, because R2 would not turn on in this account. The one
+   difference is that KV may serve the old copy of a page for about a minute after a refresh.
 3. The database login and Hyperdrive (done 2026-12-30). The site signs in as `crr_site`, which has only the rights the
    site uses (`src/lib/access/site-login.sql`), through the Hyperdrive config `carnivalriderental-ledger`: Supabase's
    direct connection, query caching off, at most 15 connections (the database allows 60 in all). Its id is in

@@ -53,6 +53,11 @@ describe("Cloudflare limits", () => {
     expect(fs.readFileSync("scripts/cloudflare.ts", "utf8")).toContain("CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE");
   });
 
+  it("rendered pages have a store, and the one in the settings is the one the build uses", () => {
+    expect(wrangler.kv_namespaces).toEqual([{ binding: "NEXT_INC_CACHE_KV", id: expect.stringMatching(/^[0-9a-f]{32}$/) }]);
+    expect(fs.readFileSync("open-next.config.ts", "utf8")).toContain("withRegionalCache(kvIncrementalCache");
+  });
+
   it("pages with a refresh time are stored, not rebuilt on every visit", () => {
     for (const f of fs.readdirSync("src/app", { recursive: true }) as string[]) {
       if (!/\[\w+\]\/page\.tsx$/.test(f)) continue;
