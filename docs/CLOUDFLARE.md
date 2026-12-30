@@ -3,10 +3,9 @@
 Founder decision 2026-12-30: the site moves from Vercel to Cloudflare Workers, because of the cost (Vercel was
 about $55 in December, mostly bots; Workers Paid is $5 a month and includes 10 million requests).
 
-**Status (2026-12-30):** the trial runs at `https://carnivalriderental.derekbowencorp.workers.dev`, released by pushes to
-`main`. Set: page store, database login, and the generated secrets `ACCESS_SESSION_SECRET`, `REQUEST_TOKEN_SECRET` and
-`CRON_SECRET`. Still to set: Stripe, email, the console password and the postal address (table below).
-`carnivalriderental.us` still points at Vercel. Update this section when that changes.
+**Status (2026-12-30):** live at `https://carnivalriderental.us`, released by pushes to `main` (Cloudflare Workers
+Builds). A full $99 purchase passed with Stripe's test card on the trial address before the move. Checkout says
+"opening soon" and customer email goes to the test inbox until the founder opens them ("Opening checkout" below).
 
 ## How it fits together
 
@@ -77,14 +76,15 @@ back, or `npx wrangler rollback`.
 `npm run cf:deploy` also works from an ordinary computer, but not from a Claude cloud session: the session's proxy puts
 the saved API token on every request, and the file upload needs its own one-time token (answer: 401).
 
-**Trial first.** `wrangler.jsonc` is set for a trial on the Worker's `workers.dev` address: not indexable, no
-schedule, all email to the test inbox. `SITE_URL` is that address during the trial, so Stripe returns to it.
+**To try something with test payments first:** `APP_ENV` `"preview"` accepts a Stripe test key. Never do that on the live
+domain; use a second Worker with its own name, `workers_dev` on and `SITE_URL` set to its address.
 
 **The domain** (moved with the founder's yes, 2026-12-30): `routes` in `wrangler.jsonc` names `carnivalriderental.us` and
-its `www`; a release points both at the site, replacing any older web record for them. Email (MX, SPF, DKIM) records
-stay. `www` and plain http are sent to the main address by `cloudflare/home-address.ts`. The records it replaced, for a
-way back to Vercel: `carnivalriderental.us` A `216.150.1.1` and `216.150.16.1`; `www` CNAME
-`04a1d810912a99d1.vercel-dns-017.com`.
+its `www`. A release cannot replace web records that already exist for a name (error 100117): they have to be deleted by
+hand first. Email (MX, SPF, DKIM) records stay. `www` and plain http are sent to the main address by
+`cloudflare/home-address.ts`. The way back to Vercel: take the names out of `routes`, then add a CNAME for
+`carnivalriderental.us` and for `www`, both to `04a1d810912a99d1.vercel-dns-017.com`. The trial address
+(`workers_dev`) is off, so the site is not online twice.
 
 **Opening checkout** (needs the founder's yes): with a live Stripe key the site keeps saying "opening soon" until all of
 this is there (`accessAvailability()`): `STRIPE_SECRET_KEY` (live) and `STRIPE_WEBHOOK_SECRET` (endpoint

@@ -27,7 +27,7 @@
     { "pattern": "carnivalriderental.us", "custom_domain": true },
     { "pattern": "www.carnivalriderental.us", "custom_domain": true }
   ],
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "triggers": { "crons": [] },
   // Public settings only. Secrets are set with `wrangler secret put` or in the Cloudflare dashboard.
