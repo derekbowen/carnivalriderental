@@ -48,6 +48,11 @@ describe("Cloudflare limits", () => {
     expect(login).not.toMatch(/PASSWORD '[^…]/);
   });
 
+  it("the database is reached through Hyperdrive, and the release step has the stand-in address wrangler asks for", () => {
+    expect(wrangler.hyperdrive).toEqual([{ binding: "HYPERDRIVE", id: expect.stringMatching(/^[0-9a-f]{32}$/) }]);
+    expect(fs.readFileSync("scripts/cloudflare.ts", "utf8")).toContain("CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE");
+  });
+
   it("pages with a refresh time are stored, not rebuilt on every visit", () => {
     for (const f of fs.readdirSync("src/app", { recursive: true }) as string[]) {
       if (!/\[\w+\]\/page\.tsx$/.test(f)) continue;

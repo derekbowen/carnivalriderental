@@ -39,14 +39,11 @@ Rules that differ from an ordinary Node server:
 2. `npx wrangler r2 bucket create carnivalriderental-cache`. Pages are stored per build and old builds stay (a few
    hundred MB each at most; 10 GB is free). Delete old builds' folders by hand if it fills up; no expiry rule, because
    that would also delete the running build's pages.
-3. The database login and Hyperdrive. The site signs in as `crr_site`, which has only the rights the site uses
-   (`src/lib/access/site-login.sql`, applied to the live database 2026-12-30; **locked: no password and no right to log
-   in yet**). To activate it, once the Cloudflare token has Account → Hyperdrive → Edit: make a random password, set it
-   with `ALTER ROLE crr_site LOGIN PASSWORD '…'` (give the database the SCRAM verifier, not the password), and in the
-   same sitting create the Hyperdrive config `carnivalriderental-ledger` with `--caching-disabled` and at most 15
-   connections (the database allows 60 in all). Use Supabase's direct connection, or the session pooler (port 5432) if
-   Hyperdrive cannot reach that. Put the id in `wrangler.jsonc` as `"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "…" }]`.
-   The password exists only in Hyperdrive; if it is ever needed again, set a new one.
+3. The database login and Hyperdrive (done 2026-12-30). The site signs in as `crr_site`, which has only the rights the
+   site uses (`src/lib/access/site-login.sql`), through the Hyperdrive config `carnivalriderental-ledger`: Supabase's
+   direct connection, query caching off, at most 15 connections (the database allows 60 in all). Its id is in
+   `wrangler.jsonc`. The password exists only in Hyperdrive; if it is ever needed again, set a new one with
+   `ALTER ROLE crr_site PASSWORD '…'` (give the database the SCRAM verifier, not the password) and save it there.
 4. Connect the repo: Workers & Pages → Create → Import a repository → `carnivalriderental`. Project name
    `carnivalriderental` (it must match `wrangler.jsonc`), branch `main`, build command `npm run cf:build`, deploy
    command `npm run cf:deploy`, builds for other branches off.
