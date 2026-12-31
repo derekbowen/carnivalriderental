@@ -64,7 +64,7 @@ test("buyers tell us what they want, and the team sees it with the renters, behi
 
   await page.goto("/rides-for-sale");
   await page.fill("#b-wants", "A used wheel on a trailer");
-  for (const [id, i] of [["b-budget", 3], ["b-timing", 1], ["b-experience", 1]] as const) await page.selectOption(`#${id}`, { index: i });
+  for (const [id, i] of [["b-budget", 3], ["b-timing", 1], ["b-experience", 1], ["b-paying", 2]] as const) await page.selectOption(`#${id}`, { index: i });
   await page.selectOption("#b-state", "OH");
   await page.fill("#b-name", "=Robin Buyer");
   await page.fill("#b-phone", "(614) 555-0177");
@@ -89,12 +89,51 @@ test("buyers tell us what they want, and the team sees it with the renters, behi
   await ctx.close();
 });
 
+test("a seller places an ad with a photo: hidden until the team says yes, no contact on its page, and the seller can end it", async ({ page, browser, request }) => {
+  await page.goto("/rides-for-sale");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Place an ad →" }).click();
+  await expect(page).toHaveURL(/\/place-an-ad$/);
+  await page.fill("#s-title", "1998 CHANCE ZIPPER ON TRAILER");
+  for (const [id, v] of [["s-section", "carnival-rides"], ["s-condition", "used"], ["s-state", "FL"]]) await page.selectOption(`#${id}`, v);
+  await page.fill("#s-price", "185,000");
+  await page.fill("#s-city", "Ocala");
+  await page.fill("#s-details", "Runs every week of the season, last inspected in June. Call me at 352-555-0142.");
+  await page.setInputFiles("#s-photos", "public/brand/logo-header.webp");
+  await expect(page.getByText("1 photo ready.")).toBeVisible();
+  await page.fill("#s-name", "Sam Seller");
+  await page.fill("#s-phone", "(352) 555-0142");
+  await page.fill("#s-email", "sam.seller@fastmail.com");
+  await page.check('input[name="rights"]');
+  await page.getByRole("button", { name: "Send my ad" }).click();
+  await expect(page.getByTestId("ad-sent")).toBeVisible();
+  const [{ id }] = (await ledger("SELECT id FROM sale_own_ads WHERE email = ? ORDER BY created_at DESC", ["sam.seller@fastmail.com"])) as { id: string }[];
+  expect((await request.get(`/ad-photos/${id}/1`)).status()).toBe(404);
+  expect((await request.get(`/rides-for-sale/manage?ad=${id}&key=nope`)).status()).toBe(404);
+
+  const ctx = await browser.newContext({ httpCredentials: E2E_INTERNAL, baseURL: "http://localhost:3100" });
+  const team = await ctx.newPage();
+  await team.goto("/internal/demand");
+  await team.locator(`[data-testid="own-ads"] a[href*="${id}"]`).click();
+  await expect(team.getByTestId("manage-status")).toContainText("Nobody can see it yet");
+  await team.getByRole("button", { name: "Put it up" }).click();
+  await expect(team.getByTestId("manage-status")).toContainText("Everyone can see it");
+  await team.getByRole("link", { name: "See its page" }).click();
+  await expect(team.getByTestId("sale-title")).toHaveText("1998 Chance Zipper on Trailer");
+  await expect(team.getByTestId("seller-says")).toContainText("last inspected in June.");
+  expect(await team.content()).not.toMatch(/555-?0142|fastmail|Sam Seller/);
+  const photo = await request.get(`/ad-photos/${id}/1`);
+  expect([photo.status(), photo.headers()["content-type"]]).toEqual([200, "image/jpeg"]);
+  await team.getByTestId("sale-ask").click();
+  await expect(team.locator("#b-wants")).toHaveValue("1998 Chance Zipper on Trailer");
+  await ctx.close();
+});
+
 test("phones: the for-sale pages fit the screen", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.goto("/rides-for-sale/carnival-rides");
   const ad = (await page.getByTestId("sale-card").first().getAttribute("href"))!;
-  for (const path of ["/rides-for-sale", "/rides-for-sale/carnival-rides", ad]) {
+  for (const path of ["/rides-for-sale", "/rides-for-sale/carnival-rides", "/rides-for-sale/place-an-ad", "/rides-for-sale/financing", "/rides-for-sale/help", ad]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
   }

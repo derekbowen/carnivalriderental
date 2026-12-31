@@ -91,6 +91,15 @@ describe("the daily scan", () => {
     expect((await scanState(db, usedRides))!.lastGoodAt).toBe(day(1).toISOString());
     expect(await scanSource(db, usedRides, { fetch: site(RIDES.slice(0, 1)).f, now: new Date(day(2).getTime() + 2 * 3600e3), pauseMs: 0, send: send as never })).toMatchObject({ error: expect.stringContaining("only 2 ads") });
     expect((await openListings(db)).length).toBe(7);
+    expect(send).toHaveBeenCalledTimes(1); // told once, not at every try
+  });
+
+  it("a site that has never answered is asked once a day, and the team hears about it once", async () => {
+    const at = (hours: number) => scanSource(db, usedRides, { fetch: site(RIDES, 403).f, now: new Date(day(1).getTime() + hours * 3600e3), pauseMs: 0, send: send as never });
+    expect(await at(0)).toMatchObject({ ran: true, lastGoodAt: null });
+    expect(await at(3)).toEqual({ ran: false });
+    expect(await at(24)).toMatchObject({ ran: true });
+    expect(send).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -138,7 +147,7 @@ describe("the pages", () => {
     // And no rental page reads the sale ads.
     const importers: string[] = [];
     for (const f of fs.readdirSync("src/app", { recursive: true }) as string[]) if (/\.tsx?$/.test(f) && /@\/(lib|components)\/sale\//.test(fs.readFileSync(path.join("src/app", f), "utf8"))) importers.push(f);
-    expect(importers.filter((f) => !/^(rides-for-sale|api\/sale|internal|sitemap)/.test(f))).toEqual([]);
+    expect(importers.filter((f) => !/^(rides-for-sale|api\/sale|ad-photos|internal|sitemap)/.test(f))).toEqual([]);
   });
 
   it("ended ads and empty sections stay out of the sitemap and Google", async () => {
@@ -161,7 +170,7 @@ describe("the pages", () => {
 
 describe("the buyers' form", () => {
   const SITE = "https://carnivalriderental.us";
-  const good = { email: "Buyer@Fastmail.com", name: "Bo Buyer", phone: "614 555 0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", timing: "season", experience: "new", sourcePath: "/rides-for-sale" };
+  const good = { email: "Buyer@Fastmail.com", name: "Bo Buyer", phone: "614 555 0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", timing: "season", experience: "new", paying: "finance", sourcePath: "/rides-for-sale" };
   const post = async (fields: Record<string, string>) => {
     const { POST } = await import("@/app/api/sale/inquiry/route");
     const form = new FormData();
@@ -174,7 +183,7 @@ describe("the buyers' form", () => {
   });
   it("saves who wants what", async () => {
     await post(good);
-    expect((await saved())[0]).toMatchObject({ email: "buyer@fastmail.com", phone: "(614) 555-0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000" });
+    expect((await saved())[0]).toMatchObject({ email: "buyer@fastmail.com", phone: "(614) 555-0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", paying: "finance" });
   });
   it("says which answer is wrong and saves nothing", async () => {
     const before = (await saved()).length;

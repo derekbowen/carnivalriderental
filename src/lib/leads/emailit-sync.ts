@@ -10,7 +10,7 @@ import { budgetLabel, CROWDS, type Answers } from "../access/qualify";
 import { emailConfig, type EmailConfig } from "../email/config";
 import { addToAudience, EmailitRefused, ourAudience, type AudienceContact } from "../email/audience";
 import { isTeamAddress } from "../lifecycle/leads";
-import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_TIMINGS, labelOf } from "../sale/inquiry";
+import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS, labelOf } from "../sale/inquiry";
 import { sectionById } from "../sale/sections";
 
 export const JOB = "emailit-contacts";
@@ -25,7 +25,7 @@ export interface SyncResult {
 }
 
 interface Entry {
-  table: "access_event_requests" | "sale_inquiries";
+  table: "access_event_requests" | "sale_inquiries" | "sale_own_ads";
   id: string;
   email: string;
   contact: AudienceContact;
@@ -57,18 +57,30 @@ function buyer(r: Row): Entry {
     table: "sale_inquiries", id: String(r.id), email: String(r.email),
     contact: {
       email: String(r.email), name: str(r.name),
-      tags: ["carnival-ride-rental", "wants-to-buy", ...(r.state ? [`state-${String(r.state).toLowerCase()}`] : []), ...(section ? [`buy-${section.id}`] : [])],
-      fields: { buying: str(r.wants), buying_ad: str(r.listing_id), state: str(r.state), buying_budget: labelOf(BUY_BUDGETS, String(r.budget)), buying_when: labelOf(BUY_TIMINGS, String(r.timing)), experience: labelOf(BUY_EXPERIENCE, String(r.experience)), phone: str(r.phone), organization: str(r.organization), asked_on: String(r.created_at).slice(0, 10) },
+      tags: ["carnival-ride-rental", "wants-to-buy", ...(r.paying === "finance" || r.paying === "part" ? ["needs-financing"] : []), ...(r.state ? [`state-${String(r.state).toLowerCase()}`] : []), ...(section ? [`buy-${section.id}`] : [])],
+      fields: { buying: str(r.wants), buying_ad: str(r.listing_id), state: str(r.state), buying_budget: labelOf(BUY_BUDGETS, String(r.budget)), buying_when: labelOf(BUY_TIMINGS, String(r.timing)), paying: r.paying ? labelOf(BUY_PAYING, String(r.paying)) : null, experience: labelOf(BUY_EXPERIENCE, String(r.experience)), phone: str(r.phone), organization: str(r.organization), asked_on: String(r.created_at).slice(0, 10) },
+    },
+  };
+}
+
+function seller(r: Row): Entry {
+  return {
+    table: "sale_own_ads", id: String(r.id), email: String(r.email),
+    contact: {
+      email: String(r.email), name: str(r.name),
+      tags: ["carnival-ride-rental", "wants-to-sell", `state-${String(r.state).toLowerCase()}`, `sell-${String(r.section)}`],
+      fields: { selling: str(r.title), selling_ad: String(r.id), city: str(r.city), state: str(r.state), phone: str(r.phone), organization: str(r.organization), asked_on: String(r.created_at).slice(0, 10) },
     },
   };
 }
 
 async function waiting(db: AccessDb, since: string, limit: number): Promise<Entry[]> {
-  const [renters, buyers] = await Promise.all([
+  const [renters, buyers, sellers] = await Promise.all([
     db.query(`SELECT * FROM access_event_requests WHERE ready IS NOT NULL AND crm_synced_at IS NULL AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
     db.query(`SELECT * FROM sale_inquiries WHERE crm_synced_at IS NULL AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
+    db.query(`SELECT * FROM sale_own_ads WHERE crm_synced_at IS NULL AND status <> 'declined' AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
   ]);
-  return [...renters.map(renter), ...buyers.map(buyer)];
+  return [...renters.map(renter), ...buyers.map(buyer), ...sellers.map(seller)];
 }
 
 const canSync = (cfg: EmailConfig) => cfg.mode === "live" && cfg.provider === "emailit" && !!cfg.apiKey;

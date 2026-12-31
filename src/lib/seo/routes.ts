@@ -91,6 +91,13 @@ export const paths = {
   saleSection: (section: string) => `/rides-for-sale/${seg(section)}`,
   saleAd: (section: string, slug: string, id: string) => `/rides-for-sale/${seg(section)}/${seg(`${slug}-${id}`)}`,
   saleThanks: () => "/rides-for-sale/thanks",
+  salePlaceAd: () => "/rides-for-sale/place-an-ad",
+  saleFinancing: () => "/rides-for-sale/financing",
+  saleHelp: () => "/rides-for-sale/help",
+  saleAdSent: () => "/rides-for-sale/ad-sent",
+  /** Opens one placed ad for the team or its seller; the key says which (lib/sale/own.ts). Private. */
+  saleManage: (id: string, key: string) => `/rides-for-sale/manage?ad=${seg(id)}&key=${encodeURIComponent(key)}`,
+  salePhoto: (id: string, n: number) => `/ad-photos/${seg(id)}/${n}`,
   /** Opens an ad on the website it is on, and counts the click. */
   saleGo: (id: string) => `/api/sale/go?ad=${seg(id)}`,
   guide: (guide: string) => `/guides/${seg(guide)}`,

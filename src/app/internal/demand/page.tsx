@@ -2,7 +2,9 @@ import Link from "next/link";
 import { accessDb } from "@/lib/access/db";
 import { demandReport, type Demand, type DemandRow } from "@/lib/leads/demand";
 import { lastSync } from "@/lib/leads/emailit-sync";
+import { adKey } from "@/lib/sale/own";
 import { scanState, SOURCES } from "@/lib/sale/scan";
+import { paths } from "@/lib/seo/routes";
 
 export const dynamic = "force-dynamic";
 
@@ -67,7 +69,7 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
             <div className="card mt-3 overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm" data-testid="latest-buyers">
                 <thead className="border-b border-line bg-canvas text-xs uppercase tracking-wide text-muted">
-                  <tr>{["When", "Wants", "Who", "State", "Can spend", "Wants to buy"].map((h) => <th key={h} className="px-4 py-2 font-semibold">{h}</th>)}</tr>
+                  <tr>{["When", "Wants", "Who", "State", "Can spend", "Wants to buy", "Paying"].map((h) => <th key={h} className="px-4 py-2 font-semibold">{h}</th>)}</tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {d.buyers.latest.map((b) => (
@@ -75,12 +77,25 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
                       <td className="whitespace-nowrap px-4 py-2 text-muted">{when(b.at)}</td>
                       <td className="px-4 py-2 font-medium">{b.wants}</td>
                       <td className="px-4 py-2">{b.name}<br /><a className="underline" href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}>{b.phone}</a><br /><a className="underline" href={`mailto:${b.email}`}>{b.email}</a></td>
-                      <td className="px-4 py-2">{b.state}</td><td className="px-4 py-2">{b.budget}</td><td className="px-4 py-2">{b.timing}</td>
+                      <td className="px-4 py-2">{b.state}</td><td className="px-4 py-2">{b.budget}</td><td className="px-4 py-2">{b.timing}</td><td className="px-4 py-2">{b.paying}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          )}
+          <h3 className="mt-6 text-lg">Ads placed with us</h3>
+          {d.sellers.length === 0 ? <p className="mt-2 text-sm text-ink-soft">None yet.</p> : (
+            <ul className="card mt-3 divide-y divide-line text-sm" data-testid="own-ads">
+              {d.sellers.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3">
+                  <strong>{a.status === "waiting" ? "Waiting for your yes" : a.status === "up" ? "Up" : a.status === "declined" ? "Not put up" : "Taken down"}</strong>
+                  <a className="font-semibold underline" href={paths.saleManage(a.id, adKey(a.id, "team"))}>{a.title}</a>
+                  <span className="text-ink-soft">{a.place}, {a.name}, {a.phone}, {a.email}</span>
+                  <span className="text-muted">{when(a.at)}</span>
+                </li>
+              ))}
+            </ul>
           )}
           {d.clicks.top.length > 0 && <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{d.clicks.top.map((c) => <li key={c.id}>{c.title} <span className="text-muted">({c.n})</span></li>)}</ol>}
         </>

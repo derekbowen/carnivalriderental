@@ -258,12 +258,37 @@ CREATE TABLE IF NOT EXISTS sale_inquiries (
   budget TEXT NOT NULL,
   timing TEXT NOT NULL,
   experience TEXT NOT NULL,
+  paying TEXT,
   details TEXT,
   source_path TEXT,
   crm_synced_at TEXT,
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sale_inquiries_created ON sale_inquiries (created_at);
+
+-- Ads people place with us (/rides-for-sale/place-an-ad, src/lib/sale/own.ts). Nothing is public until a person on the
+-- team puts it up; the seller's name, phone and email never are. A copy of the public part goes to sale_listings.
+CREATE TABLE IF NOT EXISTS sale_own_ads (
+  id TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  condition TEXT NOT NULL,
+  title TEXT NOT NULL,
+  section TEXT NOT NULL,
+  details TEXT NOT NULL,
+  price_cents BIGINT,
+  city TEXT NOT NULL,
+  state TEXT NOT NULL,
+  video_url TEXT,
+  photos INTEGER NOT NULL DEFAULT 0,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL,
+  organization TEXT,
+  crm_synced_at TEXT,
+  decided_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sale_own_ads_status ON sale_own_ads (status);
 
 -- One row each time a visitor opens an ad's own page: which equipment people want, and roughly where they are.
 CREATE TABLE IF NOT EXISTS sale_clicks (

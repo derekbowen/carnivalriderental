@@ -38,7 +38,7 @@ const SIDES: SiteSide[] = [
   {
     root: paths.sale(),
     tab: { href: paths.sale(), label: "Rides for sale" },
-    links: [...["carnival-rides", "kiddie-rides", "games", "food-stands"].map((id) => SALE_SECTIONS.find((x) => x.id === id)!).map((x) => ({ href: paths.saleSection(x.id), label: x.menu })), { href: paths.sale(), label: "All sections" }],
+    links: [...["carnival-rides", "kiddie-rides", "games", "food-stands"].map((id) => SALE_SECTIONS.find((x) => x.id === id)!).map((x) => ({ href: paths.saleSection(x.id), label: x.menu })), { href: paths.sale(), label: "All sections" }, { href: paths.salePlaceAd(), label: "Place an ad" }],
     cta: { href: `${paths.sale()}#wanted`, label: "Tell us what you need" },
   },
 ];
@@ -101,11 +101,16 @@ export function SiteFooter() {
       <div className="awning h-3" aria-hidden="true" />
       {/* Operator side, on every page (mirrored by operatorProgramNode in every JSON-LD graph). */}
       <div data-testid="operator-strip" className="border-b border-white/10">
-        <p className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 text-sm text-white/80 sm:px-6 lg:px-10">
+        <Sale><p className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 text-sm text-white/80 sm:px-6 lg:px-10">
+          <strong className="text-white">Selling a ride or equipment?</strong>
+          <span>The ad is free, and buyers tell you their budget before they get to you.</span>
+          <Link href={paths.salePlaceAd()} className="font-semibold text-accent hover:underline">Place an ad →</Link>
+        </p></Sale>
+        <Rent><p className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 text-sm text-white/80 sm:px-6 lg:px-10">
           <strong className="text-white">Own or operate carnival rides?</strong>
           <span>Claim your free listing, keep your information accurate, and hear directly from customers looking for equipment like yours.</span>
           <Link href={paths.operators()} className="font-semibold text-accent hover:underline">Claim or list your rides →</Link>
-        </p>
+        </p></Rent>
       </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
@@ -159,7 +164,10 @@ export function SiteFooter() {
               ]}
             />
           </Rent>
-          <Sale><FooterColumn title={BRAND.name} links={COMPANY_LINKS} /></Sale>
+          <Sale>
+            <FooterColumn title="Buying and selling" links={[{ href: paths.salePlaceAd(), label: "Place an ad" }, { href: `${paths.sale()}#wanted`, label: "Tell us what you need" }, { href: paths.saleFinancing(), label: "Financing" }, { href: paths.saleHelp(), label: "Help" }]} />
+            <FooterColumn title={BRAND.name} links={COMPANY_LINKS} />
+          </Sale>
         </nav>
       </div>
       <Rent><nav aria-label="Browse locations" className="border-t border-white/10">
@@ -178,7 +186,7 @@ export function SiteFooter() {
           <p className="text-xs text-white/60">
             {BRAND.name} is owned and operated by {BRAND.legalEntity}.{" "}
             <Rent>Ride operators listed here are independent businesses. This directory is free. The rental itself, including price, availability, contract and payment, is agreed directly with the operator.</Rent>
-            <Sale>The equipment here is advertised by others on the sites we link to. We don&rsquo;t sell it, inspect it or take a fee. The sale is between buyer and seller.</Sale>
+            <Sale>The equipment here is advertised by others, on the sites we link to or with an ad placed here. We don&rsquo;t sell it, inspect it or take a fee. The sale is between buyer and seller.</Sale>
           </p>
           <a href={VAS_VERIFY_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}

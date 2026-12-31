@@ -22,6 +22,13 @@ export const BUY_EXPERIENCE: Option[] = [
   { id: "new", label: "I’m new to this" },
 ];
 
+export const BUY_PAYING: Option[] = [
+  { id: "cash", label: "I have the money" },
+  { id: "finance", label: "I need financing" },
+  { id: "part", label: "Some of each" },
+  { id: "unsure", label: "Not sure yet" },
+];
+
 export interface Inquiry {
   email: string;
   name: string;
@@ -34,6 +41,7 @@ export interface Inquiry {
   budget: string;
   timing: string;
   experience: string;
+  paying: string;
   details: string | null;
   sourcePath: string | null;
 }
@@ -68,6 +76,7 @@ export function readInquiry(raw: Record<string, unknown>): Inquiry {
     budget: oneOf("budget", raw.budget, BUY_BUDGETS),
     timing: oneOf("timing", raw.timing, BUY_TIMINGS),
     experience: oneOf("experience", raw.experience, BUY_EXPERIENCE),
+    paying: oneOf("paying", raw.paying, BUY_PAYING),
     details: text(raw.details, 1500) || null,
     sourcePath: from.startsWith("/rides-for-sale") ? from : null,
   };

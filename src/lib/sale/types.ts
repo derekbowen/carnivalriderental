@@ -37,4 +37,7 @@ export interface SaleListing {
   lastSeenAt: string;
   /** When the ad was gone from its source; null while it is up. */
   endedAt: string | null;
+  /** Ads placed with us only: "Ocala, FL" and how many photos the seller sent. */
+  place?: string;
+  photos?: number;
 }

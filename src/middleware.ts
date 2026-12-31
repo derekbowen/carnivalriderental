@@ -5,7 +5,7 @@ import { isBlockedCrawler } from "./lib/seo/blocked-crawlers";
 
 const isInternal = (p: string) => p === "/internal" || p.startsWith("/internal/") || p.startsWith("/api/internal/");
 /** Event Access funnel and passes: never cached by anyone, never indexed. */
-const isPaid = (p: string) => p === "/concierge" || p.startsWith("/concierge/") || p.startsWith("/api/concierge") || p === "/connect" || p.startsWith("/connect/") || p === "/pass" || p.startsWith("/pass/") || p.startsWith("/api/access/") || p.startsWith("/api/pass/") || p.startsWith("/api/sale/") || p === "/rides-for-sale/thanks";
+const isPaid = (p: string) => p === "/concierge" || p.startsWith("/concierge/") || p.startsWith("/api/concierge") || p === "/connect" || p.startsWith("/connect/") || p === "/pass" || p.startsWith("/pass/") || p.startsWith("/api/access/") || p.startsWith("/api/pass/") || p.startsWith("/api/sale/") || ["/rides-for-sale/thanks", "/rides-for-sale/ad-sent", "/rides-for-sale/manage"].includes(p);
 
 function indexingAllowed(): boolean {
   return process.env.APP_ENV === "production" && process.env.PUBLIC_INDEXING === "true";

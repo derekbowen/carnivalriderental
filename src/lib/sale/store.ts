@@ -22,6 +22,14 @@ export async function openListings(db: Sql): Promise<SaleListing[]> {
   const ads = (await db.query(`SELECT * FROM sale_listings WHERE ended_at IS NULL`)).map(toListing).filter((l) => sectionById(l.section));
   const began = new Map<string, string>();
   for (const l of ads) if (!began.has(l.source) || l.firstSeenAt < began.get(l.source)!) began.set(l.source, l.firstSeenAt);
+  // Ads placed with us: where they are, and a photo for the card.
+  if (began.has("own")) {
+    const own = new Map((await db.query(`SELECT id, city, state, photos FROM sale_own_ads WHERE status = 'up'`)).map((r) => [String(r.id), r]));
+    for (const l of ads) {
+      const o = own.get(l.id);
+      if (o) Object.assign(l, { place: `${String(o.city)}, ${String(o.state)}`, photos: Number(o.photos) || 0 });
+    }
+  }
   const since = (l: SaleListing) => l.postedOn ?? (l.firstSeenAt > began.get(l.source)! ? l.firstSeenAt.slice(0, 10) : "");
   return ads.map((l) => [since(l), l] as const).sort(([a, x], [b, y]) => (a === b ? (x.id < y.id ? 1 : -1) : a < b ? 1 : -1)).map(([, l]) => l);
 }

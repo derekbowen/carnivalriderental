@@ -4,6 +4,7 @@ import { cache } from "react";
 import { adMeta, SALE_HOME, SaleAdPage, SaleHome, sectionMeta, SaleSectionPage } from "@/components/sale/SalePages";
 import { accessDb } from "@/lib/access/db";
 import { saleGate } from "@/lib/sale/gate";
+import { OWN, publicAd } from "@/lib/sale/own";
 import { sectionById } from "@/lib/sale/sections";
 import { listingById, listingPath, openListings } from "@/lib/sale/store";
 import { seoMetadata } from "@/lib/seo/metadata";
@@ -32,7 +33,7 @@ const load = cache(async (key: string) => {
   if (path.length === 1) return { view: "section" as const, ads, section };
   const id = /-([a-z]\d{1,12})$/.exec(path[1])?.[1];
   const ad = id ? ads.find((l) => l.id === id) ?? (await listingById(db, id)) : null;
-  return ad && sectionById(ad.section) ? { view: "ad" as const, ads, ad } : null;
+  return ad && sectionById(ad.section) ? { view: "ad" as const, ads, ad, own: ad.source === OWN ? await publicAd(db, ad.id) : null } : null;
 });
 const find = async (props: Props) => load(((await props.params).path ?? []).join("/"));
 
@@ -55,5 +56,5 @@ export default async function Page(props: Props) {
   // The seller changed the title, or it moved to another section: one address per ad.
   const here = `${paths.sale()}/${((await props.params).path ?? []).join("/")}`;
   if (here !== listingPath(p.ad)) permanentRedirect(listingPath(p.ad));
-  return <SaleAdPage l={p.ad} ads={p.ads} />;
+  return <SaleAdPage l={p.ad} ads={p.ads} own={p.own} />;
 }

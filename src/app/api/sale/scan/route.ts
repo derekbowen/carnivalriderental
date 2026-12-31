@@ -1,4 +1,5 @@
 import { accessDb, accessStorageMode } from "@/lib/access/db";
+import { expireAds } from "@/lib/sale/own";
 import { scanSource, SOURCES } from "@/lib/sale/scan";
 
 export const runtime = "nodejs";
@@ -20,6 +21,7 @@ async function handle(req: Request) {
     const out: Record<string, unknown> = {};
     const began = Date.now();
     for (const s of SOURCES) out[s.id] = Date.now() - began > ENOUGH_MS ? { ran: false } : await scanSource(db, s);
+    out.expired = await expireAds(db);
     return Response.json(out, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     console.error("[sale] scan failed:", (e as Error).message);

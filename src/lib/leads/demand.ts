@@ -8,7 +8,7 @@ import type { Answers } from "../access/qualify";
 import { answerRows } from "../access/qualify";
 import { eventTypeNoun } from "../access/event-types";
 import { isTeamAddress } from "../lifecycle/leads";
-import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_TIMINGS, labelOf } from "../sale/inquiry";
+import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS, labelOf } from "../sale/inquiry";
 import { sectionById } from "../sale/sections";
 
 const MAX_ROWS = 5000;
@@ -22,6 +22,8 @@ const renters = async (db: Sql, days: number) =>
     [since(days), MAX_ROWS],
   )).filter((r) => !isTeamAddress(String(r.email)));
 const buyers = async (db: Sql, days: number) => (await db.query(`SELECT * FROM sale_inquiries WHERE created_at >= ? ORDER BY created_at DESC LIMIT ?`, [since(days), MAX_ROWS])).filter((r) => !isTeamAddress(String(r.email)));
+
+const sellers = async (db: Sql, days: number) => (await db.query(`SELECT * FROM sale_own_ads WHERE created_at >= ? OR status IN ('waiting', 'up') ORDER BY created_at DESC LIMIT ?`, [since(days), MAX_ROWS])).filter((r) => !isTeamAddress(String(r.email)));
 
 const rideOf = (r: Row) => requirementNoun(r.ride_type ? String(r.ride_type) : null, r.ride_class ? String(r.ride_class) : null);
 
@@ -62,6 +64,19 @@ export interface BuyerRow {
   state: string;
   budget: string;
   timing: string;
+  paying: string;
+}
+
+/** An ad placed with us. */
+export interface SellerRow {
+  id: string;
+  at: string;
+  status: string;
+  title: string;
+  place: string;
+  name: string;
+  phone: string;
+  email: string;
 }
 
 export interface Demand {
@@ -73,13 +88,15 @@ export interface Demand {
   byRide: DemandRow[];
   byState: DemandRow[];
   buyers: { total: number; bySection: { label: string; n: number }[]; latest: BuyerRow[] };
+  sellers: SellerRow[];
   clicks: { total: number; top: { id: string; title: string; n: number }[] };
 }
 
 export async function demandReport(db: Sql, days: number): Promise<Demand> {
-  const [rent, buy, clicks] = await Promise.all([
+  const [rent, buy, sell, clicks] = await Promise.all([
     renters(db, days),
     buyers(db, days),
+    sellers(db, days),
     db.query(`SELECT c.listing_id, l.title, COUNT(*) AS n FROM sale_clicks c LEFT JOIN sale_listings l ON l.id = c.listing_id WHERE c.created_at >= ? GROUP BY c.listing_id, l.title ORDER BY COUNT(*) DESC LIMIT 500`, [since(days)]),
   ]);
   const sections = new Map<string, number>();
@@ -91,7 +108,8 @@ export async function demandReport(db: Sql, days: number): Promise<Demand> {
     searches: rent.length, people: new Set(rent.map((r) => String(r.email))).size,
     ready: rent.filter((r) => Number(r.ready) === 1).length, notReady: rent.filter((r) => r.ready !== null && Number(r.ready) === 0).length, gotContacts: rent.filter((r) => Number(r.passes) > 0).length,
     byRide: group(rent, rideOf, (r) => String(r.state)), byState: group(rent, (r) => String(r.state), rideOf),
-    buyers: { total: buy.length, bySection: [...sections.entries()].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n), latest: buy.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), name: str(r.name), phone: str(r.phone), email: str(r.email), wants: str(r.wants), state: str(r.state), budget: str(labelOf(BUY_BUDGETS, str(r.budget))), timing: str(labelOf(BUY_TIMINGS, str(r.timing))) })) },
+    buyers: { total: buy.length, bySection: [...sections.entries()].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n), latest: buy.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), name: str(r.name), phone: str(r.phone), email: str(r.email), wants: str(r.wants), state: str(r.state), budget: str(labelOf(BUY_BUDGETS, str(r.budget))), timing: str(labelOf(BUY_TIMINGS, str(r.timing))), paying: r.paying ? str(labelOf(BUY_PAYING, str(r.paying))) : "" })) },
+    sellers: sell.slice(0, 100).map((r) => ({ id: str(r.id), at: str(r.created_at), status: str(r.status), title: str(r.title), place: `${str(r.city)}, ${str(r.state)}`, name: str(r.name), phone: str(r.phone), email: str(r.email) })),
     clicks: { total: clicks.reduce((s, c) => s + Number(c.n), 0), top: clicks.slice(0, 15).map((c) => ({ id: String(c.listing_id), title: str(c.title) || String(c.listing_id), n: Number(c.n) })) },
   };
 }
@@ -117,7 +135,7 @@ export async function rentersCsv(db: Sql, days: number): Promise<string> {
 
 export async function buyersCsv(db: Sql, days: number): Promise<string> {
   return csv(
-    ["Received", "Name", "Phone", "Email", "Company", "Wants", "Ad", "Section", "State", "Budget", "Wants to buy", "Experience", "Details", "Page"],
-    (await buyers(db, days)).map((r) => [r.created_at, r.name, r.phone, r.email, r.organization, r.wants, r.listing_id, sectionById(str(r.section))?.name ?? "", r.state, labelOf(BUY_BUDGETS, str(r.budget)), labelOf(BUY_TIMINGS, str(r.timing)), labelOf(BUY_EXPERIENCE, str(r.experience)), r.details, r.source_path]),
+    ["Received", "Name", "Phone", "Email", "Company", "Wants", "Ad", "Section", "State", "Budget", "Wants to buy", "Paying", "Experience", "Details", "Page"],
+    (await buyers(db, days)).map((r) => [r.created_at, r.name, r.phone, r.email, r.organization, r.wants, r.listing_id, sectionById(str(r.section))?.name ?? "", r.state, labelOf(BUY_BUDGETS, str(r.budget)), labelOf(BUY_TIMINGS, str(r.timing)), r.paying ? labelOf(BUY_PAYING, str(r.paying)) : "", labelOf(BUY_EXPERIENCE, str(r.experience)), r.details, r.source_path]),
   );
 }

@@ -119,19 +119,42 @@ export function manualSearchEmail(p: { ride: string; city: string; state: string
 }
 
 /** Team notification: someone filled in the buyers' form on the for-sale pages. */
-export function saleInquiryEmail(p: { name: string; phone: string; email: string; organization: string | null; wants: string; state: string | null; budget: string; timing: string; experience: string; details: string | null; adUrl: string | null }): { subject: string; html: string; text: string } {
+export function saleInquiryEmail(p: { name: string; phone: string; email: string; organization: string | null; wants: string; state: string | null; budget: string; timing: string; experience: string; paying: string; details: string | null; adUrl: string | null }): { subject: string; html: string; text: string } {
   return teamNotice(
     `Wants to buy: ${p.wants.slice(0, 80)} (${p.budget})`,
     `${p.name} filled in the buyers' form on ${BRAND.name}.`,
     [
       ["Name", p.name], ["Phone", p.phone], ["Email", p.email],
       ...(p.organization ? [["For", p.organization] as [string, string]] : []),
-      ["Looking for", p.wants], ["State", p.state ?? "Not given"], ["Budget", p.budget], ["Wants to buy", p.timing], ["Experience", p.experience],
+      ["Looking for", p.wants], ["State", p.state ?? "Not given"], ["Budget", p.budget], ["Wants to buy", p.timing], ["Paying", p.paying], ["Experience", p.experience],
       ...(p.details ? [["In their words", p.details] as [string, string]] : []),
     ],
     p.adUrl ? { label: "The ad they were looking at", url: p.adUrl } : undefined,
   );
 }
+
+interface AdFacts { title: string; price: string; section: string; place: string; photos: number }
+const adRows = (p: AdFacts): [string, string][] => [["For sale", p.title], ["Price", p.price], ["Section", p.section], ["Where", p.place], ["Photos", String(p.photos)]];
+
+/** Team notification: an ad waits for a yes or a no. The link opens it with both buttons, without a login. */
+export const adTeamEmail = (p: AdFacts & { details: string; name: string; phone: string; email: string; organization: string | null; url: string }) =>
+  teamNotice(`New ad to check: ${p.title.slice(0, 80)} (${p.price})`, `${p.name} placed an ad on ${BRAND.name}. Nobody can see it until you put it up.`, [...adRows(p), ["In their words", p.details], ["Name", p.name], ["Phone", p.phone], ["Email", p.email], ...(p.organization ? [["Company", p.organization] as [string, string]] : [])], { label: "Look at it and say yes or no", url: p.url });
+
+/** Goes to an address nobody has proven is theirs, so it repeats no free text. */
+export const adReceivedEmail = (p: AdFacts & { url: string }) =>
+  teamNotice(`We have your ad: ${p.title.slice(0, 80)}`, `Thanks for placing an ad on ${BRAND.name}. A person looks at every ad before it goes up, and we'll email you when yours does. Keep this email: the link below is the way to take your ad down when you've sold. To change something, reply to this email.`, adRows(p), { label: "Your ad", url: p.url });
+
+export const adUpEmail = (p: { title: string; url: string; manageUrl: string }) =>
+  teamNotice(`Your ad is up: ${p.title.slice(0, 80)}`, "Buyers can see your ad now. When one fills in the form on it, their name, phone, budget and timing come to this email address. Your own details stay off the page. The ad stays up for six months, or until you take it down.", [["See it", p.url]], { label: "Sold? Take it down", url: p.manageUrl });
+
+/** To the seller of an ad placed with us: a buyer's answers. The buyer was told they go to the seller. */
+export const buyerForSellerEmail = (p: { title: string; name: string; phone: string; email: string; organization: string | null; state: string | null; budget: string; timing: string; experience: string; paying: string; details: string | null; manageUrl: string }) =>
+  teamNotice(
+    `A buyer for your ${p.title.slice(0, 80)}`,
+    `${p.name} filled in the form on your ad on ${BRAND.name}. Call or email them yourself; replies to this email come to us. Take normal care: meet in person, and don't ship or hand anything over before the money has cleared.`,
+    [["Name", p.name], ["Phone", p.phone], ["Email", p.email], ...(p.organization ? [["Company", p.organization] as [string, string]] : []), ["State", p.state ?? "Not given"], ["Can spend", p.budget], ["Wants to buy", p.timing], ["Paying", p.paying], ["Experience", p.experience], ...(p.details ? [["In their words", p.details] as [string, string]] : [])],
+    { label: "Sold already? Take the ad down", url: p.manageUrl },
+  );
 
 export async function sendNow(to: string, content: { subject: string; html: string; text: string }, idempotencyKey: string): Promise<{ sent: boolean; deliveredTo: string | null; error?: string }> {
   const cfg = emailConfig();

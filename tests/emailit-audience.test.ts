@@ -101,9 +101,18 @@ describe("form entries in Emailit", () => {
   });
 
   it("buyers go in with what they want, in words", async () => {
-    await db.query(`INSERT INTO sale_inquiries (id, email, name, phone, wants, section, state, budget, timing, experience, created_at) VALUES ('i1', 'buyer@fastmail.com', 'Bo Buyer', '(614) 555-0142', 'A used carousel', 'carnival-rides', 'OH', '25000-100000', 'season', 'new', ?)`, [new Date().toISOString()]);
+    await db.query(`INSERT INTO sale_inquiries (id, email, name, phone, wants, section, state, budget, timing, experience, paying, created_at) VALUES ('i1', 'buyer@fastmail.com', 'Bo Buyer', '(614) 555-0142', 'A used carousel', 'carnival-rides', 'OH', '25000-100000', 'season', 'new', 'part', ?)`, [new Date().toISOString()]);
     const { f, calls } = emailit();
     await syncEntries(db, { config: cfg, fetch: f });
-    expect(calls.at(-1)!.body).toMatchObject({ tags: expect.arrayContaining(["wants-to-buy", "buy-carnival-rides"]), custom_fields: { crr_buying: "A used carousel", crr_buying_budget: "$25,000 to $100,000", crr_buying_when: "Before next season" } });
+    expect(calls.at(-1)!.body).toMatchObject({ tags: expect.arrayContaining(["wants-to-buy", "needs-financing", "buy-carnival-rides"]), custom_fields: { crr_buying: "A used carousel", crr_buying_budget: "$25,000 to $100,000", crr_buying_when: "Before next season", crr_paying: "Some of each" } });
+  });
+
+  it("sellers of an ad go in as people who want to sell, unless we declined the ad", async () => {
+    for (const [id, status, email] of [["c100000001", "waiting", "seller@fastmail.com"], ["c100000002", "declined", "spam@fastmail.com"]])
+      await db.query(`INSERT INTO sale_own_ads (id, status, condition, title, section, details, city, state, photos, name, phone, email, created_at) VALUES (?, ?, 'used', 'Chance Zipper', 'carnival-rides', 'Runs well, stored indoors.', 'Ocala', 'FL', 0, 'Sam Seller', '(352) 555-0142', ?, ?)`, [id, status, email, new Date().toISOString()]);
+    const { f, calls } = emailit();
+    await syncEntries(db, { config: cfg, fetch: f });
+    expect(JSON.stringify(calls)).not.toContain("spam@fastmail.com");
+    expect(calls.at(-1)!.body).toMatchObject({ email: "seller@fastmail.com", tags: expect.arrayContaining(["wants-to-sell", "state-fl"]), custom_fields: { crr_selling: "Chance Zipper", crr_city: "Ocala" } });
   });
 });

@@ -7,6 +7,8 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 export interface CloudflareBindings {
   /** Pooled connection to the ledger database; the password lives in Cloudflare, not in the site. */
   HYPERDRIVE?: { connectionString: string };
+  /** Photos of the ads people place with us (lib/sale/photos.ts). */
+  AD_PHOTOS?: { get(key: string, type: "arrayBuffer"): Promise<ArrayBuffer | null>; put(key: string, value: ArrayBuffer | Uint8Array): Promise<void>; delete(key: string): Promise<void> };
   /** Form posts per visitor per minute (wrangler.jsonc). */
   FORM_LIMITER?: { limit(input: { key: string }): Promise<{ success: boolean }> };
 }

@@ -66,7 +66,8 @@ export async function scanSource(db: AccessDb, source: SaleSource, opts: { fetch
   const started = now.toISOString();
   const before = await scanState(db, source);
   if (before && !opts.force) {
-    if (now.getTime() - Date.parse(before.startedAt) < RETRY_MS) return { ran: false };
+    // A site that has never once answered is asked once a day, not every hour.
+    if (now.getTime() - Date.parse(before.startedAt) < (before.error && !before.lastGoodAt ? EVERY_MS : RETRY_MS)) return { ran: false };
     if (before.lastGoodAt && now.getTime() - Date.parse(before.lastGoodAt) < EVERY_MS) return { ran: false };
   }
   // Two copies of the site may be asked at once: only the one that changes the row reads the source.
@@ -93,8 +94,8 @@ export async function scanSource(db: AccessDb, source: SaleSource, opts: { fetch
     const error = (e as Error).message.slice(0, 300);
     console.error(`[sale] scan of ${source.id} failed:`, error);
     state = { lastGoodAt: before?.lastGoodAt ?? null, ads: before?.ads ?? 0, added: 0, ended: 0, error };
-    const text = `Today's scan of ${source.name} didn't work (${error}). The ads from the last good scan stay on the site, and it tries again every hour.`;
-    await (opts.send ?? sendNow)(teamAddress(), { subject: `Rides for sale: the scan of ${source.name} failed`, text, html: `<p>${text.replace(/[&<>]/g, " ")}</p>` }, `sale-scan-failed:${source.id}:${started.slice(0, 10)}`).catch(() => undefined);
+    const text = `Today's scan of ${source.name} didn't work (${error}). ${before?.lastGoodAt ? "The ads from the last good scan stay on the site, and it tries again every hour." : "It has never worked, so its ads aren't on the site. It tries again every day."} You get this email once, not at every try.`;
+    if (!before?.error) await (opts.send ?? sendNow)(teamAddress(), { subject: `Rides for sale: the scan of ${source.name} failed`, text, html: `<p>${text.replace(/[&<>]/g, " ")}</p>` }, `sale-scan-failed:${source.id}:${started.slice(0, 10)}`).catch(() => undefined);
   }
   await db.query(`UPDATE access_job_runs SET finished_at = ?, result = ? WHERE name = ?`, [nowIso(), JSON.stringify(state), job(source)]);
   return { ran: true, ...state };

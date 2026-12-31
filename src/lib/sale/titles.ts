@@ -9,11 +9,15 @@ const word = (w: string, first: boolean): string => {
   return w.toLowerCase().replace(/(^|[^a-z'\u2019])([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase());
 };
 
-export function cleanTitle(raw: string): string {
-  let t = raw
+/** Web addresses, email addresses and phone numbers taken out: on a page they only feed spammers. */
+export const withoutContacts = (s: string) =>
+  s
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, " ")
     .replace(/\S+@\S+\.\S+/g, " ")
-    .replace(/(?:\+?1[-. ]?)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/g, " ")
+    .replace(/(?:\+?1[-. ]?)?\(?\b\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}\b/g, " ");
+
+export function cleanTitle(raw: string): string {
+  let t = withoutContacts(raw)
     .replace(/[*_~|<>]+/g, " ")
     .replace(/([!?.,])\1+/g, "$1")
     .replace(/\s+([,.!?;:])/g, "$1")

@@ -4,8 +4,9 @@ import { Breadcrumbs, JsonLd } from "@/components/pseo";
 import { BuyerForm } from "@/components/sale/BuyerForm";
 import type { Kind } from "@/lib/explain";
 import { artOf } from "@/lib/sale/art";
-import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_TIMINGS } from "@/lib/sale/inquiry";
+import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS } from "@/lib/sale/inquiry";
 import { badges, goingRate, ratesByKind, rateText, type Badge, type GoingRate } from "@/lib/sale/market";
+import { OWN, type PublicAd } from "@/lib/sale/own";
 import { SOURCES, sourceById } from "@/lib/sale/scan";
 import { SALE_SECTIONS, sectionById, type SaleSection } from "@/lib/sale/sections";
 import { dollars, kindOf, listingPath, maybePlaceholder, priceText, similarAds } from "@/lib/sale/store";
@@ -17,7 +18,7 @@ import { US_STATES } from "@/lib/taxonomy";
 /** The for-sale side of the site (src/lib/sale). Never shows or links a rental listing. */
 const day = (ymd: string) => new Date(`${ymd.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const shortDay = (ymd: string) => new Date(`${ymd.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const sourceName = (l: SaleListing) => sourceById(l.source)?.name ?? "another website";
+const sourceName = (l: SaleListing) => (l.source === OWN ? "this site" : sourceById(l.source)?.name ?? "another website");
 /** "Food stands and trailers" → "Food Stands and Trailers", for page titles. */
 const titled = (s: string) => s.replace(/\b(?!and\b|or\b|for\b)[a-z]/g, (c) => c.toUpperCase());
 const HOME = { name: "Rides for sale", path: paths.sale() };
@@ -31,11 +32,11 @@ function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; pictu
   return (
     <Link href={listingPath(l)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink" data-testid="sale-card">
       {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize */}
-      {picture && <img src={artOf(l).src} alt="" width={800} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />}
+      {picture && <img src={l.photos ? paths.salePhoto(l.id, 1) : artOf(l).src} alt="" width={800} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />}
       <span className="flex flex-1 flex-col p-5">
         <span className="text-lg font-extrabold">{priceText(l)}</span>
         <span className="mt-1 font-bold leading-snug">{l.title}</span>
-        <span className="mt-1 text-sm text-ink-soft">{sure ? kind.name : sectionById(l.section)?.name}</span>
+        <span className="mt-1 text-sm text-ink-soft">{sure ? kind.name : sectionById(l.section)?.name}{l.place ? `, ${l.place}` : ""}</span>
         {chips.length > 0 && <span className="mt-3 flex flex-wrap gap-1.5" data-testid="sale-badges">{chips.map((b) => <Chip key={b.id} b={b} />)}</span>}
         <span className="mt-auto pt-3 text-xs text-muted">{l.postedOn ? `Advertised ${shortDay(l.postedOn)} on` : "On"} {sourceName(l)}</span>
       </span>
@@ -93,11 +94,12 @@ function Rates({ show, ads }: { show: SaleListing[]; ads: SaleListing[] }) {
 }
 
 function Buyers({ listing, section, sourcePath }: { listing?: SaleListing; section?: SaleSection; sourcePath: string }) {
+  const own = listing?.source === OWN && !listing.endedAt;
   return (
     <section id="wanted" className="mt-14 scroll-mt-28 rounded-2xl border border-line bg-surface p-6 sm:p-8" aria-labelledby="wanted-heading">
-      <h2 id="wanted-heading" className="text-2xl">{listing ? "Want this one, or something like it?" : "Tell us what you want to buy"}</h2>
-      <p className="mb-6 mt-2 max-w-2xl text-ink-soft">We read every request and get in touch when we know of one. {listing ? "To ask about this ad, use the button to its own page." : "Ride owners tell us when they want to sell, and not every ride gets advertised."}</p>
-      <BuyerForm listingId={listing?.id} section={section?.id ?? listing?.section} wants={listing?.title} sourcePath={sourcePath} states={US_STATES.map((s) => ({ abbr: s.abbr.toUpperCase(), name: s.name }))} budgets={BUY_BUDGETS} timings={BUY_TIMINGS} experience={BUY_EXPERIENCE} />
+      <h2 id="wanted-heading" className="text-2xl">{own ? "Ask the seller about this one" : listing ? "Want this one, or something like it?" : "Tell us what you want to buy"}</h2>
+      <p className="mb-6 mt-2 max-w-2xl text-ink-soft">{own ? "The seller wants to know who’s asking. Your answers go straight to them, and they call or email you." : "We read every request and get in touch when we know of one."} {own ? "" : listing ? "To ask about this ad, use the button to its own page." : "Ride owners tell us when they want to sell, and not every ride gets advertised."}</p>
+      <BuyerForm listingId={listing?.id} section={section?.id ?? listing?.section} wants={listing?.title} sourcePath={sourcePath} states={US_STATES.map((s) => ({ abbr: s.abbr.toUpperCase(), name: s.name }))} budgets={BUY_BUDGETS} timings={BUY_TIMINGS} experience={BUY_EXPERIENCE} paying={BUY_PAYING} />
     </section>
   );
 }
@@ -139,6 +141,7 @@ export function SaleHome({ ads }: { ads: SaleListing[] }) {
           <Cards show={ads.slice(0, 12)} ads={ads} />
         </section>
       )}
+      <p className="mt-10 rounded-2xl border border-line bg-surface p-6"><strong>Selling something?</strong> <span className="text-ink-soft">The ad is free, and buyers tell you their budget before they get to you.</span> <Link href={paths.salePlaceAd()} className="font-semibold underline">Place an ad</Link></p>
       <Rates show={ads} ads={ads} />
       {sites > 0 && (
         <section className="mt-14" aria-labelledby="sources">
@@ -260,7 +263,7 @@ function Value({ l, rate }: { l: SaleListing; rate: GoingRate }) {
   );
 }
 
-export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
+export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleListing[]; own?: PublicAd | null }) {
   const section = sectionById(l.section)!;
   const { kind, sure } = kindOf(l);
   const path = listingPath(l);
@@ -288,19 +291,34 @@ export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
               ["Asking price", priceText(l)],
               ["What it is", sure ? kind.name : section.name],
               ["Section", section.name],
+              ...(own ? [["Where it is", `${own.city}, ${own.state}`] as [string, string], ["New or used", own.condition === "new" ? "New" : "Used"] as [string, string]] : []),
               ...(rate ? [["What others ask", rateText(rate)] as [string, string]] : []),
               l.postedOn ? ["Advertised", day(l.postedOn)] : ["We first saw it", day(l.firstSeenAt)],
-              ["Where the ad is", `${sourceName(l)}${source?.adNumbers ? `, ad ${l.id.slice(1)}` : ""}`],
-              [ended ? "Ended" : "Last checked", day(l.endedAt ?? l.lastSeenAt)],
+              ...(l.source === OWN ? [] : [["Where the ad is", `${sourceName(l)}${source?.adNumbers ? `, ad ${l.id.slice(1)}` : ""}`] as [string, string]]),
+              ...(l.source === OWN && !ended ? [] : [[ended ? "Ended" : "Last checked", day(l.endedAt ?? l.lastSeenAt)] as [string, string]]),
             ] as [string, string][]).map(([k, v]) => (
               <div key={k} className="grid gap-1 px-5 py-4 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] sm:gap-4"><dt className="text-muted">{k}</dt><dd className="font-medium sm:text-right">{v}</dd></div>
             ))}
           </dl>
-          <figure className="mt-6">
+          {own && own.photos > 0 ? (
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2" data-testid="sale-photos">
+              {Array.from({ length: own.photos }, (_, i) => i + 1).map((n) => (
+                // eslint-disable-next-line @next/next/no-img-element -- the seller's own photo, already made small
+                <li key={n} className={n === 1 ? "sm:col-span-2" : undefined}><img src={paths.salePhoto(l.id, n)} alt={`${l.title}, photo ${n} from the seller`} loading={n > 1 ? "lazy" : undefined} className="w-full rounded-2xl border border-line" /></li>
+              ))}
+            </ul>
+          ) : <figure className="mt-6">
             {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize */}
             <img src={art.src} alt={art.alt} width={800} height={600} className="aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
-            <figcaption className="mt-2 text-xs text-muted">A drawing, not this one. The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</figcaption>
-          </figure>
+            <figcaption className="mt-2 text-xs text-muted">A drawing, not this one. {l.source === OWN ? "The seller sent no photos, so ask for some." : <>The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</>}</figcaption>
+          </figure>}
+          {own && (
+            <section className="mt-8" aria-labelledby="seller-says" data-testid="seller-says">
+              <h2 id="seller-says" className="text-2xl">What the seller says</h2>
+              <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-soft">{own.details}</p>
+              {own.videoUrl && <p className="mt-3"><a className="font-semibold underline" href={own.videoUrl} rel="nofollow ugc noopener" target="_blank">Watch the seller&rsquo;s video</a></p>}
+            </section>
+          )}
           {maybePlaceholder(l.priceCents) && <p className="mt-3 text-sm text-muted">The ad says {dollars(l.priceCents!)}. Sellers often type a number like that when they want you to ask.</p>}
         </div>
         <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-10">
@@ -311,6 +329,11 @@ export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
             {chips.length > 0 && <ul className="mt-4 space-y-3" data-testid="sale-badges">{chips.map((b) => <li key={b.id}><Chip b={b} /><span className="mt-1 block text-xs leading-relaxed text-ink-soft">{b.why}</span></li>)}</ul>}
             {ended ? (
               <Link href="#wanted" className="btn-primary mt-5 w-full">Find me one like it</Link>
+            ) : l.source === OWN ? (
+              <>
+                <Link href="#wanted" className="btn-primary mt-5 w-full" data-testid="sale-ask">Ask the seller</Link>
+                <p className="mt-3 text-xs text-muted">Tell the seller what you can spend and when. They call or email you.</p>
+              </>
             ) : (
               <>
                 <a href={paths.saleGo(l.id)} rel="nofollow noopener" target="_blank" className="btn-primary mt-5 w-full" data-testid="sale-go">See the ad and the seller <ExternalLinkIcon className="h-4 w-4" aria-hidden="true" /></a>

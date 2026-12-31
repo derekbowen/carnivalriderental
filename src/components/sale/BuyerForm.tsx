@@ -14,12 +14,15 @@ export interface BuyerFormProps {
   budgets: Option[];
   timings: Option[];
   experience: Option[];
+  paying: Option[];
+  /** Already chosen on the financing page. */
+  payingDefault?: string;
 }
 
-const Pick = ({ id, name, label, options }: { id: string; name: string; label: string; options: Option[] }) => (
+export const Pick = ({ id, name, label, options, chosen = "" }: { id: string; name: string; label: string; options: Option[]; chosen?: string }) => (
   <div>
     <label className="label" htmlFor={id}>{label}</label>
-    <select className="input" id={id} name={name} required defaultValue="">
+    <select className="input" id={id} name={name} required defaultValue={chosen}>
       <option value="" disabled>Choose</option>
       {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
     </select>
@@ -27,7 +30,7 @@ const Pick = ({ id, name, label, options }: { id: string; name: string; label: s
 );
 
 /** "Tell us what you want to buy": saved for the founder, who follows up by hand (api/sale/inquiry). */
-export function BuyerForm({ listingId, section, wants, sourcePath, states, budgets, timings, experience }: BuyerFormProps) {
+export function BuyerForm({ listingId, section, wants, sourcePath, states, budgets, timings, experience, paying, payingDefault }: BuyerFormProps) {
   return (
     <ProtectedForm action="/api/sale/inquiry" testId="buyer-form">
       <input type="hidden" name="sourcePath" value={sourcePath} />
@@ -38,6 +41,7 @@ export function BuyerForm({ listingId, section, wants, sourcePath, states, budge
         <Pick id="b-budget" name="budget" label="What can you spend?" options={budgets} />
         <Pick id="b-timing" name="timing" label="When do you want to buy?" options={timings} />
         <Pick id="b-experience" name="experience" label="Which one are you?" options={experience} />
+        <Pick id="b-paying" name="paying" label="How will you pay?" options={paying} chosen={payingDefault} />
         <div>
           <label className="label" htmlFor="b-state">Your state <span className="font-normal text-muted">(optional)</span></label>
           <select className="input" id="b-state" name="state" defaultValue="" autoComplete="address-level1">

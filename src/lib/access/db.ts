@@ -55,8 +55,8 @@ const PG_ALTERS = [
   // 2026-12-30: applications hold names and phone numbers; no policies, so only the server role reads them.
   "ALTER TABLE operator_applications ENABLE ROW LEVEL SECURITY",
 ];
-/** 2026-12-31: columns added to a table that already exists. Skipped where the column is there. */
-const ADDED_COLUMNS = ["contact_name TEXT", "phone TEXT", "organization TEXT", "answers_json TEXT", "ready INTEGER", "crm_synced_at TEXT"].map((c) => ({ table: "access_event_requests", column: c }));
+/** 2026-12-31: columns added to tables that already exist. Skipped where the column is there. */
+const ADDED_COLUMNS = ["contact_name TEXT", "phone TEXT", "organization TEXT", "answers_json TEXT", "ready INTEGER", "crm_synced_at TEXT"].map((c) => ({ table: "access_event_requests", column: c })).concat({ table: "sale_inquiries", column: "paying TEXT" });
 /** Tables created by schema-concierge.sql (RLS on, no PUBLIC grants on Postgres). */
 export const CONCIERGE_TABLES = ["concierge_sessions", "concierge_requests", "access_lifecycle_events", "access_attribution"] as const;
 
