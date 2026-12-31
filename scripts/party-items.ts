@@ -11,7 +11,8 @@
  *   store.json       every page's data, for the Cloudflare KV store PARTY_ITEMS (npx wrangler kv bulk put)
  *   directory.json   the companies' contacts, for the private operator_directory table (console page /internal/contacts)
  *
- * Prints counts only, never a name or a contact. Only rows marked Ready are used.
+ * Prints counts only, never a name or a contact. Uses the sheet's rows marked Ready and, when it is there, more.json
+ * (scripts/party-more.py): more Ready rows, and "Short" ones, which get a page that stays out of search engines.
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -26,8 +27,9 @@ const read = <T>(f: string): T => JSON.parse(fs.readFileSync(f, "utf8")) as T;
 const digits = (p: string | null) => (p ?? "").replace(/\D/g, "").slice(-10);
 const host = (u: string | null) => (u ?? "").toLowerCase().replace(/^(https?:\/\/)?(www\.)?/, "").split("/")[0].trim();
 
-const companies = new Map(read<SheetRow[]>(`${SRC}/companies.json`).map((c) => [c.company_id!, c]));
-const rows = read<SheetRow[]>(`${SRC}/items.json`).filter((r) => r.publish_status === "Ready");
+const more = fs.existsSync(`${SRC}/more.json`) ? read<{ items: SheetRow[]; companies: SheetRow[] }>(`${SRC}/more.json`) : { items: [], companies: [] };
+const companies = new Map([...read<SheetRow[]>(`${SRC}/companies.json`), ...more.companies].map((c) => [c.company_id!, c]));
+const rows = [...read<SheetRow[]>(`${SRC}/items.json`).filter((r) => r.publish_status === "Ready"), ...more.items];
 const sheetTypes = read<SheetRow[]>(`${SRC}/types.json`);
 /** Companies we already have, from the private table: { key: [phone digits, website host] }. */
 const existing = Object.entries(read<Record<string, [string, string]>>(`${SRC}/existing.json`));
@@ -54,7 +56,11 @@ const types = [...new Set(items.map((i) => i.type))].map((id) => {
   const row = rows.find((r) => r.type_page_url === `/rentals/${id}`)!;
   if (!PARTY_NAMES[id]) throw new Error(`no name for ${id} in names.ts`);
   const states: Record<string, number> = {};
-  for (const i of of) states[i.state] = (states[i.state] ?? 0) + 1;
+  const short: Record<string, number> = {};
+  for (const i of of) {
+    states[i.state] = (states[i.state] ?? 0) + 1;
+    if (i.short) short[i.state] = (short[i.state] ?? 0) + 1;
+  }
   return {
     id,
     category: row.category_page_url!.split("/").pop()!,
@@ -66,6 +72,7 @@ const types = [...new Set(items.map((i) => i.type))].map((id) => {
     operators: new Set(of.map((i) => i.op)).size,
     items: of.length,
     states,
+    short,
   };
 }).sort((a, b) => b.items - a.items || a.id.localeCompare(b.id));
 
@@ -92,7 +99,7 @@ const operators = [...keyOf].map(([id, key]) => {
 // ---- private: contacts of the companies we didn't have yet
 const directory = [...keyOf].filter(([, key]) => !existing.some(([k]) => k === key)).map(([id, operatorKey]) => {
   const c = companies.get(id)!;
-  return { operatorKey, companyId: `party-${id}`, contact: { companyName: c.company, contactName: null, phone: normalizePhone(c.phone), email: null, website: normalizeWebsite(c.website), hqCity: c.city, hqState: c.state, claimed: false } };
+  return { operatorKey, companyId: `party-${id}`, contact: { companyName: c.company, contactName: null, phone: normalizePhone(c.phone), email: c.email ?? null, website: normalizeWebsite(c.website), hqCity: c.city, hqState: c.state, claimed: false } };
 });
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -102,4 +109,4 @@ fs.writeFileSync("src/lib/party/types.json", `${JSON.stringify(types, null, 1)}\
 fs.writeFileSync("src/lib/party/operators.json", `[\n${operators.map((o) => JSON.stringify(o)).join(",\n")}\n]\n`);
 fs.writeFileSync(`${OUT}/store.json`, JSON.stringify(store), secret);
 fs.writeFileSync(`${OUT}/directory.json`, `${JSON.stringify(directory, null, 1)}\n`, secret);
-console.log(JSON.stringify({ items: items.length, types: types.length, states: new Set(items.map((i) => i.state)).size, companies: keyOf.size, alreadyKnown: known, newContacts: directory.length, withoutAnyContact: directory.filter((d) => !d.contact.phone && !d.contact.website).length, stateOnly: operators.filter((o) => o.lat === null).length, storeKeys: store.length, storeMB: Number((store.reduce((n, s) => n + s.value.length, 0) / 1e6).toFixed(1)), largestValueKB: Math.round(Math.max(...store.map((s) => s.value.length)) / 1000) }));
+console.log(JSON.stringify({ items: items.length, short: items.filter((i) => i.short).length, types: types.length, states: new Set(items.map((i) => i.state)).size, companies: keyOf.size, alreadyKnown: known, newContacts: directory.length, withoutAnyContact: directory.filter((d) => !d.contact.phone && !d.contact.website).length, stateOnly: operators.filter((o) => o.lat === null).length, storeKeys: store.length, storeMB: Number((store.reduce((n, s) => n + s.value.length, 0) / 1e6).toFixed(1)), largestValueKB: Math.round(store.reduce((n, s) => Math.max(n, s.value.length), 0) / 1000) }));

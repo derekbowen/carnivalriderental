@@ -27,6 +27,8 @@ export interface PartyType {
   items: number;
   /** State code → items from operators based there. */
   states: Record<string, number>;
+  /** The same for items with fewer than two facts: listed, but their pages stay out of search engines. */
+  short: Record<string, number>;
 }
 interface PartyOperator {
   key: string;
@@ -55,6 +57,9 @@ export const isRentalType = (id: string | null | undefined): boolean => !!id && 
  */
 export const matchRadius = (rideType: string | null | undefined): number => (rideType && !rideTypeFor(rideType) && BY_ID.has(rideType) ? PARTY_RADIUS_MILES : MATCH_RADIUS_MILES);
 
+/** Items with facts of their own, in one state or everywhere: what a page needs to be worth a search engine's time. */
+export const withFacts = (t: PartyType, state?: string): number =>
+  state ? (t.states[state] ?? 0) - (t.short[state] ?? 0) : t.items - Object.values(t.short).reduce((a, b) => a + b, 0);
 /** States that have this kind, most items first. */
 export const statesOf = (t: PartyType): { code: string; slug: string; name: string; items: number }[] =>
   US_STATES.flatMap((s) => (t.states[s.code] ? [{ code: s.code, slug: s.slug, name: s.name, items: t.states[s.code] }] : [])).sort((a, b) => b.items - a.items || a.name.localeCompare(b.name));

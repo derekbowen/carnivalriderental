@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { PartyItemPage, PartyTypeStatePage, typeStateWording } from "@/components/party/PartyPages";
 import { partyType } from "@/lib/party";
-import { partyGate, typeStateGate } from "@/lib/party/routes";
+import { itemGate, typeStateGate } from "@/lib/party/routes";
 import { partyItem, stateCards } from "@/lib/party/store";
 import { seoMetadata } from "@/lib/seo/metadata";
 import { paths } from "@/lib/seo/routes";
@@ -28,11 +28,11 @@ async function load(params: Promise<P>) {
 export async function generateMetadata({ params }: { params: Promise<P> }) {
   const p = await load(params);
   if (!p) return {};
-  if (p.item) return seoMetadata({ path: paths.rental(p.item.id), title: p.item.title, description: p.item.description, gate: partyGate(paths.rental(p.item.id)) });
+  if (p.item) return seoMetadata({ path: paths.rental(p.item.id), title: p.item.title, description: p.item.description, gate: itemGate(p.item) });
   const n = p.type.states[p.state!.code];
   const path = paths.rental(`${p.type.id}/${p.state!.slug}`);
   const { title, description } = typeStateWording(p.type, p.state!, n);
-  return seoMetadata({ path, title, description, gate: typeStateGate(path, n) });
+  return seoMetadata({ path, title, description, gate: typeStateGate(p.type, p.state!) });
 }
 
 export default async function Page({ params }: { params: Promise<P> }) {

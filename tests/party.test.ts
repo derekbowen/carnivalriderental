@@ -5,12 +5,12 @@ import { fallbackSpecs, nearestMiles } from "@/lib/access/fallback";
 import { geocode, matchOperators, memoryContactCache } from "@/lib/access/matching";
 import { resolveCriteria } from "@/lib/access/pricing";
 import { whatToSettle } from "@/lib/access/qualify";
-import { isRentalType, matchRadius, PARTY_TYPES, partyNear, partyType, statesOf, typesInCategory } from "@/lib/party";
+import { isRentalType, matchRadius, PARTY_TYPES, partyNear, partyType, statesOf, typesInCategory, withFacts } from "@/lib/party";
 import { PARTY_CATEGORIES } from "@/lib/party/categories";
 import { PARTY_NAMES, partyArt } from "@/lib/party/names";
-import { packItems, readRows, type SheetRow } from "@/lib/party/pack";
+import { packItems, readRows, tooBig, type SheetRow } from "@/lib/party/pack";
 import OPERATORS from "@/lib/party/operators.json";
-import { PARTY_FLOORS, partyRoutes } from "@/lib/party/routes";
+import { itemGate, PARTY_FLOORS, partyRoutes } from "@/lib/party/routes";
 import { allItemIds, itemOperator, partyItem, stateCards, storeReady, typeCards } from "@/lib/party/store";
 import { costFor, NO_PRICES } from "@/lib/pricing/published-prices";
 import { categoryPageById } from "@/lib/content/category-pages";
@@ -43,6 +43,18 @@ describe("the sheet's private columns", () => {
   it("a fact the operator doesn't give is left out, not filled in", () => {
     const [item] = readRows([row()], () => "0123456789ab");
     expect(item.facts).toEqual([["Size", "13 ft x 13 ft"]]);
+  });
+  it("a size that can't be right is left out, in the facts and in the text", () => {
+    const over = { product_name: "White Folding Chair", dimensions: "18 ft x 17 ft 6 in x 31 ft 6 in", directory_description: "A chair for guests. It measures 18 ft x 17 ft 6 in x 31 ft 6 in. Ask about delivery." };
+    const [chair] = readRows([row(over)], () => "0123456789ab");
+    expect(chair.facts).toEqual([]);
+    expect(chair.text).toBe("A chair for guests. Ask about delivery.");
+    for (const [name, type, v, bad] of [
+      ["Snow Cone Machine", "food-carts-and-machines", "26 ft x 14 ft x 29 ft", true], ["Portable Toilets", "tents-barriers-and-support", "47 ft long x 47 ft wide x 91 ft tall", true],
+      ["Shark Water Slide", "water-slides", "33 ft long x 13 ft wide x 121 ft tall", true], ["Dunk Tank", "dunk-tanks", "60 ft x 90 ft x 90 ft", true],
+      ["Banquet Table", "furniture-and-lounge", "8 ft long x 2 ft 6 in wide", false], ["Inflatable Skee Ball", "arcade-games", "26 ft x 14 ft x 9 ft", false],
+      ["Human Foosball", "giant-games", "45 ft long x 22 ft wide x 9 ft tall", false], ["40x100 Tent", "tents-barriers-and-support", "110 ft x 50 ft x 19 ft", false], ["Zip Line", "zip-lines", "180 ft long x 15 ft wide x 28 ft tall", false],
+    ] as const) expect(tooBig(name, type, v), `${name}: ${v}`).toBe(bad);
   });
   it("a row without an address, a state or a text stops the build", () => {
     for (const over of [{ page_url: "https://x.example/a" }, { state: "" }, { directory_description: null }] as SheetRow[]) expect(() => readRows([row(over)], () => "k")).toThrow("unusable row");
@@ -110,10 +122,26 @@ describe("kinds and pages", () => {
     expect(new Set(routes.map((r) => r.path)).size).toBe(routes.length);
     const listed = new Set(sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" }).filter((r) => r.gate.indexable).map((r) => r.path));
     for (const t of PARTY_TYPES) {
-      expect(listed.has(paths.rentalType(t.id)), t.id).toBe(t.items >= PARTY_FLOORS.type);
-      for (const s of statesOf(t)) expect(listed.has(paths.rental(`${t.id}/${s.slug}`)), `${t.id} ${s.slug}`).toBe(s.items >= PARTY_FLOORS.typeState);
+      expect(listed.has(paths.rentalType(t.id)), t.id).toBe(withFacts(t) >= PARTY_FLOORS.type);
+      for (const s of statesOf(t)) expect(listed.has(paths.rental(`${t.id}/${s.slug}`)), `${t.id} ${s.slug}`).toBe(withFacts(t, s.code) >= PARTY_FLOORS.typeState);
     }
     expect(listed.has("/rentals")).toBe(true);
+  });
+  it("an item with fewer than two facts has a page, but not in search engines", () => {
+    vi.stubEnv("APP_ENV", "production");
+    vi.stubEnv("PUBLIC_INDEXING", "true");
+    const items = readRows([row(), row({ page_url: "/rentals/bounce-houses/blue-castle-texas", product_name: "Blue Castle", power_requirements: "1 blower, 110 volts" })], () => "0123456789ab");
+    expect(Object.fromEntries(items.map((i) => [i.name, [i.short, itemGate(i).indexable]]))).toEqual({ "Red Castle": [true, false], "Blue Castle": [false, true] });
+    const packed = new Map(packItems(items).map((e) => [e.key.replace(/^v\d+\//, ""), JSON.parse(e.value)]));
+    expect(packed.get("ids")).toEqual(["bounce-houses/blue-castle-texas"]);
+    expect(packed.get("list/bounce-houses/tx").map((c: { id: string }) => c.id)).toEqual(["bounce-houses/blue-castle-texas", "bounce-houses/red-castle-texas"]);
+  });
+  it("counts add up, and the sitemap stays under the 50,000 addresses one file may hold", () => {
+    vi.stubEnv("APP_ENV", "production");
+    vi.stubEnv("PUBLIC_INDEXING", "true");
+    for (const t of PARTY_TYPES) for (const [s, n] of Object.entries(t.short)) expect(n, `${t.id} ${s}`).toBeLessThanOrEqual(t.states[s]);
+    const pages = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" }).filter((r) => r.gate.indexable).length;
+    expect(pages + PARTY_TYPES.reduce((n, t) => n + withFacts(t), 0)).toBeLessThan(48_000);
   });
   it("addresses are built from two plain words", () => {
     expect(paths.rental("bounce-houses/texas")).toBe("/rentals/bounce-houses/texas");
@@ -142,9 +170,15 @@ describe("who to call for a party rental", () => {
       for (const l of o.listings) expect(l.rideType).toBe("bounce-houses");
     }
   });
-  it("a search for a ride never brings up a bounce house company", async () => {
-    const r = await matchOperators({ ...at, rideType: "ferris-wheel" }, source, memoryContactCache());
-    for (const o of r.operators) expect(o.operatorId).not.toMatch(/^[0-9a-f]{12}$/);
+  it("a search for a ride brings up a party company only if it lists that ride", async () => {
+    const types = new Map(OPERATORS.map((o) => [o.key, o.types as unknown as Record<string, number>]));
+    for (const rideType of ["ferris-wheel", "carousel", "zipper-style-ride"]) {
+      const r = await matchOperators({ ...at, rideType }, source, memoryContactCache());
+      for (const o of r.operators.filter((x) => types.has(x.operatorId))) {
+        expect(types.get(o.operatorId)![rideType], rideType).toBeGreaterThan(0);
+        for (const l of o.listings) expect(l.rideType).toBe(rideType);
+      }
+    }
     const any = await matchOperators({ ...at, rideType: null }, source, memoryContactCache());
     for (const o of any.operators) expect(o.operatorId).not.toMatch(/^[0-9a-f]{12}$/);
   });

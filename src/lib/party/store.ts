@@ -19,9 +19,9 @@ export const storeReady = (): boolean => !!cloudflare()?.env.PARTY_ITEMS || demo
 
 async function read<T>(key: string): Promise<T | null> {
   const kv = cloudflare()?.env.PARTY_ITEMS;
-  const found = kv ? ((await kv.get(`v1/${key}`, { type: "json", cacheTtl: CACHE_SECONDS })) as T | null) : null;
+  const found = kv ? ((await kv.get(`v2/${key}`, { type: "json", cacheTtl: CACHE_SECONDS })) as T | null) : null;
   if (found) return found;
-  if (demoAllowed()) return demoStore<T>(`v1/${key}`);
+  if (demoAllowed()) return demoStore<T>(`v2/${key}`);
   // Not "no such item": a page made now would be kept as missing.
   if (!kv) throw new Error("PARTY_ITEMS is not connected");
   return null;

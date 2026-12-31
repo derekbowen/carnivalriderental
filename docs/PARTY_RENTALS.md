@@ -1,8 +1,16 @@
 # Party rentals
 
-10,448 items that are not carnival rides (bounce houses, water slides, games, tents, photo booths, concession machines)
-from 127 rental companies in 34 states, imported from the founder's handoff of 2026-12-31: the rows marked **Ready** in
-`carnival_inventory_handoff.xlsx`. The other 27,060 rows (16,221 "Needs facts", 10,839 "Hold") are not imported.
+28,254 items that are not carnival rides (bounce houses, water slides, games, tents, photo booths, concession machines)
+from 224 rental companies in 38 states, imported from the founder's handoff of 2026-12-31:
+
+- 10,448 rows marked **Ready** in `carnival_inventory_handoff.xlsx`;
+- 17,806 more (`scripts/party-more.py`): the "Needs facts" rows, the "Hold" rows whose name clearly says what they are,
+  and the two Party Works sheets (`imports/party-rentals/extra/*.csv`). The rows without facts were looked up on the
+  operator's own product page.
+
+**Short** items (16,517, fewer than two facts) are listed and have a page, but the page is noindex and not in the sitemap, and they don't count towards
+the floors that put a kind or state page in search engines. Still held: rows with a brand or character name, without a
+clear kind, packages, and companies the sheet says to check first.
 
 ## What is where
 
@@ -32,8 +40,9 @@ shows a range only for kinds with checked prices in `published-prices.ts`, and s
 - `/rentals/{type}/{item}`: one item. Links to its kind, category and state and to six similar items, so every item is
   linked from others. Addresses come from the sheet's `page_url` and never change.
 
-Item, kind and kind-by-state pages are made on the first visit and kept for a week. In the sitemap: every item, kinds
-with 3 or more items, kind-by-state pages with 8 or more (`PARTY_FLOORS` in `routes.ts`); thinner ones are noindex.
+Item, kind and kind-by-state pages are made on the first visit and kept for a week. In the sitemap: every item with
+two facts or more, kinds with 3 or more such items, kind-by-state pages with 8 or more (`PARTY_FLOORS` in `routes.ts`);
+thinner ones are noindex. A sitemap file holds at most 50,000 addresses; `tests/party.test.ts` checks the total.
 
 ## Who gets shown
 
@@ -46,14 +55,20 @@ state with "ask how far they travel" instead of a distance.
 
 ```bash
 python3 -I scripts/party-items-extract.py <workbook.xlsx>   # into imports/party-rentals/source/
+python3 -I scripts/party-pages.py                           # reads product pages of rows without facts, slowly; optional
+python3 -I scripts/party-more.py                            # more.json: the Ready and Short rows described above
 npm run party:items                                         # checks every row, writes the committed files and out/
 ```
+
+`party_facts.py` takes size, space, power, staff and ages only where the page labels them. On 364 pages the sheet already
+had facts for, it agreed with the sheet for about 95% of the facts. A size that a website repeats on most of its pages is dropped, and so is one that can't
+be right, such as a folding chair 18 ft long: some operators type inches as feet (`tooBig` in `pack.ts`, for every row).
 
 `source/existing.json` (operator key, phone, website of the companies already in `operator_directory`) is what keeps a
 company we already know from being added twice; refresh it first.
 
 Then, in this order: contacts first (`out/directory.json`, on `/internal/contacts`), the items second (`out/store.json` is
-in the format of Cloudflare's bulk upload, at most 10,000 keys a call), the code last. Bump `v1/` in `pack.ts` and
+in the format of Cloudflare's bulk upload, at most 10,000 keys a call), the code last. Bump `v2/` in `pack.ts` and
 `store.ts` when the shape of an item changes, so the running site keeps reading the old ones until the release.
 
 Before a release, crawl the real pages for anything private:

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<P> }) {
   const t = partyType((await params).type);
   if (!t) return {};
   const { title, description } = typeWording(t);
-  return seoMetadata({ path: paths.rentalType(t.id), title, description, gate: typeGate(paths.rentalType(t.id), t.items) });
+  return seoMetadata({ path: paths.rentalType(t.id), title, description, gate: typeGate(t) });
 }
 
 export default async function Page({ params }: { params: Promise<P> }) {

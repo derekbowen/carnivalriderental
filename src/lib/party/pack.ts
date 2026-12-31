@@ -21,6 +21,8 @@ export interface PartyItem extends PartyCard {
   goodFor: string | null;
   /** Only what the operator publishes. */
   facts: [label: string, value: string][];
+  /** Fewer than two facts: the page is there for visitors and stays out of search engines. */
+  short: boolean;
   similar: PartyCard[];
 }
 export interface StoredItem extends PartyItem {
@@ -43,6 +45,28 @@ export type SheetRow = Record<string, string | null>;
 const PATH = /^\/rentals\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const text = (v: string | null | undefined) => (v ?? "").replace(/\s+/g, " ").trim();
 
+/**
+ * The most a thing can measure in feet: [longest side, height]. Some operators type inches as feet ("Folding chair, 18 ft
+ * x 17 ft x 31 ft"); such a figure is left out, not corrected. The first line whose words are in the name counts.
+ */
+const LARGEST: [RegExp, side: number, tall: number][] = [
+  [/inflatable|slide|bounce|combo|castle|in-1|trailer|truck|human|mega|dome|swing|tent|stand\b|sleigh/i, 400, 60],
+  [/popcorn|pop corn|cotton candy|sno-? ?cone|snow ?cone|slush|pretzel|warmer|fryer/i, 12, 9],
+  [/movie|screen/i, 400, 60],
+  [/linen|tablecloth|table cover|banner|drape/i, 60, 25],
+  [/chairs?\b|throne|stool|sofa|ottoman|(banquet|picnic|cocktail|folding|kids|buffet|end|coffee) tables?\b|^table\b(?!.*(pong|tennis))|toilet|porta.?pott|heater|(drum|misting) fan|ladder ball/i, 13, 12],
+  [/\bpong\b|foosball|pool table|pinball|pac.?man|photo booth/i, 55, 16],
+  [/dunk tank/i, 45, 16],
+  [/can smash|ball toss|tic.?tac|plinko|ring toss|bean bag|connect (four|4)/i, 75, 20],
+  [/soccer|football|basketball/i, 160, 45],
+];
+export function tooBig(name: string, type: string, value: string): boolean {
+  const parts = value.split(" x ").map((p) => ({ n: Number(/(\d+(?:\.\d+)?) ft/.exec(p)?.[1] ?? 0), tall: p.includes("tall") }));
+  if (parts.length === 3 && !parts.some((p) => p.tall)) parts[2].tall = true;
+  const [, side, tall] = LARGEST.find(([re]) => re.test(name)) ?? [null, 400, type === "ferris-wheel" ? 130 : 60];
+  return parts.some((p) => p.n > (p.tall ? tall : side));
+}
+
 const cardOf = ({ id, name, state, line }: PartyCard): PartyCard => ({ id, name, state, line });
 
 /** Rows of the sheet as items, in a steady order. `opOf` gives the opaque key for the sheet's company id. */
@@ -51,7 +75,10 @@ export function readRows(rows: SheetRow[], opOf: (companyId: string) => string):
     const m = PATH.exec(text(r.page_url));
     const state = text(r.state).toLowerCase();
     if (!m || !/^[a-z]{2}$/.test(state) || !text(r.product_name) || !text(r.directory_description)) throw new Error(`unusable row: ${text(r.page_url)}`);
-    const facts = FACTS.map(([c, label]): [string, string] => [label, text(r[c])]).filter(([, v]) => v);
+    const all = FACTS.map(([c, label]): [string, string] => [label, text(r[c])]).filter(([, v]) => v);
+    const wrong = all.filter(([l, v]) => (l === "Size" || l === "Setup space") && tooBig(text(r.product_name), m[1], v)).map(([, v]) => v);
+    const facts = all.filter(([, v]) => !wrong.includes(v));
+    const without = (t: string) => (wrong.length ? t.split(/(?<=[.!?]) (?=[A-Z])/).filter((x) => !wrong.some((v) => x.includes(v))).join(" ") : t);
     const short = facts.filter(([l]) => l === "Size" || l === "Ages" || l === "Power");
     return {
       id: `${m[1]}/${m[2]}`,
@@ -60,11 +87,12 @@ export function readRows(rows: SheetRow[], opOf: (companyId: string) => string):
       state,
       line: short.map(([l, v]) => (l === "Ages" ? v : `${l}: ${v}`)).slice(0, 2).join(" · "),
       title: text(r.seo_title),
-      description: text(r.meta_description),
+      description: without(text(r.meta_description)),
       h1: text(r.h1_heading),
-      text: text(r.directory_description),
+      text: without(text(r.directory_description)),
       goodFor: text(r.party_rental_use_cases) || null,
       facts,
+      short: facts.length < 2,
       similar: [],
       op: opOf(text(r.company_id)),
     };
@@ -100,13 +128,14 @@ function mixed(items: StoredItem[], max: number): PartyCard[] {
 /** Everything the pages read, as key and value (Cloudflare KV, store.ts). */
 export function packItems(items: StoredItem[]): { key: string; value: string }[] {
   const out: { key: string; value: string }[] = [];
-  const put = (key: string, value: unknown) => out.push({ key: `v1/${key}`, value: JSON.stringify(value) });
+  const put = (key: string, value: unknown) => out.push({ key: `v2/${key}`, value: JSON.stringify(value) });
   for (const i of items) put(`item/${i.id}`, i);
   for (const type of new Set(items.map((i) => i.type))) {
     const of = items.filter((i) => i.type === type);
-    put(`type/${type}`, mixed(of, 24));
-    for (const s of new Set(of.map((i) => i.state))) put(`list/${type}/${s}`, of.filter((i) => i.state === s).map(cardOf));
+    put(`type/${type}`, mixed([...of.filter((i) => !i.short), ...of.filter((i) => i.short)], 24));
+    for (const s of new Set(of.map((i) => i.state))) put(`list/${type}/${s}`, of.filter((i) => i.state === s).sort((a, b) => Number(a.short) - Number(b.short)).map(cardOf));
   }
-  put("ids", items.map((i) => i.id));
+  // For the sitemap: pages that stay out of search engines are not in it.
+  put("ids", items.filter((i) => !i.short).map((i) => i.id));
   return out;
 }
