@@ -112,7 +112,7 @@ export function SiteFooter() {
           <Logo dark />
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
             <Rent>Carnival ride rentals from independent operators across the U.S. Find the ride, compare nearby options, then call the operator who lists it. Free.</Rent>
-            <Sale>Used and new carnival equipment for sale across the U.S., checked every day and explained in plain English.</Sale>
+            <Sale>Used and new carnival equipment for sale, checked every day and explained in plain English.</Sale>
           </p>
           <p className="mt-5 text-sm text-white/70">
             Questions? <a className="font-semibold text-white hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

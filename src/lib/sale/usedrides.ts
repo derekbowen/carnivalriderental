@@ -3,6 +3,7 @@
  * an ad's number, title, date and price; that is all we read and keep. The description, more photos and the seller's
  * contact are behind its login and stay there: every page of ours links to the ad.
  */
+import { plain, priceCents } from "./read";
 import type { SaleSource, SourceAd } from "./types";
 
 const BASE = "https://usedrides.com";
@@ -14,17 +15,6 @@ const TYPES: Record<string, string> = {
 const MAX_PAGES = 40;
 /** Services and other things that aren't equipment. */
 const NOT_FOR_SALE = /^\s*wanted\b|\bwanted\s*!|domain (name )?for sale|\b(show|sign) painter\b|airbrush artist|\brepair (work|service)|trailer hauling|hauling service|^tub paint/i;
-
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
-const unescape = (s: string) => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e: string) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ENTITIES[e.toLowerCase()] ?? m));
-const plain = (s: string) => unescape(s.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
-
-/** "$25,000" → 2500000. "Call For Price", $1 and joke prices → null. */
-export function priceCents(text: string): number | null {
-  const m = /\$\s*([\d,]+)/.exec(text);
-  const usd = m ? Number(m[1].replace(/,/g, "")) : 0;
-  return usd >= 50 && usd <= 3_000_000 ? usd * 100 : null;
-}
 
 /** One list page. `ads` is every ad on it, wanted ones too, so an empty page can be told from a page of wanted ads. */
 export function parseList(html: string, section: string): { ads: SourceAd[]; blocks: number; next: boolean } {
@@ -44,6 +34,8 @@ export const usedRides: SaleSource = {
   id: "usedrides",
   prefix: "u",
   name: "UsedRides.com",
+  adNumbers: true,
+  signIn: true,
   async read(get) {
     const found = new Map<string, SourceAd>();
     for (const [type, section] of Object.entries(TYPES)) {

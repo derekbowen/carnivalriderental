@@ -9,9 +9,11 @@ import { saleGate } from "@/lib/sale/gate";
 import { saleRoutes } from "@/lib/sale/routes";
 import { scanSource, scanState } from "@/lib/sale/scan";
 import { SALE_SECTIONS, sectionById } from "@/lib/sale/sections";
-import { comparePrices, listingById, listingPath, openListings } from "@/lib/sale/store";
+import { listingById, listingPath, openListings } from "@/lib/sale/store";
 import { cleanTitle, titleSlug } from "@/lib/sale/titles";
-import { parseList, priceCents, usedRides } from "@/lib/sale/usedrides";
+import { goingRate } from "@/lib/sale/market";
+import { priceCents } from "@/lib/sale/read";
+import { parseList, usedRides } from "@/lib/sale/usedrides";
 import { paths } from "@/lib/seo/routes";
 
 /** One ad as UsedRides' list page writes it, with things we must not take: a photo, views, the login note. */
@@ -106,7 +108,10 @@ describe("the pages", () => {
       for (const t of ["New to this?", "Who it", "What it needs", "Before you buy", "UsedRides.com"]) expect(h, `${l.title}: ${t}`).toContain(t);
       expect(h).toContain(paths.saleGo(l.id));
       // The seller's own page is reached through our counter, and nothing of theirs is copied.
-      expect(h).not.toMatch(/usedrides\.com\/rides\/|amazonaws|676|<img/);
+      expect(h).not.toMatch(/usedrides\.com\/rides\/|amazonaws|676/);
+      // Pictures are our own drawings, and the page says so.
+      expect([...h.matchAll(/<img[^>]* src="([^"]+)"/g)].every((m) => m[1].startsWith("/illustrations/"))).toBe(true);
+      expect(h).toContain("A drawing, not this one");
       expect(h.replace(/<[^>]+>/g, " ").split(/\s+/).length, l.title).toBeGreaterThan(250);
     }
   });
@@ -119,14 +124,14 @@ describe("the pages", () => {
     expect(h).toContain("Ask the seller");
     expect(h).toContain("Sellers often type a number like that");
     expect(adMeta(carousel).title).not.toContain("$1,000");
-    expect(comparePrices(ads.find((l) => l.id === "u103")!, ads)).toBeNull(); // only two others with a real price
+    expect(goingRate(ads.find((l) => l.id === "u103")!, ads)).toBeNull(); // too few others with a real price
   });
 
   it("renting and buying are never mixed: no link from a sale page to a rental listing", async () => {
     await scan(RIDES, 1);
     const ads = await openListings(db);
     for (const h of [renderToStaticMarkup(SaleHome({ ads })), ...SALE_SECTIONS.map((section) => renderToStaticMarkup(SaleSectionPage({ section, ads }))), await html("u101")]) {
-      const links = [...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== "/" && x !== paths.privacy() && !x.startsWith("#"));
+      const links = [...h.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== "/" && x !== paths.privacy() && !x.startsWith("#"));
       expect(links.filter((x) => !x.startsWith("/rides-for-sale") && !x.startsWith("/api/sale/"))).toEqual([]);
       expect(h).not.toMatch(/"@type":"(Product|Offer)"/);
     }

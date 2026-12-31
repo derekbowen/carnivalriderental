@@ -4,6 +4,8 @@ import { scanSource, SOURCES } from "@/lib/sale/scan";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
+/** A new source isn't started after this long; it is due again at the next call, ten minutes later. */
+const ENOUGH_MS = 60_000;
 
 /**
  * The daily scan of the for-sale ads. cloudflare/worker.ts asks every ten minutes; each source decides whether it is
@@ -16,7 +18,8 @@ async function handle(req: Request) {
   try {
     const db = await accessDb();
     const out: Record<string, unknown> = {};
-    for (const s of SOURCES) out[s.id] = await scanSource(db, s);
+    const began = Date.now();
+    for (const s of SOURCES) out[s.id] = Date.now() - began > ENOUGH_MS ? { ran: false } : await scanSource(db, s);
     return Response.json(out, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     console.error("[sale] scan failed:", (e as Error).message);

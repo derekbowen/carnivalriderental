@@ -1,9 +1,9 @@
+import { LAST_RIDE_KINDS, NAMED_RIDE_KINDS, POWER } from "./rides-more";
 import type { Kind } from "./types";
-
-const POWER = "Electricity from a generator or a strong supply on site";
 
 /** Rides that turn, swing, drop or roll. */
 export const RIDE_KINDS: Kind[] = [
+  ...NAMED_RIDE_KINDS,
   // ------------------------------------------------------------------ wheels
   {
     id: "sky-wheel", name: "Sky Wheel", many: "Sky Wheels", match: /sky ?wheel/,
@@ -14,7 +14,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["The Sky Wheel is an old design, so ask which parts have been replaced and who still makes spares.", "Ask for the inspection reports on the arm, the hubs and the seat pins."],
   },
   {
-    id: "kiddie-ferris-wheel", name: "Kiddie Ferris wheel", many: "kiddie Ferris wheels", types: ["mini-ferris-wheel"], match: /(kiddie|kids|mini|baby)[^a-z]+(ferris|eli|gondola) ?wheel|samba|balloon (fiesta|race|ride|wheel)|up up/,
+    id: "kiddie-ferris-wheel", name: "Kiddie Ferris wheel", many: "kiddie Ferris wheels", types: ["mini-ferris-wheel"], section: "kiddie-rides", match: /(kiddie|kids|mini|baby)[^a-z]+(ferris|eli|gondola) ?wheel|samba|balloon (fiesta|race|ride|wh?e+l+|whell)|up up/,
     what: "A small wheel or balloon-style ride made for young children, with closed tubs or baskets in place of open benches.",
     how: "It turns slowly and lifts the children a little way up, so parents can wave the whole time.",
     who: "Preschool and early school age. Some models let a parent ride along; ask.",
@@ -22,7 +22,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Check the doors and latches on every tub.", "Ask whether adults may ride: it decides how many tickets it sells."],
   },
   {
-    id: "ferris-wheel", name: "Ferris wheel", many: "Ferris wheels", types: ["ferris-wheel", "giant-ferris-wheel"], match: /ferris|gondola|eli (wheel|hy|eagle|bridge)|\beli\b|big eli|observation wheel|giant wheel|century wheel|\bwheel\b(?!.*(hitch|whee?ler))/,
+    id: "ferris-wheel", name: "Ferris wheel", many: "Ferris wheels", types: ["ferris-wheel", "giant-ferris-wheel"], match: /ferris|gondola|eli (wheel|hy|eagle|bridge)|\beli\b|big eli|observation wheel|giant wheel|century wheel|ruota|\bwheel\b(?!.*(hitch|whee?ler))/,
     what: "The big upright wheel everyone knows from a fair. There are two common sorts: wheels with open bench seats, and gondola wheels, where a small group sits facing each other in a covered tub.",
     how: "The wheel turns slowly and stops now and then to let people on and off, so everybody gets a moment at the top. It is a view ride, not a thrill ride.",
     who: "Nearly every age, couples and families above all. It is often the ride people photograph and the one an event puts at the centre.",
@@ -40,7 +40,7 @@ export const RIDE_KINDS: Kind[] = [
   },
   // ------------------------------------------------------------------ swings
   {
-    id: "tower-swing", name: "Swing tower", many: "swing towers", types: ["tower-swing-ride"], match: /vertigo|swing tower|star ?flyer|sky ?flyer/,
+    id: "tower-swing", name: "Swing tower", many: "swing towers", types: ["tower-swing-ride"], match: /vertigo|swing tower|tower swings?|high swing|star ?flyer|sky ?flyer/,
     what: "A tall tower with a ring of chairs hanging on chains. The ring climbs the tower and spins, so the chairs swing out over the crowd.",
     how: "Riders are lifted well above the ground and fly in a wide circle, legs hanging free. It is smooth but high.",
     who: "Teens and adults who are happy with heights.",
@@ -48,7 +48,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask for the inspection reports on the tower, the lifting cable or chain, and the seat chains.", "Ask what wind limit the maker sets and whether a wind meter comes with it."],
   },
   {
-    id: "swings", name: "Swing ride", many: "swing rides", types: ["wave-swinger", "chair-swing-ride", "kiddie-swing-ride"], match: /swinger|swing ride|king swing|family swing|yo.?yo|flying swing|chair.?(o.?plane|swing)|parachute/,
+    id: "swings", name: "Swing ride", many: "swing rides", types: ["wave-swinger", "chair-swing-ride", "kiddie-swing-ride"], match: /swinger|swing ride|king swing|family swing|yo.?yo|flying swing|chair.?(o.?plane|swing)|parachute|(lolly|kiddie|kid|kids|baby|toy|small) swing\b|^swing\b/,
     what: "Chairs or small seats hang on chains from a round top. As the top turns they fly outwards. On a wave swinger the top also tilts, so riders rise and dip as they go round.",
     how: "It starts gently and then feels like flying in a big circle. Children's versions stay low and slow.",
     who: "Families and teens on the full-size ones, young children on the small ones. The spinning bothers some people.",
@@ -65,7 +65,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask how many trailers it travels on and how many hours it takes to put up.", "Look at the wheels, the track joints and the lift chain; they decide the running cost.", "Ask how many cars run and how many are spare."],
   },
   {
-    id: "looping-ring", name: "Ring of fire", many: "looping ring rides", types: ["ring-of-fire"], match: /ring of fire|fire ?ball|super loops?|demon loop/,
+    id: "looping-ring", name: "Ring of fire", many: "looping ring rides", types: ["ring-of-fire"], match: /ring of fire|fire ?ball|super loops?|demon loop|giant loop/,
     what: "One big upright ring with a coaster-style train inside it. The train rocks back and forth, climbing higher each time until it goes all the way round.",
     how: "Riders go upside down, and at the top the train can hang for a moment.",
     who: "Teens and adults who want a real thrill.",
@@ -73,7 +73,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask about the train's wheels and drive tires and how often they are changed.", "Ask for the inspection history of the ring joints and restraints."],
   },
   {
-    id: "coaster", name: "Small roller coaster", many: "small roller coasters", types: ["family-coaster", "kiddie-coaster"], match: /coaster|wiggle|wacky worm|dra[gd]on wagon|gator|brucomela|spin the apple|runaway (train|mine)|mine train|orient express/,
+    id: "coaster", name: "Small roller coaster", many: "small roller coasters", types: ["family-coaster", "kiddie-coaster"], match: /coaster|caoster|zyklon|pinfari|wind ?sto(rm|mer)|miner mike|toboggan|wild ?cat|jungle twist|wiggle|wacky worm|dra[gd]on wagon|gator|brucomela|spin the apple|runaway (train|mine)|mine train|orient express/,
     what: "A roller coaster small enough to travel. Children's versions run round an oval or figure-eight track with low hills; many are shaped like a worm, a dragon or a train.",
     how: "Usually one train goes round the track several times. It is quick enough to feel like a real coaster and low enough for a first one.",
     who: "Children and families. The larger ones suit teens too.",
@@ -82,7 +82,7 @@ export const RIDE_KINDS: Kind[] = [
   },
   // ---------------------------------------------------------- spin and tilt
   {
-    id: "teacups", name: "Teacup ride", many: "teacup rides", types: ["spinning-teacups"], match: /tea ?cups?|tea time|tubs? ?(of|o) ?fun|bear affair|turbo tubs|barrel of fun|fruit cup|slime buckets/,
+    id: "teacups", name: "Teacup ride", many: "teacup rides", types: ["spinning-teacups"], match: /tea ?cups?|tea time|tubs? ?(of|o) ?fun|bear affair|turbo tubs|barrels? of fun|(choco|flower|dancing|treasure|fruit) cups?|slime buckets/,
     what: "Round cups or tubs on a turning floor. Each tub also spins, and in most of them riders turn a wheel in the middle to spin faster. Tubs of Fun and Bear Affair are well-known names for the same idea.",
     how: "The floor turns at an easy pace; how dizzy you get is up to the people in your cup.",
     who: "Children and families. Groups like it because everybody sits facing each other.",
@@ -146,7 +146,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Check the floor, the wall panels and the cage welds.", "Ask about the lifting cylinder and the main bearing."],
   },
   {
-    id: "gravitron", name: "Gravitron", many: "Gravitron-type rides", types: ["gravitron"], match: /gravitron|star ?ship|alien (abduction|invasion)|area ?51/,
+    id: "gravitron", name: "Gravitron", many: "Gravitron-type rides", types: ["gravitron"], match: /gravitron|graviton|star ?ship|alien (abduction|invasion)|area ?51/,
     what: "A closed round room, often made to look like a spaceship. Riders lean against padded panels along the wall, and the whole room spins.",
     how: "It spins so fast that you stick to the wall, and the panel slides up so your feet leave the floor. There are lights and music inside.",
     who: "Teens above all. It is not for people who get motion sick or don't like closed spaces.",
@@ -154,7 +154,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask about the drive, the floor bearing and the panel rollers.", "Check the doors, the emergency stop, the ventilation and the lights inside.", "Ask how much power it draws, so you know which generator it needs."],
   },
   {
-    id: "music-express", name: "Music Express", many: "Music Express-type rides", types: ["music-express"], match: /music express|himalaya|flying bobs|alpine bobs|matterhorn|polar express|arc?tic blast|thunder ?bolt|bobsled/,
+    id: "music-express", name: "Music Express", many: "Music Express-type rides", types: ["music-express"], match: /musi[ck] (express|fest)|berg.{1,5}tal|himalaya|flying bobs|alpine bobs|matterhorn|polar express|arc?tic blast|thunder ?bolt|bobsled/,
     what: "A ring of linked cars that races round a circular track with small hills, with loud music and lights. Himalaya, Flying Bobs and Music Express are names for the same type.",
     how: "It gets fast, and everyone slides to the outside of the seat. Many of them run backwards too.",
     who: "Teens and young adults: this is the party ride of the midway.",
@@ -202,7 +202,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask when the cable was last changed, and by whom.", "Check every car door, latch and safety pin, and ask for the service bulletins that were carried out."],
   },
   {
-    id: "drop-tower", name: "Drop tower", many: "drop towers", types: ["drop-tower"], match: /drop (zone|tower)|^drop$|super shot|mega drop|free ?fall/,
+    id: "drop-tower", name: "Drop tower", many: "drop towers", types: ["drop-tower"], match: /drop (zone|tower|of fear)|^drop$|super shot|mega drop|giant drop|hammered drop|double shot|free ?fall|drop ?'?n ?'?twist|sky ?fall|(family|happy|power) tower|^tower( \(| - |$)/,
     what: "A tower with a ring or row of seats that is pulled to the top and then let go.",
     how: "A slow ride up, a pause with a view, a sudden drop and a smooth stop.",
     who: "Teens and adults who like a scare.",
@@ -210,7 +210,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask for the inspection reports on the brakes, the cable and the tower sections.", "Ask what wind limit the maker sets.", "Get a quote for moving it before you agree a price: tall towers are heavy."],
   },
   {
-    id: "kiddie-drop", name: "Kiddie drop tower", many: "kiddie drop towers", types: ["kiddie-drop-tower"], match: /spring ride|frog hopper|jumping star|kiddie drop/,
+    id: "kiddie-drop", name: "Kiddie drop tower", many: "kiddie drop towers", types: ["kiddie-drop-tower"], section: "kiddie-rides", match: /spring ride|frog hopper|jump(ing?)? ?(n ?)?star|jolly jump|kiddie drop/,
     what: "A small tower with one row of seats, made for children. The seat goes up and then comes down in little hops.",
     how: "It feels like being bounced on a knee: a small lift, a small drop, lots of giggles.",
     who: "Young children. Some let a parent ride along.",
@@ -234,7 +234,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask for the inspection reports on the arms, the main bearings and the restraints.", "Ask when the harness padding and locks were last done."],
   },
   {
-    id: "pendulum", name: "Pendulum ride", many: "pendulum rides", types: ["pendulum-ride", "freak-out"], match: /inversion|nemesis|freak ?out|street ?fighter|helix 360|pendulum/,
+    id: "pendulum", name: "Pendulum ride", many: "pendulum rides", types: ["pendulum-ride", "freak-out"], match: /inversion|nemesis|freak ?out|street ?fighter|helix 360|pendulum|dance party|discovery|loop ?fighter|\bxxl\b/,
     what: "A long arm with a ring or row of seats at the end. The arm swings higher and higher while the seats turn; some models go right over the top.",
     how: "You face a different way on every swing, and you feel light at the top.",
     who: "Teens and adults looking for a big thrill.",
@@ -355,7 +355,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Count cracked or missing panels and ask what replacements cost.", "Check the floor, the steps and the emergency exits."],
   },
   {
-    id: "haunted-house", name: "Haunted house or dark ride", many: "haunted houses and dark rides", types: ["haunted-house", "dark-ride"], match: /haunt|dark ride|spook|castle of the dead|ghost/,
+    id: "haunted-house", name: "Haunted house or dark ride", many: "haunted houses and dark rides", types: ["haunted-house", "dark-ride"], match: /haunt|dark ride|spook|castle of the dead|ghost|geister/,
     what: "A spooky attraction built into a trailer. In a haunted house you walk through; in a dark ride a small car carries you past the scenes.",
     how: "Lights, sounds and moving figures jump out in the dark. How scary it is depends on the show.",
     who: "Older children, teens and adults, above all around Halloween.",
@@ -372,7 +372,7 @@ export const RIDE_KINDS: Kind[] = [
   },
   // --------------------------------------------------------------- trains
   {
-    id: "park-train", name: "Train on rails", many: "trains on rails", match: /gau[ga]+e|hunt[i]?n?gton|rio grande|miniature (rail|train)|park train|old western train/,
+    id: "park-train", name: "Train on rails", many: "trains on rails", match: /gau[ga]+e|hunt[i]?n?gton|rio grande|miniature (rail|train)|rail ?road|park train|old western train/,
     what: "A small locomotive that pulls open carriages on its own rails. The C.P. Huntington from Chance Rides is the one most parks have.",
     how: "Families ride a loop round a park, a zoo or a fairground.",
     who: "Every age. Parks use them for transport as well as for fun.",
@@ -389,7 +389,7 @@ export const RIDE_KINDS: Kind[] = [
   },
   // --------------------------------------------------------------- kiddie
   {
-    id: "kiddie-elephants", name: "Flying elephants", many: "flying elephant rides", match: /elephants?|jumbos?\b|dumbos?|flying (dragon|pupp|dino)|bumble ?bees?|\bbees\b/,
+    id: "kiddie-elephants", name: "Flying elephants", many: "flying elephant rides", section: "kiddie-rides", match: /elephants?|jumbos?\b|dumbos?|flying (dragoo?n|pupp|dino)|bumble ?bees?|\bbees\b/,
     what: "Elephants, bees, dinosaurs or other friendly figures on arms round a center post.",
     how: "They go round slowly, and on many of them the child pulls a lever or presses a button to go up and down.",
     who: "Young children. Many have room for a parent beside the child.",
@@ -397,7 +397,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Test the lifting on every arm; seals and hoses wear.", "Look for cracks in the fiberglass where children climb in."],
   },
   {
-    id: "kiddie-planes", name: "Kiddie planes and helicopters", many: "kiddie plane and helicopter rides", types: ["helicopter-ride", "kiddie-jets"], match: /helicopters?|heli.?port|whirlybird|squadron|air ?show|sky ?fighters?|red baron|\bjets?\b|air ?planes?|looney airport/,
+    id: "kiddie-planes", name: "Kiddie planes and helicopters", many: "kiddie plane and helicopter rides", types: ["helicopter-ride", "kiddie-jets"], section: "kiddie-rides", match: /helicop?t?ers?|heli.?port|whirlybird|squadron|air ?show|sky ?fighters?|red baron|\bjets?\b|air ?planes?|(looney|mini|sbf) airport|^airport/,
     what: "Small planes, jets or helicopters on arms round a center post.",
     how: "Children sit in the cockpit and go round. On many of them a lever makes their own plane climb.",
     who: "Young children who like to be the pilot.",
@@ -405,7 +405,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Try every plane: lifting, belts, lights and sound.", "Ask how many seats are in service."],
   },
   {
-    id: "kiddie-motorcycles", name: "Kiddie motorcycles", many: "kiddie motorcycle rides", types: ["kiddie-motorcycles"], match: /jump(ing)? cycles?|cycle jump|motor ?cycles?(?!.*(harley|honda))|quad ?runners?|\bquads?\b|quadzilla|hog (wild|rally)|dirt bikes?/,
+    id: "kiddie-motorcycles", name: "Kiddie motorcycles", many: "kiddie motorcycle rides", types: ["kiddie-motorcycles"], section: "kiddie-rides", match: /jump(ing)? cycles?|cycle jump|motor ?cycles?(?!.*(harley|honda))|quad ?runners?|\bquads?\b|quadzilla|hog (wild|rally)|dirt bikes?/,
     what: "Small motorcycles, scooters or quads that go round in a circle, sometimes over little bumps.",
     how: "Children sit on the seat, hold the handlebars and bounce along.",
     who: "Young children who can sit up and hold on by themselves.",
@@ -413,7 +413,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Check the seats, handlebars and footrests on every bike.", "Look at the wheels and the track over the bumps."],
   },
   {
-    id: "kiddie-cars", name: "Kiddie car ride", many: "kiddie car rides", types: ["kiddie-cars", "kiddie-whip"], match: /hampton|dalton|jeeps?|convoy|(race|kiddie|mini) ?cars?|fire truck|dune bugg|baja bugg|beach bugg|vw bugs?|tractors?|jalopy|hot rods|combo\b|trucks? stop|pt cruiser|mini indy|traffic circle|kiddie whip/,
+    id: "kiddie-cars", name: "Kiddie car ride", many: "kiddie car rides", types: ["kiddie-cars", "kiddie-whip"], section: "kiddie-rides", match: /hampton|dalton|jeeps?|convoy|(race|kiddie|mini|antique) ?cars?|fire ?(truck|engine|chief)|(super|monster|mini) trucks?|truck ride|buggy ride|circuit 2000|turnpike|dune bugg|baja bugg|beach bugg|vw bugs?|tractors?|jalopy|hot rods|combo\b|trucks? stop|pt cruiser|mini indy|traffic circle|kiddie whip/,
     what: "Small cars, trucks, jeeps or tractors that go round in a circle on their own. Hampton is a maker whose name many people use for this kind of ride. A \"combo\" mixes several vehicles on one ride.",
     how: "Each child gets a steering wheel, and usually a horn or bell. The ride does the driving.",
     who: "Toddlers and young children. For many it is their first ride.",
@@ -421,7 +421,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Count the vehicles and check the seats, belts and steering wheels.", "Listen to the drive and look at the wheels and the center gear.", "Ask whether the fence, the cover and spare bodies come with it."],
   },
   {
-    id: "kiddie-boats", name: "Kiddie boats", many: "kiddie boat rides", types: ["kiddie-boats"], match: /(kiddie|swan|chris.?craft).*boats?|\bboats?\b|canoe|sea ?doo|happy (sailor|pond)|ships ahoy|whale|crazy sub|under the sea|turtles?|ducks?\b(?!.*pond)/,
+    id: "kiddie-boats", name: "Kiddie boats", many: "kiddie boat rides", types: ["kiddie-boats"], section: "kiddie-rides", match: /(kiddie|swan|chris.?craft).*boats?|\bboats?\b|canoe|sea ?doo|happy (sailor|pond)|ships ahoy|whale|crazy sub|under the sea|turtles?(?! race)|ducks?\b(?!.*pond)/,
     what: "Little boats, whales or other water animals that go round in a circle, some of them in a shallow ring of water.",
     how: "Children sit in the boat, often with a wheel or a bell, and float or roll round slowly.",
     who: "Toddlers and young children.",
@@ -429,7 +429,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Fill it if it is a water ride: look for leaks in the ring.", "Check the belts and the edges of every boat."],
   },
   {
-    id: "berry-go-round", name: "Berry-Go-Round", many: "Berry-Go-Round-type rides", match: /berry|berries|strawberr|dizzy dragon|dizzy|happy apple|fruit/,
+    id: "berry-go-round", name: "Berry-Go-Round", many: "Berry-Go-Round-type rides", section: "kiddie-rides", match: /berry|berries|strawberr|dizzy dragon|dizzy|happy apple|fruit/,
     what: "Closed tubs in the shape of strawberries, dragons or other figures on a turning floor. Berry Go Round and Dizzy Dragons are two well-known ones.",
     how: "A family sits inside facing each other, and the wheel in the middle spins the tub as fast as they like.",
     who: "Young children with their parents.",
@@ -445,7 +445,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask about the arm bearings and the drive.", "Check every seat's lap bar and the doors."],
   },
   {
-    id: "pony-ride", name: "Pony ride", many: "pony rides", types: ["pony-cart-ride"], match: /pon(y|ies)|rodeo(?!.*bull)|(carousel|coin).*horse|bally/,
+    id: "pony-ride", name: "Pony ride", many: "pony rides", types: ["pony-cart-ride"], section: "kiddie-rides", match: /pon(y|ies)|rodeo(?!.*bull)|(carousel|coin).*horse|bally/,
     what: "Small horses, some with carts, that children sit on. Some go round on a track, others are single coin-operated horses like the ones outside a store.",
     how: "Slow and gentle: the horse rocks or rolls along by itself.",
     who: "Toddlers and young children.",
@@ -453,7 +453,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Look for cracks in the body and check what the saddle and stirrups hang on.", "Ask whether the motor and, on coin rides, the coin mechanism work."],
   },
   {
-    id: "coin-ride", name: "Coin-operated kiddie ride", many: "coin-operated kiddie rides", match: /coin.?op|kiddie rides?$|animal shells/,
+    id: "coin-ride", name: "Coin-operated kiddie ride", many: "coin-operated kiddie rides", section: "kiddie-rides", match: /coin.?op|kiddie rides?$|animal shells/,
     what: "The single rides you see outside a supermarket or in an arcade: a car, a horse or a plane that rocks for a coin or a card.",
     how: "One or two children sit on it, and it rocks for a minute or so.",
     who: "Toddlers and young children in malls, restaurants and arcades.",
@@ -502,7 +502,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask for a video at low and high speed, and listen to the motor.", "Check the mattress for repairs and make sure the blower is included."],
   },
   {
-    id: "simulator", name: "Simulator", many: "simulators", match: /simulator|motion theat|virtual reality|\bvr\b|astroliner/,
+    id: "simulator", name: "Simulator", many: "simulators", match: /simulator|motion theat|virtual reality|\bvr\b|astroliner|\b[4-9x]d (theat|cinema|ride)/,
     what: "A cabin or seat that moves in time with a film or a game.",
     how: "Your eyes say you are flying or racing, and the seat agrees.",
     who: "Older children to adults.",
@@ -510,13 +510,14 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask who owns the films or software and whether the license moves to you.", "Ask whether the maker still supports the computers in it."],
   },
   {
-    id: "zoo-animals", name: "Animal-themed kiddie ride", many: "animal-themed kiddie rides", match: /puppy|zoo\b|dinos?\b|dino.?land|dino go|penguin|kangaroo|frog|wacky dog|critter|granny bugs?|lady ?bugs?/,
+    id: "zoo-animals", name: "Animal-themed kiddie ride", many: "animal-themed kiddie rides", section: "kiddie-rides", match: /puppy|zoo\b|dinos?\b|dino.?land|dino go|penguin|kangaroo|frog|wacky dog|critter|granny bugs?|lady ?bugs?|turtle race/,
     what: "A children's ride with animal-shaped seats that go round in a circle, some of them over little bumps.",
     how: "Children pick their animal, sit down and go round. It is slow and low to the ground.",
     who: "Toddlers and young children.",
     needs: `A small level spot, a fence and electricity.`,
     buy: ["Check every seat, belt and body for cracks.", "Listen to the drive and look at the wheels or the center gear."],
   },
+  ...LAST_RIDE_KINDS,
 ];
 
 /** When a title says nothing we recognise: true of every ride in the class, so it never guesses. */

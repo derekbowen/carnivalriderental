@@ -3,10 +3,12 @@ import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
 import { Breadcrumbs, JsonLd } from "@/components/pseo";
 import { BuyerForm } from "@/components/sale/BuyerForm";
 import type { Kind } from "@/lib/explain";
+import { artOf } from "@/lib/sale/art";
 import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_TIMINGS } from "@/lib/sale/inquiry";
-import { sourceById } from "@/lib/sale/scan";
+import { badges, goingRate, ratesByKind, rateText, type Badge, type GoingRate } from "@/lib/sale/market";
+import { SOURCES, sourceById } from "@/lib/sale/scan";
 import { SALE_SECTIONS, sectionById, type SaleSection } from "@/lib/sale/sections";
-import { comparePrices, dollars, kindOf, listingPath, maybePlaceholder, priceText, similarAds } from "@/lib/sale/store";
+import { dollars, kindOf, listingPath, maybePlaceholder, priceText, similarAds } from "@/lib/sale/store";
 import type { SaleListing } from "@/lib/sale/types";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -20,19 +22,75 @@ const sourceName = (l: SaleListing) => sourceById(l.source)?.name ?? "another we
 const titled = (s: string) => s.replace(/\b(?!and\b|or\b|for\b)[a-z]/g, (c) => c.toUpperCase());
 const HOME = { name: "Rides for sale", path: paths.sale() };
 
-function AdCard({ l }: { l: SaleListing }) {
+const TONES: Record<Badge["tone"], string> = { good: "bg-ok-wash text-ok", plain: "bg-canvas text-ink-soft ring-1 ring-inset ring-line-strong", careful: "bg-warn-wash text-warn" };
+const Chip = ({ b }: { b: Badge }) => <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${TONES[b.tone]}`}>{b.label}</span>;
+
+function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; picture: boolean }) {
   const { kind, sure } = kindOf(l);
+  const chips = badges(l, ads).slice(0, 2);
   return (
-    <Link href={listingPath(l)} className="card flex h-full flex-col p-5 transition-colors hover:border-ink" data-testid="sale-card">
-      <p className="text-lg font-extrabold">{priceText(l)}</p>
-      <h3 className="mt-1 font-sans text-base font-bold tracking-normal">{l.title}</h3>
-      <p className="mt-1 text-sm text-ink-soft">{sure ? kind.name : sectionById(l.section)?.name}</p>
-      <p className="mt-auto pt-3 text-xs text-muted">{l.postedOn ? `Advertised ${shortDay(l.postedOn)}` : "Date not given"} on {sourceName(l)}</p>
+    <Link href={listingPath(l)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink" data-testid="sale-card">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize */}
+      {picture && <img src={artOf(l).src} alt="" width={800} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />}
+      <span className="flex flex-1 flex-col p-5">
+        <span className="text-lg font-extrabold">{priceText(l)}</span>
+        <span className="mt-1 font-bold leading-snug">{l.title}</span>
+        <span className="mt-1 text-sm text-ink-soft">{sure ? kind.name : sectionById(l.section)?.name}</span>
+        {chips.length > 0 && <span className="mt-3 flex flex-wrap gap-1.5" data-testid="sale-badges">{chips.map((b) => <Chip key={b.id} b={b} />)}</span>}
+        <span className="mt-auto pt-3 text-xs text-muted">{l.postedOn ? `Advertised ${shortDay(l.postedOn)} on` : "On"} {sourceName(l)}</span>
+      </span>
     </Link>
   );
 }
 
-const Cards = ({ ads }: { ads: SaleListing[] }) => <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="sale-list">{ads.map((l) => <li key={l.id}><AdCard l={l} /></li>)}</ul>;
+const Cards = ({ show, ads, pictures = true }: { show: SaleListing[]; ads: SaleListing[]; pictures?: boolean }) => <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="sale-list">{show.map((l) => <li key={l.id}><AdCard l={l} ads={ads} picture={pictures} /></li>)}</ul>;
+
+/** Every ad of a long section as a plain list, by kind, so none is more than one click away. */
+function ByKind({ show }: { show: SaleListing[] }) {
+  const groups = new Map<string, { name: string; ads: SaleListing[] }>();
+  const rest: SaleListing[] = [];
+  for (const l of show) {
+    const { kind, sure } = kindOf(l);
+    if (!sure) rest.push(l);
+    else if (groups.has(kind.id)) groups.get(kind.id)!.ads.push(l);
+    else groups.set(kind.id, { name: kind.many, ads: [l] });
+  }
+  const many = [...groups.values()].filter((g) => g.ads.length > 1).sort((a, b) => b.ads.length - a.ads.length);
+  const single = [...groups.values()].filter((g) => g.ads.length === 1).map((g) => g.ads[0]);
+  const lists = [...many, ...(single.length ? [{ name: "one of each", ads: single }] : []), ...(rest.length ? [{ name: "everything else", ads: rest }] : [])];
+  return (
+    <section className="mt-14" aria-labelledby="all-ads">
+      <h2 id="all-ads" className="text-2xl">All {show.length} ads, by kind</h2>
+      <div className="mt-4 gap-8 sm:columns-2 lg:columns-3" data-testid="sale-by-kind">
+        {lists.map((g) => (
+          <div key={g.name} className="mb-6 break-inside-avoid-column">
+            <h3 className="font-sans text-base font-bold tracking-normal">{g.name.charAt(0).toUpperCase() + g.name.slice(1)} <span className="font-normal text-muted">({g.ads.length})</span></h3>
+            <ul className="mt-1.5 space-y-1 text-sm">
+              {g.ads.map((l) => <li key={l.id}><Link href={listingPath(l)} className="underline decoration-line-strong underline-offset-2 hover:decoration-ink">{l.title}</Link>{l.priceCents !== null && !maybePlaceholder(l.priceCents) && <span className="text-muted">, {dollars(l.priceCents)}</span>}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Rates({ show, ads }: { show: SaleListing[]; ads: SaleListing[] }) {
+  const rates = ratesByKind(show, ads).slice(0, 12);
+  if (!rates.length) return null;
+  return (
+    <section className="mt-14" aria-labelledby="rates" data-testid="sale-rates">
+      <h2 id="rates" className="text-2xl">What they go for right now</h2>
+      <p className="mt-2 max-w-3xl text-ink-soft">Half of today&rsquo;s ads with a price ask between these two numbers. They&rsquo;re asking prices, not what anything sold for.</p>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+        <table className="w-full text-left text-sm">
+          <thead className="text-muted"><tr><th scope="col" className="px-5 py-3 font-medium">What</th><th scope="col" className="px-5 py-3 font-medium">Half ask between</th><th scope="col" className="hidden px-5 py-3 font-medium sm:table-cell">In the middle</th><th scope="col" className="px-5 py-3 font-medium">Ads with a price</th></tr></thead>
+          <tbody className="divide-y divide-line border-t border-line">{rates.map((r) => <tr key={r.id}><th scope="row" className="px-5 py-3 font-bold">{r.name.charAt(0).toUpperCase() + r.name.slice(1)}</th><td className="px-5 py-3">{rateText(r)}</td><td className="hidden px-5 py-3 sm:table-cell">{dollars(r.middleCents)}</td><td className="px-5 py-3">{r.prices}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 function Buyers({ listing, section, sourcePath }: { listing?: SaleListing; section?: SaleSection; sourcePath: string }) {
   return (
@@ -61,6 +119,8 @@ function SectionLinks({ counts, current }: { counts: Map<string, number>; curren
 const countBySection = (ads: SaleListing[]) => ads.reduce((m, l) => m.set(l.section, (m.get(l.section) ?? 0) + 1), new Map<string, number>());
 
 export function SaleHome({ ads }: { ads: SaleListing[] }) {
+  const names = SOURCES.filter((s) => ads.some((l) => l.source === s.id)).map((s) => s.name);
+  const sites = names.length;
   const crumbs = [{ name: "Home", path: paths.home() }, HOME];
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -68,7 +128,7 @@ export function SaleHome({ ads }: { ads: SaleListing[] }) {
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-6 text-4xl sm:text-5xl">Carnival rides and equipment for sale</h1>
       <p className="mt-4 max-w-3xl text-lg text-ink-soft">
-        {ads.length ? `${ads.length} ads for used and new equipment from across the U.S., checked every day. ` : "Ads for used and new equipment from across the U.S., checked every day. "}
+        {ads.length ? `${ads.length.toLocaleString("en-US")} ads for used and new equipment${sites > 1 ? ` from ${sites} websites` : ""}, checked every day. ` : "Ads for used and new equipment, checked every day. "}
         Each one has its own page that says in plain English what it is, what it needs and what to check before you buy.
       </p>
       <h2 className="mt-10 text-2xl">Pick a section</h2>
@@ -76,7 +136,14 @@ export function SaleHome({ ads }: { ads: SaleListing[] }) {
       {ads.length > 0 && (
         <section className="mt-12" aria-labelledby="newest">
           <h2 id="newest" className="text-2xl">Newest ads</h2>
-          <Cards ads={ads.slice(0, 12)} />
+          <Cards show={ads.slice(0, 12)} ads={ads} />
+        </section>
+      )}
+      <Rates show={ads} ads={ads} />
+      {sites > 0 && (
+        <section className="mt-14" aria-labelledby="sources">
+          <h2 id="sources" className="text-2xl">Where the ads come from</h2>
+          <p className="mt-2 max-w-3xl text-ink-soft">Every day we look at {names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`}. We list the title, the price and the date, explain what it is, and send you to the ad itself for the photos and the seller.</p>
         </section>
       )}
       <Buyers sourcePath={paths.sale()} />
@@ -88,7 +155,10 @@ export const SALE_HOME = {
   title: "Used Carnival Rides and Equipment for Sale",
   description: "Used and new carnival rides, kiddie rides, games, food stands and show equipment for sale, updated daily, each explained in plain English.",
 };
-export const sectionMeta = (s: SaleSection, n: number) => ({ title: `Used ${titled(s.name)} for Sale`, description: `${n ? `${n} ads for` : "Ads for"} ${s.noun}, new and used, updated daily. See asking prices, what each one is and what to check before you buy.` });
+export const sectionMeta = (s: SaleSection, n: number) => ({ title: `Used and New ${titled(s.name)} for Sale`, description: `${n ? `${n} ads for` : "Ads for"} ${s.noun}, new and used, updated daily. See asking prices, what each one is and what to check before you buy.` });
+
+/** Ads shown as cards; a longer section lists the rest by kind. */
+const CARDS = 48;
 
 export function SaleSectionPage({ section, ads }: { section: SaleSection; ads: SaleListing[] }) {
   const mine = ads.filter((l) => l.section === section.id);
@@ -104,8 +174,10 @@ export function SaleSectionPage({ section, ads }: { section: SaleSection; ads: S
       <p className="mt-4 max-w-3xl text-lg text-ink-soft">{section.intro}</p>
       {mine.length > 0 ? (
         <>
-          <p className="mt-3 text-sm text-muted">{mine.length} ad{mine.length === 1 ? "" : "s"}{priced.length >= 5 ? `, asking ${dollars(priced[0])} to ${dollars(priced[priced.length - 1])}` : ""}. Newest first.</p>
-          <Cards ads={mine} />
+          <p className="mt-3 text-sm text-muted">{mine.length} ad{mine.length === 1 ? "" : "s"}{priced.length >= 5 ? `, asking ${dollars(priced[0])} to ${dollars(priced[priced.length - 1])}` : ""}. {mine.length > CARDS ? `The newest ${CARDS} come first, then a list of all of them.` : "Newest first."}</p>
+          <Cards show={mine.slice(0, CARDS)} ads={ads} />
+          {mine.length > CARDS && <ByKind show={mine} />}
+          <Rates show={mine} ads={ads} />
         </>
       ) : (
         <p className="card mt-6 p-6 text-ink-soft">Nothing is advertised here right now. We check every day. Tell us what you want below and we&rsquo;ll get in touch when we know of one.</p>
@@ -164,13 +236,40 @@ function Explained({ kind, sure }: { kind: Kind; sure: boolean }) {
   );
 }
 
+/** Where this ad sits among the others. The scale is by ratio, so one very dear ad doesn't squeeze the rest. */
+function Value({ l, rate }: { l: SaleListing; rate: GoingRate }) {
+  const own = rate.below === null ? null : l.priceCents!;
+  const low = Math.min(rate.cheapestCents, own ?? Infinity), high = Math.max(rate.dearestCents, own ?? 0);
+  const x = (cents: number) => 10 + (high > low ? (Math.log(cents / low) / Math.log(high / low)) * 580 : 290);
+  return (
+    <section className="mt-10" aria-labelledby="value" data-testid="sale-value">
+      <h2 id="value" className="text-2xl">Current value</h2>
+      <p className="mt-3 text-xl font-extrabold">{rateText(rate)}</p>
+      <p className="mt-2 leading-relaxed text-ink-soft">
+        That is what the middle half of the {rate.prices} other {rate.of} with a price ask today, on the websites we check. {dollars(rate.middleCents)} is the middle; the cheapest asks {dollars(rate.cheapestCents)} and the dearest {dollars(rate.dearestCents)}.
+      </p>
+      <svg viewBox="0 0 600 64" className="mt-4 w-full max-w-xl" role="img" aria-label={`Asking prices from ${dollars(low)} to ${dollars(high)}${own === null ? "" : `, this one at ${dollars(own)}`}`}>
+        <rect x="10" y="30" width="580" height="8" rx="4" className="fill-line-strong" />
+        <rect x={x(Math.max(rate.lowCents, low)).toFixed(1)} y="30" width={Math.max(8, x(Math.min(rate.highCents, high)) - x(Math.max(rate.lowCents, low))).toFixed(1)} height="8" rx="4" className="fill-ok" />
+        {own !== null && <><circle cx={x(own).toFixed(1)} cy="34" r="10" className="fill-pop" /><text x={Math.min(560, Math.max(40, x(own))).toFixed(1)} y="16" textAnchor="middle" fontSize="14" fontWeight="700" className="fill-ink">This one</text></>}
+        <text x="10" y="60" fontSize="13" className="fill-muted">{dollars(low)}</text>
+        <text x="590" y="60" textAnchor="end" fontSize="13" className="fill-muted">{dollars(high)}</text>
+      </svg>
+      <p className="mt-3 text-sm text-muted">These are asking prices, not what they sold for. Age, size, condition and whether a trailer comes with it explain most of the difference.</p>
+    </section>
+  );
+}
+
 export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
   const section = sectionById(l.section)!;
   const { kind, sure } = kindOf(l);
   const path = listingPath(l);
   const meta = adMeta(l);
   const crumbs = [{ name: "Home", path: paths.home() }, HOME, { name: section.name, path: paths.saleSection(section.id) }, { name: l.title, path }];
-  const compared = comparePrices(l, ads);
+  const source = sourceById(l.source);
+  const rate = goingRate(l, ads);
+  const chips = badges(l, ads);
+  const art = artOf(l);
   const similar = similarAds(l, ads);
   const ended = !!l.endedAt;
   const checks = [...kind.buy, ...(RIDES.has(l.section) ? RIDE_CHECKS : GENERAL_CHECKS), ...MONEY_CHECKS];
@@ -189,25 +288,33 @@ export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
               ["Asking price", priceText(l)],
               ["What it is", sure ? kind.name : section.name],
               ["Section", section.name],
-              ["Advertised", l.postedOn ? day(l.postedOn) : "Date not given"],
-              ["Where the ad is", `${sourceName(l)}, ad ${l.id.slice(1)}`],
+              ...(rate ? [["What others ask", rateText(rate)] as [string, string]] : []),
+              l.postedOn ? ["Advertised", day(l.postedOn)] : ["We first saw it", day(l.firstSeenAt)],
+              ["Where the ad is", `${sourceName(l)}${source?.adNumbers ? `, ad ${l.id.slice(1)}` : ""}`],
               [ended ? "Ended" : "Last checked", day(l.endedAt ?? l.lastSeenAt)],
             ] as [string, string][]).map(([k, v]) => (
               <div key={k} className="grid gap-1 px-5 py-4 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] sm:gap-4"><dt className="text-muted">{k}</dt><dd className="font-medium sm:text-right">{v}</dd></div>
             ))}
           </dl>
+          <figure className="mt-6">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize */}
+            <img src={art.src} alt={art.alt} width={800} height={600} className="aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
+            <figcaption className="mt-2 text-xs text-muted">A drawing, not this one. The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</figcaption>
+          </figure>
           {maybePlaceholder(l.priceCents) && <p className="mt-3 text-sm text-muted">The ad says {dollars(l.priceCents!)}. Sellers often type a number like that when they want you to ask.</p>}
         </div>
         <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-10">
           <div className="card p-6 lg:sticky lg:top-36">
             <p className="text-sm text-muted">Asking price</p>
             <p className="mt-1 text-3xl font-extrabold">{priceText(l)}</p>
+            {rate && <p className="mt-1 text-sm text-ink-soft">Others ask {rateText(rate)}</p>}
+            {chips.length > 0 && <ul className="mt-4 space-y-3" data-testid="sale-badges">{chips.map((b) => <li key={b.id}><Chip b={b} /><span className="mt-1 block text-xs leading-relaxed text-ink-soft">{b.why}</span></li>)}</ul>}
             {ended ? (
               <Link href="#wanted" className="btn-primary mt-5 w-full">Find me one like it</Link>
             ) : (
               <>
                 <a href={paths.saleGo(l.id)} rel="nofollow noopener" target="_blank" className="btn-primary mt-5 w-full" data-testid="sale-go">See the ad and the seller <ExternalLinkIcon className="h-4 w-4" aria-hidden="true" /></a>
-                <p className="mt-3 text-xs text-muted">Opens {sourceName(l)}. The seller&rsquo;s photos, description and contact are there, and you need to sign in to see the contact.</p>
+                <p className="mt-3 text-xs text-muted">Opens {sourceName(l)}. The seller&rsquo;s photos, description and contact are there{source?.signIn ? ", and you need to sign in to see the contact" : ""}.</p>
                 <Link href="#wanted" className="btn-ghost mt-4 w-full">Tell us what you need</Link>
               </>
             )}
@@ -216,14 +323,7 @@ export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
         </aside>
         <div className="min-w-0 lg:col-start-1">
           <Explained kind={kind} sure={sure} />
-          {compared && (
-            <section className="mt-10" aria-labelledby="compare" data-testid="sale-compare">
-              <h2 id="compare" className="text-2xl">What others ask</h2>
-              <p className="mt-3 leading-relaxed text-ink-soft">
-                The {compared.ads} other ads we have for {compared.of} ask {dollars(compared.lowCents)} to {dollars(compared.highCents)}, with {dollars(compared.middleCents)} in the middle. Age, size, condition and whether it comes with a trailer explain most of the difference. These are asking prices, not what they sold for.
-              </p>
-            </section>
-          )}
+          {rate && <Value l={l} rate={rate} />}
           <section className="mt-10" aria-labelledby="checks">
             <h2 id="checks" className="text-2xl">Before you buy</h2>
             <ol className="mt-4 list-decimal space-y-2.5 pl-5 leading-relaxed text-ink-soft">{checks.map((c) => <li key={c}>{c}</li>)}</ol>
@@ -233,7 +333,7 @@ export function SaleAdPage({ l, ads }: { l: SaleListing; ads: SaleListing[] }) {
       {similar.length > 0 && (
         <section className="mt-14" aria-labelledby="similar">
           <h2 id="similar" className="text-2xl">Similar ads</h2>
-          <Cards ads={similar} />
+          <Cards show={similar} ads={ads} pictures={false} />
         </section>
       )}
       <Buyers listing={l} sourcePath={path} />

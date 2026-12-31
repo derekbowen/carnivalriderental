@@ -1,6 +1,6 @@
 /** One ad as a source shows it. Facts only: no description, photo or seller details are ever read. */
 export interface SourceAd {
-  /** The source's own ad number. */
+  /** The source's own ad number, or one made from the ad's address (read.ts → numberFor). Digits only, 12 at most. */
   ref: string;
   url: string;
   title: string;
@@ -17,6 +17,10 @@ export interface SaleSource {
   /** Ad ids are prefix + ref, so two sources can't clash: "u234556". One lower-case letter, never reused. */
   prefix: string;
   name: string;
+  /** `ref` is the number the website itself shows, so a buyer can quote it. */
+  adNumbers?: boolean;
+  /** The seller's contact is behind the website's login. */
+  signIn?: boolean;
   /** Every ad the source has now. Throws when it can't read all of them, so a half list never ends ads. */
   read(get: (url: string) => Promise<string>): Promise<SourceAd[]>;
 }

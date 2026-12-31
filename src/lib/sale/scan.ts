@@ -8,12 +8,13 @@
 import { nowIso, type AccessDb } from "../access/db";
 import { sendNow, teamAddress } from "../access/email";
 import { explainSaleItem } from "../explain";
+import { DEALERS } from "./dealers";
 import { endUnseen, saveListings } from "./store";
 import { cleanTitle } from "./titles";
 import type { SaleSource } from "./types";
 import { usedRides } from "./usedrides";
 
-export const SOURCES: SaleSource[] = [usedRides];
+export const SOURCES: SaleSource[] = [usedRides, ...DEALERS];
 export const sourceById = (id: string): SaleSource | undefined => SOURCES.find((s) => s.id === id);
 
 const EVERY_MS = 22 * 3600e3;

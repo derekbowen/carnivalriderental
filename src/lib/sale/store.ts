@@ -14,18 +14,32 @@ const toListing = (r: Row): SaleListing => ({
   firstSeenAt: String(r.first_seen_at), lastSeenAt: String(r.last_seen_at), endedAt: r.ended_at ? String(r.ended_at) : null,
 });
 
-/** Every ad that is still up, newest first. A few hundred short rows. */
-export const openListings = async (db: Sql): Promise<SaleListing[]> => (await db.query(`SELECT * FROM sale_listings WHERE ended_at IS NULL ORDER BY posted_on DESC, id DESC`)).map(toListing).filter((l) => sectionById(l.section));
+/**
+ * Every ad that is still up, newest first. Dealers' ads carry no date: one that turned up after we started reading that
+ * website is as new as the day we found it, the rest of its first list comes last.
+ */
+export async function openListings(db: Sql): Promise<SaleListing[]> {
+  const ads = (await db.query(`SELECT * FROM sale_listings WHERE ended_at IS NULL`)).map(toListing).filter((l) => sectionById(l.section));
+  const began = new Map<string, string>();
+  for (const l of ads) if (!began.has(l.source) || l.firstSeenAt < began.get(l.source)!) began.set(l.source, l.firstSeenAt);
+  const since = (l: SaleListing) => l.postedOn ?? (l.firstSeenAt > began.get(l.source)! ? l.firstSeenAt.slice(0, 10) : "");
+  return ads.map((l) => [since(l), l] as const).sort(([a, x], [b, y]) => (a === b ? (x.id < y.id ? 1 : -1) : a < b ? 1 : -1)).map(([, l]) => l);
+}
 export const listingById = async (db: Sql, id: string): Promise<SaleListing | null> => {
   const r = (await db.query(`SELECT * FROM sale_listings WHERE id = ?`, [id]))[0];
   return r ? toListing(r) : null;
 };
 export const listingPath = (l: Pick<SaleListing, "id" | "section" | "title">) => paths.saleAd(l.section, titleSlug(l.title), l.id);
-const kinds = new WeakMap<object, { kind: Kind; sure: boolean }>();
-/** What the thing is (lib/explain), worked out once per ad per page. */
+/** Titles repeat from page to page, so a running copy of the site works each one out once. Small: a key and a reference. */
+const kinds = new Map<string, { kind: Kind; sure: boolean }>();
+/** What the thing is (lib/explain). */
 export function kindOf(l: Pick<SaleListing, "title" | "section">): { kind: Kind; sure: boolean } {
-  let k = kinds.get(l);
-  if (!k) kinds.set(l, (k = explainSaleItem(l.title, l.section)));
+  const key = `${l.section}|${l.title}`;
+  let k = kinds.get(key);
+  if (!k) {
+    if (kinds.size > 5000) kinds.clear();
+    kinds.set(key, (k = explainSaleItem(l.title, l.section)));
+  }
   return k;
 }
 
@@ -34,24 +48,6 @@ const PLACEHOLDERS = new Set([100000, 100100, 123400, 123500, 111100, 999900]);
 export const maybePlaceholder = (cents: number | null) => cents !== null && PLACEHOLDERS.has(cents);
 export const dollars = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-US")}`;
 export const priceText = (l: Pick<SaleListing, "priceCents">) => (l.priceCents === null || maybePlaceholder(l.priceCents) ? "Ask the seller" : dollars(l.priceCents));
-
-export interface PriceComparison {
-  /** "carousels" */
-  of: string;
-  ads: number;
-  lowCents: number;
-  highCents: number;
-  middleCents: number;
-}
-
-/** What the other ads for the same kind of thing ask; needs three with a real price, else says nothing. */
-export function comparePrices(l: SaleListing, open: SaleListing[]): PriceComparison | null {
-  const { kind, sure } = kindOf(l);
-  if (!sure) return null;
-  const prices = open.filter((o) => o.id !== l.id && o.priceCents !== null && !maybePlaceholder(o.priceCents) && kindOf(o).kind.id === kind.id).map((o) => o.priceCents!).sort((a, b) => a - b);
-  if (prices.length < 3) return null;
-  return { of: kind.many, ads: prices.length, lowCents: prices[0], highCents: prices[prices.length - 1], middleCents: prices[Math.floor(prices.length / 2)] };
-}
 
 /** The same kind first, then the same section, newest first. */
 export function similarAds(l: SaleListing, open: SaleListing[], n = 6): SaleListing[] {

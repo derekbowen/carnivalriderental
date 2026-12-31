@@ -12,10 +12,10 @@ import { paths } from "@/lib/seo/routes";
 /**
  * Rides for sale: /rides-for-sale, /rides-for-sale/{section} and /rides-for-sale/{section}/{title}-{ad id}.
  * One catch-all on purpose: none of these can be made at build time, when there is no database, so all of them are
- * made at the first visit and kept for ten minutes. An unreachable database fails the page (the kept copy stays)
+ * made at the first visit and kept for half an hour (the ads change once a day). An unreachable database fails the page (the kept copy stays)
  * instead of storing an empty one.
  */
-export const revalidate = 600;
+export const revalidate = 1800;
 export const dynamicParams = true;
 export const generateStaticParams = () => [];
 

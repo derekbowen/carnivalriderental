@@ -127,7 +127,8 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   const ferrisOld = Object.entries(testToLive.map).find(([, l]) => ridesById.get(l)?.rideType === "ferris-wheel");
   if (ferrisOld) {
     const c = await get(`/connect?listing=${ferrisOld[0]}`);
-    check("/connect?listing={old Test Ferris id} → its Live listing, Ferris Wheel Event Access tier", c.text.includes('<p class="eyebrow">Ferris Wheel Event Access</p>') && c.text.includes('data-testid="connect-context"'));
+    // The directory is free, so there is no tier to name: the form just has to know which ride was asked about.
+    check("/connect?listing={old Test Ferris id} → its Live listing", c.text.includes('data-testid="connect-context"'));
   }
   // A missing URL is a real 404 with its own title (never a soft 404 that reads like the homepage).
   const missing = await get("/guides");

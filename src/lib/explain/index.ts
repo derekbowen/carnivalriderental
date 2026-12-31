@@ -35,7 +35,7 @@ export function explainSaleItem(title: string, section: string): { kind: Kind; s
   const rideAd = section in RIDE_SECTIONS;
   const parts = EQUIPMENT_KINDS.find((k) => k.id === "ride-parts")!;
   // "Hampton cars and parts", "Set up motor for a Chance carousel": the thing on sale is the part.
-  if (rideAd && /gear ?box|replacement|hydraulics|drive ?train|topper|mat only|\bparts\b|carousel horse|\bmanuals?\b/.test(t)) return { kind: parts, sure: true };
+  if (/carousel horse/.test(t) || (rideAd && /gear ?box|replacement|hydraulics|drive ?train|topper|mat only|\bparts\b|\bmanuals?\b/.test(t))) return { kind: parts, sure: true };
   const strong = EQUIPMENT_KINDS.filter((k) => k.section === "generators" || k.id === "ticket-box" || k.id === "photo-booth");
   const lists = rideAd
     ? [strong, RIDE_KINDS, EQUIPMENT_KINDS]
