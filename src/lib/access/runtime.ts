@@ -8,6 +8,7 @@ import { appEnv, siteUrl } from "../config";
 import { activeProduct, activeProducts, DEFAULT_PRODUCT, FERRIS_PRODUCT, type AccessProduct, type AccessProducts } from "./config";
 import { operatorSource, type OperatorSource } from "./contacts";
 import { accessDb, accessStorageMode, type AccessDb } from "./db";
+import { freeDirectory } from "./mode";
 import { cookieHeader, decodeSession, encodeSession, PASS_COOKIE, sessionSecret } from "./session";
 import { stripeGateway, stripeMode, type StripeGateway } from "./stripe";
 
@@ -18,14 +19,15 @@ export interface Availability {
   storage: ReturnType<typeof accessStorageMode>["kind"];
 }
 
-/** Whether this environment can sell Event Access at all (never silently unsafe). */
+/** Whether this environment can open operator contacts at all (never silently unsafe). Stripe only matters when they are sold. */
 export function accessAvailability(env: Record<string, string | undefined> = process.env): Availability {
   const s = stripeMode(env);
   const d = accessStorageMode(env);
   const reasons: string[] = [];
-  if (s.kind === "disabled") reasons.push(s.reason);
+  const sold = !freeDirectory(env);
+  if (sold && s.kind === "disabled") reasons.push(s.reason);
   if (d.kind === "disabled") reasons.push(d.reason);
-  if (s.kind === "real" && s.live) {
+  if (sold && s.kind === "real" && s.live) {
     // Real money is taken only when the buyer is sure to get the pass: from Stripe's notice if the page is closed
     // early, and by email on any other device.
     if (!s.webhookSecret) reasons.push("live Stripe key without STRIPE_WEBHOOK_SECRET: checkout stays closed");
@@ -90,7 +92,8 @@ export async function accessProductsForDisplay(): Promise<AccessProducts> {
 
 export interface AccessRuntime {
   db: AccessDb;
-  gateway: StripeGateway;
+  /** Built when used: a free directory runs without any Stripe key. */
+  readonly gateway: StripeGateway;
   source: OperatorSource;
   siteUrl: string;
 }
@@ -99,7 +102,7 @@ export async function accessRuntime(): Promise<AccessRuntime> {
   const a = accessAvailability();
   if (!a.enabled) throw new Error(`Event Access unavailable: ${a.reasons.join("; ")}`);
   const site = siteUrl();
-  return { db: await accessDb(), gateway: stripeGateway(site), source: operatorSource(), siteUrl: site };
+  return { db: await accessDb(), get gateway() { return stripeGateway(site); }, source: operatorSource(), siteUrl: site };
 }
 
 /** Run something after the response is sent (the host keeps the request alive for it). Outside a request, run it now. */

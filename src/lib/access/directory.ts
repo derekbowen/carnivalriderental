@@ -33,6 +33,14 @@ export async function readOperator(db: Sql, operatorKey: string): Promise<Operat
   return row ? rowToContact(row) : null;
 }
 
+/** Several contacts in one read, by operator key; unknown keys are left out. */
+export async function readOperators(db: Sql, operatorKeys: string[]): Promise<Map<string, OperatorContact>> {
+  const keys = operatorKeys.filter((k) => OPERATOR_KEY_RE.test(k));
+  if (!keys.length) return new Map();
+  const rows = await db.query(`SELECT operator_key, company_name, contact_name, phone, email, website, hq_city, hq_state, claimed FROM operator_directory WHERE operator_key IN (${keys.map(() => "?").join(",")})`, keys);
+  return new Map(rows.map((r) => [String(r.operator_key), rowToContact(r)]));
+}
+
 export async function upsertOperator(db: Sql, operatorKey: string, companyId: string, c: OperatorContact, source: string): Promise<void> {
   if (!OPERATOR_KEY_RE.test(operatorKey)) throw new Error("invalid operator key");
   await db.query(

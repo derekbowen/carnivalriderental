@@ -31,9 +31,25 @@ export function passEmail(p: { passUrl: string; productName: string; amountLabel
   return { subject: `Your ${p.productName} pass`, html, text: [...lines, "--", `${BRAND.name} is owned and operated by ${BRAND.legalEntity}.`].join("\n\n") };
 }
 
+/** Free directory: the visitor's own copy of the contacts they opened, as a link (contact details stay out of email). */
+export function contactsEmail(p: { url: string; ride: string; contacts: number; city: string; state: string; eventDate: string | null }): { subject: string; html: string; text: string } {
+  const who = `${p.contacts} operator${p.contacts === 1 ? "" : "s"}`;
+  const lines = [
+    `Here are the ${p.ride} contacts you looked up for ${p.city}, ${p.state}${p.eventDate ? ` on ${p.eventDate}` : ""}: ${who}, with the phone, email or website we have for each.`,
+    `See your contacts: ${p.url}`,
+    "Call or email each one with your date, place, hours and setup area, and ask what the price includes: delivery, setup, crew, power and insurance.",
+    "Rides are rented by independent companies. Price, availability and the contract are between you and them; we can't promise that one is free on your date.",
+    "Need something else, or nobody can help? Reply to this email and tell us.",
+  ];
+  const html = `<!doctype html><html><body style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:560px;margin:0 auto;padding:24px">${lines
+    .map((l) => (l.startsWith("See your contacts:") ? `<p><a href="${esc(p.url)}" style="display:inline-block;background:#f5b400;color:#0b1b3f;font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none">See your contacts</a></p>` : `<p>${esc(l)}</p>`))
+    .join("")}<hr style="border:none;border-top:1px solid #ddd;margin:24px 0"><p style="font-size:12px;color:#666">${esc(BRAND.name)} is owned and operated by ${esc(BRAND.legalEntity)}.</p></body></html>`;
+  return { subject: `Your ${p.ride} contacts near ${p.city}, ${p.state}`, html, text: [...lines, "--", `${BRAND.name} is owned and operated by ${BRAND.legalEntity}.`].join("\n\n") };
+}
+
 export function magicLinkEmail(p: { passUrl: string; productName: string }): { subject: string; html: string; text: string } {
-  const text = `Here is the link to open your ${p.productName} pass on ${BRAND.name}:\n\n${p.passUrl}\n\nIf you didn't ask for this, ignore this email.`;
-  return { subject: `Open your ${p.productName} pass`, html: `<p>Here is the link to open your ${esc(p.productName)} pass on ${esc(BRAND.name)}:</p><p><a href="${esc(p.passUrl)}">${esc(p.passUrl)}</a></p><p>If you didn't ask for this, ignore this email.</p>`, text };
+  const text = `Here is the link to your saved ${p.productName.toLowerCase()} on ${BRAND.name}:\n\n${p.passUrl}\n\nIf you didn't ask for this, ignore this email.`;
+  return { subject: `Your saved ${p.productName.toLowerCase()}`, html: `<p>Here is the link to your saved ${esc(p.productName.toLowerCase())} on ${esc(BRAND.name)}:</p><p><a href="${esc(p.passUrl)}">${esc(p.passUrl)}</a></p><p>If you didn't ask for this, ignore this email.</p>`, text };
 }
 
 /** Where the team's own notifications go: EMAIL_ADMIN_RECIPIENT when set, else support@. */
@@ -47,17 +63,21 @@ function teamNotice(subject: string, intro: string, rows: [string, string][], li
 }
 
 /** Team notification: someone searched (their own request details; no operator data). */
-export function searchAlertEmail(p: { ride: string; city: string; state: string; eventDate: string | null; customerEmail: string; matched: number; offer: string | null; via: "chat" | "web"; leadsUrl: string }): { subject: string; html: string; text: string } {
+export function searchAlertEmail(p: { ride: string; city: string; state: string; eventDate: string | null; customerEmail: string; matched: number; offer: string | null; via: "chat" | "web"; leadsUrl: string; person?: { name: string; phone: string; organization: string | null } | null; answers?: [string, string][]; ready?: boolean | null }): { subject: string; html: string; text: string } {
   return teamNotice(
-    `New search: ${p.ride} near ${p.city}, ${p.state} (${p.eventDate ?? "date not set"})`,
-    `Someone searched for operators on ${BRAND.name}. Write to them at ${p.customerEmail} if you want to help them along.`,
+    `${p.ready === true ? "Ready to rent" : p.ready === false ? "Not ready yet" : "New search"}: ${p.ride} near ${p.city}, ${p.state} (${p.eventDate ?? "date not set"})`,
+    p.person
+      ? `${p.person.name} filled in the form on ${BRAND.name}. ${p.ready ? "They passed the questions." : "They were told what to settle first and saw no phone numbers."}`
+      : `Someone searched for operators on ${BRAND.name}. Write to them at ${p.customerEmail} if you want to help them along.`,
     [
+      ...(p.person ? ([["Name", p.person.name], ["Phone", p.person.phone], ...(p.person.organization ? [["For", p.person.organization]] : [])] as [string, string][]) : []),
       ["Ride", p.ride],
       ["Where", `${p.city}, ${p.state}`],
       ["Event date", p.eventDate ?? "Not set yet"],
       ["Customer email", p.customerEmail],
+      ...(p.answers ?? []),
       ["Operators found", String(p.matched)],
-      ["Offer shown", p.offer ?? "None: too few operators to sell"],
+      ["What they got", p.offer ?? "Nothing yet: no operator we can reach matched. Similar rides were offered."],
       ["Came from", p.via === "chat" ? "The chat" : "The search form"],
     ],
     { label: "All searches", url: p.leadsUrl },
@@ -96,6 +116,21 @@ export function manualSearchEmail(p: { ride: string; city: string; state: string
     ["Request id", p.requestId],
   ];
   return teamNotice(`Manual search: ${p.ride} near ${p.city}, ${p.state} (${p.eventDate ?? "date not set"})`, `A customer asked us to search by hand (free). Reply to them at ${p.customerEmail}.`, rows);
+}
+
+/** Team notification: someone filled in the buyers' form on the for-sale pages. */
+export function saleInquiryEmail(p: { name: string; phone: string; email: string; organization: string | null; wants: string; state: string | null; budget: string; timing: string; experience: string; details: string | null; adUrl: string | null }): { subject: string; html: string; text: string } {
+  return teamNotice(
+    `Wants to buy: ${p.wants.slice(0, 80)} (${p.budget})`,
+    `${p.name} filled in the buyers' form on ${BRAND.name}.`,
+    [
+      ["Name", p.name], ["Phone", p.phone], ["Email", p.email],
+      ...(p.organization ? [["For", p.organization] as [string, string]] : []),
+      ["Looking for", p.wants], ["State", p.state ?? "Not given"], ["Budget", p.budget], ["Wants to buy", p.timing], ["Experience", p.experience],
+      ...(p.details ? [["In their words", p.details] as [string, string]] : []),
+    ],
+    p.adUrl ? { label: "The ad they were looking at", url: p.adUrl } : undefined,
+  );
 }
 
 export async function sendNow(to: string, content: { subject: string; html: string; text: string }, idempotencyKey: string): Promise<{ sent: boolean; deliveredTo: string | null; error?: string }> {

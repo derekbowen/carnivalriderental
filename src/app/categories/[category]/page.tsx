@@ -1,8 +1,5 @@
 import { notFound } from "next/navigation";
 import { CategoryHub } from "@/components/CategoryHub";
-import { accessPriceCopy } from "@/lib/access/copy";
-import { CATEGORY_CONTEXT } from "@/lib/access/pricing";
-import { accessProductsForDisplay } from "@/lib/access/runtime";
 import { cardFromCatalog } from "@/lib/catalog/card";
 import { getCatalog } from "@/lib/catalog/source";
 import { categoryPageById } from "@/lib/content/category-pages";
@@ -36,12 +33,10 @@ export default async function CategoryPage({ params }: { params: Promise<P> }) {
   const page = categoryPageById((await params).category);
   if (!page) notFound();
   const snap = await getCatalog();
-  const pricing = accessPriceCopy(await accessProductsForDisplay(), CATEGORY_CONTEXT[page.id]?.rideType ?? null);
   return (
     <CategoryHub
       page={page}
       snap={snap}
-      pricing={pricing}
       catalogCards={snap.records.filter((r) => r.categoryId === page.id).map((r) => cardFromCatalog(r))}
       inventory={ridesForCategory(page.id, 12).map(toCard)}
       inventoryTypes={rideTypesInCategory(page.id).map(typeStats)}

@@ -1,7 +1,7 @@
 import { isFlood } from "@/lib/access/flood";
 import { accessDb } from "@/lib/access/db";
 import { AccessError, priceLabel } from "@/lib/access/service";
-import { accessProductsForDisplay, accessRuntime, clientIp, inBackground, parseCookie, passCookieName, passIdsFromCookie, rateLimited } from "@/lib/access/runtime";
+import { accessRuntime, clientIp, inBackground, parseCookie, passCookieName, passIdsFromCookie, rateLimited } from "@/lib/access/runtime";
 import { ipHash, sessionSecret } from "@/lib/access/session";
 import { emptyLead } from "@/lib/concierge/defaults";
 import { actionSchema } from "@/lib/concierge/schema";
@@ -9,6 +9,7 @@ import { captureEmail, conversation, conversationState, createEventRequest, getP
 import { conciergeEnabled } from "@/lib/concierge/flags";
 import { lifecycleDeps } from "@/lib/lifecycle/runtime";
 import { alertTeamOfSearch } from "@/lib/lifecycle/team-alerts";
+import { BRAND } from "@/lib/config";
 import { paths } from "@/lib/seo/routes";
 import { customerHelp } from "@/lib/concierge/help";
 import { extractLead } from "@/lib/concierge/extract";
@@ -70,7 +71,7 @@ export async function POST(req: Request) {
         return response({ message: `${message}\n\nPreview note: event details have not been saved; checkout and pass services are unavailable here.`, details: publicDetails, search, selectedRideType: selected });
       } catch (e) {
         console.error("[concierge] AI step failed (no ledger):", String((e as Error).message).slice(0, 200));
-        return response({ message: faqAnswer(a.message, await accessProductsForDisplay()) ?? NO_AI_REPLY });
+        return response({ message: faqAnswer(a.message) ?? NO_AI_REPLY });
       }
     }
     const c = await conversation(db, parseCookie(req.headers.get("cookie"), SESSION_COOKIE));
@@ -90,10 +91,10 @@ export async function POST(req: Request) {
     } else if (a.action === "listing") {
       await recordListingView(db, s, a.listingId);
     } else if (a.action === "chat") {
-      // Contact questions never cause a privileged read, even if prompted to ignore the paywall.
+      // Contact questions never cause a privileged read, whatever the message says.
       // A report that a contact didn't answer or didn't work is support, not a request to reveal one.
       if (!isContactProblem(a.message) && /\b(phone|email|address|contact|number)\b/i.test(a.message) && /\b(operator|supplier|company)\b/i.test(a.message)) {
-        result.message = "Operator phone numbers, emails and addresses are only shown after you buy Event Access and unlock an operator, so I can't share them here and I cannot bypass the paywall. If you already have a pass, open it with \"My pass\". To reach our team, email support@carnivalriderental.us.";
+        result.message = `I can't show operator contacts in the chat, but you can get them free: fill in the form at ${BRAND.domain}${paths.connect()}. It asks about your event and shows what a ride costs, and if you're ready to rent you see the phone, email and website of the operators near you. To reach our team, email support@${BRAND.domain}.`;
       } else {
         // Two independent AI steps: reading the event details, then the reply. Either can fail without
         // losing the other; with no AI at all, policy questions still get answered (faq.ts).
@@ -129,7 +130,7 @@ export async function POST(req: Request) {
           result.message = await customerHelp(a.message, a.history ?? [], inventory, state);
         } catch (e) {
           console.error("[concierge] AI reply failed:", String((e as Error).message).slice(0, 200));
-          result.message = faqAnswer(a.message, await accessProductsForDisplay(), state) ?? NO_AI_REPLY;
+          result.message = faqAnswer(a.message, state) ?? NO_AI_REPLY;
         }
         // Application lines after the reply, so the model can neither drop nor reword them.
         if (pending) {
@@ -148,10 +149,10 @@ export async function POST(req: Request) {
       result.captureOffered = await recordSearch(db, s, (result.search as { total: number }).total);
     } else if (a.action === "checkout") {
       const rt = await accessRuntime();
-      const { event, product, sellable } = await createEventRequest(rt, s, a.rideType);
+      const { event, sellable } = await createEventRequest(rt, s, a.rideType);
       await db.query(`UPDATE concierge_sessions SET searched = 1, search_type = ? WHERE id = ?`, [a.rideType, s.id]);
-      result.offer = { eventId: event.id, operators: event.matchedOperators, productName: product.name, price: priceLabel(product), unlockLimit: product.unlockLimit, validityDays: product.validityDays, sellable, alternativesUrl: sellable ? null : paths.connectMatches(event.id) };
-      // Show the authoritative quote first; checkout submission stays on the existing server route.
+      result.offer = { eventId: event.id, operators: event.matchedOperators, sellable, alternativesUrl: sellable ? null : paths.connectMatches(event.id) };
+      // The contacts themselves open on the server route behind the button (api/access/contacts).
     } else if (a.action === "availability") {
       result.request = await requestAvailability(db, s, a.listingId);
     } else if (a.action === "unlock") {

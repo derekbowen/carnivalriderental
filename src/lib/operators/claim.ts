@@ -17,7 +17,7 @@ export const INQUIRY_ALIAS = "default-inquiry/release-1";
 
 /** First paragraph of every unclaimed listing's description (truthful: the operator has not joined). */
 export const UNCLAIMED_NOTICE =
-  "This operator has not joined Carnival Ride Rental yet. Contact details for this operator are available through Event Access on carnivalriderental.us. Messages sent from this page are held in the operator's account until they claim it.";
+  "This operator has not joined Carnival Ride Rental yet. Contact details for this operator are on carnivalriderental.us. Messages sent from this page are held in the operator's account until they claim it.";
 
 export function withNotice(description: string): string {
   const d = (description ?? "").trim();
@@ -49,7 +49,7 @@ export function emailMatchesCompanyDomain(email: string, website: string | null 
 
 // ------------------------------------------------------------------------------ operator anonymity
 // Founder decision 2026-10-05, kept under the access model (2026-10-06): nothing public on the hosted
-// marketplace identifies the company, before OR after a claim (the identity is what Event Access
+// marketplace identifies the company, before OR after a claim (the identity is what the directory
 // sells). Originals are kept in privateData (owner + Integration API only) and are never restored to
 // public fields; the claim script only changes ownership and metadata.
 
@@ -57,7 +57,7 @@ export const OPERATOR_PLACEHOLDER = {
   firstName: "Carnival",
   lastName: "Ride Rental",
   displayName: "Carnival Ride Rental operator",
-  bio: "Carnival ride operator listed on Carnival Ride Rental. Contact details are available through Event Access on carnivalriderental.us.",
+  bio: "Carnival ride operator listed on Carnival Ride Rental. Contact details are on carnivalriderental.us.",
 } as const;
 
 /** User publicData keys that identify the company; moved to privateData while unclaimed. */

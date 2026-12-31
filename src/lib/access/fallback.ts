@@ -233,9 +233,10 @@ export function matchForSpec(input: FallbackInput, spec: FallbackSpec, source: O
  * The viable alternatives for a request whose exact search can't be sold, best first: at most one
  * alias offer, up to MAX_RELATED_OFFERS related types, a category offer only when neither of those is
  * viable, and the smallest viable wider radius. `minimumFor` returns the minimum contactable matches
- * for a tier, or null when that tier isn't for sale (its offers are then never shown).
+ * for a tier, or null when that tier isn't for sale (its offers are then never shown). `exactOperators` is what
+ * the exact search already found: an offer that includes the requested ride itself must reach more than that.
  */
-export async function computeFallbacks(input: FallbackInput, source: OperatorSource, cache: ContactStatusCache, minimumFor: (tier: AccessTier) => Promise<number | null>): Promise<FallbackOffer[]> {
+export async function computeFallbacks(input: FallbackInput, source: OperatorSource, cache: ContactStatusCache, minimumFor: (tier: AccessTier) => Promise<number | null>, exactOperators = 0): Promise<FallbackOffer[]> {
   const src = memoSource(source);
   const offers: FallbackOffer[] = [];
   const rides = new Map<number, NearRide[]>();
@@ -256,6 +257,7 @@ export async function computeFallbacks(input: FallbackInput, source: OperatorSou
     if (spec.kind === "alias" && !candidates.some((r) => r.rideType !== spec.rideType)) continue;
     const m = await matchForSpec(input, spec, src, cache);
     if (m.contactableCount < minimum) continue;
+    if ((spec.kind === "alias" || spec.kind === "radius") && m.contactableCount <= exactOperators) continue;
     offers.push({ kind: spec.kind, rideType: spec.rideType, rideClass: spec.rideClass, categoryId: spec.categoryId, requestedRideType: spec.requestedRideType, radiusMiles: spec.radiusMiles, operators: m.contactableCount, nearestMiles: Math.min(...m.operators.map((o) => o.miles)), tier });
     if (spec.kind === "related") related++;
     if (spec.kind === "radius") radiusOffered = true;

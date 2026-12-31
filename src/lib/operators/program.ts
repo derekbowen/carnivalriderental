@@ -1,6 +1,6 @@
 /**
  * The operator program under the discovery-and-access model (founder decision 2026-10-06): listing is
- * free, there is no commission and no payout, and customers who buy Event Access contact the operator
+ * free, there is no commission and no payout, and customers who search near them contact the operator
  * directly. Every number the /operators page states comes from here so the page cannot drift.
  */
 export const OPERATOR_PROGRAM = {

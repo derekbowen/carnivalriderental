@@ -195,8 +195,8 @@ export const GUIDES: Guide[] = [
     faq: [
       { q: "How far in advance should I contact operators?", a: "As early as you can for weekend dates in spring, summer and fall, and for holidays. Operators book a season at a time, and the first company you reach may already be committed on your date, which is a good reason to contact several." },
       { q: "Should I contact more than one operator?", a: "Yes. Equipment, service areas, crews and prices differ, and availability on a specific date is only known to the operator. Comparing two or three quotes with the same checklist is the most reliable way to judge value." },
-      { q: "Does Carnival Ride Rental handle the booking?", a: "No. We show operator inventory, help you find rides near your event, and give you direct contact details through Event Access. The rental contract, deposit and payment are between you and the operator." },
-      { q: "What if an operator can’t do my date?", a: "Move to the next matching operator. Event Access covers several operators for one event, so a “no” from one company is not a dead end." },
+      { q: "Does Carnival Ride Rental handle the booking?", a: "No. We show operator inventory, help you find rides near your event, and give you their direct contact details, free. The rental contract, deposit and payment are between you and the operator." },
+      { q: "What if an operator can’t do my date?", a: "Call the next one. A search shows every operator near you we can reach, so a “no” from one company is not a dead end." },
     ],
     video: {
       title: "How to rent carnival rides, in 90 seconds",
@@ -306,11 +306,11 @@ export const GUIDES: Guide[] = [
       {
         id: "how-we-fit",
         heading: "Where Carnival Ride Rental fits",
-        intro: "Carnival Ride Rental is a directory, not a broker. We list rides from independent ride operators, and Event Access gives you the contact details of operators that match your event, so you talk to them directly.",
+        intro: "Carnival Ride Rental is a directory, not a broker. We list rides from independent ride operators and give you the contact details of the ones that match your event, so you talk to them directly.",
         items: [
           "We don’t take bookings, resell rides or sign rental contracts",
           "You contact each operator directly, compare their quotes and arrange the rental with them",
-          "We charge a one-time access fee and take no commission or markup on the rental price",
+          "The directory is free, and we take no commission or markup on the rental price",
           "We don’t verify who owns each ride, so ask every operator the ownership questions above",
         ],
       },
@@ -326,7 +326,7 @@ export const GUIDES: Guide[] = [
     faq: [
       { q: "Is a broker more expensive than renting from the ride owner?", a: "Not necessarily. A broker is paid for arranging the rental, but quotes depend on the ride, distance, dates, hours and what is included. Compare like-for-like quotes using the same questions." },
       { q: "Can a broker be the better choice?", a: "Sometimes. If you want one company to coordinate several rides, games or other services, a broker or event company can take that work off your hands. Confirm who owns and runs each ride and who your contract is with." },
-      { q: "Is Carnival Ride Rental a broker?", a: "No. We don’t take bookings or resell rides. Event Access gives you direct contact details for independent ride operators that match your event, and you arrange the rental with them. We charge a one-time access fee and take no commission or markup on the rental price." },
+      { q: "Is Carnival Ride Rental a broker?", a: "No. We don’t take bookings or resell rides. You get direct contact details for independent ride operators that match your event, free, and you arrange the rental with them. We take no commission or markup on the rental price." },
       { q: "Do you verify that operators own their rides?", a: "No. Listings come from independent ride operators, and we don’t verify the ownership of each ride. Ask each operator the ownership questions in this guide before you sign." },
     ],
     related: [{ id: "how-to-rent-carnival-rides", text: "Ready to call operators? How to rent carnival rides covers what to have ready and what to ask about transport, power, staffing, permits and weather, with a quote checklist." }],
@@ -387,8 +387,8 @@ export const GUIDES: Guide[] = [
         heading: "Getting quotes through Carnival Ride Rental",
         intro: "We list Ferris wheels from independent ride operators and show you, free, how many match your event.",
         items: [
-          "Event Access gives you the contact details of matching operators, so you can ask each one for a quote",
-          "We charge a one-time access fee and take no commission or markup on the rental price",
+          "You get the contact details of matching operators, so you can ask each one for a quote",
+          "The directory is free, and we take no commission or markup on the rental price",
           "Prices, dates and terms are agreed directly between you and each operator",
         ],
       },
@@ -404,7 +404,7 @@ export const GUIDES: Guide[] = [
     faq: [
       { q: "Why won’t anyone give me a Ferris wheel price online?", a: "Because the price depends on your date, location, site and hours. Most operators quote after hearing those details, so have them ready and you will get quotes faster." },
       { q: "Does the size of the wheel change the price?", a: "It can, because a larger wheel takes more to transport, set up and staff. Ask each operator to quote the wheel that suits your space and your guests, and compare like with like." },
-      { q: "Does Carnival Ride Rental set the price?", a: "No. Operators set their own prices and quote you directly. We charge a one-time Event Access fee for their contact details and take no commission or markup on the rental." },
+      { q: "Does Carnival Ride Rental set the price?", a: "No. Operators set their own prices and quote you directly. Their contact details are free here, and we take no commission or markup on the rental." },
       { q: "How far ahead should I ask for quotes?", a: "As early as you can, especially for weekends in spring, summer and fall. Only the operator knows whether a wheel is free on your date, which is a good reason to contact several." },
     ],
     related: [

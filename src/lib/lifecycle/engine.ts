@@ -22,6 +22,7 @@ import { MATCH_RADIUS_MILES } from "../access/config";
 import type { AccessDb, Row } from "../access/db";
 import { nowIso } from "../access/db";
 import { eventTypeNoun } from "../access/event-types";
+import { freeDirectory } from "../access/mode";
 import { chatFollowupConsent, CONCIERGE_SOURCE_PATH } from "./events";
 import { RELATED_RIDE_TYPES, requirementNoun, requirementPlural } from "../access/fallback";
 import { fallbackView, getEventRequest, issueMagicLink, priceLabel, purchaseValidHere, quoteForEvent, type EventRequest } from "../access/service";
@@ -61,6 +62,8 @@ const iso = (t: number) => new Date(t).toISOString();
 
 /** Who is due which email right now. Pure reads; nothing is written. */
 export async function duePlans(db: AccessDb, now = new Date()): Promise<Plan[]> {
+  // Free directory: nothing is for sale, so there is nothing to follow up with.
+  if (freeDirectory()) return [];
   const t = now.getTime();
   const today = iso(t).slice(0, 10);
   const requests = await db.query(`SELECT id, email, status, event_date, source_path, created_at FROM access_event_requests WHERE created_at >= ? ORDER BY created_at DESC`, [iso(t - 50 * HOUR)]);

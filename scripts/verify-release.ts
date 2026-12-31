@@ -18,6 +18,7 @@
  */
 import fs from "node:fs";
 import { BLOCKED_CRAWLERS } from "../src/lib/seo/blocked-crawlers";
+import { paths } from "../src/lib/seo/routes";
 
 const base = (process.argv[2] ?? "https://carnivalriderental.us").replace(/\/$/, "");
 const CANONICAL = "https://carnivalriderental.us";
@@ -71,9 +72,14 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   // sitemap
   const sm = await get("/sitemap.xml");
   const locs = [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  // For-sale pages come from the site's database, which this script can't read: they are checked like every other
+  // page below, and their list only for its shape.
+  const isSale = (u: string) => u.startsWith(`${CANONICAL}${paths.sale()}`);
+  const sale = locs.filter(isSale);
+  check("for-sale URLs are its front page, sections and ads", sale.every((u) => /^\/rides-for-sale(\/[a-z-]+(\/[a-z0-9-]+-[a-z]\d+)?)?$/.test(u.replace(CANONICAL, ""))), `${sale.length} listed`);
   const expected = routes.filter((r) => r.gate.indexable).map((r) => `${CANONICAL}${r.path === "/" ? "" : r.path}`);
   const norm = (u: string) => u.replace(/\/$/, "");
-  const got = new Set(locs.map(norm));
+  const got = new Set(locs.filter((u) => !isSale(u)).map(norm));
   const want = new Set(expected.map(norm));
   check("sitemap.xml answers 200", sm.status === 200);
   check("sitemap lists exactly the indexable set", got.size === want.size && [...want].every((u) => got.has(u)), `listed ${got.size}, expected ${want.size}; missing ${[...want].filter((u) => !got.has(u)).join(" ") || "none"}; extra ${[...got].filter((u) => !want.has(u)).join(" ") || "none"}`);

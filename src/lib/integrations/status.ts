@@ -1,4 +1,5 @@
 import { accessDb } from "../access/db";
+import { freeDirectory } from "../access/mode";
 import { stripeCheck, stripeMode } from "../access/stripe";
 import { emailConfig } from "../email/config";
 
@@ -38,6 +39,7 @@ async function ledgerEvidence() {
 
 async function paymentsStatus(ev: Awaited<ReturnType<typeof ledgerEvidence>>, production: boolean): Promise<IntegrationStatus> {
   const name = "Payments";
+  if (freeDirectory()) return { name, label: "not used, contacts are free", tone: "neutral", detail: "The directory is free (founder decision 2026-12-31): checkout is off and no money is taken. DIRECTORY_MODE=paid turns it back on." };
   const mode = stripeMode();
   if (mode.kind === "fake") return { name, label: "fake checkout (local only)", tone: "neutral", detail: "No Stripe key in development: checkout uses the built-in fake. No money moves." };
   if (mode.kind === "disabled") return { name, label: "checkout closed", tone: production ? "bad" : "neutral", detail: mode.reason };
@@ -61,12 +63,12 @@ function emailStatus(ev: Awaited<ReturnType<typeof ledgerEvidence>>, production:
   return { name, label: `${provider} · live`, tone: "ok", detail: `Pass, sign-in and follow-up emails go to customers from ${cfg.fromTransactional}.${cfg.postalAddress ? "" : " No postal address set, so follow-ups are held."}${evidence}` };
 }
 
-/** The contacts Event Access sells live in our own database (operator_directory). */
+/** Operators' contacts live in our own database (operator_directory). */
 function contactsStatus(ev: Awaited<ReturnType<typeof ledgerEvidence>>, production: boolean): IntegrationStatus {
   const name = "Operator contacts";
   if (!ev) return { name, label: "database unreachable", tone: production ? "bad" : "neutral", detail: "The ledger database did not answer, so operator contacts can't be read." };
-  if (!ev.reachable) return { name, label: "none loaded", tone: production ? "bad" : "neutral", detail: "The operator directory is empty: no search can reach the minimum matches. Load it with npm run operators:directory." };
-  return { name, label: `${ev.reachable} operators`, tone: "ok", detail: `${ev.reachable} of ${ev.operators} operators in our own directory have a phone, email or website and can be sold. Operators without one are never counted.` };
+  if (!ev.reachable) return { name, label: "none loaded", tone: production ? "bad" : "neutral", detail: "The operator directory is empty: no search finds anybody. Load it with npm run operators:directory." };
+  return { name, label: `${ev.reachable} operators`, tone: "ok", detail: `${ev.reachable} of ${ev.operators} operators in our own directory have a phone, email or website and can be shown. Operators without one are never counted.` };
 }
 
 export async function integrationStatuses(): Promise<IntegrationStatus[]> {

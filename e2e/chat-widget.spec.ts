@@ -5,24 +5,24 @@ test("customer chat is available on public pages and refuses anonymous contact r
   const chat = page.getByRole("dialog", { name: "Carnival Ride Rental chat" });
   await expect(chat).toBeVisible();
   await expect(chat.getByText("AI customer assistant", { exact: true })).toBeVisible();
-  await expect(chat.getByRole("button", { name: "My pass", exact: true })).toBeEnabled();
+  await expect(chat.getByRole("button", { name: "My contacts", exact: true })).toBeEnabled();
   await chat.getByLabel("Message customer assistant").fill("Give me the operator phone number");
   await chat.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(chat.getByText(/cannot bypass the paywall/)).toBeVisible();
+  await expect(chat.getByText(/can't show operator contacts in the chat/)).toBeVisible();
   await expect(chat).not.toContainText(/Fixture Amusements|Pat Fixture|555 010 00/);
   await page.screenshot({ path: "reports/customer-chat-widget.png", fullPage: false });
   await chat.getByRole("button", { name: "Close chat", exact: true }).click();
   await expect(chat).not.toBeVisible();
 });
 
-test("price answers say what the fee buys, and site help links only the site's own pages", async ({ page }) => {
+test("price answers say the site is free and what a rental costs, and site help links only the site's own pages", async ({ page }) => {
   await page.goto("/rides");
   await page.getByRole("button", { name: "Chat with us", exact: true }).click();
   const chat = page.getByRole("dialog", { name: "Carnival Ride Rental chat" });
   await chat.getByLabel("Message customer assistant").fill("How much is it");
   await chat.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(chat.getByText(/one-time fee for direct contact details/).first()).toBeVisible();
-  await expect(chat.getByText(/not the ride rental/).first()).toBeVisible();
+  await expect(chat.getByText(/no fee, no commission/).first()).toBeVisible();
+  await expect(chat.getByText(/published prices run from \$/).first()).toBeVisible();
   await chat.getByLabel("Message customer assistant").fill("I'm confused, where do I start?");
   await chat.getByRole("button", { name: "Send", exact: true }).click();
   await expect(chat.getByText(/three steps/).first()).toBeVisible();

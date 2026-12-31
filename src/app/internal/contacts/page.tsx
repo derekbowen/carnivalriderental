@@ -6,7 +6,7 @@ import { MissingOperators } from "./MissingOperators";
 export const dynamic = "force-dynamic";
 
 /**
- * The contacts Event Access sells: how many operators can be sold, which can't yet, loading a
+ * The operators' contacts: how many can be shown, which can't yet, loading a
  * contacts file and typing one in by hand. Shows counts and internal company ids, never a contact.
  */
 export default async function ContactsPage() {
@@ -16,7 +16,7 @@ export default async function ContactsPage() {
   return (
     <section>
       <h1 className="text-2xl">Operator contacts</h1>
-      <p className="mt-1 text-sm text-muted">The phone numbers, emails and websites customers get with Event Access. An operator with none of the three is never counted or sold.</p>
+      <p className="mt-1 text-sm text-muted">The phone numbers, emails and websites people get when they pass the questions on the form. An operator with none of the three is never counted or shown.</p>
       {!r && <p className="card mt-4 p-4 text-sm">The database is not available on this environment.</p>}
       {r && (
         <p className="card mt-4 p-4" data-testid="contacts-summary">

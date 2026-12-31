@@ -12,6 +12,7 @@
  */
 import type { AccessDb, Row } from "./db";
 import { nowIso } from "./db";
+import { freeDirectory } from "./mode";
 import type { AccessTier } from "./pricing";
 
 export interface AccessProduct {
@@ -59,7 +60,24 @@ export const FERRIS_PRODUCT: Omit<AccessProduct, "active"> = {
   minimumMatches: 3,
 };
 
-export const DEFAULT_PRODUCTS: readonly Omit<AccessProduct, "active">[] = [DEFAULT_PRODUCT, FERRIS_PRODUCT];
+/**
+ * What everyone gets while the directory is free (mode.ts): every matching operator, no payment. One match is
+ * enough. It is a product row like the others because requests and passes refer to one.
+ */
+export const FREE_PRODUCT: Omit<AccessProduct, "active"> = {
+  id: "prod_free_contacts_v1",
+  slug: "free-contacts",
+  name: "Operator contacts",
+  description: "Direct contact details for matching independent carnival operators, free.",
+  stripePriceId: null,
+  priceCents: 0,
+  currency: "usd",
+  unlockLimit: 25,
+  validityDays: 365,
+  minimumMatches: 1,
+};
+
+export const DEFAULT_PRODUCTS: readonly Omit<AccessProduct, "active">[] = [DEFAULT_PRODUCT, FERRIS_PRODUCT, FREE_PRODUCT];
 
 /** Tier → product slug. The slug is the stable key; ids are versioned when terms change materially. */
 export const TIER_SLUGS: Record<AccessTier, string> = { standard: DEFAULT_PRODUCT.slug, ferris: FERRIS_PRODUCT.slug };
@@ -104,8 +122,8 @@ export async function activeProduct(db: AccessDb, slug = DEFAULT_PRODUCT.slug): 
   return rows[0] ? rowToProduct(rows[0]) : null;
 }
 
-/** The active product for a tier, or null when that tier is not for sale (never another tier's product). */
-export const productForTier = (db: AccessDb, tier: AccessTier): Promise<AccessProduct | null> => activeProduct(db, TIER_SLUGS[tier]);
+/** The active product for a tier, or null when that tier is not for sale (never another tier's product). Free directory: the free one for every ride. */
+export const productForTier = (db: AccessDb, tier: AccessTier): Promise<AccessProduct | null> => activeProduct(db, freeDirectory() ? FREE_PRODUCT.slug : TIER_SLUGS[tier]);
 
 export interface AccessProducts {
   standard: AccessProduct | null;

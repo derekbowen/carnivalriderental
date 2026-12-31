@@ -1,0 +1,128 @@
+/**
+ * What rides cost, for the qualifying questions on the search form (founder decision 2026-12-31: tell people what a
+ * ride costs before they get a phone number).
+ *
+ * Every figure is a price a US rental company published on its own website, for one ride, seen on PRICES_CHECKED.
+ * Nothing here is estimated, and none of it is ever shown as the price of a listing (public-price.ts): operators
+ * quote per event. To change a range, change the prices it comes from.
+ */
+export const PRICES_CHECKED = "2026-12-31";
+
+export type CostGroupId = "train" | "kiddie" | "attraction" | "family" | "carousel" | "ferris-wheel" | "big";
+
+export interface PublishedPrice {
+  group: CostGroupId;
+  ride: string;
+  usd: number;
+  /** What the price covers, as published. */
+  unit: "4 hours" | "day";
+  /** Where the company works. */
+  place: string;
+  url: string;
+}
+
+const CEA = "https://www.capitaleventsaustin.com/carnival-ride-rental-cost-austin/";
+const p = (group: CostGroupId, ride: string, usd: number, unit: PublishedPrice["unit"], place: string, url: string): PublishedPrice => ({ group, ride, usd, unit, place, url });
+
+export const PUBLISHED_PRICES: PublishedPrice[] = [
+  p("train", "Trackless train", 749, "4 hours", "Houston, TX", "https://texasjumpnsplash.com/rides-and-games/texas-trackless-train-incl-staff"),
+  p("train", "Trackless train", 850, "4 hours", "Charlotte, NC", "https://jumpstartpartync.com/all-categories/trackless-train/trackless-train"),
+  p("train", "Trackless train", 900, "4 hours", "Chattanooga, TN", "https://sirbounce-a-lot.com/items/trackless_train_(gas_powered)"),
+  p("train", "Trackless train", 1000, "4 hours", "North Carolina", "https://bigbouncenc.com/items/trackless_train"),
+  p("train", "Trackless train", 1045, "4 hours", "Lawrenceville, GA", "https://actionpackedparties.com/rentals/br-carnival-rides/trackless-train"),
+  p("train", "Trackless train", 1049, "4 hours", "Arizona", "https://azinflatableevents.com/inventory/mechanical-carnival-rides/trackless-train"),
+  p("train", "Trackless train", 1195, "4 hours", "Brunswick, GA", "https://bounceitoutparty.com/brunswick-ga/rentals/carnival-rides/premium-trackless-train-with-staff"),
+  p("train", "Trackless train", 1495, "day", "Austin, TX", CEA),
+  p("train", "Trackless train", 1597, "4 hours", "Cincinnati, OH", "https://party-go-round.com/items/trackless_train_w-_conductor"),
+  p("train", "Trackless train", 2250, "4 hours", "Pittsburgh, PA", "https://allaboutfunonline.com/inventory-party-rentals/extreme-attractions-interactive-rental/trackless-train-rental"),
+  p("kiddie", "Kiddie Ferris wheel on a trailer", 1100, "4 hours", "Catlett, VA", "https://shadyoaksamusements.com/rentals/mechanical-rides/ferris-wheel"),
+  p("kiddie", "Mini carousel", 1200, "4 hours", "Houston, TX", "https://eventsbyaba.com/rentals/carnival-rides/vintage-carousel-carnival-ride-rental"),
+  p("kiddie", "Kiddie swing", 1295, "4 hours", "New York and New Jersey", "https://aardvarkamusements.com/products/rides"),
+  p("kiddie", "Kiddie scrambler", 2779, "4 hours", "Arizona", "https://azbouncepro.com/inventory-3/carnival-rides/kiddie-scrambler-ride"),
+  p("attraction", "Mechanical bull", 850, "4 hours", "Utah", "https://binghampartyrentals.com/items/mechanical_bull_ride"),
+  p("attraction", "Mechanical bull", 1095, "day", "Austin, TX", CEA),
+  p("attraction", "Climbing wall", 1295, "day", "Austin, TX", CEA),
+  p("attraction", "Mechanical bull", 1387, "4 hours", "Northern Virginia", "https://jumparoundva.com/inventory/event-attractions/mechanical-bull"),
+  p("attraction", "Mechanical bull", 1495, "4 hours", "Chicago, IL", "https://castlepartyrental.com/extreme-attractions"),
+  p("attraction", "Bungee trampoline", 1795, "day", "Austin, TX", CEA),
+  p("family", "Bumper cars", 1995, "4 hours", "New York and New Jersey", "https://aardvarkamusements.com/products/rides"),
+  p("family", "Bumper cars", 2495, "day", "Austin, TX", CEA),
+  p("family", "Swinging pirate ship", 2500, "4 hours", "Ankeny, IA", "https://jppartyrentals.com/rentals/rides/pirates-revenge"),
+  p("family", "Swing ride", 2895, "day", "Austin, TX", CEA),
+  p("family", "Spinning tubs", 2995, "day", "Austin, TX", CEA),
+  p("family", "Twister ride", 2995, "4 hours", "New York and New Jersey", "https://aardvarkamusements.com/products/rides"),
+  p("family", "Swinging pirate ship", 3795, "day", "Austin, TX", CEA),
+  p("family", "Large swing ride", 3895, "day", "Austin, TX", CEA),
+  p("carousel", "Full-size carousel", 6800, "day", "Austin, TX", CEA),
+  p("carousel", "Full-size carousel", 6900, "4 hours", "Virginia", "https://jumparoundva.com/inventory/mechanical-carnival-ride-rentals/grand-carousel-rental"),
+  p("ferris-wheel", "Ferris wheel", 7495, "day", "Southern California", "https://jollyjumps.net/items/ferris_wheel_-_42_ft"),
+  p("ferris-wheel", "Ferris wheel", 11500, "day", "Austin, TX", CEA),
+  p("ferris-wheel", "Giant Ferris wheel", 19995, "day", "Miami, FL", "https://theeventdepot.com/rentals/mechanical-rides/giant-ferris-wheel"),
+  p("big", "Scrambler", 8500, "day", "Miami, FL", "https://theeventdepot.com/rentals/mechanical-rides/scrambler"),
+  p("big", "Round Up", 8500, "day", "Miami, FL", "https://theeventdepot.com/rentals/mechanical-rides/round-up"),
+];
+
+export interface CostRange {
+  id: CostGroupId | "any";
+  /** "a trackless train", for sentences. */
+  noun: string;
+  label: string;
+  lowUsd: number;
+  highUsd: number;
+  /** How many companies' price lists the range comes from. */
+  companies: number;
+}
+
+const NAMES: Record<CostGroupId, { noun: string; label: string }> = {
+  train: { noun: "a trackless train", label: "Trackless trains" },
+  attraction: { noun: "a mechanical bull or climbing wall", label: "Mechanical bulls and climbing walls" },
+  kiddie: { noun: "a kiddie ride", label: "Kiddie rides" },
+  family: { noun: "a mid-size family ride", label: "Mid-size family rides" },
+  carousel: { noun: "a full-size carousel", label: "Full-size carousels" },
+  "ferris-wheel": { noun: "a Ferris wheel", label: "Ferris wheels" },
+  big: { noun: "a full-size thrill ride", label: "Full-size thrill rides" },
+};
+
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+const down = (n: number) => Math.floor(n / 50) * 50;
+const up = (n: number) => Math.ceil(n / 50) * 50;
+
+const rangeOf = (id: CostRange["id"], rows: PublishedPrice[], names: { noun: string; label: string }): CostRange => ({
+  id,
+  ...names,
+  lowUsd: down(Math.min(...rows.map((r) => r.usd))),
+  highUsd: up(Math.max(...rows.map((r) => r.usd))),
+  companies: new Set(rows.map((r) => host(r.url))).size,
+});
+
+/** Cheapest group first. */
+export const COST_RANGES: CostRange[] = (Object.keys(NAMES) as CostGroupId[])
+  .map((id) => rangeOf(id, PUBLISHED_PRICES.filter((x) => x.group === id), NAMES[id]))
+  .sort((a, b) => a.lowUsd - b.lowUsd);
+export const ANY_RIDE_COST: CostRange = rangeOf("any", PUBLISHED_PRICES, { noun: "one carnival ride", label: "Any carnival ride" });
+
+const TYPE_GROUP: Record<string, CostGroupId> = {
+  "trackless-train": "train",
+  "ferris-wheel": "ferris-wheel", "giant-ferris-wheel": "ferris-wheel",
+  carousel: "carousel", "double-decker-carousel": "carousel",
+  "wave-swinger": "big", "tower-swing-ride": "big", scrambler: "big", "tilt-ride": "big", "music-express": "big",
+  "zipper-style-ride": "big", gravitron: "big", "drop-tower": "big", "pendulum-ride": "big", "ring-of-fire": "big",
+  kamikaze: "big", orbiter: "big", "round-up": "big", inverter: "big", "freak-out": "big", "tornado-ride": "big",
+};
+const KIDDIE = /^(kiddie|mini|helicopter|pony)/;
+
+/** The published prices that say something about this search. Without a closer match, the range over every ride. */
+export function costFor(rideType: string | null, rideClass: string | null): CostRange {
+  const group: CostGroupId | null = rideType
+    ? (TYPE_GROUP[rideType] ?? (KIDDIE.test(rideType) ? "kiddie" : "family"))
+    : rideClass === "kiddie" || rideClass === "family"
+      ? rideClass
+      : rideClass === "major" || rideClass === "spectacular" || rideClass === "coaster"
+        ? "big"
+        : null;
+  return COST_RANGES.find((r) => r.id === group) ?? ANY_RIDE_COST;
+}
+
+export const usdText = (n: number): string => `$${n.toLocaleString("en-US")}`;
+/** "$7,450 to $20,000", or "about $8,500" when every published price is the same. */
+export const costText = (r: Pick<CostRange, "lowUsd" | "highUsd">): string => (r.lowUsd === r.highUsd ? `about ${usdText(r.lowUsd)}` : `${usdText(r.lowUsd)} to ${usdText(r.highUsd)}`);

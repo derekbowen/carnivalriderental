@@ -20,10 +20,10 @@ describe("unclaimed notice", () => {
 });
 
 describe("no payment vocabulary in operator-facing copy", () => {
-  it("the unclaimed notice and placeholder profile mention Event Access, never a request desk, payouts or Stripe", () => {
+  it("the unclaimed notice and placeholder profile say where the contacts are, never a request desk, payouts or Stripe", () => {
     for (const t of [UNCLAIMED_NOTICE, OPERATOR_PLACEHOLDER.bio]) {
-      expect(t).toMatch(/Event Access/);
-      expect(t).not.toMatch(/request desk|payout|Stripe|commission|book/i);
+      expect(t).toMatch(/on carnivalriderental\.us/);
+      expect(t).not.toMatch(/request desk|Event Access|payout|Stripe|commission|book/i);
     }
   });
 });

@@ -9,6 +9,7 @@
 import type { Row, Sql } from "../access/db";
 import { eventTypeNoun } from "../access/event-types";
 import { requirementNoun } from "../access/fallback";
+import { answerRows, budgetLabel, type Answers } from "../access/qualify";
 import { excludedAddress } from "./engine";
 import { CONCIERGE_SOURCE_PATH } from "./events";
 
@@ -16,12 +17,19 @@ import { CONCIERGE_SOURCE_PATH } from "./events";
 const TEAM_DOMAINS = ["poolrentalnearme.com"];
 export const isTeamAddress = (email: string) => excludedAddress(email) || TEAM_DOMAINS.includes(email.split("@")[1]?.toLowerCase() ?? "");
 
-export type LeadOutcome = "paid" | "refunded" | "checkout_abandoned" | "checkout_open" | "not_bought" | "not_sellable";
+export type LeadOutcome = "got_contacts" | "not_ready" | "paid" | "refunded" | "checkout_abandoned" | "checkout_open" | "not_bought" | "not_sellable";
 
 export interface Lead {
   id: string;
   createdAt: string;
   email: string;
+  /** From the qualifying questions (access/qualify.ts); null on searches from before 2026-12-31. */
+  name: string | null;
+  phone: string | null;
+  organization: string | null;
+  answers: [string, string][];
+  budget: string | null;
+  ready: boolean | null;
   team: boolean;
   /** YYYY-MM-DD, or null when the customer left it blank. */
   eventDate: string | null;
@@ -49,7 +57,10 @@ export interface Lead {
 
 const PAID = new Set(["paid", "partially_refunded"]);
 
-function outcomeOf(sellable: boolean, purchases: Row[]): LeadOutcome {
+function outcomeOf(sellable: boolean, ready: boolean | null, purchases: Row[]): LeadOutcome {
+  // Free directory: opening the contacts is recorded as a $0 purchase (service.ts, showContacts).
+  if (purchases.some((p) => PAID.has(String(p.status)) && Number(p.amount_cents) === 0)) return "got_contacts";
+  if (ready === false) return "not_ready";
   const statuses = purchases.map((p) => String(p.status));
   if (statuses.some((s) => PAID.has(s))) return "paid";
   if (statuses.includes("refunded")) return "refunded";
@@ -88,10 +99,18 @@ export async function leadsReport(db: Sql, days: number, opts: { now?: Date; lim
     const fs = (fBy.get(id) ?? []).map((f) => String(f.name));
     const sellable = String(r.status) === "matched";
     const email = String(r.email);
+    const answers = r.answers_json ? (JSON.parse(String(r.answers_json)) as Answers) : null;
+    const ready = r.ready === null || r.ready === undefined ? null : Number(r.ready) === 1;
     return {
       id,
       createdAt: String(r.created_at),
       email,
+      name: r.contact_name ? String(r.contact_name) : null,
+      phone: r.phone ? String(r.phone) : null,
+      organization: r.organization ? String(r.organization) : null,
+      answers: answers ? answerRows(answers) : [],
+      budget: budgetLabel(answers?.budget),
+      ready,
       team: isTeamAddress(email),
       eventDate: r.event_date ? String(r.event_date) : null,
       eventType: eventTypeNoun(r.event_type ? String(r.event_type) : null),
@@ -103,7 +122,7 @@ export async function leadsReport(db: Sql, days: number, opts: { now?: Date; lim
       budgetCents: r.budget_cents === null || r.budget_cents === undefined ? null : Number(r.budget_cents),
       matched: Number(r.matched_operators) || 0,
       sellable,
-      outcome: outcomeOf(sellable, ps),
+      outcome: outcomeOf(sellable, ready, ps),
       liveCents: ps.filter((p) => PAID.has(String(p.status)) && String(p.stripe_checkout_session_id ?? "").startsWith("cs_live_")).reduce((s, p) => s + Number(p.amount_cents) - Number(p.refund_cents ?? 0), 0),
       via: r.source_path === CONCIERGE_SOURCE_PATH ? "chat" : "web",
       sourcePath: r.source_path ? String(r.source_path) : null,

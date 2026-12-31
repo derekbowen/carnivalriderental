@@ -36,11 +36,13 @@ describe("environment safety", () => {
     expect(accessStorageMode({ APP_ENV: "development" }).kind).toBe("sqlite");
     expect(accessStorageMode({ APP_ENV: "production" }).kind).toBe("disabled");
     expect(accessStorageMode({ APP_ENV: "production", ACCESS_DATABASE_URL: "postgres://x" }).kind).toBe("postgres");
-    const prodEnv = { APP_ENV: "production", ACCESS_DATABASE_URL: "postgres://x", ACCESS_SESSION_SECRET: "0123456789abcdef0123" };
+    const prodEnv = { APP_ENV: "production", DIRECTORY_MODE: "paid", ACCESS_DATABASE_URL: "postgres://x", ACCESS_SESSION_SECRET: "0123456789abcdef0123" };
     // Real charges need all of it: the key, Stripe's payment notices and pass emails that reach customers.
     const ready = { ...prodEnv, STRIPE_SECRET_KEY: "sk_live_x", STRIPE_WEBHOOK_SECRET: "whsec_x", EMAILIT_API_KEY: "x", EMAIL_MODE: "live" };
     expect(accessAvailability(ready).enabled).toBe(true);
     for (const missing of [{ STRIPE_WEBHOOK_SECRET: undefined }, { EMAILIT_API_KEY: undefined }, { EMAIL_MODE: "test" }]) expect(accessAvailability({ ...ready, ...missing }).enabled, JSON.stringify(missing)).toBe(false);
+    // The free directory needs no Stripe at all.
+    expect(accessAvailability({ ...ready, DIRECTORY_MODE: undefined, STRIPE_SECRET_KEY: undefined, STRIPE_WEBHOOK_SECRET: undefined }).enabled).toBe(true);
     // A test key on production keeps the funnel at "opening soon" (no test checkout on the public site).
     expect(accessAvailability({ ...prodEnv, STRIPE_SECRET_KEY: "sk_test_x" })).toMatchObject({ enabled: false, stripe: "disabled" });
     expect(accessAvailability({ ...prodEnv, APP_ENV: "preview", STRIPE_SECRET_KEY: "sk_test_x" }).enabled).toBe(true);

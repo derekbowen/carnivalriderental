@@ -1,6 +1,6 @@
 import { CheckIcon, PlugIcon, RulerIcon, TruckIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
-import { accessFaq, type AccessPriceCopy } from "@/lib/access/copy";
+import { FREE_FAQ, FREE_LINE } from "@/lib/access/free-copy";
 import type { ListingCardModel } from "@/lib/catalog/card";
 import { structuredDataCards } from "@/lib/catalog/card";
 import type { OperatorCard } from "@/lib/catalog/operator-search";
@@ -90,7 +90,6 @@ export function CategoryHub({
   catalogCards,
   inventory,
   inventoryTypes,
-  pricing,
 }: {
   page: CategoryPage;
   snap: CatalogSnapshot;
@@ -100,8 +99,6 @@ export function CategoryHub({
   inventory: OperatorCard[];
   /** Inventory counts per ride type in this category. */
   inventoryTypes: TypeStats[];
-  /** Event Access price copy for this hub's ride requirement (lib/access/copy), from the product rows. */
-  pricing: AccessPriceCopy;
 }) {
   const path = paths.category(page.id);
   const crumbs = [{ name: "Home", path: paths.home() }, { name: "Rides", path: paths.rides() }, { name: page.name, path }];
@@ -139,7 +136,7 @@ export function CategoryHub({
   const figures = hubType ? figuresFaq(hubType) : null;
   // Our own listing figures answer the space question; they take the place of a written answer to the same one.
   const written = page.faqs.map((f) => (figures && f.q === figures.q ? figures : f));
-  const faqs = [...written, ...(figures && !written.includes(figures) ? [figures] : []), accessFaq(pricing)];
+  const faqs = [...written, ...(figures && !written.includes(figures) ? [figures] : []), FREE_FAQ];
 
   return (
     <div data-cat-theme={page.theme}>
@@ -235,9 +232,9 @@ export function CategoryHub({
           </ul>
         </section>
 
-        {/* 5. How Event Access works */}
+        {/* 5. How the free search works */}
         <section aria-labelledby="sourcing-heading" className="mt-16 rounded-2xl bg-[var(--cat-wash)] p-6 sm:p-8">
-          <h2 id="sourcing-heading" className="text-3xl">How Event Access works</h2>
+          <h2 id="sourcing-heading" className="text-3xl">How to reach an operator</h2>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map((h, i) => (
               <li key={h.title} className="rounded-xl border border-line bg-surface p-5">
@@ -247,8 +244,7 @@ export function CategoryHub({
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-lg font-semibold" data-testid="access-price">{pricing.ctaLine}</p>
-          <p className="mt-1 max-w-3xl text-sm text-ink-soft">{pricing.sentence} {pricing.terms}</p>
+          <p className="mt-6 text-lg font-semibold" data-testid="free-line">{FREE_LINE}</p>
         </section>
 
         {/* 6. FAQs (JSON-LD mirrors these exactly) */}
@@ -268,7 +264,7 @@ export function CategoryHub({
 
         {/* 8. Final request CTA */}
         <div className="mt-16">
-          <RequestCta href={requestHref} title={`Want a ${page.singular} at your event?`} body={CTA_BODY} price={pricing.ctaLine} />
+          <RequestCta href={requestHref} title={`Want a ${page.singular} at your event?`} body={CTA_BODY} />
         </div>
       </div>
     </div>

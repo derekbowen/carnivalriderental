@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { MobileMenu } from "./MobileMenu";
+import { HeaderNav, OnSide, SideTabs, type SiteSide } from "./HeaderNav";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "lucide-react";
 import { appEnv, BRAND, publicIndexingEnabled, SOCIAL_LINKS } from "@/lib/config";
+import { CTA_LABEL } from "@/lib/access/free-copy";
 import { FOOTER_CITIES, FOOTER_EVENTS, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
+import { SALE_SECTIONS } from "@/lib/sale/sections";
 import { paths } from "@/lib/seo/routes";
 
 export function EnvBanner() {
   if (appEnv() === "production" && publicIndexingEnabled()) return null;
   return (
     <div className="bg-ink px-4 py-1.5 text-center text-xs text-white/85">
-      <strong className="font-semibold text-accent">Preview</strong> · not yet indexed by search engines · ride listings are drawn from operators&rsquo; public information and are unconfirmed · payments are in test mode (no real charges)
+      <strong className="font-semibold text-accent">Preview</strong> · not yet indexed by search engines · ride listings are drawn from operators&rsquo; public information and are unconfirmed
     </div>
   );
 }
@@ -30,19 +32,30 @@ const NAV = [
   { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent" },
 ];
 
+/** Renting and buying are two separate sides of the site (founder, 2026-12-31): own tab, own menu, own pages. */
+const SIDES: SiteSide[] = [
+  { root: null, tab: { href: paths.home(), label: "Rent rides" }, links: NAV, cta: { href: paths.connect(), label: CTA_LABEL } },
+  {
+    root: paths.sale(),
+    tab: { href: paths.sale(), label: "Rides for sale" },
+    links: [...["carnival-rides", "kiddie-rides", "games", "food-stands"].map((id) => SALE_SECTIONS.find((x) => x.id === id)!).map((x) => ({ href: paths.saleSection(x.id), label: x.menu })), { href: paths.sale(), label: "All sections" }],
+    cta: { href: `${paths.sale()}#wanted`, label: "Tell us what you need" },
+  },
+];
+
 export function SiteHeader() {
   return (
+    <>
+    {/* The tabs scroll away on purpose: on a phone the menu below is all that stays. */}
+    <SideTabs sides={SIDES} />
     <header className="safe-top sticky top-0 z-40 border-b border-line bg-surface">
       <div className="awning h-1.5" aria-hidden="true" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <Link href="/" aria-label={`${BRAND.name} home`}><Logo /></Link>
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {NAV.map((n) => <Link key={n.href} href={n.href} className="whitespace-nowrap text-sm text-ink-soft transition-colors hover:text-ink">{n.label}</Link>)}
-          <Link href={paths.connect()} className="btn-primary !px-4 !py-2 text-sm">Connect with operators</Link>
-        </nav>
-        <MobileMenu links={NAV} cta={{ href: paths.connect(), label: "Connect with operators" }} />
+        <HeaderNav sides={SIDES} />
       </div>
     </header>
+    </>
   );
 }
 
@@ -70,6 +83,18 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
   );
 }
 
+const Rent = ({ children }: { children: React.ReactNode }) => <OnSide only="rent" saleRoot={paths.sale()}>{children}</OnSide>;
+const Sale = ({ children }: { children: React.ReactNode }) => <OnSide only="sale" saleRoot={paths.sale()}>{children}</OnSide>;
+/** The pages about us, the same on both sides. */
+const COMPANY_LINKS: FooterLink[] = [
+  { href: paths.about(), label: "About us" },
+  { href: paths.contact(), label: "Contact" },
+  { href: paths.terms(), label: "Terms of Use" },
+  { href: paths.privacy(), label: "Privacy" },
+  { href: paths.accessibility(), label: "Accessibility" },
+];
+const SALE_LINKS = SALE_SECTIONS.map((s) => ({ href: paths.saleSection(s.id), label: s.name }));
+
 export function SiteFooter() {
   return (
     <footer className="safe-bottom mt-24 bg-ink text-white">
@@ -86,7 +111,8 @@ export function SiteFooter() {
         <div className="lg:col-span-4">
           <Logo dark />
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-            Carnival ride rentals from independent operators across the U.S. Find the ride, compare nearby options, then connect directly with the operator who lists it.
+            <Rent>Carnival ride rentals from independent operators across the U.S. Find the ride, compare nearby options, then call the operator who lists it. Free.</Rent>
+            <Sale>Used and new carnival equipment for sale across the U.S., checked every day and explained in plain English.</Sale>
           </p>
           <p className="mt-5 text-sm text-white/70">
             Questions? <a className="font-semibold text-white hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
@@ -103,34 +129,40 @@ export function SiteFooter() {
               );
             })}
           </ul>
-          <Link href={paths.connect()} className="btn-primary mt-5 inline-flex">Connect with operators</Link>
+          <Rent><Link href={paths.connect()} className="btn-primary mt-5 inline-flex">{CTA_LABEL}</Link></Rent>
+          <Sale><Link href={SIDES[1].cta.href} className="btn-primary mt-5 inline-flex">{SIDES[1].cta.label}</Link></Sale>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 lg:col-span-8">
-          <FooterColumn title="Ride types" links={FOOTER_RIDE_TYPES} />
-          <FooterColumn title="Popular cities" links={FOOTER_CITIES} />
-          <FooterColumn title="Events" links={FOOTER_EVENTS} />
-          <FooterColumn
-            title="Carnival Ride Rental"
-            links={[
-              { href: paths.search(), label: "Find a ride" },
-              { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" },
-              { href: paths.guide("ride-owner-vs-rental-broker"), label: "Ride owner vs. rental broker" },
-              { href: paths.guide("carnival-ride-space-requirements"), label: "Ride space requirements" },
-              { href: paths.guide("carnival-ride-height-requirements"), label: "Ride height requirements" },
-              { href: "/#how-it-works", label: "How it works" },
-              { href: paths.about(), label: "About us" },
-              { href: paths.operators(), label: "For ride operators" },
-              { href: paths.directory(), label: "Site directory" },
-              { href: paths.contact(), label: "Contact" },
-              { href: paths.accessPolicy(), label: "Event Access policy" },
-              { href: paths.terms(), label: "Terms of Use" },
-              { href: paths.privacy(), label: "Privacy" },
-              { href: paths.accessibility(), label: "Accessibility" },
-            ]}
-          />
+          <Rent>
+            <FooterColumn title="Ride types" links={FOOTER_RIDE_TYPES} />
+            <FooterColumn title="Popular cities" links={FOOTER_CITIES} />
+            <FooterColumn title="Events" links={FOOTER_EVENTS} />
+          </Rent>
+          <Sale>
+            <FooterColumn title="Rides for sale" links={SALE_LINKS.slice(0, 5)} />
+            <FooterColumn title="More equipment" links={SALE_LINKS.slice(5)} />
+          </Sale>
+          <Rent>
+            <FooterColumn
+              title={BRAND.name}
+              links={[
+                { href: paths.search(), label: "Find a ride" },
+                { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" },
+                { href: paths.guide("ride-owner-vs-rental-broker"), label: "Ride owner vs. rental broker" },
+                { href: paths.guide("carnival-ride-space-requirements"), label: "Ride space requirements" },
+                { href: paths.guide("carnival-ride-height-requirements"), label: "Ride height requirements" },
+                { href: "/#how-it-works", label: "How it works" },
+                { href: paths.operators(), label: "For ride operators" },
+                { href: paths.directory(), label: "Site directory" },
+                { href: paths.accessPolicy(), label: "How our free directory works" },
+                ...COMPANY_LINKS,
+              ]}
+            />
+          </Rent>
+          <Sale><FooterColumn title={BRAND.name} links={COMPANY_LINKS} /></Sale>
         </nav>
       </div>
-      <nav aria-label="Browse locations" className="border-t border-white/10">
+      <Rent><nav aria-label="Browse locations" className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
           <p className="text-sm font-semibold text-accent">Carnival ride rentals by state</p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-white/65">
@@ -140,11 +172,13 @@ export function SiteFooter() {
             <li><Link className="font-semibold text-accent hover:underline" href={paths.directory()}>All locations →</Link></li>
           </ul>
         </div>
-      </nav>
+      </nav></Rent>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
           <p className="text-xs text-white/60">
-            {BRAND.name} is owned and operated by {BRAND.legalEntity}. Ride operators listed here are independent businesses. Event Access is a one-time fee for direct operator contact details; the rental itself, including price, availability, contract and payment, is agreed directly with the operator.
+            {BRAND.name} is owned and operated by {BRAND.legalEntity}.{" "}
+            <Rent>Ride operators listed here are independent businesses. This directory is free. The rental itself, including price, availability, contract and payment, is agreed directly with the operator.</Rent>
+            <Sale>The equipment here is advertised by others on the sites we link to. We don&rsquo;t sell it, inspect it or take a fee. The sale is between buyer and seller.</Sale>
           </p>
           <a href={VAS_VERIFY_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}

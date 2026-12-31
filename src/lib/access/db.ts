@@ -55,6 +55,8 @@ const PG_ALTERS = [
   // 2026-12-30: applications hold names and phone numbers; no policies, so only the server role reads them.
   "ALTER TABLE operator_applications ENABLE ROW LEVEL SECURITY",
 ];
+/** 2026-12-31: columns added to a table that already exists. Skipped where the column is there. */
+const ADDED_COLUMNS = ["contact_name TEXT", "phone TEXT", "organization TEXT", "answers_json TEXT", "ready INTEGER", "crm_synced_at TEXT"].map((c) => ({ table: "access_event_requests", column: c }));
 /** Tables created by schema-concierge.sql (RLS on, no PUBLIC grants on Postgres). */
 export const CONCIERGE_TABLES = ["concierge_sessions", "concierge_requests", "access_lifecycle_events", "access_attribution"] as const;
 
@@ -65,6 +67,9 @@ function sqliteDb(file: string): AccessDb {
   const db: DatabaseSync = new DatabaseSync(file);
   db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
   for (const s of [...statements(), ...conciergeStatements()]) db.exec(s);
+  for (const { table, column } of ADDED_COLUMNS) {
+    if (!db.prepare(`SELECT 1 FROM pragma_table_info(?) WHERE name = ?`).get(table, column.split(" ")[0])) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column}`);
+  }
   const run = async <T extends Row>(text: string, params: unknown[] = []): Promise<T[]> => {
     const stmt = db.prepare(text);
     const norm = params.map((p) => (typeof p === "boolean" ? (p ? 1 : 0) : p === undefined ? null : p)) as Parameters<typeof stmt.all>;
@@ -125,7 +130,7 @@ async function postgresDb(url: string, createTables: boolean): Promise<AccessDb>
     const client = await pool.connect();
     try {
       for (const s of statements()) await client.query(s);
-      for (const s of PG_ALTERS) await client.query(s).catch((e: Error) => console.error("[access] schema alter failed:", e.message));
+      for (const s of [...PG_ALTERS, ...ADDED_COLUMNS.map((a) => `ALTER TABLE ${a.table} ADD COLUMN IF NOT EXISTS ${a.column}`)]) await client.query(s).catch((e: Error) => console.error("[access] schema alter failed:", e.message));
     } finally {
       client.release();
     }

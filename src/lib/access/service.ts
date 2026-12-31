@@ -14,19 +14,21 @@
 import crypto from "node:crypto";
 import { z } from "zod";
 import { US_STATES } from "../taxonomy";
-import { formatPrice, productForTier, type AccessProduct, rowToProduct } from "./config";
+import { FREE_PRODUCT, formatPrice, productForTier, type AccessProduct, rowToProduct } from "./config";
 import { contactsIncluded, contactsPhrase } from "./copy";
-import { isContactable, revealFields, type OperatorSource, type ContactChannels } from "./contacts";
+import { channelsOf, contactsOf, isContactable, revealFields, type OperatorSource, type ContactChannels } from "./contacts";
 import type { AccessDb, Row, Sql } from "./db";
 import { nowIso } from "./db";
 import { BRAND } from "../config";
-import { magicLinkEmail, manualSearchEmail, passEmail, saleAlertEmail, sendNow, teamAddress } from "./email";
+import { contactsEmail, idempotencyUuid, magicLinkEmail, manualSearchEmail, passEmail, saleAlertEmail, sendNow, teamAddress } from "./email";
 import { CONCIERGE_SOURCE_PATH, recordLifecycleEvent, sourceOfPath } from "../lifecycle/events";
 import { conciergeEnabled } from "../concierge/flags";
 import { computeFallbacks, matchForSpec, requirementNoun, sameOffer, specForOffer, type FallbackOffer } from "./fallback";
 import { isHeldOperator } from "./holds";
 import { contactFlags, geocode, matchOperators, type ContactStatusCache, type MatchedOperator } from "./matching";
+import { freeDirectory } from "./mode";
 import { resolveCriteria, tierForRideType, type AccessTier } from "./pricing";
+import { AnswerError, BUDGETS, CROWDS, readAnswers, reasonsNotReady, type Answers, type Person, type Reason } from "./qualify";
 import { hashToken, newToken } from "./session";
 import { stripeMode, type CheckoutSession, type StripeEvent, type StripeGateway } from "./stripe";
 
@@ -80,8 +82,16 @@ export interface EventRequest {
   status: "matched" | "insufficient";
   createdAt: string;
   sourcePath: string | null;
+  /** Who asked, from the qualifying questions (qualify.ts); null on searches that never answered them. */
+  person: Person | null;
+  answers: Answers | null;
+  /** Only `true` opens contacts (showContacts). null: never answered the questions. */
+  ready: boolean | null;
 }
 const rowToEvent = (r: Row): EventRequest => ({
+  person: r.contact_name && r.phone ? { name: String(r.contact_name), phone: String(r.phone), organization: r.organization ? String(r.organization) : null } : null,
+  answers: r.answers_json ? (JSON.parse(String(r.answers_json)) as Answers) : null,
+  ready: r.ready === null || r.ready === undefined ? null : Number(r.ready) === 1,
   sourcePath: r.source_path ? String(r.source_path) : null,
   id: String(r.id),
   email: String(r.email),
@@ -123,10 +133,16 @@ export function dbContactCache(db: AccessDb, ttlMs = 24 * 3600e3): ContactStatus
 
 // ------------------------------------------------------------------------------ 1. event request + preflight
 export class AccessError extends Error {
-  constructor(public code: "invalid" | "geocode" | "unavailable" | "not_found" | "not_sellable" | "changed" | "forbidden" | "limit" | "expired" | "revoked", message: string) {
+  constructor(public code: "invalid" | "geocode" | "unavailable" | "not_found" | "not_sellable" | "changed" | "forbidden" | "limit" | "daily_limit" | "not_ready" | "expired" | "revoked", message: string) {
     super(message);
   }
 }
+
+/** Free directory: with fewer contacts than this, similar rides and a wider search are offered next to them. */
+export const ENOUGH_CONTACTS = 3;
+
+/** What a stopped search still has to settle; empty when it is ready or never answered the questions. */
+export const reasonsFor = (event: EventRequest): Reason[] => (event.answers ? reasonsNotReady(event.answers, event) : []);
 
 const tierUnavailable = (tier: AccessTier) => new AccessError("unavailable", tier === "ferris" ? "Ferris Wheel Event Access is not available right now" : "Event Access is not configured");
 
@@ -141,6 +157,13 @@ export async function startEventRequest(db: AccessDb, source: OperatorSource, ra
   if (!parsed.success) throw new AccessError("invalid", parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));
   const input = parsed.data;
   const today = (opts.today ?? (() => new Date().toISOString().slice(0, 10)))();
+  let q: ReturnType<typeof readAnswers>;
+  try {
+    q = readAnswers(raw as Record<string, unknown>);
+  } catch (e) {
+    if (e instanceof AnswerError) throw new AccessError("invalid", e.message);
+    throw e;
+  }
   if (input.eventDate && input.eventDate < today) throw new AccessError("invalid", "eventDate: pick a date from today onwards");
   const criteria = resolveCriteria({ listingId: input.listingId, rideType: input.rideType, rideClass: input.rideClass });
   const product = await productForTier(db, criteria.tier);
@@ -153,13 +176,16 @@ export async function startEventRequest(db: AccessDb, source: OperatorSource, ra
   const sellable = match.contactableCount >= product.minimumMatches;
   const id = crypto.randomUUID();
   const t = nowIso();
+  const ready = q ? (reasonsNotReady(q.answers, { eventDate: input.eventDate, rideType: criteria.rideType, rideClass: criteria.rideClass }).length ? 0 : 1) : null;
+  const attendance = input.attendance ?? CROWDS.find((c) => c.id === q?.answers.crowd)?.people ?? null;
+  const budgetUsd = input.budgetUsd ?? (BUDGETS.find((b) => b.id === q?.answers.budget)?.min || null);
   await db.query(
-    `INSERT INTO access_event_requests (id, email, event_date, city, state, zip, event_type, ride_type, ride_class, listing_id, attendance, budget_cents, lat, lng, match_json, matched_operators, product_id, status, source_path, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [id, input.email, input.eventDate, input.city, input.state, input.zip, input.eventType, criteria.rideType, criteria.rideClass, criteria.listingId, input.attendance, input.budgetUsd === null ? null : input.budgetUsd * 100, geo.lat, geo.lng, JSON.stringify(match.operators), match.contactableCount, product.id, sellable ? "matched" : "insufficient", input.sourcePath, t],
+    `INSERT INTO access_event_requests (id, email, event_date, city, state, zip, event_type, ride_type, ride_class, listing_id, attendance, budget_cents, lat, lng, match_json, matched_operators, product_id, status, source_path, created_at, contact_name, phone, organization, answers_json, ready)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, input.email, input.eventDate, input.city, input.state, input.zip, input.eventType, criteria.rideType, criteria.rideClass, criteria.listingId, attendance, budgetUsd === null ? null : budgetUsd * 100, geo.lat, geo.lng, JSON.stringify(match.operators), match.contactableCount, product.id, sellable ? "matched" : "insufficient", input.sourcePath, t, q?.person.name ?? null, q?.person.phone ?? null, q?.person.organization ?? null, q ? JSON.stringify(q.answers) : null, ready],
   );
   const event = (await getEventRequest(db, id))!;
-  if (!sellable) {
+  if (!sellable || (freeDirectory() && match.contactableCount < ENOUGH_CONTACTS)) {
     // The request is already saved; alternatives are a best effort and never block it.
     try {
       await offerFallbacks(db, event, source, cache);
@@ -184,7 +210,7 @@ async function recordFunnel(db: Sql, e: { name: FunnelEventName; eventRequestId:
 async function offerFallbacks(db: AccessDb, event: EventRequest, source: OperatorSource, cache: ContactStatusCache): Promise<FallbackOffer[]> {
   const requested = { requestedRideType: event.rideType, requestedRideClass: event.rideClass };
   await recordFunnel(db, { name: "zero_exact_match", eventRequestId: event.id, ...requested, detail: { exactOperators: event.matchedOperators } });
-  const offers = await computeFallbacks({ lat: event.lat, lng: event.lng, state: event.state, rideType: event.rideType, rideClass: event.rideClass }, source, cache, async (tier) => (await productForTier(db, tier))?.minimumMatches ?? null);
+  const offers = await computeFallbacks({ lat: event.lat, lng: event.lng, state: event.state, rideType: event.rideType, rideClass: event.rideClass }, source, cache, async (tier) => (await productForTier(db, tier))?.minimumMatches ?? null, event.matchedOperators);
   if (offers.length) await recordFunnel(db, { name: "fallback_match_shown", eventRequestId: event.id, ...requested, detail: { offers } });
   return offers;
 }
@@ -248,11 +274,13 @@ export async function createAlternativeRequest(db: AccessDb, source: OperatorSou
   if (m.contactableCount < product.minimumMatches) throw new AccessError("not_sellable", "That alternative no longer has enough contactable operators");
   const id = crypto.randomUUID();
   const sourcePath = (await db.query(`SELECT source_path FROM access_event_requests WHERE id = ?`, [original.id]))[0]?.source_path ?? null;
+  // The same person and answers, judged again: another ride costs something else.
+  const ready = original.answers ? (reasonsNotReady(original.answers, { eventDate: original.eventDate, rideType: m.criteria.rideType, rideClass: m.criteria.rideClass }).length ? 0 : 1) : null;
   await db.transaction(async (tx) => {
     await tx.query(
-      `INSERT INTO access_event_requests (id, email, event_date, city, state, zip, event_type, ride_type, ride_class, listing_id, attendance, budget_cents, lat, lng, match_json, matched_operators, product_id, status, source_path, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, 'matched', ?, ?)`,
-      [id, original.email, original.eventDate, original.city, original.state, original.zip, original.eventType, m.criteria.rideType, m.criteria.rideClass, original.attendance, original.budgetCents, original.lat, original.lng, JSON.stringify(m.operators), m.contactableCount, product.id, sourcePath, nowIso()],
+      `INSERT INTO access_event_requests (id, email, event_date, city, state, zip, event_type, ride_type, ride_class, listing_id, attendance, budget_cents, lat, lng, match_json, matched_operators, product_id, status, source_path, created_at, contact_name, phone, organization, answers_json, ready)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, 'matched', ?, ?, ?, ?, ?, ?, ?)`,
+      [id, original.email, original.eventDate, original.city, original.state, original.zip, original.eventType, m.criteria.rideType, m.criteria.rideClass, original.attendance, original.budgetCents, original.lat, original.lng, JSON.stringify(m.operators), m.contactableCount, product.id, sourcePath, nowIso(), original.person?.name ?? null, original.person?.phone ?? null, original.person?.organization ?? null, original.answers ? JSON.stringify(original.answers) : null, ready],
     );
     await recordFunnel(tx, { name: "fallback_match_clicked", eventRequestId: original.id, resultEventRequestId: id, requestedRideType: original.rideType, requestedRideClass: original.rideClass, offer, detail: { ...offer, operators: m.contactableCount, nearestMiles: Math.min(...m.operators.map((o) => o.miles)) } });
   });
@@ -593,6 +621,85 @@ export async function handleStripeEvent(db: AccessDb, event: StripeEvent, siteUr
 
 export async function revokePass(db: AccessDb, purchaseId: string, reason: string): Promise<void> {
   await db.query(`UPDATE access_passes SET status = 'revoked', revoked_at = ?, revoke_reason = ? WHERE purchase_id = ? AND status = 'active'`, [nowIso(), reason, purchaseId]);
+}
+
+// ------------------------------------------------------------------------------ 3b. free directory (mode.ts)
+/**
+ * How many searches one person can open in 24 hours. Plenty for planning an event; it stops a script from
+ * walking the whole directory out state by state.
+ */
+export const FREE_LIMITS = { perEmail: 10, perVisitor: 15 };
+
+/** The free pass of a search whose contacts were already opened, or null. */
+export const freePassFor = async (db: Sql, eventRequestId: string): Promise<Pass | null> =>
+  (await db.query(`SELECT p.* FROM access_passes p JOIN access_purchases pu ON pu.id = p.purchase_id WHERE p.event_request_id = ? AND pu.product_id = ?`, [eventRequestId, FREE_PRODUCT.id])).map(rowToPass)[0] ?? null;
+
+/**
+ * Opens every matching operator's contact details for a saved search, at no charge. It writes the same three
+ * records a sale does (a $0 purchase, its pass, one unlock per operator with the details as shown), so the pass
+ * page, the emailed link, "this contact didn't work" and the record of who saw which contact all work unchanged.
+ * Asking again for the same search returns the pass it already has. The email with the link is the caller's job
+ * (sendContactsEmail), after the response.
+ */
+export async function showContacts(db: AccessDb, source: OperatorSource, eventRequestId: string, meta: { ipHash: string | null; userAgent: string | null }, opts: { limits?: typeof FREE_LIMITS | null; now?: Date } = {}): Promise<{ pass: Pass; created: boolean }> {
+  if (!freeDirectory()) throw new AccessError("forbidden", "Contacts are sold, not free, in this mode");
+  const saved = await getEventRequest(db, eventRequestId);
+  if (!saved) throw new AccessError("not_found", "Unknown event request");
+  const existing = await freePassFor(db, saved.id);
+  if (existing) return { pass: existing, created: false };
+  // Founder decision 2026-12-31: contacts are free, so only people with a real, paid-for event get them (qualify.ts).
+  if (saved.ready !== true) throw new AccessError("not_ready", "The qualifying questions aren't answered, or the answers say not yet");
+  const event = await refreshMatches(db, source, saved);
+  const product = await productForTier(db, event.tier);
+  if (!product) throw tierUnavailable(event.tier);
+  const contacts = await contactsOf(source, event.operators.map((o) => o.operatorId));
+  const shown = event.operators.filter((o) => contacts.has(o.operatorId) && isContactable(channelsOf(contacts.get(o.operatorId)!)) && !isHeldOperator(o.operatorId)).slice(0, product.unlockLimit);
+  if (shown.length < product.minimumMatches) throw new AccessError("not_sellable", "No contactable operator for this search");
+  const now = opts.now ?? new Date();
+  const t = now.toISOString();
+  const limits = opts.limits === undefined ? FREE_LIMITS : opts.limits;
+  if (limits) {
+    const since = new Date(now.getTime() - 864e5).toISOString();
+    const byEmail = Number((await db.query(`SELECT COUNT(*) AS n FROM access_passes WHERE email = ? AND created_at >= ?`, [event.email, since]))[0]?.n) || 0;
+    const byVisitor = meta.ipHash ? Number((await db.query(`SELECT COUNT(DISTINCT pass_id) AS n FROM access_unlocks WHERE ip_hash = ? AND first_revealed_at >= ?`, [meta.ipHash, since]))[0]?.n) || 0 : 0;
+    if (byEmail >= limits.perEmail || byVisitor >= limits.perVisitor) throw new AccessError("daily_limit", "Too many searches opened today");
+  }
+  // One free pass per search: the ids come from the search, so a double click can't make two.
+  const purchaseId = idempotencyUuid(`free-purchase:${event.id}`);
+  const passId = idempotencyUuid(`free-pass:${event.id}`);
+  try {
+    await db.transaction(async (tx) => {
+      await tx.query(
+        `INSERT INTO access_purchases (id, event_request_id, product_id, email, unlock_limit, validity_days, amount_cents, currency, status, paid_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, 'paid', ?, ?, ?)`,
+        [purchaseId, event.id, product.id, event.email, product.unlockLimit, product.validityDays, product.currency, t, t, t],
+      );
+      await tx.query(
+        `INSERT INTO access_passes (id, purchase_id, event_request_id, email, unlock_limit, unlocked_count, status, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, 'active', ?, ?)`,
+        [passId, purchaseId, event.id, event.email, product.unlockLimit, shown.length, new Date(now.getTime() + product.validityDays * 864e5).toISOString(), t],
+      );
+      await tx.query(
+        `INSERT INTO access_unlocks (id, pass_id, sharetribe_operator_id, first_revealed_at, contact_snapshot, ip_hash, user_agent) VALUES ${shown.map(() => "(?, ?, ?, ?, ?, ?, ?)").join(", ")}`,
+        shown.flatMap((o) => [crypto.randomUUID(), passId, o.operatorId, t, JSON.stringify(revealFields(contacts.get(o.operatorId)!)), meta.ipHash, meta.userAgent?.slice(0, 200) ?? null]),
+      );
+    });
+  } catch (e) {
+    // The other half of a double click got there first.
+    const other = await freePassFor(db, event.id);
+    if (other) return { pass: other, created: false };
+    throw e;
+  }
+  await recordLifecycleEvent(db, "operator_unlocked", sourceOfPath(event.sourcePath), { eventRequestId: event.id, passId });
+  return { pass: (await getPass(db, passId))!, created: true };
+}
+
+/** The customer's own copy: one email with the link back to their contacts. Best effort, like every pass email. */
+export async function sendContactsEmail(db: AccessDb, passId: string, siteUrl: string, opts: { send?: typeof sendNow } = {}): Promise<void> {
+  const pass = await getPass(db, passId);
+  const event = pass ? await getEventRequest(db, pass.eventRequestId) : null;
+  if (!pass || !event) return;
+  const { token } = await issueMagicLink(db, pass.id, 90);
+  const content = contactsEmail({ url: `${siteUrl}/pass/open?t=${token}`, ride: requirementNoun(event.rideType, event.rideClass), contacts: pass.unlockedCount, city: event.city, state: event.state, eventDate: event.eventDate });
+  await (opts.send ?? sendNow)(pass.email, content, `pass:${pass.id}:welcome`);
 }
 
 // ------------------------------------------------------------------------------ 4. pass access

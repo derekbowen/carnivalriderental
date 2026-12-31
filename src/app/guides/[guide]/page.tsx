@@ -152,7 +152,7 @@ export default async function GuidePage({ params }: { params: Promise<P> }) {
         <aside className="space-y-4 lg:pt-14" aria-label="Next steps">
           <div className="card p-5">
             <h2 className="text-lg">Ready to find rides?</h2>
-            <p className="mt-2 text-sm text-ink-soft">Browse carnival rides from operators near your event, then use Event Access to contact the operators who list them.</p>
+            <p className="mt-2 text-sm text-ink-soft">Browse carnival rides from operators near your event, then get the operators' phone numbers and emails, free.</p>
             <Link href={paths.search()} className="btn-primary mt-4 w-full">Find carnival rides <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
             <Link href={paths.connect()} className="btn-ghost mt-2 w-full">Connect with operators</Link>
           </div>

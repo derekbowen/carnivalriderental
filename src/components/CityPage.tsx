@@ -28,7 +28,7 @@ export function CityPage({ l }: { l: ServiceLocation }) {
       <p className="eyebrow mt-6">Service area</p>
       <div className="mt-2 flex flex-wrap items-center gap-3"><h1 className="text-4xl">Carnival ride rentals in {l.cityName}, {l.stateCode}</h1>{l.isDemo && <DemoBadge />}</div>
       <p className="mt-4 max-w-3xl text-lg text-ink-soft">
-        Carnival rides listed by independent operators who serve {l.cityName}, {l.stateName}. Tell us about your event and Event Access gives you the contact details of matching operators; the rental is between you and them.
+        Carnival rides listed by independent operators who serve {l.cityName}, {l.stateName}. Tell us about your event and, if you&rsquo;re ready to rent, you get the contact details of matching operators, free; the rental is between you and them.
       </p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">

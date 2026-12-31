@@ -31,8 +31,8 @@ export const PRICE_COPY = {
       body: "Location, travel distance, hours, crew, power, permits and insurance change the price. Operators quote after hearing your details.",
     },
     {
-      title: "Event Access is the fee we charge",
-      body: "It buys direct contact details for matching operators, not the rental. The rental is agreed and paid with the operator.",
+      title: "This site is free",
+      body: "We show you who to call and charge nothing for it. The rental is agreed and paid with the operator.",
     },
     { title: "Not a booking", body: "Nothing on this site reserves a ride. A booking exists only when you and the operator agree one directly." },
   ],

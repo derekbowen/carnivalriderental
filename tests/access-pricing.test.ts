@@ -106,13 +106,13 @@ describe("two-tier Event Access ledger", () => {
     stripe = fakeStripe(SITE);
   });
 
-  it("seeds both products idempotently and never resets a database-managed price", async () => {
+  it("seeds the products idempotently and never resets a database-managed price", async () => {
     const p = await activeProducts(db);
     expect(p.standard).toMatchObject({ id: DEFAULT_PRODUCT.id, slug: "event-access", priceCents: 1999, unlockLimit: 5, validityDays: 30, minimumMatches: 3, active: true });
     expect(p.ferris).toMatchObject({ id: FERRIS_PRODUCT.id, slug: "ferris-wheel-access", name: "Ferris Wheel Event Access", priceCents: 19900, currency: "usd", unlockLimit: 5, validityDays: 30, minimumMatches: 3, active: true });
     await db.query(`UPDATE access_products SET price_cents = 24900 WHERE id = ?`, [FERRIS_PRODUCT.id]);
     expect((await productForTier(db, "ferris"))!.priceCents).toBe(24900); // the seed ran again inside and changed nothing
-    expect((await db.query(`SELECT COUNT(*) AS n FROM access_products`))[0].n).toBe(2);
+    expect((await db.query(`SELECT COUNT(*) AS n FROM access_products`))[0].n).toBe(3); // and the $0 one of the free directory
     expect(tierOfProduct(p.ferris!)).toBe("ferris");
     expect(tierOfProduct(p.standard!)).toBe("standard");
     expect(tierOfProduct({ slug: "something-else" })).toBeNull();

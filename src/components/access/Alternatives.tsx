@@ -1,7 +1,5 @@
 import { ProtectedForm } from "@/components/access/ProtectedForm";
-import type { AccessProducts } from "@/lib/access/config";
 import { categoryNoun, requirementNoun, requirementPlural, type FallbackOffer } from "@/lib/access/fallback";
-import { priceLabel } from "@/lib/access/service";
 import { rideTypeFor } from "@/lib/inventory";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 
@@ -36,49 +34,32 @@ function offerButton(o: FallbackOffer, requested: string): string {
 }
 
 /**
- * Zero-match fallback (src/lib/access/fallback.ts): the viable alternatives for a request we can't
- * sell, then the free manual search. Each button creates a new request priced by its own ride
- * requirement; the price shown here comes from the same product rows checkout uses.
+ * What to try when a search found nobody, or only one or two operators (src/lib/access/fallback.ts): similar
+ * rides or a wider area, then the search by hand. Each button is a new free search that opens its contacts.
+ * `more` is the wording for a page that already lists some operators.
  */
-export function Alternatives({ eventId, city, rideType, rideClass, offers, products, manualRequested }: { eventId: string; city: string; rideType: string | null; rideClass: string | null; offers: FallbackOffer[]; products: AccessProducts; manualRequested: boolean }) {
+export function Alternatives({ eventId, city, rideType, rideClass, offers, manualRequested, more = false }: { eventId: string; city: string; rideType: string | null; rideClass: string | null; offers: FallbackOffer[]; manualRequested: boolean; more?: boolean }) {
   const requested = requirementNoun(rideType, rideClass);
   const requestedPlural = requirementPlural(rideType, rideClass);
-  const best = offers[0];
   return (
     <div className="card p-6" data-testid="alternatives">
-      {best ? (
-        <>
-          <p className="text-ink-soft" data-testid="alternatives-intro">
-            However, we found {offerSentence(best, requested, requestedPlural)}
-          </p>
-          <p className="mt-4 font-semibold">Would you like to:</p>
-          <ul className="mt-3 space-y-3">
-            {offers.map((o, i) => {
-              const product = products[o.tier];
-              return (
-                <li key={`${o.kind}-${o.rideType ?? o.categoryId ?? ""}-${o.radiusMiles}`}>
-                  <ProtectedForm action="/api/access/alternative">
-                    <input type="hidden" name="event" value={eventId} />
-                    <input type="hidden" name="offer" value={i} />
-                    <button type="submit" className="btn-ghost w-full justify-between text-left" data-testid={`alternative-${o.kind}`}>
-                      <span>{offerButton(o, requested)}</span>
-                    </button>
-                  </ProtectedForm>
-                  <p className="mt-1 text-xs text-muted">
-                    {i === 0 ? "Alternative, not an exact match." : offerSentence(o, requested, requestedPlural)} {product ? `${product.name}, ${priceLabel(product)}, shown before payment.` : ""}
-                  </p>
-                </li>
-              );
-            })}
-            <li>{manual(eventId, requested, city, manualRequested)}</li>
-          </ul>
-        </>
-      ) : (
-        <>
-          <p className="text-ink-soft">We list {requested} equipment nationwide, but none of it is listed by an operator we can put you in direct contact with near {city} yet, and no close alternative has enough operators either.</p>
-          <div className="mt-4">{manual(eventId, requested, city, manualRequested)}</div>
-        </>
-      )}
+      <h2 className="text-xl">{more ? "Want more to call?" : offers.length ? "These come close" : "Let us look for you"}</h2>
+      {!offers.length && !more && <p className="mt-2 text-ink-soft">We don&rsquo;t have a way to reach a {requested} operator near {city} yet, and nothing similar is close by either.</p>}
+      <ul className="mt-4 space-y-4">
+        {offers.map((o, i) => (
+          <li key={`${o.kind}-${o.rideType ?? o.categoryId ?? ""}-${o.radiusMiles}`}>
+            <p className="text-ink-soft">{offerSentence(o, requested, requestedPlural)}</p>
+            <ProtectedForm action="/api/access/alternative" className="mt-2">
+              <input type="hidden" name="event" value={eventId} />
+              <input type="hidden" name="offer" value={i} />
+              <button type="submit" className="btn-ghost w-full justify-between text-left" data-testid={`alternative-${o.kind}`}>
+                <span>{offerButton(o, requested)}</span>
+              </button>
+            </ProtectedForm>
+          </li>
+        ))}
+        <li>{manual(eventId, requested, city, manualRequested)}</li>
+      </ul>
     </div>
   );
 }
@@ -87,7 +68,7 @@ function manual(eventId: string, requested: string, city: string, requestedAlrea
   if (requestedAlready) {
     return (
       <p role="status" className="rounded-lg bg-accent-wash px-4 py-3 text-sm" data-testid="manual-requested">
-        Manual search requested. We&rsquo;ll look by hand for a {requested} near {city} and email you at the address you gave us. It&rsquo;s free.
+        We&rsquo;re on it: we&rsquo;ll look by hand for a {requested} near {city} and email you.
       </p>
     );
   }
@@ -96,10 +77,10 @@ function manual(eventId: string, requested: string, city: string, requestedAlrea
       <ProtectedForm action="/api/access/manual-search">
         <input type="hidden" name="event" value={eventId} />
         <button type="submit" className="btn-ghost w-full text-left" data-testid="manual-search">
-          Have us manually search for a {requested}
+          Have us search by hand for a {requested}
         </button>
       </ProtectedForm>
-      <p className="mt-1 text-xs text-muted">Free. We look by hand and email you; no payment needed.</p>
+      <p className="mt-1 text-xs text-muted">We ask around and email you what we find. Free.</p>
     </>
   );
 }

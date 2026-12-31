@@ -2,7 +2,24 @@
 
 Owner and operator: **10000 Solutions LLC** (founder Derek Bowen). This repository is separate from Pool Rental Near Me and must never touch PRNM code, infrastructure, its Sharetribe marketplace, its Stripe account or any other business.
 
-## The business model (founder decision 2026-10-06; this supersedes every earlier model)
+## The business model (founder decision 2026-12-31; this supersedes every earlier model)
+
+**Carnival Ride Rental is a free directory of carnival rides and equipment, and a record of who is looking for what, and where.**
+
+The founder's reasoning: nobody has all of it in one place, so list everything we can find; let people use it for free to get traffic; and collect who wants which ride, where and when, because that is what a business can be built on later. How to charge is decided later.
+
+1. Anyone browses for free: every ride and piece of equipment has its own page, with a plain-English explanation for people outside the carnival business (`src/lib/explain`).
+2. To get an operator's phone number a visitor fills in the form at `/connect`: the event, what a ride really costs, their budget, who they are, and "are you ready?". **Contacts are free but only for people who qualify** (`src/lib/access/qualify.ts`): a real event with a place to put it, a budget that fits the ride, and a yes. The others see "You're not ready for this yet" and what to settle first. The server decides, from the saved answers.
+3. Every entry is saved either way, sent to the team by email, added to our own Emailit audience (`src/lib/leads/emailit-sync.ts`) and shown on `/internal/leads` and `/internal/demand` (with a file for Excel).
+4. The customer and the operator deal directly. We are not a party to the rental.
+
+**Rides for sale is a separate side of the site** (`/rides-for-sale`: own tab, menu, footer, data and form; never mixed with rentals). A daily scan (`src/lib/sale/scan.ts`) reads the ads other websites list. We keep facts only (title, price, date, link), write our own explanation, and send the visitor to the ad. No seller contacts, descriptions or photos are copied.
+
+The cost figures shown to renters are prices U.S. rental companies publish (`src/lib/pricing/published-prices.ts`), not the founder's own rate card.
+
+**Paid Event Access is switched off, not removed:** `DIRECTORY_MODE=paid` brings back everything in the next section. Passes bought before this date keep their terms.
+
+## The paid model (founder decision 2026-10-06; off since 2026-12-31)
 
 **Carnival Ride Rental is a national carnival ride discovery and operator-access platform.**
 
@@ -26,7 +43,7 @@ The funnel is **Find → Evaluate → Connect**:
 - require Stripe Connect, payout onboarding or marketplace transaction acceptance from operators;
 - guarantee a booking, availability, a quote or a response from any operator;
 - synchronise operator calendars (first version);
-- show operator identity or contact details to anyone without a valid access pass.
+- show operator identity or contact details to anyone who has not been through the qualifying form (in paid mode: without a valid access pass).
 
 ### Infrastructure roles
 
@@ -45,14 +62,14 @@ The funnel is **Find → Evaluate → Connect**:
 
 - **Locked data** (operator company name where it identifies the supplier, contact person, phone, email, direct website, exact address, direct booking instructions) is never in HTML, hydration data, JSON-LD, metadata, Open Graph, image alt text, API responses, static exports, sitemaps, analytics or logs before a server-side entitlement check. Paid pages are `private, no-store` and noindex.
 - **Public data** may include: ride title and type, class, manufacturer and model when verified, specifications when verified, photos we are entitled to display, approximate location, home state, service states, approximate distance, event suitability, related rides.
-- Operator access is sold per **operator**, not per listing: five rides from one company are one operator. Operators with no usable contact channel are never sold.
+- Operator access is given per **operator**, not per listing: five rides from one company are one operator. Operators with no usable contact channel are never counted or shown as reachable.
 - Never claim availability, a price for the rental, a guaranteed response, reviews, ratings, supplier counts, insurance or certifications. Unknown stays unknown.
 - Pricing and limits for Event Access live in configuration (`access_products`), never hard-coded in copy or logic. Old purchases keep the terms they were bought with.
 - Payments are server-verified (Stripe webhook or server-side session retrieval). A success redirect alone proves nothing. Idempotent processing; concurrency-safe unlock counting.
 - Inventory ingestion (company import, listing import, photo provenance, validation, anonymisation, claim) is a first-class capability and must keep its controls: deduplication, source provenance, operator identity resolution, image rights, taxonomy consistency.
 - SEO: existing canonical URLs never change; the indexing gates in `src/lib/inventory` and `src/lib/seo/publication.ts` stay; nothing is mass-indexed because of this pivot. Later, separately: every public page with enough supply was opened to indexing (founder decision 2026-10-27, `docs/PSEO_INDEXING_PLAN.md` §10).
 
-## Economics
+## Economics (paid mode; nothing is charged since 2026-12-31)
 
 | Amount | Owner |
 |---|---|

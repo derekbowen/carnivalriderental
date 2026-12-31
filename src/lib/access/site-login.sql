@@ -21,7 +21,8 @@ BEGIN
     'access_job_runs', 'access_lifecycle_emails', 'access_lifecycle_events', 'access_magic_links',
     'access_passes', 'access_products', 'access_purchases', 'access_stripe_events', 'access_unlocks',
     'concierge_requests', 'concierge_sessions',
-    'operator_applications', 'operator_contact_status', 'operator_directory'
+    'operator_applications', 'operator_contact_status', 'operator_directory',
+    'sale_clicks', 'sale_inquiries', 'sale_listings'
   ] LOOP
     EXECUTE format('REVOKE ALL ON public.%I FROM crr_site', t);
     EXECUTE format('GRANT SELECT, INSERT ON public.%I TO crr_site', t);

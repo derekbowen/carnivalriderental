@@ -59,8 +59,8 @@ describe("\"did you send me the email?\" is answered from the record", () => {
     expect(emailStatusAnswer("I never got the email", { ...notYet, missingForEmail: [] })).toContain('Press "Email me these options"');
     expect(emailStatusAnswer("where's my email?", { emailOnFile: true, savedSearchEmailSent: true, missingForEmail: [] })).toMatch(/^Yes\./);
     expect(emailStatusAnswer("Do you have a Ferris wheel?", notYet)).toBeNull();
-    expect(faqAnswer("did you send me the email", products, notYet)).toMatch(/^Not yet/);
-    expect(faqAnswer("did you send me the email", products)).toBeNull(); // no record, no claim
+    expect(faqAnswer("did you send me the email", notYet)).toMatch(/^Not yet/);
+    expect(faqAnswer("did you send me the email")).toBeNull(); // no record, no claim
   });
 });
 

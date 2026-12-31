@@ -5,11 +5,7 @@ import { HOW_IT_WORKS } from "@/components/RequestCta";
 import { PlaceholderImage } from "@/components/RideImage";
 import { RideResult } from "@/components/search/RideResult";
 import { FaqSection, JsonLd } from "@/components/pseo";
-import { DEFAULT_PRODUCT, type AccessProduct, type AccessProducts } from "@/lib/access/config";
-import { bothTiersSentence } from "@/lib/access/copy";
-import { accessProductsForDisplay } from "@/lib/access/runtime";
-
-type ProductLimits = Pick<AccessProduct, "unlockLimit" | "validityDays">;
+import { CTA_LABEL, FREE_FAQ } from "@/lib/access/free-copy";
 import { ipLocation, US_CENTER } from "@/lib/catalog/operator-search";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/config";
 import { coreHubGate, operatorCount, RIDES } from "@/lib/inventory";
@@ -36,7 +32,7 @@ const COMPARISON = [
   { label: "Finding rides", old: "Search many individual company websites", ours: "Browse equipment from operators across the country in one place" },
   { label: "Who serves your area", old: "Guess which companies travel to you", ours: "Search by location and see rides from operators based near you" },
   { label: "Comparing options", old: "Call one company at a time", ours: "Compare several relevant rides and operators side by side" },
-  { label: "If they can’t do your date", old: "Start over from scratch", ours: "Move on to the next matching operator on the same pass" },
+  { label: "If they can’t do your date", old: "Start over from scratch", ours: "Call the next operator on your list" },
   { label: "Rental logistics", old: "Work out transport, power and insurance questions yourself", ours: "Use our buyer guide and checklist before you call" },
 ];
 
@@ -47,29 +43,24 @@ const BEFORE_YOU_RENT = [
   { title: "Ask about paperwork", body: "Certificates of insurance, additional-insured requests, permits and inspections. Rules vary by venue, city and state." },
 ];
 
-/** Limits come from the active product (access_products), never from copy. */
-const eventAccessIncludes = (p: ProductLimits) => [
-  "Direct contact details for matching carnival operators",
-  `Up to ${p.unlockLimit} matching operators per event; you see the exact number before paying`,
-  "Several comparable equipment options when the area has them",
-  "Matching based on your date, location and ride type",
-  `${p.validityDays} days of access to your pass`,
-  "Buyer guidance and a quote-comparison checklist",
-  "You contact operators directly, compare their quotes and book with them",
-  "Only an access fee: no commission or markup on the rental price",
+const WHAT_YOU_GET = [
+  "Company name, phone, email and website of the operators near you, as far as they list them",
+  "Every matching operator we can reach, not just one",
+  "The nearest operators first",
+  "Similar rides or a wider area when nobody near you has the one you want",
+  "A copy by email, so you can open the list again",
+  "Our guide to what to ask before you sign anything",
+  "You deal with the operator directly: no middleman",
+  "No fee, no commission, no markup on the rental",
 ];
 
-const faqFor = (products: AccessProducts): Faq[] => {
-  const p: ProductLimits = products.standard ?? DEFAULT_PRODUCT;
-  return [
-  { q: "Does Carnival Ride Rental rent the rides?", a: "No. Every ride here is listed by an independent carnival ride operator. We show their inventory, help you find the rides that fit your event and area, and give you direct contact details for matching operators through Event Access. The rental is arranged and paid directly with the operator." },
+const FAQ: Faq[] = [
+  { q: "Does Carnival Ride Rental rent the rides?", a: "No. Every ride here is listed by an independent carnival ride operator. We show their inventory, help you find the rides that fit your event and area, and, once you're ready to rent, give you the operators' contact details, free. The rental is arranged and paid directly with the operator." },
   { q: "Is a ride available on my date?", a: "Only the operator knows. A listing means an operator lists the ride and serves the area; it is not a confirmation that the ride is free on your date. Confirm availability with each operator you contact." },
   { q: "How much does it cost to rent a carnival ride?", a: "Operators price per event. Travel distance, hours, crew, power, permits and insurance all change the figure, so operators quote after hearing your date, location and site details. We don't set or collect rental prices." },
-  { q: "What does Event Access include?", a: `A one-time fee for one event. It includes direct contact details for up to ${p.unlockLimit} distinct matching operators, ${p.validityDays} days of access, and our buyer guidance. You see how many operators match before you pay, and there is no commission on the rental.` },
-  { q: "How much does Event Access cost?", a: `${bothTiersSentence(products)} Ferris Wheel Event Access applies when your request is for a Ferris wheel (standard, giant or mini); every other request is Event Access. Both are one-time fees for operator contact access only, shown before you pay. The rental price is set by the operator.` },
-  { q: "Can I browse without paying?", a: "Yes. Ride photos, details, service areas, nearby counts, event guides and the buyer guide are free. Event Access is only for reaching the operators directly." },
-  ];
-};
+  { ...FREE_FAQ },
+  { q: "Why do you ask for my event and email?", a: "The ride, place and date decide which operators we show you, and we email you a copy of the list. We save your search and may pass it on to ride companies that can help with your event. The privacy page has the details." },
+];
 
 /**
  * Hero: four real operator photos from the public snapshot, one each of a Ferris wheel, a thrill
@@ -96,9 +87,6 @@ export default async function HomePage() {
   const where = approx ?? US_CENTER;
   const classes = rideClassShowcase();
   const nearby = searchRides({ origin: where });
-  const products = await accessProductsForDisplay();
-  const product: ProductLimits = products.standard ?? DEFAULT_PRODUCT;
-  const FAQ = faqFor(products);
   const total = classes.reduce((n, c) => n + c.count, 0) || RIDES.length;
   const operators = operatorCount(RIDES);
   const heroPhotos = heroShowcase();
@@ -124,7 +112,7 @@ export default async function HomePage() {
             <p className="font-display text-lg font-semibold text-accent sm:text-xl">Adding a touch of magic to every event.</p>
             <h1 className="mt-3 text-[42px] leading-[1.02] text-white sm:text-[58px] lg:text-[66px]">Carnival Ride Rentals Nationwide</h1>
             <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/80">
-              Browse real carnival ride inventory from operators across the country. Find the rides that fit your event, compare nearby options, and connect directly with the ride operators who list them.
+              Browse real carnival ride inventory from operators across the country. Find the rides that fit your event, then get the phone numbers and emails of the operators near you. Free.
             </p>
             <form action={paths.search()} method="get" className="mt-8 rounded-2xl bg-surface p-5 text-ink shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)]" aria-label="Find carnival rides near your event">
               <p className="mb-3 font-semibold">What are you looking for?</p>
@@ -334,33 +322,31 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. Event Access */}
+      {/* 9. What the free search gives */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20" aria-labelledby="access-heading">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Event Access</p>
+            <p className="eyebrow">Free directory</p>
             <h2 id="access-heading" className="mt-2 text-4xl lg:text-[48px] lg:leading-[1.04]">Know who to call and what to ask.</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted">
-              Browsing is free. When you are ready to talk to operators, Event Access matches your event to the carnival companies with the right equipment nearby and gives you their direct contact details, so you can compare quotes and book with them directly.
+              Tell us the ride, your city and your date. We show you the carnival companies near you with that kind of ride and how to reach them, so you can compare quotes and book with them directly.
             </p>
-            <p className="mt-4 text-sm text-muted">You see how many operators match before you pay. We never sell access when there are too few, and nothing here is a booking: availability, price and the contract are agreed with the operator.</p>
+            <p className="mt-4 text-sm text-muted">Nothing here is a booking: availability, price and the contract are agreed with the operator.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={paths.connect()} className="btn-primary">Connect with operators <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href={paths.accessPolicy()} className="btn-ghost">How Event Access works</Link>
+              <Link href={paths.connect()} className="btn-primary">{CTA_LABEL} <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href={paths.accessPolicy()} className="btn-ghost">How the free directory works</Link>
             </div>
           </div>
           <div className="rounded-2xl border border-line bg-surface p-7 lg:col-span-7">
-            <h3 className="text-2xl">What Event Access includes</h3>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {eventAccessIncludes(product).map((item) => (
+            <h3 className="text-2xl">What you get, free</h3>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="home-free">
+              {WHAT_YOU_GET.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-[15px]"><CheckIcon className="mt-1 h-4 w-4 shrink-0 text-ok" aria-hidden="true" />{item}</li>
               ))}
             </ul>
-            <p className="mt-5 text-[15px] font-semibold" data-testid="home-price">{bothTiersSentence(products)}</p>
-            <p className="mt-1 text-sm text-muted">Ferris Wheel Event Access applies to any Ferris wheel request (standard, giant or mini). Both are one-time fees for operator contact access, shown before you pay.</p>
             <dl className="mt-6 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-2">
               <div><dt className="font-semibold">Rental prices</dt><dd className="mt-1 text-muted">Set by each operator per event. A ride shows a figure only when its operator has approved one.</dd></div>
-              <div><dt className="font-semibold">Booking</dt><dd className="mt-1 text-muted">Only you and the operator can make one. Event Access gets you to the right conversation faster.</dd></div>
+              <div><dt className="font-semibold">Booking</dt><dd className="mt-1 text-muted">Only you and the operator can make one. We get you to the right conversation faster.</dd></div>
             </dl>
           </div>
         </div>

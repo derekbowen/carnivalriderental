@@ -11,7 +11,7 @@ import crypto from "node:crypto";
 import { appEnv } from "../config";
 import { operatorKeyFor, RIDES } from "../inventory";
 import { accessDb } from "./db";
-import { readOperator } from "./directory";
+import { readOperator, readOperators } from "./directory";
 
 export interface OperatorContact {
   companyName: string | null;
@@ -34,6 +34,17 @@ export interface OperatorSource {
   /** Listing id → operator key. Missing ids are left out. */
   authorsFor(listingIds: string[]): Promise<Map<string, string>>;
   contact(operatorId: string): Promise<OperatorContact | null>;
+  /** Several at once (a free search opens every match). Sources without it are read one by one. */
+  contacts?(operatorIds: string[]): Promise<Map<string, OperatorContact>>;
+}
+export async function contactsOf(source: OperatorSource, operatorIds: string[]): Promise<Map<string, OperatorContact>> {
+  if (source.contacts) return source.contacts(operatorIds);
+  const out = new Map<string, OperatorContact>();
+  for (const id of operatorIds) {
+    const c = await source.contact(id);
+    if (c) out.set(id, c);
+  }
+  return out;
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -99,6 +110,9 @@ export function directorySource(): OperatorSource {
     },
     async contact(operatorId) {
       return readOperator(await accessDb(), operatorId);
+    },
+    async contacts(operatorIds) {
+      return readOperators(await accessDb(), operatorIds);
     },
   };
 }

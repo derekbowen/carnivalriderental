@@ -6,7 +6,7 @@ import { paths } from "@/lib/seo/routes";
 
 /**
  * One operator ride in browse results (homepage, /s, state, city and ride-type pages). The CTA is
- * Event Access for this listing; nothing on a card identifies the operator.
+ * the free search for this listing; nothing on a card identifies the operator.
  */
 export function RideResult({ card }: { card: OperatorCard }) {
   return (

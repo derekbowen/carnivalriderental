@@ -8,7 +8,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
  * requests and keep their 303 redirects for everything else. Without JavaScript the form still posts
  * natively to the same action.
  */
-export function ProtectedForm({ action, className, children, testId }: { action: string; className?: string; children: ReactNode; testId?: string }) {
+export function ProtectedForm({ action, className, children, testId, onSend }: { action: string; className?: string; children: ReactNode; testId?: string; onSend?: (form: HTMLFormElement) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -17,14 +17,16 @@ export function ProtectedForm({ action, className, children, testId }: { action:
     if (busy) return;
     setBusy(true);
     setError(null);
+    onSend?.(e.currentTarget);
     try {
       const res = await fetch(action, { method: "POST", body: new FormData(e.currentTarget), headers: { Accept: "application/json" } });
-      const body = (await res.json().catch(() => null)) as { location?: string } | null;
+      const body = (await res.json().catch(() => null)) as { location?: string; error?: string } | null;
       if (body?.location) {
         window.location.assign(body.location);
         return;
       }
-      setError(res.status === 429 ? "Too many attempts. Please wait a few minutes and try again." : "Something went wrong. Please try again, or email support@carnivalriderental.us.");
+      // 422: the server says which answer is wrong, in words for the visitor.
+      setError(res.status === 422 && body?.error ? body.error : res.status === 429 ? "Too many attempts. Please wait a few minutes and try again." : "Something went wrong. Please try again, or email support@carnivalriderental.us.");
     } catch {
       setError("We couldn't reach the server. Check your connection and try again.");
     }

@@ -75,7 +75,7 @@ test("pricing rules are stated wherever prices or the request button appear", as
     await page.goto(path);
     const notice = page.getByTestId("pricing-notice").first();
     await expect(notice, path).toContainText("not the final price");
-    await expect(notice, path).toContainText("Event Access is the fee we charge");
+    await expect(notice, path).toContainText(/free/i);
     await expect(notice, path).toContainText("Not a booking");
   }
   await page.goto("/rides/ferris-wheel-rental");

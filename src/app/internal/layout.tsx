@@ -20,6 +20,7 @@ export default async function InternalLayout({ children }: { children: React.Rea
               <Link href="/internal/operators" className="underline">Operator applications</Link>
               <Link href="/internal/contacts" className="underline">Operator contacts</Link>
               <Link href="/internal/leads" className="underline">Leads</Link>
+              <Link href="/internal/demand" className="underline">Demand</Link>
               <Link href="/internal/funnel" className="underline">Funnel</Link>
             </nav>
           </div>

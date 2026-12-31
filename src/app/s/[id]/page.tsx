@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { MapPinIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { accessPriceCopy } from "@/lib/access/copy";
-import { accessProductsForDisplay } from "@/lib/access/runtime";
 import { rideExcerpt, rideOverview, ridePlanning } from "@/lib/catalog/ride-description";
 import { RideGallery } from "@/components/search/RideGallery";
 import { Breadcrumbs, JsonLd, LinkGrid } from "@/components/pseo";
 import { RideResult } from "@/components/search/RideResult";
 import { countNear, linkedNearbyCities, linkedRideCities, liveListingIdFor, operatorCount, PSEO_INVENTORY, RIDES, rideHome, rideListingGate, similarRides, toCard } from "@/lib/inventory";
 import { rideDetail, rideListingTitle } from "@/lib/inventory/listings";
+import { explainRide } from "@/lib/explain";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { BRAND } from "@/lib/config";
@@ -83,9 +82,9 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
   const place = placement(id);
   const snap = RIDES.find((x) => x.id === id) ?? null;
   const typeLabel = snap?.rideType ? rideTypeCopy(snap.rideType, snap.rideType) : null;
+  const explained = explainRide(snap ?? { title: ride.title, rideType: null, rideClass: null });
   const similar = snap ? similarRides(snap) : [];
   const otherOperators = operatorCount(similar);
-  const pricing = accessPriceCopy(await accessProductsForDisplay(), snap?.rideType ?? null);
   const crumbs = [...(place?.crumbs ?? [{ name: "Home", path: paths.home() }, { name: "Find a ride", path: paths.search() }]), { name: ride.title, path: paths.rideListing(id) }];
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -107,6 +106,14 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
           <h2 id="ride-description-heading" className="mt-2 text-2xl">About {ride.title}</h2>
           <p className="mt-4 whitespace-pre-line text-base leading-8 text-ink-soft" data-testid="ride-description">{rideOverview(ride)}</p>
           {!ride.description && <p className="mt-3 text-xs text-muted">This overview uses the listing&rsquo;s published specifications. Ask the operator about the ride experience and confirm the requirements for your event.</p>}
+        </section>
+        <section className="mt-7" aria-labelledby="ride-explained-heading" data-testid="ride-explained">
+          <h2 id="ride-explained-heading" className="text-2xl">New to carnival rides? What {explained.kind.many} are</h2>
+          <div className="mt-3 space-y-3 text-base leading-8 text-ink-soft"><p>{explained.kind.what}</p><p>{explained.kind.how}</p></div>
+          <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-surface p-5"><dt className="font-semibold">Who it&rsquo;s for</dt><dd className="mt-1 text-sm leading-7 text-ink-soft">{explained.kind.who}</dd></div>
+            <div className="rounded-2xl border border-line bg-surface p-5"><dt className="font-semibold">What it needs on site</dt><dd className="mt-1 text-sm leading-7 text-ink-soft">{explained.kind.needs}</dd></div>
+          </dl>
         </section>
         {ride.facts.length > 0 && (
           <section className="mt-7" aria-labelledby="ride-specifications-heading">
@@ -141,18 +148,13 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
           <p className="mt-2 text-lg font-semibold">{ride.price ?? REQUEST_A_QUOTE}</p>
           {!ride.price && <p className="mt-1 text-xs text-muted">The operator prices your event once they know your date, location, hours and site.</p>}
           <Link href={paths.connectListing(ride.id)} className="btn-primary mt-4 w-full">Find operators for my event</Link>
-          <p className="mt-2 text-xs text-muted">Check matching operators before you pay.</p>
+          <p className="mt-2 text-xs text-muted" data-testid="free-line">Free. We ask about your event first, then give you their phone, email and website if you’re ready to rent.</p>
           <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-ink-soft" data-testid="access-steps">
-            <li>Tell us your event location, date and ride needs.</li>
-            <li>See how many operators match. Decide whether to purchase Event Access.</li>
-            <li>Use your access to unlock operator contact details, ask about this ride and compare rental quotes directly.</li>
+            <li>Tell us about your event, and see what a ride like this costs.</li>
+            <li>If you&rsquo;re ready to rent, get the contact details of the operators near you with this kind of ride.</li>
+            <li>Call them, ask about this ride and your date, and compare quotes. We take no commission.</li>
           </ol>
-          <p className="mt-3 text-sm font-semibold" data-testid="access-price">{pricing.ctaLine}</p>
-          <p className="mt-2 text-xs text-muted" data-testid="access-terms">{pricing.tier === "ferris" ? "Ferris wheel requests use Ferris Wheel Event Access. " : ""}Event Access gives you direct contact details for {pricing.product ? `up to ${pricing.product.unlockLimit} ` : ""}matching operators, and you see exactly how many match before you pay. You contact them directly, compare quotes and arrange the rental. The fee is for contact access only: no commission or markup on the rental price, and nothing here is a booking.</p>
-        </div>
-        <div className="card p-5 text-sm">
-          <p className="font-semibold">What your access covers</p>
-          <p className="mt-2 leading-6 text-ink-soft">{pricing.terms} A match does not confirm that this ride is available on your date. <Link href="/access-policy" className="font-semibold text-accent-strong underline">Read the Event Access policy</Link>.</p>
+          <p className="mt-3 text-xs text-muted">Nothing here is a booking, and a listing doesn&rsquo;t mean the ride is free on your date.</p>
         </div>
         {otherOperators > 0 && typeLabel && (
           <div className="card p-5" data-testid="similar-operators">

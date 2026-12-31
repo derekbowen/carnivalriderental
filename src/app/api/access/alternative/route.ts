@@ -1,5 +1,7 @@
 import { AccessError, createAlternativeRequest } from "@/lib/access/service";
 import { isFlood } from "@/lib/access/flood";
+import { freeDirectory } from "@/lib/access/mode";
+import { openContacts } from "@/lib/access/show-contacts";
 import { accessRuntime, clientIp, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { paths } from "@/lib/seo/routes";
 
@@ -17,6 +19,7 @@ export async function POST(req: Request) {
   try {
     const rt = await accessRuntime();
     const { event } = await createAlternativeRequest(rt.db, rt.source, eventRequestId, offer);
+    if (freeDirectory()) return await openContacts(req, rt, event.id);
     return respond(req, paths.connectMatches(event.id));
   } catch (e) {
     if (e instanceof AccessError) return respond(req, `${paths.connectMatches(eventRequestId)}?error=${e.code === "not_sellable" ? "alternative_gone" : e.code}`);

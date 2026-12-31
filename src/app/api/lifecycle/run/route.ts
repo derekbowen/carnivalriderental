@@ -2,6 +2,7 @@ import { accessDb } from "@/lib/access/db";
 import { accessAvailability } from "@/lib/access/runtime";
 import { runLifecycle } from "@/lib/lifecycle/engine";
 import { lifecycleDeps } from "@/lib/lifecycle/runtime";
+import { syncEntries } from "@/lib/leads/emailit-sync";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,8 +19,11 @@ async function handle(req: Request) {
   if (token && req.headers.get("authorization") !== `Bearer ${token}`) return Response.json({ error: "unauthorized" }, { status: 401 });
   if (!accessAvailability().enabled) return Response.json({ ran: false, reason: "access unavailable" }, { status: 503 });
   try {
-    const summary = await runLifecycle(await accessDb(), lifecycleDeps());
-    return Response.json(summary, { headers: { "Cache-Control": "no-store" } });
+    const db = await accessDb();
+    const summary = await runLifecycle(db, lifecycleDeps());
+    // Form entries that couldn't be added to Emailit when they came in.
+    const contacts = summary.ran ? await syncEntries(db) : null;
+    return Response.json({ ...summary, contacts }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     console.error("[lifecycle] run failed:", (e as Error).message);
     return Response.json({ ran: false, reason: "error" }, { status: 500 });

@@ -1,4 +1,5 @@
 import { isFlood } from "@/lib/access/flood";
+import { freeDirectory } from "@/lib/access/mode";
 import { accessRuntime, clientIp, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { sendSavedSearch } from "@/lib/lifecycle/engine";
 import { lifecycleDeps } from "@/lib/lifecycle/runtime";
@@ -14,6 +15,8 @@ export async function POST(req: Request) {
   const form = await req.formData();
   const eventRequestId = String(form.get("event") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(eventRequestId)) return refuse(req, 400, "Bad request");
+  // The free directory emails the contacts themselves (show-contacts.ts); this email quotes a price.
+  if (freeDirectory()) return respond(req, paths.connectMatches(eventRequestId));
   try {
     const rt = await accessRuntime();
     const r = await sendSavedSearch(rt.db, eventRequestId, lifecycleDeps());

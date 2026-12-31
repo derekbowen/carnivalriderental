@@ -1,0 +1,102 @@
+import { expect, test } from "@playwright/test";
+import { E2E_INTERNAL } from "../playwright.config";
+import { ledger } from "./ledger";
+import { SALE_ADS } from "./sale-ads";
+
+/**
+ * Rides for sale, its own side of the site (founder decision 2026-12-31): own tab, menu and footer, a page for every
+ * ad with a plain-English explanation, facts and a link only, and a form for buyers. The ads are made up (sale-ads.ts).
+ */
+const [WHEEL, SCOOTER, FRYER, GONE] = SALE_ADS;
+const WHEEL_PATH = "/rides-for-sale/carnival-rides/";
+
+test("two sides that don't mix: tabs, menu, footer and lists", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("side-tabs").getByRole("link", { name: "Rent rides" })).toHaveAttribute("aria-current", "true");
+  await expect(page.locator("main")).not.toContainText(WHEEL.title);
+  await page.getByTestId("side-tabs").getByRole("link", { name: "Rides for sale" }).click();
+  await expect(page).toHaveURL(/\/rides-for-sale$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Carnival rides and equipment for sale");
+  // The rental menu, search and footer columns are gone on this side.
+  const chrome = `${await page.getByRole("banner").innerText()}\n${await page.getByRole("contentinfo").innerText()}`;
+  expect(chrome).not.toMatch(/Connect with operators|Find a ride|Carnival ride rentals by state|Popular cities/);
+  await expect(page.locator('main a[href^="/s/"], main a[href^="/connect"]')).toHaveCount(0);
+  await expect(page.getByTestId("sale-card").first()).toBeVisible();
+  await page.goto("/ohio/columbus");
+  await expect(page.locator('main a[href^="/rides-for-sale/"]')).toHaveCount(0);
+});
+
+test("every ad has a page: price, date, what the thing is, what others ask, and a link to the seller's ad", async ({ page, request }) => {
+  await page.goto("/rides-for-sale/carnival-rides");
+  await expect(page.getByTestId("sale-card").filter({ hasText: FRYER.title })).toHaveCount(0);
+  await page.getByTestId("sale-card").filter({ hasText: WHEEL.title }).click();
+  await expect(page).toHaveURL(new RegExp(WHEEL_PATH));
+  await expect(page.getByTestId("sale-title")).toHaveText(WHEEL.title);
+  await expect(page.locator("main")).toContainText("$185,000");
+  await expect(page.getByTestId("sale-facts")).toBeVisible();
+  expect((await page.getByTestId("sale-explained").innerText()).length).toBeGreaterThan(300);
+  // The ad opens through our counter; only its own address is ever a destination.
+  const go = page.getByTestId("sale-go");
+  await expect(go).toHaveAttribute("rel", /nofollow/);
+  const res = await request.get((await go.getAttribute("href"))!, { maxRedirects: 0 });
+  expect(res.headers()["location"]).toBe(WHEEL.url);
+  expect((await request.get("/api/sale/go?ad=u0000000", { maxRedirects: 0 })).headers()["location"]).toBe("/rides-for-sale");
+  expect((await request.get("/api/sale/go?ad=https://evil.example", { maxRedirects: 0 })).headers()["location"]).toBe("/rides-for-sale");
+  // One address per ad: another spelling goes there for good.
+  const url = new URL(page.url()).pathname;
+  const other = await request.get(url.replace(/[^/]+$/, `old-title-${WHEEL.id}`), { maxRedirects: 0 });
+  expect(other.status()).toBe(308);
+  expect(other.headers()["location"]).toContain(url);
+  // An ad that is gone from its source says so and offers others instead of the link.
+  await page.goto(`/rides-for-sale/kiddie-rides/x-${GONE.id}`);
+  await expect(page.getByTestId("sale-ended")).toBeVisible();
+  await expect(page.getByTestId("sale-go")).toHaveCount(0);
+  expect((await request.get("/rides-for-sale/not-a-section")).status()).toBe(404);
+  // No operator or seller contact, and no rental link, in an ad's page.
+  await page.goto(url);
+  expect(await page.content()).not.toMatch(/tel:|mailto:(?!support@|claims@|hello@)/);
+  await expect(page.locator("main")).not.toContainText(SCOOTER.url);
+});
+
+test("buyers tell us what they want, and the team sees it with the renters, behind the login", async ({ page, browser }) => {
+  expect((await page.request.get("/internal/demand")).status()).toBe(401);
+  expect((await page.request.get("/internal/api/demand?what=buyers&days=30")).status()).toBe(401);
+
+  await page.goto("/rides-for-sale");
+  await page.fill("#b-wants", "A used wheel on a trailer");
+  for (const [id, i] of [["b-budget", 3], ["b-timing", 1], ["b-experience", 1]] as const) await page.selectOption(`#${id}`, { index: i });
+  await page.selectOption("#b-state", "OH");
+  await page.fill("#b-name", "=Robin Buyer");
+  await page.fill("#b-phone", "(614) 555-0177");
+  await page.fill("#b-email", "robin@fastmail.com");
+  await page.getByRole("button", { name: "Send what I need" }).click();
+  await expect(page).toHaveURL(/\/rides-for-sale\/thanks/);
+  await expect(page.getByTestId("buyer-thanks")).toBeVisible();
+  expect(await ledger("SELECT wants, state FROM sale_inquiries WHERE email = ?", ["robin@fastmail.com"])).toEqual([{ wants: "A used wheel on a trailer", state: "OH" }]);
+
+  const ctx = await browser.newContext({ httpCredentials: E2E_INTERNAL, baseURL: "http://localhost:3100" });
+  const team = await ctx.newPage();
+  const res = await team.goto("/internal/demand");
+  expect(res!.headers()["cache-control"]).toContain("no-store");
+  await expect(team.getByTestId("latest-buyers")).toContainText("A used wheel on a trailer");
+  await expect(team.getByTestId("jobs")).toBeVisible();
+  const csv = await ctx.request.get("/internal/api/demand?what=buyers&days=30");
+  expect(csv.headers()["content-type"]).toContain("text/csv");
+  const text = await csv.text();
+  expect(text).toContain("robin@fastmail.com");
+  // A name that starts like a formula must not run when the file is opened in Excel.
+  expect(text).not.toMatch(/(^|,|")=Robin/m);
+  await ctx.close();
+});
+
+test("phones: the for-sale pages fit the screen", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto("/rides-for-sale/carnival-rides");
+  const ad = (await page.getByTestId("sale-card").first().getAttribute("href"))!;
+  for (const path of ["/rides-for-sale", "/rides-for-sale/carnival-rides", ad]) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
+  }
+  await ctx.close();
+});

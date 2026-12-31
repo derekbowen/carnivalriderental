@@ -2,8 +2,6 @@ import Link from "next/link";
 import { InventoryTypeGrid } from "@/components/InventoryTypeGrid";
 import { Breadcrumbs, categoryLabel, JsonLd } from "@/components/pseo";
 import { CTA_BODY, RequestCta } from "@/components/RequestCta";
-import { accessPriceCopy } from "@/lib/access/copy";
-import { accessProductsForDisplay } from "@/lib/access/runtime";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { coreHubGate, operatorCount, RIDE_TYPES, RIDES, typeStats } from "@/lib/inventory";
 import { seoMetadata } from "@/lib/seo/metadata";
@@ -39,7 +37,6 @@ export default async function BrowsePage({ searchParams }: { searchParams: Promi
   const categories = [...CATEGORY_ORDER, ...new Set(stats.map((t) => t.type.categoryId ?? "other"))].filter((id, i, all) => all.indexOf(id) === i).filter((id) => stats.some((t) => (t.type.categoryId ?? "other") === id));
   const label = (id: string) => (id === "other" ? "More ride types" : categoryPageById(id)?.name ?? categoryLabel(id));
   const shownCategories = category && categories.includes(category) ? [category] : categories;
-  const pricing = accessPriceCopy(await accessProductsForDisplay());
   const total = RIDES.filter((r) => r.rideType).length;
   const operators = operatorCount(RIDES);
   return (
@@ -96,7 +93,7 @@ export default async function BrowsePage({ searchParams }: { searchParams: Promi
         </div>
       </div>
       <div className="mt-16">
-        <RequestCta href={paths.connect()} title="Planning an event?" body={CTA_BODY} price={pricing.ctaLine} />
+        <RequestCta href={paths.connect()} title="Planning an event?" body={CTA_BODY} />
       </div>
     </div>
   );

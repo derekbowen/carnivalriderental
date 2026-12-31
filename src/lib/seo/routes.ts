@@ -15,9 +15,10 @@ import { siteUrl } from "../config";
  *   /events, /events/{occasion}             occasion index (noindex) + occasion hub
  *   /operators                              operator program (early access)
  *   /directory, /directory/{state}          site directory (every location, ride type, listing)
- *   /connect, /connect/{eventRequest}       Event Access funnel (noindex, no-store)
+ *   /connect, /connect/{eventRequest}       the free search for operator contacts (noindex, no-store)
  *   /pass/{pass}                            a customer's access pass (private, no-store, noindex)
  *   /guides/{guide}                        buyer education (how to rent carnival rides)
+ *   /rides-for-sale, /{section}, /{section}/{title}-{ad}   the for-sale side: ads on other websites, a page each
  *   /terms, /privacy, /accessibility, /access-policy, /contact
  *
  * City slugs and occasion ids share the /{state}/… namespace; checkSlugNamespaces()
@@ -64,7 +65,7 @@ export const paths = {
     if (!/^[0-9a-f-]{36}$/.test(listingId)) throw new Error(`Invalid listing id: "${listingId}"`);
     return `/s/${listingId}`;
   },
-  /** Event Access entry. Context from the originating page is carried as query params (never canonical). */
+  /** The free search. Context from the originating page is carried as query params (never canonical). */
   connect: (ctx: { listing?: string; rideType?: string; rideClass?: string; state?: string; city?: string; occasion?: string; category?: string } = {}) => {
     const q = new URLSearchParams();
     if (ctx.listing) {
@@ -85,6 +86,13 @@ export const paths = {
   connectMatches: (eventRequestId: string) => `/connect/${seg(eventRequestId)}`,
   pass: (passId: string) => `/pass/${seg(passId)}`,
   passRecover: () => "/pass/recover",
+  /** Rides for sale: a separate part of the site with its own sections (src/lib/sale). */
+  sale: () => "/rides-for-sale",
+  saleSection: (section: string) => `/rides-for-sale/${seg(section)}`,
+  saleAd: (section: string, slug: string, id: string) => `/rides-for-sale/${seg(section)}/${seg(`${slug}-${id}`)}`,
+  saleThanks: () => "/rides-for-sale/thanks",
+  /** Opens an ad on the website it is on, and counts the click. */
+  saleGo: (id: string) => `/api/sale/go?ad=${seg(id)}`,
   guide: (guide: string) => `/guides/${seg(guide)}`,
   terms: () => "/terms",
   privacy: () => "/privacy",
@@ -96,7 +104,7 @@ export const paths = {
   occasions: () => "/events",
   occasion: (occasion: string) => `/events/${seg(occasion)}`,
   occasionState: (occasion: string, state: string) => `/${seg(state)}/${seg(occasion)}`,
-  /** Legacy alias (2026-10-06): the request flow became Event Access; /request redirects to /connect. */
+  /** Legacy alias (2026-10-06): the request flow became the operator search; /request redirects to /connect. */
   request: (ride?: string, state?: string, city?: string, occasion?: string, category?: string) =>
     paths.connect({ rideType: ride && ride !== "ferris-wheel-rental" ? undefined : ride ? "ferris-wheel" : undefined, state, city, occasion, category }),
 };

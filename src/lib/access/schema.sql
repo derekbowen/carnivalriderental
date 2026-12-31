@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS access_products (
   name TEXT NOT NULL,
   description TEXT NOT NULL,
   stripe_price_id TEXT,
-  price_cents INTEGER NOT NULL CHECK (price_cents > 0),
+  -- 0 since 2026-12-31: the free directory's own product (config.ts, FREE_PRODUCT).
+  price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
   currency TEXT NOT NULL,
   unlock_limit INTEGER NOT NULL CHECK (unlock_limit > 0),
   validity_days INTEGER NOT NULL CHECK (validity_days > 0),
@@ -40,7 +41,15 @@ CREATE TABLE IF NOT EXISTS access_event_requests (
   product_id TEXT NOT NULL REFERENCES access_products(id),
   status TEXT NOT NULL CHECK (status IN ('matched', 'insufficient')),
   source_path TEXT,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  -- The qualifying questions (founder decision 2026-12-31, qualify.ts). ready: 1 may see contacts, 0 was stopped,
+  -- NULL never answered them. crm_synced_at: when the person was added to the Emailit audience (email/audience.ts).
+  contact_name TEXT,
+  phone TEXT,
+  organization TEXT,
+  answers_json TEXT,
+  ready INTEGER,
+  crm_synced_at TEXT
 );
 CREATE INDEX IF NOT EXISTS access_event_requests_email ON access_event_requests (email);
 
@@ -102,6 +111,8 @@ CREATE TABLE IF NOT EXISTS access_unlocks (
   credit_restored_at TEXT,
   UNIQUE (pass_id, sharetribe_operator_id)
 );
+-- How many searches one visitor opened today (service.ts, FREE_LIMITS).
+CREATE INDEX IF NOT EXISTS access_unlocks_visitor ON access_unlocks (ip_hash, first_revealed_at);
 
 CREATE TABLE IF NOT EXISTS access_magic_links (
   token_hash TEXT PRIMARY KEY,
@@ -212,3 +223,53 @@ CREATE TABLE IF NOT EXISTS operator_applications (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
+
+-- Rides for sale (founder decision 2026-12-31, src/lib/sale): ads on other websites, one page of ours each. Facts
+-- only (title, price, date, link); never a description, a photo or a seller's details. A separate world from the
+-- rental directory: nothing here refers to a rental listing or an operator.
+CREATE TABLE IF NOT EXISTS sale_listings (
+  id TEXT PRIMARY KEY,
+  source TEXT NOT NULL,
+  source_ref TEXT NOT NULL,
+  url TEXT NOT NULL,
+  title TEXT NOT NULL,
+  section TEXT NOT NULL,
+  -- BIGINT: a ride can cost more than 21 million dollars in cents.
+  price_cents BIGINT,
+  posted_on TEXT,
+  first_seen_at TEXT NOT NULL,
+  last_seen_at TEXT NOT NULL,
+  ended_at TEXT,
+  UNIQUE (source, source_ref)
+);
+CREATE INDEX IF NOT EXISTS sale_listings_open ON sale_listings (ended_at, section);
+
+-- What buyers told us they want (the form on the for-sale pages).
+CREATE TABLE IF NOT EXISTS sale_inquiries (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  organization TEXT,
+  wants TEXT NOT NULL,
+  listing_id TEXT,
+  section TEXT,
+  state TEXT,
+  budget TEXT NOT NULL,
+  timing TEXT NOT NULL,
+  experience TEXT NOT NULL,
+  details TEXT,
+  source_path TEXT,
+  crm_synced_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sale_inquiries_created ON sale_inquiries (created_at);
+
+-- One row each time a visitor opens an ad's own page: which equipment people want, and roughly where they are.
+CREATE TABLE IF NOT EXISTS sale_clicks (
+  id TEXT PRIMARY KEY,
+  listing_id TEXT NOT NULL,
+  state TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sale_clicks_created ON sale_clicks (created_at);

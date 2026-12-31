@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs, FaqSection, JsonLd, LinkGrid } from "@/components/pseo";
 import { CTA_BODY, RequestCta } from "@/components/RequestCta";
 import { figuresFaq } from "@/lib/inventory/ride-figures";
-import { accessFaq, accessPriceCopy } from "@/lib/access/copy";
-import { accessProductsForDisplay } from "@/lib/access/runtime";
+import { FREE_FAQ } from "@/lib/access/free-copy";
 import { RideResult } from "@/components/search/RideResult";
 import { cityStats, countNear, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
 import { countNoun, rideTypeCopy, titleCase } from "@/lib/inventory/ride-type-copy";
@@ -15,7 +14,7 @@ import type { Faq } from "@/lib/taxonomy";
  * Inventory-backed pSEO templates (city; ride type + city). Customer-facing intro first, inventory
  * facts on a separate secondary line, computed from the ride snapshot. Nothing identifies an
  * operator. Prices are the operator's (src/lib/pricing/public-price.ts), so no dollar figures
- * appear in copy, FAQs, metadata or structured data. The CTA is Event Access (/connect).
+ * appear in copy, FAQs, metadata or structured data. The CTA is the free search (/connect).
  *
  * Structured data is limited to what the page visibly shows: CollectionPage, BreadcrumbList, the
  * site's rental Service (as on every page), FAQPage for the visible FAQ, and an ItemList naming the
@@ -39,7 +38,7 @@ function rideItemList(path: string, name: string, titles: string[]) {
 
 const REQUEST_FAQ: Faq = {
   q: "How do I contact the operator of a ride?",
-  a: "Through Event Access: tell us your event date and city, see how many independent operators with matching equipment can be contacted, and unlock their direct contact details (company, phone, email, website). You then deal with the operator directly. Carnival Ride Rental is not a party to the rental.",
+  a: "Tell us the ride, your city and your date in the free search. You get the company name, phone, email and website of the independent operators near you with matching equipment, and deal with them directly. Carnival Ride Rental is not a party to the rental.",
 };
 const PRICE_FAQ: Faq = {
   q: "How is a ride priced?",
@@ -63,7 +62,6 @@ export function cityCopy(c: PlaceCity) {
 
 export async function InventoryCityPage({ c }: { c: PlaceCity }) {
   const s = cityStats(c);
-  const pricing = accessPriceCopy(await accessProductsForDisplay());
   const near = ridesNear(c.lat, c.lng);
   const path = paths.city(c.stateSlug, c.slug);
   const crumbs = [{ name: "Home", path: paths.home() }, { name: c.stateName, path: paths.state(c.stateSlug) }, { name: c.name, path }];
@@ -76,7 +74,7 @@ export async function InventoryCityPage({ c }: { c: PlaceCity }) {
     { q: `How many rides can I browse near ${c.name}?`, a: `${fmt(s.total)} ride listings from operators based within ${R} miles of ${c.name}, ${c.stateAbbr}. A listing is not a confirmation that a ride is free on your date; availability and delivery are confirmed with the operator directly.` },
     PRICE_FAQ,
     REQUEST_FAQ,
-    accessFaq(pricing),
+    FREE_FAQ,
   ];
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -126,7 +124,7 @@ export async function InventoryCityPage({ c }: { c: PlaceCity }) {
       )}
 
       <div className="mt-12">
-        <RequestCta href={paths.connect({ state: c.stateSlug, city: c.slug })} title={`Planning an event in ${c.name}?`} body={CTA_BODY} price={pricing.ctaLine} />
+        <RequestCta href={paths.connect({ state: c.stateSlug, city: c.slug })} title={`Planning an event in ${c.name}?`} body={CTA_BODY} />
       </div>
 
       {s.total > 0 && <FaqSection faq={faq} />}
@@ -150,7 +148,6 @@ export function rideCityCopy(c: PlaceCity, t: RideType) {
 
 export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideType }) {
   const copy = rideTypeCopy(t.id, t.name);
-  const pricing = accessPriceCopy(await accessProductsForDisplay(), t.id);
   const matches = ridesNear(c.lat, c.lng).filter((r) => r.rideType === t.id);
   const path = paths.rideCity(t.id, c.stateSlug, c.slug);
   const crumbs = [{ name: "Home", path: paths.home() }, { name: c.stateName, path: paths.state(c.stateSlug) }, { name: c.name, path: paths.city(c.stateSlug, c.slug) }, { name: `${copy.label} rentals`, path }];
@@ -167,7 +164,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
     ...(figures ? [figures] : []),
     PRICE_FAQ,
     REQUEST_FAQ,
-    accessFaq(pricing),
+    FREE_FAQ,
   ];
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -190,7 +187,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
       </ul>
 
       <div className="mt-12">
-        <RequestCta href={paths.connect({ state: c.stateSlug, city: c.slug, rideType: t.id })} title={`Planning an event in ${c.name}?`} body={CTA_BODY} price={pricing.ctaLine} />
+        <RequestCta href={paths.connect({ state: c.stateSlug, city: c.slug, rideType: t.id })} title={`Planning an event in ${c.name}?`} body={CTA_BODY} />
       </div>
 
       <FaqSection faq={faq} />

@@ -49,7 +49,7 @@ export default function DirectoryPage() {
             { href: paths.operators(), label: "For ride operators" },
             { href: paths.about(), label: "About us" },
             { href: paths.contact(), label: "Contact" },
-            { href: paths.accessPolicy(), label: "Event Access policy" },
+            { href: paths.accessPolicy(), label: "How our free directory works" },
             { href: paths.terms(), label: "Terms of Use" },
             { href: paths.privacy(), label: "Privacy policy" },
           ]}

@@ -8,12 +8,14 @@ export const dynamic = "force-dynamic";
 
 const RANGES = [7, 30, 90];
 const OUTCOME: Record<LeadOutcome, { label: string; tone: string }> = {
+  got_contacts: { label: "Got the contacts", tone: "bg-ok-wash text-ok" },
+  not_ready: { label: "Not ready, stopped", tone: "bg-accent-wash text-ink" },
   paid: { label: "Bought", tone: "bg-ok-wash text-ok" },
   refunded: { label: "Refunded", tone: "bg-canvas text-muted" },
   checkout_open: { label: "In checkout", tone: "bg-accent-wash text-ink" },
   checkout_abandoned: { label: "Left checkout", tone: "bg-accent-wash text-ink" },
-  not_bought: { label: "Didn't buy", tone: "bg-canvas text-ink" },
-  not_sellable: { label: "Too few operators", tone: "bg-danger-wash text-danger" },
+  not_bought: { label: "Didn't open the contacts", tone: "bg-canvas text-ink" },
+  not_sellable: { label: "Nobody near them", tone: "bg-danger-wash text-danger" },
 };
 
 const day = (iso: string) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" });
@@ -33,7 +35,7 @@ function What({ l }: { l: Lead }) {
 }
 
 /**
- * Every Event Access search, newest first, for following up by hand. Customer details only (what
+ * Every search, newest first, for following up by hand. Customer details only (what
  * they typed); operator identity is never read here. Team test searches are hidden unless asked for.
  */
 export default async function LeadsPage({ searchParams }: { searchParams: Promise<{ days?: string; team?: string }> }) {
@@ -56,7 +58,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         </nav>
       </div>
       <p className="mt-1 text-sm text-muted">
-        Every search on the Connect form and in the chat, with what we could offer and what happened next. Reply to a lead by hand from its email link; follow-up emails only go out automatically for searches we could sell. Times are Pacific.
+        Everyone who filled in the form, newest first: what they want, what they can spend, and if they got the operators&rsquo; numbers. Nothing is sent to them automatically except the link to their contacts. Times are Pacific. <Link className="underline" href="/internal/demand">What people want, and downloads</Link>
       </p>
       {!leads && <p className="card mt-4 p-4 text-sm">The access ledger is not configured on this environment.</p>}
       {leads && (
@@ -70,10 +72,15 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               {shown.map((l) => (
                 <tr key={l.id} data-testid="lead" data-outcome={l.outcome}>
                   <td className="whitespace-nowrap px-4 py-3 tabular-nums">{day(l.createdAt)}{l.team && <span className="ml-1 text-xs text-muted">(test)</span>}</td>
-                  <td className="px-4 py-3"><a href={replyHref(l)} className="font-medium underline">{l.email}</a><p className="text-xs text-muted">via {l.via}</p></td>
+                  <td className="px-4 py-3">
+                    {l.name && <p className="font-semibold">{l.name}{l.organization ? <span className="font-normal text-muted">, {l.organization}</span> : null}</p>}
+                    {l.phone && <p><a href={`tel:${l.phone.replace(/\D/g, "")}`} className="underline">{l.phone}</a></p>}
+                    <a href={replyHref(l)} className="font-medium underline">{l.email}</a>
+                    {l.answers.length > 0 && <details className="mt-1 text-xs"><summary className="cursor-pointer text-muted">Their answers</summary><dl className="mt-1 space-y-1">{l.answers.map(([q, a]) => <div key={q}><dt className="inline text-muted">{q}: </dt><dd className="inline">{a}</dd></div>)}</dl></details>}
+                  </td>
                   <td className="px-4 py-3">
                     <p>{l.eventType ? l.eventType.charAt(0).toUpperCase() + l.eventType.slice(1) : "Event"} · {l.eventDate ? eventDay(l.eventDate) : "Date not set"}{l.eventDate && l.eventDate >= today && <span className="ml-2 rounded-full bg-accent-wash px-2 py-0.5 text-xs font-semibold" data-testid="event-ahead">Still ahead</span>}</p>
-                    <p className="text-xs text-muted">{l.city}, {l.state}{l.zip ? ` ${l.zip}` : ""}{l.attendance ? ` · ${l.attendance.toLocaleString("en-US")} people` : ""}{l.budgetCents ? ` · budget ${formatPrice(l.budgetCents, "usd")}` : ""}</p>
+                    <p className="text-xs text-muted">{l.city}, {l.state}{l.zip ? ` ${l.zip}` : ""}{l.attendance ? ` · ${l.attendance.toLocaleString("en-US")}${l.answers.length ? "+" : ""} people` : ""}{l.budget ? ` · budget ${l.budget}` : l.budgetCents ? ` · budget ${formatPrice(l.budgetCents, "usd")}` : ""}</p>
                   </td>
                   <td className="px-4 py-3">{l.ride}</td>
                   <td className="px-4 py-3"><What l={l} /></td>

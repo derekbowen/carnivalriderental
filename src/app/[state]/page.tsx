@@ -3,7 +3,7 @@ import { PricingNotice } from "@/components/PricingNotice";
 import { NearbyRides } from "@/components/search/NearbyRides";
 import { InventoryTypeGrid } from "@/components/InventoryTypeGrid";
 import { CITIES, countNear, PSEO_INVENTORY, typeStatsForState } from "@/lib/inventory";
-import { HOW_IT_WORKS, RequestCta } from "@/components/RequestCta";
+import { CTA_BODY, HOW_IT_WORKS, RequestCta } from "@/components/RequestCta";
 import { Breadcrumbs, FaqSection, JsonLd, LinkGrid, SupplyList, SupplySource } from "@/components/pseo";
 import { cardFromCatalog, structuredDataCards } from "@/lib/catalog/card";
 import { getCatalog } from "@/lib/catalog/source";
@@ -65,7 +65,7 @@ export default async function StatePage({ params }: { params: Promise<P> }) {
       <p className="eyebrow mt-6">{s.name}</p>
       <h1 className="mt-2 text-4xl">{title}</h1>
       <p className="mt-4 max-w-3xl text-lg text-ink-soft">
-        Planning an event in {s.name}? Browse rides from operators near you, then use Event Access to get direct contact details for the independent operators who can serve your date and city.
+        Planning an event in {s.name}? Browse rides from operators near you, then get the phone, email and website of the independent operators near you, free.
       </p>
 
       <section className="mt-10">
@@ -94,7 +94,7 @@ export default async function StatePage({ params }: { params: Promise<P> }) {
       />
 
       <div className="mt-12">
-        <RequestCta href={paths.connect({ state: s.slug })} title={`Planning an event in ${s.name}?`} body="Tell us the date and city. We count the independent operators with matching equipment and a working contact channel, then Event Access gives you their direct contact details." />
+        <RequestCta href={paths.connect({ state: s.slug })} title={`Planning an event in ${s.name}?`} body={CTA_BODY} />
       </div>
 
       {OCCASION_GROUPS.map((g) => (

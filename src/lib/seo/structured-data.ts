@@ -9,7 +9,7 @@ import { canonicalUrl, paths } from "./routes";
  * - Stable @id references: `{site}/#organization`, `{page}#webpage|#breadcrumb|#itemlist|#service|#faq|#video`.
  * - No AggregateRating/Review (we have none), no Offer/price for rentals (operators price per event),
  *   no availability claims, no addresses, no Event markup for event types. The only Offer on the site
- *   is Event Access itself, on /connect/{id}, where its price is visible.
+ *   was Event Access itself, on /connect/{id}, while it was sold (until 2026-12-31).
  * - Demo/test cards are filtered out for production by the caller (structuredDataCards).
  */
 export type Json = Record<string, unknown>;
@@ -99,7 +99,7 @@ export type AreaServed = { type: "Country" | "State" | "City"; name: string };
 
 /**
  * Customer side: what Carnival Ride Rental itself provides. We are not the ride operator and we do
- * not rent rides: we index operator inventory and sell contact access (Event Access). No Offer or
+ * not rent rides: we index operator inventory and give out operator contacts, free. No Offer or
  * price for rentals, no availability, no ratings.
  */
 export function rentalService(opts: { path: string; name: string; description: string; areaServed?: AreaServed; serviceType?: string }): Json {

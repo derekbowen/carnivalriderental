@@ -1,6 +1,6 @@
 /**
  * The chat assistant after the 2026-10-17 transcript ("How much is it" → "$19.99 for up to 5 operators",
- * no help finding pages, never offering to email): every price says it is the one-time contact fee,
+ * no help finding pages, never offering to email): every price says the site is free and the operator sets the rental price,
  * the assistant knows the site's pages and only those become links, and the application itself
  * offers once to email the options, sending them when the chat completes the details.
  */
@@ -10,7 +10,6 @@ import { isExtraction, stubModel } from "./model-stub";
 let extraction = "{}", reply = "Happy to help.";
 stubModel((body) => (isExtraction(body) ? extraction : reply));
 
-import { DEFAULT_PRODUCT, FERRIS_PRODUCT } from "@/lib/access/config";
 import { faqAnswer } from "@/lib/concierge/faq";
 import { OWNERSHIP_NOTE, PRICE_NOTE, withOwnershipGuard, withPriceContext } from "@/lib/concierge/help";
 import { chatSegments, SITE_GUIDE } from "@/lib/concierge/site-guide";
@@ -18,36 +17,34 @@ import { emailOfferLine } from "@/lib/concierge/state";
 import { paths } from "@/lib/seo/routes";
 import { POST } from "@/app/api/concierge/route";
 
-const products = { standard: { ...DEFAULT_PRODUCT, active: true }, ferris: { ...FERRIS_PRODUCT, active: true } };
-
-describe("price answers explain what the fee buys", () => {
-  it("adds the contact-fee note to a bare price, and leaves an explained one alone", () => {
-    const bare = "Event Access is $19.99 for up to 5 operators for 30 days, and Ferris Wheel Event Access is $199.";
+describe("price answers say the site is free and the operator sets the price", () => {
+  it("adds the note to a bare price, once", () => {
+    const bare = "A carousel is about $6,800.";
     expect(withPriceContext(bare)).toBe(`${bare} ${PRICE_NOTE}`);
-    const explained = "Event Access is $19.99, a one-time fee for the operators' contact details; the rental is priced by each operator.";
-    expect(withPriceContext(explained)).toBe(explained);
+    expect(withPriceContext(`${bare} ${PRICE_NOTE}`)).toBe(`${bare} ${PRICE_NOTE}`);
     expect(withPriceContext("Tell me where your event is.")).toBe("Tell me where your event is.");
   });
 
-  it("the no-AI price answer says it is not the ride rental", () => {
-    const price = faqAnswer("How much is it", products)!;
-    expect(price).toContain("$19.99");
-    expect(price).toContain("$199");
-    expect(price).toContain("one-time fee for direct contact details");
-    expect(price).toContain("not the ride rental");
+  it("the no-AI price answer: free here, and what companies publish for a rental", () => {
+    const price = faqAnswer("How much is it")!;
+    expect(price).toContain("Using the site is free: no fee, no commission");
+    expect(price).toContain("$700 to $20,000");
+    expect(price).toContain(paths.connect());
+    expect(price).not.toMatch(/19\.99|\$199\b|Event Access/);
   });
 });
 
 describe("site help", () => {
   it("explains the three steps when someone doesn't know where to start", () => {
     for (const q of ["How does this website work?", "I'm confused", "where do I start", "How does Event Access work?"]) {
-      const a = faqAnswer(q, products)!;
+      const a = faqAnswer(q)!;
       expect(a, q).toContain("three steps");
-      expect(a, q).toContain("not the ride rental");
+      expect(a, q).toContain("if you're ready to rent");
+      expect(a, q).toContain("Using the site is free");
     }
     // Event descriptions still go to the search, policy questions to their own answers.
-    expect(faqAnswer("Ferris wheel in Columbus OH on June 15", products)).toBeNull();
-    expect(faqAnswer("Can I get a refund?", products)).toContain("within 14 days");
+    expect(faqAnswer("Ferris wheel in Columbus OH on June 15")).toBeNull();
+    expect(faqAnswer("Can I get a refund?")).toContain("nothing to refund");
   });
 
   it("links only the guide's own pages, in either form", () => {
@@ -132,40 +129,33 @@ describe("the application offers to email the options, once", () => {
   });
 });
 
-describe("why Event Access costs money, how direct contact works, broker questions (founder brief 2026-10-17)", () => {
+describe("free, how direct contact works, broker questions", () => {
   const noClaims = (a: string, q: string) => {
     expect(a, q).not.toMatch(/\bsav(e|es|ing|ings)\b/i);
     expect(a, q).not.toMatch(/\b(they|operators?) (own|owns)\b/i);
     expect(a, q).not.toMatch(/\b(guarantee|insured|certified)\b/i);
   };
 
-  it("explains the access fee: what it buys, that browsing is free, up to the limit with the real number, no commission", () => {
-    for (const q of ["Why does Event Access cost money?", "Why should I pay you?", "what am I paying for", "Why isn't it free?", "is it worth $19.99?", "What's the catch"]) {
-      const a = faqAnswer(q, products)!;
-      expect(a, q).toContain("seeing how many operators match your event is free");
-      expect(a, q).toContain("$19.99");
-      expect(a, q).toContain("$199");
-      expect(a, q).toContain("up to 5 matching independent operators");
-      expect(a, q).toContain("all of them when fewer match");
-      expect(a, q).toContain("no commission or markup on the rental");
+  it("questions about the fee get the free answer", () => {
+    for (const q of ["Why should I pay you?", "Is it really free?", "is it worth it", "What's the catch"]) {
+      const a = faqAnswer(q)!;
+      expect(a, q).toContain("Using the site is free");
       noClaims(a, q);
     }
   });
 
-  it("explains how direct contact works after paying", () => {
-    for (const q of ["How does contacting operators work?", "what happens after I pay?", "How do I contact the operators"]) {
-      const a = faqAnswer(q, products)!;
-      expect(a, q).toContain("unlock them one at a time");
+  it("explains how direct contact works, and that the numbers are for people who are ready", () => {
+    for (const q of ["How does contacting operators work?", "How do I contact the operators"]) {
+      const a = faqAnswer(q)!;
+      expect(a, q).toContain("If you're ready to rent, you see each matching operator's company name");
       expect(a, q).toContain("contact them yourself");
-      expect(a, q).toContain("all of them when fewer match");
-      expect(a, q).toContain(paths.passRecover());
       noClaims(a, q);
     }
   });
 
   it("answers broker questions without claiming ownership, and links the owner vs broker guide", () => {
     for (const q of ["Are you a broker?", "are you guys a middleman", "Do you own the rides?", "is there a markup", "who owns the ferris wheel"]) {
-      const a = faqAnswer(q, products)!;
+      const a = faqAnswer(q)!;
       expect(a, q).toContain("not a broker");
       expect(a, q).toContain("no commission or markup");
       expect(a, q).toContain("don't verify who owns each ride");
@@ -175,11 +165,9 @@ describe("why Event Access costs money, how direct contact works, broker questio
     }
   });
 
-  it("leaves ordinary ride and price questions to their own answers", () => {
-    const price = faqAnswer("How much is it", products)!;
-    expect(price).toContain("$19.99");
-    expect(price).toContain("exact number of contacts");
-    expect(faqAnswer("Do you have ferris wheels in Ohio?", products)).toBeNull();
+  it("leaves ordinary ride questions to the search, and sale questions to the sale section", () => {
+    expect(faqAnswer("Do you have ferris wheels in Ohio?")).toBeNull();
+    expect(faqAnswer("I want to buy a used carousel")).toContain(paths.sale());
   });
 
   it("an AI reply that asserts ownership gets the caveat; a hedged one is left alone", () => {

@@ -1,6 +1,6 @@
 import { ArrowRightIcon, CircleDashedIcon, InfoIcon } from "lucide-react";
 import Link from "next/link";
-import type { AccessPriceCopy } from "@/lib/access/copy";
+import { FREE_LINE } from "@/lib/access/free-copy";
 import type { RideCategory, RideOffering, ServiceLocation, VerifiedCoverage } from "@/lib/content/types";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { paths } from "@/lib/seo/routes";
@@ -21,7 +21,6 @@ export function RideDetail({
   otherLocations,
   links = { ride: paths.ride, rideCity: paths.rideCity },
   sampleLabel,
-  pricing,
 }: {
   ride: RideOffering;
   category: RideCategory | undefined;
@@ -31,8 +30,6 @@ export function RideDetail({
   links?: { ride: (slug: string) => string; rideCity: (slug: string, state: string, city: string) => string };
   /** Overrides the demo badge text, e.g. "Test sample". */
   sampleLabel?: string;
-  /** Event Access price copy for this ride's category (lib/access/copy); omitted on internal previews. */
-  pricing?: AccessPriceCopy;
 }) {
   const where = location ? ` in ${location.cityName}, ${location.stateCode}` : "";
   const requestHref = paths.connect({ state: location?.stateSlug, city: location?.citySlug, category: ride.categorySlug });
@@ -159,17 +156,16 @@ export function RideDetail({
               <p>Operators price per event: ride, transport distance, dates, operating hours and site conditions all matter. Ask each one directly.</p>
             </div>
             <ul className="mt-5 space-y-2 border-t border-line pt-5 text-sm text-ink-soft">
-              <li className="flex justify-between gap-3"><span>Event Access</span><span className="text-right font-medium text-ink" data-testid="access-price">{pricing?.ctaLine ?? "Direct contact details for matching operators"}</span></li>
-              {pricing?.product && <li className="flex justify-between gap-3"><span>What you get</span><span className="text-right font-medium text-ink" data-testid="access-contacts">Up to {pricing.product.unlockLimit} matching operator contacts</span></li>}
+              <li className="flex justify-between gap-3"><span>Operator contacts</span><span className="text-right font-medium text-ink" data-testid="free-line">Free</span></li>
               <li className="flex justify-between gap-3"><span>The rental</span><span className="text-right font-medium text-ink">You contact operators, compare quotes and book directly</span></li>
               <li className="flex justify-between gap-3"><span>Our cut of the rental</span><span className="text-right font-medium text-ink">None: no commission or markup</span></li>
             </ul>
-            <p className="mt-4 text-xs text-muted">You see exactly how many operators match before you pay. <Link href={paths.guide("ride-owner-vs-rental-broker")} className="underline">Ride owner or rental broker? What to ask</Link></p>
+            <p className="mt-4 text-xs text-muted">{FREE_LINE} <Link href={paths.guide("ride-owner-vs-rental-broker")} className="underline">Ride owner or rental broker? What to ask</Link></p>
           </div>
         </aside>
       </div>
 
-      <div className="mt-16"><RequestCta href={requestHref} title={`Planning an event${where}?`} body={CTA_BODY} price={pricing?.ctaLine} /></div>
+      <div className="mt-16"><RequestCta href={requestHref} title={`Planning an event${where}?`} body={CTA_BODY} /></div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface px-4 py-3 lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">

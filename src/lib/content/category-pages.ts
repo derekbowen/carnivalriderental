@@ -38,7 +38,7 @@ export interface CategoryPage {
 
 const BOOKED_FAQ = (thing: string) => ({
   q: `When is the ${thing} actually booked?`,
-  a: "When you and the operator agree terms directly. Event Access gives you the operator's contact details; the rental contract, deposit and payment are between you and the operator. Browsing or unlocking a contact doesn't reserve a ride.",
+  a: "When you and the operator agree terms directly. We give you the operator's contact details; the rental contract, deposit and payment are between you and the operator. Browsing or looking up a contact doesn't reserve a ride.",
 });
 const OPERATED_FAQ = (thing: string) => ({
   q: `Who sets up and runs the ${thing}?`,
@@ -56,7 +56,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     metaTitle: "Ferris Wheel Rental for Weddings, Festivals and Events",
     metaDescription: "Rent a Ferris wheel for a wedding, festival or corporate event. Browse mini, standard and giant wheels from operators near you and see how many match, free.",
     intro:
-      "A Ferris wheel gives a festival, civic celebration or large corporate event a landmark guests can see from across the grounds. Browse the wheels operators have listed, then use Event Access to reach the ones near your date and site.",
+      "A Ferris wheel gives a festival, civic celebration or large corporate event a landmark guests can see from across the grounds. Browse the wheels operators have listed, then get the contact details of the ones near your site, free.",
     heroAlt: "Illustration of a Ferris wheel lit up against an evening city skyline",
     planning: {
       venueAccess: "Wheels travel on trucks and trailers. Tell the operator about gates, tight turns, overhead lines and the route from the road to the setup spot.",
@@ -88,7 +88,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     metaTitle: "Carousel and Merry-Go-Round Rental for Events",
     metaDescription: "Rent a carousel or merry-go-round for a wedding, family day, holiday market or community event, from operators near you. See how many match, free.",
     intro:
-      "A carousel — many people call it a merry-go-round — is an all-ages ride that suits family days, holiday markets, weddings and community events. Browse the carousels operators have listed, then use Event Access to reach the ones near your event.",
+      "A carousel — many people call it a merry-go-round — is an all-ages ride that suits family days, holiday markets, weddings and community events. Browse the carousels operators have listed, then get the contact details of the ones near your event, free.",
     heroAlt: "Illustration of a classic carousel with a scalloped canopy and carved horses",
     planning: {
       venueAccess: "Carousels usually arrive in sections on trailers. Describe the route in from the road and any narrow gates, curbs or tight turns.",
@@ -118,7 +118,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     metaTitle: "Swing ride rentals for festivals and events",
     metaDescription: "Rent a swing ride for a festival, fair or college event. Browse swing rides listed by independent operators and connect with them directly.",
     intro:
-      "On a swing ride, chairs fly out as the ride turns — a bright, high-visibility attraction for festivals, fairs and campus events. Browse the swing rides operators have listed, then use Event Access to reach the ones near your event.",
+      "On a swing ride, chairs fly out as the ride turns — a bright, high-visibility attraction for festivals, fairs and campus events. Browse the swing rides operators have listed, then get the contact details of the ones near your event, free.",
     heroAlt: "Illustration of a swing ride with chairs flying outward under an open sky",
     planning: {
       venueAccess: "Swing rides travel on trailers. Tell the operator about the route in, gate widths and where a trailer can park and unload.",
@@ -146,7 +146,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     metaTitle: "Thrill ride rentals for fairs and festivals",
     metaDescription: "Rent spinning, swinging and drop-style thrill rides for fairs, festivals, after-prom and college events, from independent operators you contact directly.",
     intro:
-      "Spinning, swinging and drop-style rides draw teens and adults at fairs, festivals, after-prom nights and campus events. Browse the rides operators have listed, then use Event Access to reach the ones near your event.",
+      "Spinning, swinging and drop-style rides draw teens and adults at fairs, festivals, after-prom nights and campus events. Browse the rides operators have listed, then get the contact details of the ones near your event, free.",
     heroAlt: "Illustration of a pendulum thrill ride swinging high against a dark sky",
     planning: {
       venueAccess: "Larger rides travel on big trailers. Describe the route in, gate widths, turning room and where the trailer can be positioned.",
@@ -157,7 +157,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     quoteChecklist: ["Event dates and operating hours", "Site address and ground surface", "Space available and access route", "Guest ages and expected attendance", "Power available on site"],
     faqs: [
       { q: "What rider requirements apply?", a: "Each ride has its own, set by the manufacturer and the operator. The operator confirms them for the specific ride and shares them with you before you book." },
-      { q: "Can I contact more than one operator?", a: "Yes. Event Access unlocks several operators per event, so you can compare what each one can supply for your date." },
+      { q: "Can I contact more than one operator?", a: "Yes. A search shows every operator near you we can reach, so you can compare what each one can supply for your date." },
       OPERATED_FAQ("ride"),
       BOOKED_FAQ("ride"),
     ],
@@ -174,7 +174,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
     metaTitle: "Kiddie ride rentals for parties and school events",
     metaDescription: "Rent kiddie rides (small trains, mini coasters, kiddie swings and more) for birthdays, school carnivals and family days, from operators you contact directly.",
     intro:
-      "Kiddie rides — small trains, mini coasters, kiddie swings and similar rides built for young children — suit birthdays, school carnivals, church festivals and family days. Browse the rides operators have listed, then use Event Access to reach the ones near your event.",
+      "Kiddie rides — small trains, mini coasters, kiddie swings and similar rides built for young children — suit birthdays, school carnivals, church festivals and family days. Browse the rides operators have listed, then get the contact details of the ones near your event, free.",
     heroAlt: "Illustration of a small kiddie train under bunting flags on a sunny day",
     planning: {
       venueAccess: "Note gates, curbs, steps and how far it is from where a trailer can park to the setup area.",

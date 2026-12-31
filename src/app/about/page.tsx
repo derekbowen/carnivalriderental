@@ -22,7 +22,7 @@ export default function AboutPage() {
   const crumbs = [{ name: "Home", path: paths.home() }, { name: "About", path: paths.about() }];
   const faq = [
     { q: `Does ${BRAND.name} own the rides?`, a: "No. We don't own, operate, deliver or insure any ride. Each ride is listed for an independent operator, and you rent from the operator directly." },
-    { q: `How does ${BRAND.name} make money?`, a: "From Event Access, a one-time fee for the contact details of operators that match your event. We take no commission on the rental, and operators don't pay to be listed." },
+    { q: `How does ${BRAND.name} make money?`, a: "Right now it doesn't: the directory is free for event planners and for operators, and we take no commission. We save the searches people make and may pass them on to companies that can help, and we may offer paid services later." },
     { q: "Are the listings confirmed?", a: "Not all of them. Details come from what operators publish and may be out of date. Confirm the ride, the date, the price, insurance and inspections with the operator before you sign." },
   ];
   return (
@@ -37,8 +37,8 @@ export default function AboutPage() {
       <h2 className="mt-10 text-2xl">How it works</h2>
       <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink-soft">
         <li><Link className="underline" href={paths.search()}>Browse rides</Link> by location and type for free, with photos and the details operators publish.</li>
-        <li>Tell us your event date, place and the ride you want. You see how many operators match before you pay anything.</li>
-        <li>Buy Event Access to get their contact details, then agree the price, date and contract with the operator directly.</li>
+        <li>Tell us the ride you want, your place and your date.</li>
+        <li>If you&rsquo;re ready to rent, you get the contact details of the operators near you, free. Agree the price, date and contract with them directly.</li>
       </ol>
 
       <h2 className="mt-10 text-2xl">Where the listings come from</h2>

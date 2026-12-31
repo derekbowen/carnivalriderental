@@ -31,8 +31,8 @@ test("all five hubs render the shared template, noindex, with themed hero and se
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const headings = await page.locator("main h2").allTextContents();
     const idx = (re: RegExp) => headings.findIndex((h) => re.test(h));
-    // listings → planning → how Event Access works → FAQ → related → final CTA
-    const order = [idx(/you can request$/), idx(/^Planning a /), idx(/^How Event Access works$/), idx(/^Frequently asked questions$/), idx(/^Related ride types$/), idx(/at your event\?$/)];
+    // listings → planning → how it works → FAQ → related → final CTA
+    const order = [idx(/you can request$/), idx(/^Planning a /), idx(/^How to reach an operator$/), idx(/^Frequently asked questions$/), idx(/^Related ride types$/), idx(/at your event\?$/)];
     expect(order.every((n) => n >= 0), `${c}: ${headings.join(" | ")}`).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   }
@@ -100,12 +100,12 @@ test("JSON-LD graph mirrors the visible page: breadcrumbs, cards (order + URLs) 
   await expect(page.locator("main")).toContainText("merry-go-round");
 });
 
-test("connect CTA carries the ride type into Event Access", async ({ page }) => {
+test("connect CTA carries the ride type into the form", async ({ page }) => {
   await page.goto("/categories/carousels");
   const cta = page.locator("main").getByRole("link", { name: "Connect with operators" }).first();
   await expect(cta).toHaveAttribute("href", "/connect?category=carousels");
   await page.goto("/connect?category=carousels");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Connect with carousel operators");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find carousel operators near your event");
   await expect(page.locator('input[name="rideType"]')).toHaveValue("carousel");
 });
 

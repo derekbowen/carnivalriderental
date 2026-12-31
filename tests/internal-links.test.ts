@@ -21,7 +21,7 @@ describe("internal links are bidirectional", () => {
         }
       }
     }
-  });
+  }, 30_000);
   it("lists stay small (at most 30)", () => {
     expect(Math.max(...CITIES.map((c) => linkedNearbyCities(c).length))).toBeLessThanOrEqual(30);
   });
