@@ -65,6 +65,8 @@ const hostSet = new Set(hosts);
 const hasHost = (html: string) => (html.toLowerCase().match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+/g) ?? []).some((h) => { for (let x = h; x.includes("."); x = x.slice(x.indexOf(".") + 1)) if (hostSet.has(x)) return true; return false; });
 /** Photos from our own library (src/lib/photos) are free to use and show nobody's business; any other picture is a finding. */
 const ownPhotos = new Set(Object.values(library).flat().map((p) => p.src));
+/** The credit under a photo links to that photo's own page, whose address can end in .jpg. Only the pages the library names. */
+const creditLinks = new Set(Object.values(library).flat().map((p) => p.page.replace(/&/g, "&amp;").replace(/'/g, "&#x27;")));
 const photos = /primary_image|cdn\.|\.(?:jpe?g|png|webp)(?=[?"'])/i;
 
 (async () => {
@@ -84,7 +86,7 @@ const photos = /primary_image|cdn\.|\.(?:jpe?g|png|webp)(?=[?"'])/i;
     if (hasPhone(digits)) own("phone");
     if (hasAddress(texts)) own("address");
     if (hasKey(html)) own("operator key");
-    if (photos.test((/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? "").replace(/\/(?:illustrations|brand|_next)\/[^"']*/g, "").replace(/\/photos\/[a-z0-9.-]+/g, (m) => (ownPhotos.has(m) ? "" : m)))) own("photo");
+    if (photos.test((/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? "").replace(/\/(?:illustrations|brand|_next)\/[^"']*/g, "").replace(/href="([^"]*)"/g, (m, u) => (creditLinks.has(u) ? "" : m)).replace(/\/photos\/[a-z0-9.-]+/g, (m) => (ownPhotos.has(m) ? "" : m)))) own("photo");
     done++;
   };
   const queue = [...new Set(pages)];

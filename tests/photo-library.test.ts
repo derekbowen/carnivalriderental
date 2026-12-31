@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ItemCards } from "@/components/party/PartyPages";
 import picks from "../scripts/photo-picks.json";
-import { photoFor, photoNamed, photosOf, photoTopics } from "@/lib/photos";
+import { apart, photoFor, photoNamed, photosOf, photoTopics } from "@/lib/photos";
 import looks from "@/lib/sale/looks.json";
 import { artOf } from "@/lib/sale/art";
 import { PARTY_CAPTION, partyPhoto, typePhoto } from "@/lib/party/photos";
@@ -44,6 +44,13 @@ describe("the photo library", () => {
 });
 
 describe("photos on party rentals", () => {
+  it("cards with the same photo are moved apart, and none is lost", () => {
+    const cards = [..."aaabbcdefa"].map((src, id) => ({ id, photo: { src } }));
+    const out = apart(cards);
+    expect(out.map((c) => c.id).sort()).toEqual(cards.map((c) => c.id));
+    out.slice(1).forEach((c, i) => expect(c.photo.src, out.map((o) => o.photo.src).join("")).not.toBe(out[i].photo.src));
+    expect(apart(["x", "x"].map((src) => ({ photo: { src } })))).toHaveLength(2);
+  });
   it("a photo is tagged as another one of its kind, on the card and on the page", () => {
     const cards = renderToStaticMarkup(ItemCards({ cards: [{ id: "petting-zoo/x-1", name: "Farm", line: null, state: "TX" } as never, { id: "live-animals-and-hay-rides/x-2", name: "Goats", line: null, state: "TX" } as never] }));
     expect(cards.match(/<img/g)?.length ?? 0).toBe(cards.match(/Same kind, not this one/g)?.length ?? 0);
@@ -81,11 +88,18 @@ describe("photos on party rentals", () => {
     expect(at("bounce-houses", "Castle Combo with Slide")).toBe("same bounce-combo");
     expect(at("water-slides", "Tropical Combo Water Slide")).toBe("alike bounce-combo");
     expect(at("water-slides", "Slip n Slide Double")).toBe("same slip-and-slide");
-    expect(at("water-slides", "Purple Monster Water Slide")).toBe("same water-slide-inflatable");
     expect(at("climbing-walls", "18 ft Inflatable Rock Wall")).toBe("alike climbing-wall");
     expect(at("mechanical-bulls", "Mechanical bull - SHARK")).toBe("alike mechanical-bull");
     expect(at("dance-floors-podiums-and-cages", "Chekered Dance Floor")).toBe("alike dance-floor");
     expect(at("dance-floors-podiums-and-cages", "Sub Floor for 15x15 Dance Floor")).toBeNull();
+    for (const [type, name, want] of [["bar-and-table-games", "Balloon Darts", "alike game-stand"], ["tents-barriers-and-support", "Portable Restroom", "same portable-toilets"], ["tents-barriers-and-support", "Large Generator 28000 Watt", "same generator"],
+      ["more-kiddie-rides", "Kiddie Helicopter Ride", "same kiddie-helicopters"], ["food-carts-and-machines", "Snow Cone Booth", "alike popcorn-stand"], ["dry-slides", "Fun Slide (Giant Slide)", "same giant-slide"], ["bounce-houses", "4 Station Bungee Jump", "alike bungee-trampoline"],
+      ["water-slides", "38x10 - 2 Lane Slip and Slide with Pool", "same slip-and-slide"], ["giant-games", "LED Connect Four", "alike giant-games"], ["mazes-and-walk-throughs", "Fun House Maze", "alike fun-house"]] as const) expect(at(type, name), name).toBe(want);
+    for (const [type, name] of [["baseball", "Baseball Theme Slide"], ["football", "Quarterback Toss"], ["soccer", "Soccer Kick Game"], ["bounce-houses", "3 in 1 Fair Games"], ["bounce-houses", "Multicade 60-in-1 Millipede"], ["special-effects", "Bubble Entertainers"], ["more-kiddie-rides", "Alligator Ride"], ["entertainers-and-characters", "Clowns Panel"]] as const) expect(at(type, name), name).toBeNull();
+    // Big kinds share a wider set of photos: their own are "same", the closest kind's only "alike".
+    const slides = Array.from({ length: 200 }, (_, i) => partyPhoto("water-slides", `k${i}`, "Purple Monster Water Slide"));
+    for (const p of slides) expect(p.match, p.src).toBe(p.src.startsWith("/photos/water-slide-inflatable-") ? "same" : "alike");
+    expect(new Set(slides.map((p) => p.src)).size).toBeGreaterThan(12);
     expect(typePhoto("golf")?.match).toBe("alike");
   });
   it("an inflatable without a photo of its own kind shows inflatables at an event, and the tag doesn't call it the same kind", () => {

@@ -8,7 +8,7 @@ import { PhotoCredit } from "@/components/PhotoCredit";
 import { PARTY_NAMES } from "@/lib/party/names";
 import type { PartyCard, PartyItem } from "@/lib/party/pack";
 import { PARTY_CAPTION, PARTY_TAG, partyPhoto, typePhoto } from "@/lib/party/photos";
-import type { LibraryPhoto } from "@/lib/photos";
+import { apart, type LibraryPhoto } from "@/lib/photos";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { stateByCode, type Faq } from "@/lib/taxonomy";
@@ -46,8 +46,7 @@ export function TypeCards({ types, state }: { types: { type: PartyType; items: n
 
 export const ItemCards = ({ cards }: { cards: PartyCard[] }) => (
   <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="party-items">
-    {cards.map((c) => {
-      const photo = partyPhoto(c.id.split("/")[0], c.id, c.name);
+    {apart(cards.map((c) => ({ ...c, photo: partyPhoto(c.id.split("/")[0], c.id, c.name) }))).map(({ photo, ...c }) => {
       return (
         <li key={c.id}>
           <Link href={paths.rental(c.id)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink">

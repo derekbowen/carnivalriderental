@@ -47,3 +47,20 @@ export function photoAmong(topics: readonly string[], key: string): LibraryPhoto
   const of = topics.flatMap((t) => photosOf(t));
   return (of.length ? of : photosOf("midway"))[spread(key) % (of.length || photosOf("midway").length)];
 }
+
+/** The same cards, moved a little so that two with the same photo don't end up side by side or above each other (rows are up to three wide). */
+export function apart<T extends { photo: { src: string } }>(cards: readonly T[]): T[] {
+  const left = [...cards];
+  const out: T[] = [];
+  while (left.length) {
+    // A photo that makes up half of what is left has to go now, or its cards end up together at the end.
+    const count = (c: T) => left.filter((o) => o.photo.src === c.photo.src).length;
+    let next = left.findIndex((c) => c.photo.src !== out.at(-1)?.photo.src && count(c) * 2 >= left.length && count(c) > 1);
+    for (let gap = 5; gap > 0 && next < 0; gap--) {
+      const near = new Set(out.slice(-gap).map((c) => c.photo.src));
+      next = left.findIndex((c) => !near.has(c.photo.src));
+    }
+    out.push(...left.splice(Math.max(next, 0), 1));
+  }
+  return out;
+}

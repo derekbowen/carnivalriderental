@@ -402,17 +402,8 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   },
   {
-   "src": "/photos/berry-go-round-wm-7222f47f5e.webp",
-   "alt": "A Berry-Go-Round ride",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Berry_Go_Round_-_panoramio_(6).jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
    "src": "/photos/berry-go-round-wm-04395ecad8.webp",
-   "alt": "A kiddie ride with spinning apples",
+   "alt": "A kiddie ride with spinning strawberries",
    "by": "Corey Coyle",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Berry_Go_Round_-_panoramio_(1).jpg",
@@ -476,6 +467,15 @@
    "page": "https://commons.wikimedia.org/wiki/File:Poker_002_(3146380089).jpg",
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+   "src": "/photos/blackjack-wm-bbd39d5b57.webp",
+   "alt": "Blackjack cards and chips on a table",
+   "by": "ElooKoN",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackjack_close-up.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
  "bobsled": [
@@ -538,15 +538,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-   "src": "/photos/bounce-combo-wm-735949a77e.webp",
-   "alt": "A large castle bounce house at a fair",
-   "by": "Geni",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Common_people_Bouncy_castle.JPG",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
    "src": "/photos/bounce-combo-wm-589a7ca0fd.webp",
    "alt": "An inflatable slide next to a bounce house",
    "by": "Jiaqian AirplaneFan",
@@ -563,24 +554,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_gonflable_traditionnel.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/bounce-combo-wm-98ed28e299.webp",
-   "alt": "Inside a bounce house with a slide",
-   "by": "emejota_emjey",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Hinchable_grande_(abajo)_-_panoramio.jpg",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
-   "src": "/photos/bounce-combo-wm-7bc410b028.webp",
-   "alt": "A castle bounce house and slide",
-   "by": "Richenza",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Bouzov_-_okres_Olomouc_(2).jpg",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
    "src": "/photos/bounce-combo-wm-0f2ac20c35.webp",
@@ -684,15 +657,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-   "src": "/photos/bounce-house-wm-29ec6a537f.webp",
-   "alt": "A fire truck bounce house",
-   "by": "Pressestelle BFK Urfahr-Umgebung",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:90_jahr_feier_laimbach_061_(27842466667).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/bounce-house-wm-7141baf1fe.webp",
    "alt": "A fire truck bounce house",
    "by": "Pressestelle BFK Urfahr-Umgebung",
@@ -700,15 +664,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Segnungen_ff_schenkenfelden_bfkuu_denkmayr126_(30079024707).jpg",
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
-   "src": "/photos/bounce-house-wm-c644a8c06a.webp",
-   "alt": "A bounce house with an arch",
-   "by": "frederic masson",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Jump_fun_park.jpg",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
    "src": "/photos/bounce-house-wm-16654fed7e.webp",
@@ -720,15 +675,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
-   "src": "/photos/bounce-house-wm-5958802e34.webp",
-   "alt": "A clown bounce house with an arch",
-   "by": "Luis Miguel Bugallo Sánchez",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Oroso.Vilarromaris.Galicia.Festas.070701_1.jpg",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
    "src": "/photos/bounce-house-wm-8c61966c74.webp",
    "alt": "A bounce house with pencil towers",
    "by": "Luis Rogelio HM",
@@ -736,15 +682,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Villalcazar_de_Sirga_-_005_(26237042287).jpg",
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-  },
-  {
-   "src": "/photos/bounce-house-wm-94d67e2ce9.webp",
-   "alt": "A forest bounce house",
-   "by": "MottaW",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:M-castillo-hinchable-sandoval-de-la-reina-agosto-2024-a.jpg",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
   {
    "src": "/photos/bounce-house-wm-13464b4cf1.webp",
@@ -787,15 +724,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Safety_women_football.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/bubble-soccer-wm-b6ae8fc656.webp",
-   "alt": "People playing bubble soccer",
-   "by": "Ninaras",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Bubble_Football_03.jpg",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
   {
    "src": "/photos/bubble-soccer-wm-ee691766ec.webp",
@@ -847,15 +775,6 @@
    "page": "https://www.army.mil/article/106507/fort_carson_event_treats_single_soldiers_to_day_of_fun",
    "license": "Public domain",
    "licenseUrl": null
-  },
-  {
-   "src": "/photos/bungee-trampoline-wm-0932e8cda5.webp",
-   "alt": "Bungee trampolines at a festival",
-   "by": "Michael Rivera",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Lean-Ox_Festival_2015_4.JPG",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "src": "/photos/bungee-trampoline-wm-ca76d0c984.webp",
@@ -1168,17 +1087,6 @@
    "licenseUrl": null
   }
  ],
- "claw-machine": [
-  {
-   "src": "/photos/claw-machine-wm-05e257e25c.webp",
-   "alt": "A set of claw machines",
-   "by": "Reconrabbit",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Crane_games_small_Danbury_R1.jpg",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  }
- ],
  "climbing-wall": [
   {
    "src": "/photos/climbing-wall-army-314f8733.webp",
@@ -1331,15 +1239,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Amusement_park_in_Moscow_(2015-05-3)_16.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/coin-ride-wm-670545fafa.webp",
-   "alt": "A coin-operated helicopter",
-   "by": "Atamari",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Wuppertal_Friedrich-Ebert-Str_0332.JPG",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
  ],
  "corn-stand": [
@@ -1416,15 +1315,6 @@
    "by": "Usien",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Rosa_Zuckerwatte_pink_Cotton_candy.JPG",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
-   "src": "/photos/cotton-candy-wm-eba5135cbb.webp",
-   "alt": "A cotton candy machine",
-   "by": "Kamel15",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Carnac_2008_PD_17.JPG",
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
@@ -1580,29 +1470,11 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   },
   {
-   "src": "/photos/dizzy-dragons-wm-4156c663ae.webp",
-   "alt": "A kiddie ride with spinning dragons",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Dinosaur-Go-Round_-_panoramio.jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
    "src": "/photos/dizzy-dragons-wm-1fcdea01e8.webp",
    "alt": "A Dizzy Dragons kiddie ride",
    "by": "Corey Coyle",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Dizzy_Dragons_-_panoramio_(2).jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
-   "src": "/photos/dizzy-dragons-wm-fa592db333.webp",
-   "alt": "A Dizzy Dragons kiddie ride",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Dizzy_Dragons_-_panoramio_(3).jpg",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   }
@@ -1628,15 +1500,6 @@
   }
  ],
  "drink-dispenser": [
-  {
-   "src": "/photos/drink-dispenser-wm-9bfd68258f.webp",
-   "alt": "A lemonade dispenser",
-   "by": "DanielPenfield",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:DANCEStrasser2019Lemonade.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
   {
    "src": "/photos/drink-dispenser-wm-c7c605db5b.webp",
    "alt": "A glass drink dispenser",
@@ -1718,24 +1581,6 @@
    "licenseUrl": null
   },
   {
-   "src": "/photos/dunk-tank-wm-3c3b0caf5e.webp",
-   "alt": "A dunk tank with a clown on the target side",
-   "by": "Lance Cpl. Kelly Street",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:10th_Marine_Regiment_2014_Kings_Games_140529-M-OU200-2187.jpg",
-   "license": "Public domain",
-   "licenseUrl": null
-  },
-  {
-   "src": "/photos/dunk-tank-wm-d1f1bf94bb.webp",
-   "alt": "A blue and yellow dunk tank",
-   "by": "Canadian Film Centre",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Dunk_the_Directors_is_underway!_(5981868522).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/dunk-tank-wm-1c63f60a19.webp",
    "alt": "A green dunk tank with a splash",
    "by": "City of Greenville, North Carolina",
@@ -1765,13 +1610,13 @@
    "licenseUrl": null
   },
   {
-   "src": "/photos/elephants-wm-eb6ef72655.webp",
-   "alt": "A flying elephant ride",
-   "by": "Dinkum",
+   "src": "/photos/elephants-wm-66557cb692.webp",
+   "alt": "A flying elephant kiddie ride at a fair",
+   "by": "Corey Coyle",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_foraine_-_Jumbo_rose_volant.JPG",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   "page": "https://commons.wikimedia.org/wiki/File:Flying_Elephants_-_panoramio.jpg",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   }
  ],
  "enterprise": [
@@ -1953,15 +1798,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   },
   {
-   "src": "/photos/flying-bobs-wm-4b3d44a5e4.webp",
-   "alt": "A Flying Bobs ride",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Alpine_Bobs_-_panoramio_(3).jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
    "src": "/photos/flying-bobs-wm-1e487ec3c3.webp",
    "alt": "A kiddie bobs ride",
    "by": "Corey Coyle",
@@ -2022,17 +1858,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Depan_Rumah_1_-_panoramio.jpg",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  }
- ],
- "folding-tables": [
-  {
-   "src": "/photos/folding-tables-wm-e723049081.webp",
-   "alt": "A white folding table",
-   "by": "Pohled 111",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Kempingov%C3%BD_skl%C3%A1dac%C3%AD_st%C5%AFl_01.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
  "food-stand": [
@@ -2178,15 +2003,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   {
-   "src": "/photos/football-wm-43bbe32201.webp",
-   "alt": "A football on the turf",
-   "by": "Erik Drost",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Baldwin_Wallace_Yellow_Jackets_vs._Wimington_Quakers_(51630076345).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/football-wm-d7e56d51b9.webp",
    "alt": "A football on a kicking tee",
    "by": "AleXXw",
@@ -2219,7 +2035,7 @@
  "fun-house": [
   {
    "src": "/photos/fun-house-wm-b077150c8a.webp",
-   "alt": "A castle fun house at a fair",
+   "alt": "A clown fun house at a fair",
    "by": "Corey Coyle",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Clown_Around_-_panoramio.jpg",
@@ -2313,15 +2129,6 @@
   }
  ],
  "generator": [
-  {
-   "src": "/photos/generator-wm-fa38d4337c.webp",
-   "alt": "A generator on a trailer",
-   "by": "Andrew Butko",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:2018-05-09._%D0%94%D0%B5%D0%BD%D1%8C_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_f319.jpg",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
   {
    "src": "/photos/generator-wm-8eed51f2f1.webp",
    "alt": "A large generator",
@@ -2506,24 +2313,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   },
   {
-   "src": "/photos/gravitron-wm-a790ab85e2.webp",
-   "alt": "A Gravitron ride",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Gravitron_-_panoramio_(2).jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
-   "src": "/photos/gravitron-wm-b7b4681e1c.webp",
-   "alt": "A Gravitron ride",
-   "by": "Michael Rivera",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Georgia_National_Fair_2014,_Midway_51.JPG",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
    "src": "/photos/gravitron-wm-015d4e8d48.webp",
    "alt": "A Gravitron ride with a star theme",
    "by": "Corey Coyle",
@@ -2575,15 +2364,6 @@
  ],
  "hay-ride": [
   {
-   "src": "/photos/hay-ride-wm-490b8d5337.webp",
-   "alt": "A horse-drawn hay ride",
-   "by": "vastateparksstaff",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Kenny_England_and_his_son_with_Suffolk_Punch_draft_horses,_Misty_and_Queen_(10828844953).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/hay-ride-wm-c69727596f.webp",
    "alt": "A tractor pulling a hay wagon",
    "by": "DanielPenfield",
@@ -2604,22 +2384,13 @@
  ],
  "high-striker": [
   {
-   "src": "/photos/high-striker-wm-76288b2d44.webp",
-   "alt": "A high striker at a festival",
-   "by": "Frank Vincentz",
+   "src": "/photos/high-striker-wm-4f0ee16707.webp",
+   "alt": "A high striker with a hammer and prizes",
+   "by": "JohnsonL623",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Herne_-_Cranger_Kirmes_2012_069_ies.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:High_Striker.JPG",
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
-   "src": "/photos/high-striker-wm-1d54c43df5.webp",
-   "alt": "A high striker",
-   "by": "DALIBRI",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:G%C3%A4ubodenvolksfest_2022_-_Straubing_071.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
  "ice-cream": [
@@ -2686,6 +2457,15 @@
    "licenseUrl": null
   },
   {
+   "src": "/photos/inflatable-slide-wm-e1e1e4b4fb.webp",
+   "alt": "A long blue inflatable slide",
+   "by": "Nori Norisa",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%86%8A%E8%B0%B7%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92%E3%81%AB%E5%A4%A7%E3%81%8D%E3%81%AA%E3%82%A8%E3%82%A2%E6%BB%91%E3%82%8A%E5%8F%B0%E3%81%8C%EF%BC%81_(54573324167).jpg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
    "src": "/photos/inflatable-slide-wm-ba6c8f54a3.webp",
    "alt": "A tall inflatable slide",
    "by": "Rosina Peixoto",
@@ -2740,15 +2520,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-   "src": "/photos/inflatable-slide-wm-d7098a84b6.webp",
-   "alt": "An inflatable slide with a tent on top",
-   "by": "Guilhem Vellut",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Bouncy_castle_(51011964132).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/inflatable-slide-wm-73dd3d1d17.webp",
    "alt": "A two-lane inflatable slide",
    "by": "Michael Rivera",
@@ -2767,6 +2538,15 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
+   "src": "/photos/inflatable-slide-wm-67992501f6.webp",
+   "alt": "A tall inflatable slide",
+   "by": "Michael Rivera",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Azalea_Festival_2019_25.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
    "src": "/photos/inflatable-slide-wm-fbe56e29e7.webp",
    "alt": "A candy inflatable slide",
    "by": "Gzen92",
@@ -2781,15 +2561,6 @@
    "by": "Gzen92",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Structure_gonflable_(2).jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/inflatable-slide-wm-09e2ec0166.webp",
-   "alt": "A blue inflatable slide",
-   "by": "Globetrotter19",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:1._Mai,_Bik%C3%A1s_Park,_H%C3%BCpfburg,_2024_Kelenf%C3%B6ld.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
@@ -2852,17 +2623,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Wonder_La_Water_and_amusement_park,_Kakkanad_-_panoramio_(15).jpg",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  }
- ],
- "karaoke": [
-  {
-   "src": "/photos/karaoke-wm-2b47717237.webp",
-   "alt": "A karaoke machine",
-   "by": "TaurusEmerald",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Singing_Machine_Wi-Fi_Vocal_Hero.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
  "kettle-corn": [
@@ -3012,15 +2772,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Europa-Park_Nederlando_infana_karuselo.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/kiddie-planes-wm-bbb86af527.webp",
-   "alt": "A kiddie airplane ride",
-   "by": "Phalinn Ooi",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Air_Sea_Explorer_1_-_Sea_World.jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   }
  ],
  "kiddie-spinner": [
@@ -3174,15 +2925,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-   "src": "/photos/mechanical-bull-wm-5bc9ab6ac2.webp",
-   "alt": "A mechanical bull on a red mat",
-   "by": "Michael Rivera",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Hahira_Honeybee_Festival_2021_13.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
    "src": "/photos/mechanical-bull-wm-6b3f954902.webp",
    "alt": "A mechanical bull trailer at a fair",
    "by": "Michael Rivera",
@@ -3193,15 +2935,6 @@
   }
  ],
  "mechanical-pony": [
-  {
-   "src": "/photos/mechanical-pony-wm-abd63f2a66.webp",
-   "alt": "A mechanical pony",
-   "by": "Piotrus",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_M%C3%A9canique_176.JPG",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
   {
    "src": "/photos/mechanical-pony-wm-3c024a6c91.webp",
    "alt": "A coin-operated pony",
@@ -3228,15 +2961,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Lagos_-_022_(3466406133).jpg",
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
-   "src": "/photos/mechanical-pony-wm-ee78174a66.webp",
-   "alt": "A mechanical pony on a red base",
-   "by": "Aleksandr Osipov",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Hattingen_(8272348645).jpg",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   }
  ],
  "microphone": [
@@ -3427,15 +3151,6 @@
    "by": "François GOGLINS",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Villemanoche-FR-89-cin%C3%A9ma_plein_air_2018-a3.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/movie-screen-wm-6764d37cb9.webp",
-   "alt": "An inflatable movie screen with rows of chairs",
-   "by": "François GOGLINS",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Villemanoche-FR-89-cin%C3%A9ma_plein_air_2018-a1.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -3675,15 +3390,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Freak_Out_-_panoramio_(2).jpg",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
-   "src": "/photos/pendulum-wm-2f1d185c29.webp",
-   "alt": "A pendulum ride",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:KMG_Freak_Out_-_panoramio_(1).jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
   }
  ],
  "petting-zoo": [
@@ -3724,15 +3430,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Geschlossene_Fotobox_auf_einer_Wiese.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/photo-booth-wm-9872bead02.webp",
-   "alt": "A photo booth with a screen on a stand",
-   "by": "One Two Smile Photobooth",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Ring-light_photo_booth_with_a_freestanding_LED_panel.jpg",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   }
  ],
  "picnic-tables": [
@@ -3924,15 +3621,6 @@
    "licenseUrl": null
   },
   {
-   "src": "/photos/popcorn-wm-5bd3ffbfdd.webp",
-   "alt": "Two popcorn machines with fresh popcorn",
-   "by": "COD Newsroom",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:COD_Cares_Spring_2015_Day_of_Action_and_Popcorn_Bar_69_(17129824529).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/popcorn-wm-ccefa123bc.webp",
    "alt": "A popcorn machine",
    "by": "RanjithSiji",
@@ -3974,15 +3662,6 @@
    "by": "Edwardx",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Cinema_Museum,_London_object_58.JPG",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/popcorn-wm-60aee00bfe.webp",
-   "alt": "A popcorn machine and bagged popcorn",
-   "by": "Rwebogora",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Popcorn_processing.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
@@ -4041,15 +3720,6 @@
   }
  ],
  "red-carpet": [
-  {
-   "src": "/photos/red-carpet-wm-6f879aaf93.webp",
-   "alt": "A red carpet runner in an aisle",
-   "by": "Joseolgon",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Altar_da_Igreja_de_Santo_Andr%C3%A9_de_Rendufe_(2).JPG",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
   {
    "src": "/photos/red-carpet-wm-306b736c1b.webp",
    "alt": "A red carpet runner in a hall",
@@ -4116,15 +3786,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Ring_Toss_Game_Sonoma_2026.jpg",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/ring-toss-wm-7b516a64a4.webp",
-   "alt": "Ring toss pegs with rings",
-   "by": "Alexey Gomankov",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Ring_toss_Mega_Toys.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
  "ropes-course": [
@@ -4145,26 +3806,6 @@
    "page": "https://www.army.mil/article/224209/no_such_thing_as_a_fear_of_heights",
    "license": "Public domain",
    "licenseUrl": null
-  }
- ],
- "roulette": [
-  {
-   "src": "/photos/roulette-wm-e7f6d2cb2c.webp",
-   "alt": "A roulette wheel and table",
-   "by": "Maximo Betman",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Mesa-de-ruleta-casino-ciudad-de-mexico25-04-2023.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-   "src": "/photos/roulette-wm-9aaf187956.webp",
-   "alt": "A tabletop roulette set",
-   "by": "Studio Alijn",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Toys_2007-150-612b_(15406499088).jpg",
-   "license": "CC0",
-   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   }
  ],
  "round-tables": [
@@ -4340,15 +3981,6 @@
  ],
  "skycoaster": [
   {
-   "src": "/photos/skycoaster-wm-c446e9d91f.webp",
-   "alt": "A Skycoaster",
-   "by": "gonzo_vision",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Skycoaster_-_Six_Flags_New_Orleans_ruins.jpg",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-  },
-  {
    "src": "/photos/skycoaster-wm-f630aeab46.webp",
    "alt": "A Skycoaster arch with riders in the air",
    "by": "Neukoln",
@@ -4356,6 +3988,15 @@
    "page": "https://commons.wikimedia.org/wiki/File:RLZ_Superland_Skycoaster_01.JPG",
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+   "src": "/photos/skycoaster-wm-23fbd3276f.webp",
+   "alt": "Skycoaster riders under the arch",
+   "by": "LONNOL2004",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Skycoaster%C2%AE_at_Elitch_Gardens.JPG",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  ],
  "slip-and-slide": [
@@ -4730,17 +4371,6 @@
    "licenseUrl": null
   }
  ],
- "tablecloth": [
-  {
-   "src": "/photos/tablecloth-wm-187157678a.webp",
-   "alt": "A table with a striped tablecloth",
-   "by": "Radek Bartoš",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:D%C3%ABschduch_w.jpg",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-  }
- ],
  "tea-cups": [
   {
    "src": "/photos/tea-cups-2017880871.webp",
@@ -4797,15 +4427,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:37th_G8_summit_in_Deauville_018.jpg",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  {
-   "src": "/photos/tent-wm-032f14373d.webp",
-   "alt": "A green and white striped tent",
-   "by": "Michael Rivera",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Azalea_Festival_2019_24.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
    "src": "/photos/tent-wm-c5e5f4f53f.webp",
@@ -4941,15 +4562,6 @@
   }
  ],
  "tornado": [
-  {
-   "src": "/photos/tornado-wm-1102d1f020.webp",
-   "alt": "A Tornado ride at a fair",
-   "by": "Corey Coyle",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Tornado_-_panoramio_(9).jpg",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
   {
    "src": "/photos/tornado-wm-f63706d300.webp",
    "alt": "A Tornado ride",
@@ -5125,15 +4737,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-   "src": "/photos/vr-headset-wm-7f5dd9bef5.webp",
-   "alt": "Three virtual reality headsets on a table",
-   "by": "Kyu3a",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921%EF%BC%9A%E6%81%90%E6%80%96VR%E3%82%A2%E3%83%88%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A4%E3%81%AA%E3%81%90_-_10.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
    "src": "/photos/vr-headset-wm-671c6f049e.webp",
    "alt": "A virtual reality headset and its case",
    "by": "Gpkp",
@@ -5159,15 +4762,6 @@
    "by": "Missvain",
    "source": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Circus_Circus_Reno_-_2021-11-14_-_Sarah_Stierch_03.jpg",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  {
-   "src": "/photos/water-race-wm-83df94b5cd.webp",
-   "alt": "A water gun game",
-   "by": "Missvain",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Circus_Circus_Reno_-_2021-11-14_-_Sarah_Stierch_04.jpg",
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
@@ -5221,15 +4815,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
-   "src": "/photos/water-slide-inflatable-wm-e1e1e4b4fb.webp",
-   "alt": "A long blue inflatable water slide",
-   "by": "Nori Norisa",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:%E7%86%8A%E8%B0%B7%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92%E3%81%AB%E5%A4%A7%E3%81%8D%E3%81%AA%E3%82%A8%E3%82%A2%E6%BB%91%E3%82%8A%E5%8F%B0%E3%81%8C%EF%BC%81_(54573324167).jpg",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-  },
-  {
    "src": "/photos/water-slide-inflatable-wm-fb508a0421.webp",
    "alt": "A green inflatable water slide",
    "by": "Michael Rivera",
@@ -5248,15 +4833,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   {
-   "src": "/photos/water-slide-inflatable-wm-67992501f6.webp",
-   "alt": "A tall inflatable slide",
-   "by": "Michael Rivera",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Azalea_Festival_2019_25.jpg",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
    "src": "/photos/water-slide-inflatable-wm-02c87538f2.webp",
    "alt": "An inflatable water slide with a pool",
    "by": "MottaW",
@@ -5264,15 +4840,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:M-castillo-hinchable-sandoval-de-la-reina-agosto-2024-c.jpg",
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  {
-   "src": "/photos/water-slide-inflatable-wm-5e4c770cb7.webp",
-   "alt": "An inflatable slide with a long landing",
-   "by": "Michael Rivera",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Azalea_Festival_2013_23.JPG",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
  ],
  "water-walking-balls": [

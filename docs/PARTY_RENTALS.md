@@ -38,12 +38,15 @@ shows a range only for kinds with checked prices in `published-prices.ts`, and s
 Every item shows a real, free photo and the page says it is not the item (`src/lib/party/photos.ts`): "Same kind",
 "Similar", or "Not this one" for a photo from an event where such things are used. No drawings (founder, 2026-12-31).
 For kinds that mix many things (food machines, furniture, tents, games) the item's name decides, so popcorn bags don't
-get a popcorn machine. On 2026-12-31 about 22,000 of the 28,237 items had a photo of their own kind or something close;
+get a popcorn machine. On 2026-12-31 about 21,000 of the 28,237 items had a photo of their own kind or something close;
 the rest show an event. The photos come from the Library of Congress, army.mil (one request every five seconds, as its
 robots.txt asks; no photos credited as "courtesy") and, since the founder's yes on 2026-12-31 to give them our name,
 Wikimedia Commons. Wikimedia's rules: say who is asking (the site's name, nothing personal), at most three requests at
 once, wait as long as a 429 says, and take a ready-made width, never the original. `/photo-credits` names everyone whose
-photo we show.
+photo we show. On 2026-12-31 a second reviewer went over all of them twice: about 50 were dropped, and names,
+plates and children's faces were cropped out or blurred. Short on photos of our own: water slides (4), slip-and-slides,
+photo booths, folding and round tables (1 each); big kinds therefore also borrow the closest kind's photos, tagged
+"Similar" (`ALSO` in `photos.ts`), and `apart()` keeps cards with the same photo from ending up next to each other.
 
 ## Pages
 
