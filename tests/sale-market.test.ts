@@ -1,4 +1,4 @@
-/** Going rates and badges: every one rests on ads we list, and says which. Drawings: one of ours for every kind. */
+/** Going rates and badges: every one rests on ads we list, and says which. Photos: a real one of the same kind, never of the item itself. */
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { allKinds } from "@/lib/explain";
@@ -49,14 +49,19 @@ describe("badges", () => {
   });
 });
 
-describe("drawings", () => {
-  it("every kind has one, and it is our own file", () => {
+describe("photos on ads", () => {
+  it("every kind has one, and most have one of their own kind", () => {
     for (const k of allKinds()) expect(fs.existsSync(`public${artFor(k.id, k.name).src}`), k.id).toBe(true);
-    const own = allKinds().filter((k) => !artFor(k.id, k.name).src.includes("midway")).length;
-    expect(own / allKinds().length).toBeGreaterThan(0.8);
+    const own = allKinds().filter((k) => artFor(k.id, k.name).match !== "midway").length;
+    expect(own / allKinds().length).toBeGreaterThan(0.5);
   });
   it("an ad we can't name gets the midway, not a guess", () => {
-    expect(artOf({ title: "Moby Dick", section: "carnival-rides" }).src).toContain("midway");
-    expect(artOf({ title: "Chance carousel", section: "carnival-rides" }).src).toContain("carousels");
+    expect(artOf({ title: "Moby Dick", section: "carnival-rides" }).match).toBe("midway");
+    const carousel = artOf({ title: "Chance carousel", section: "carnival-rides" });
+    expect([carousel.match, carousel.src.startsWith("/photos/carousel-")]).toEqual(["same", true]);
+  });
+  it("an ad keeps its photo from day to day", () => {
+    const l = { id: "u12", title: "Eli Bridge Ferris wheel", section: "carnival-rides" as const };
+    expect(artOf(l)).toEqual(artOf({ ...l }));
   });
 });

@@ -4,8 +4,11 @@ import { Breadcrumbs, FaqSection, JsonLd } from "@/components/pseo";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { partyLabel, PARTY_TYPES, partyType, statesOf, typesInCategory, typesInState, type PartyType } from "@/lib/party";
 import { PARTY_CATEGORIES, partyCategory, type PartyCategory } from "@/lib/party/categories";
+import { PhotoCredit } from "@/components/PhotoCredit";
 import { PARTY_NAMES, partyArt } from "@/lib/party/names";
 import type { PartyCard, PartyItem } from "@/lib/party/pack";
+import { partyPhoto, typePhoto } from "@/lib/party/photos";
+import type { LibraryPhoto } from "@/lib/photos";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { stateByCode, type Faq } from "@/lib/taxonomy";
@@ -19,10 +22,11 @@ const categoryName = (id: string) => partyCategory(id)?.name ?? categoryPageById
 const crumb = (id: string) => ({ name: categoryName(id), path: paths.category(id) });
 const total = (types: PartyType[]) => types.reduce((n, t) => n + t.items, 0);
 
-function Drawing({ type, className }: { type: string; className: string }) {
-  const src = partyArt(type);
-  // eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize
-  return src ? <img src={src} alt="" width={800} height={600} loading="lazy" decoding="async" className={className} /> : null;
+/** A real photo of the same kind of thing; our own drawing for the kinds we have no photo of yet. */
+function Picture({ photo, type, className }: { photo: LibraryPhoto | null; type: string; className: string }) {
+  const src = photo?.src ?? partyArt(type);
+  // eslint-disable-next-line @next/next/no-img-element -- already the right size
+  return src ? <img src={src} alt={photo?.alt ?? ""} width={960} height={640} loading="lazy" decoding="async" className={className} /> : null;
 }
 
 export function TypeCards({ types, state }: { types: { type: PartyType; items: number }[]; state?: string }) {
@@ -31,7 +35,7 @@ export function TypeCards({ types, state }: { types: { type: PartyType; items: n
       {types.map(({ type, items: n }) => (
         <li key={type.id}>
           <Link href={state ? paths.rental(`${type.id}/${state}`) : paths.rentalType(type.id)} className="card flex h-full items-center gap-4 overflow-hidden p-4 transition-colors hover:border-ink">
-            <Drawing type={type.id} className="h-14 w-[4.5rem] shrink-0 rounded-lg object-cover" />
+            <Picture photo={typePhoto(type.id)} type={type.id} className="h-16 w-24 shrink-0 rounded-lg object-cover" />
             <span className="min-w-0 flex-1"><span className="block font-bold leading-snug">{partyLabel(type.id)}</span><span className="text-sm text-muted">{items(n)}</span></span>
             <ArrowRightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
@@ -41,17 +45,29 @@ export function TypeCards({ types, state }: { types: { type: PartyType; items: n
   );
 }
 
-const ItemCards = ({ cards }: { cards: PartyCard[] }) => (
+export const ItemCards = ({ cards }: { cards: PartyCard[] }) => (
   <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="party-items">
-    {cards.map((c) => (
-      <li key={c.id}>
-        <Link href={paths.rental(c.id)} className="card flex h-full flex-col p-5 transition-colors hover:border-ink">
-          <span className="font-bold leading-snug">{c.name}</span>
-          {c.line && <span className="mt-1 text-sm text-ink-soft">{c.line}</span>}
-          <span className="mt-auto pt-3 text-xs text-muted">Operator based in {stateByCode(c.state)?.name}</span>
-        </Link>
-      </li>
-    ))}
+    {cards.map((c) => {
+      const photo = partyPhoto(c.id.split("/")[0], c.id, c.name);
+      return (
+        <li key={c.id}>
+          <Link href={paths.rental(c.id)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink">
+            {photo && (
+              <span className="relative block">
+                {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+                <img src={photo.src} alt="" width={960} height={640} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+                <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-white" data-testid="photo-tag">Same kind, not this one</span>
+              </span>
+            )}
+            <span className="flex flex-1 flex-col p-5">
+              <span className="font-bold leading-snug">{c.name}</span>
+              {c.line && <span className="mt-1 text-sm text-ink-soft">{c.line}</span>}
+              <span className="mt-auto pt-3 text-xs text-muted">Operator based in {stateByCode(c.state)?.name}</span>
+            </span>
+          </Link>
+        </li>
+      );
+    })}
   </ul>
 );
 
@@ -133,6 +149,7 @@ export function PartyTypePage({ type, cards }: { type: PartyType; cards: PartyCa
   const states = statesOf(type);
   const crumbs = [HOME, crumb(type.category), { name: partyLabel(type.id), path }];
   const others = typesInCategory(type.category).filter((t) => t.id !== type.id);
+  const face = typePhoto(type.id);
   return (
     <Shell>
       <JsonLd nodes={pageGraph({ path, name: w.h1, description: w.description, type: "CollectionPage", crumbs, service: {}, faq: type.faqs })} />
@@ -144,7 +161,10 @@ export function PartyTypePage({ type, cards }: { type: PartyType; cards: PartyCa
           <p className="mt-3 text-sm text-muted" data-testid="party-count">{items(type.items)} from {fmt(type.operators)} rental compan{type.operators === 1 ? "y" : "ies"} in {states.length} state{states.length === 1 ? "" : "s"}.</p>
           <Link href={paths.connect({ rideType: type.id })} className="btn-primary mt-5">Get the companies near me <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
-        <Drawing type={type.id} className="hidden aspect-[4/3] w-full rounded-2xl object-cover lg:block" />
+        <figure>
+          <Picture photo={face} type={type.id} className="aspect-[3/2] w-full rounded-2xl object-cover" />
+          {face && <figcaption className="mt-2 text-xs text-muted">An example. <PhotoCredit photo={face} /></figcaption>}
+        </figure>
       </div>
       <section className="mt-12" aria-labelledby="by-state">
         <h2 id="by-state" className="text-2xl">Pick your state</h2>
@@ -222,6 +242,7 @@ export function PartyItemPage({ item }: { item: PartyItem }) {
   const { one, many } = PARTY_NAMES[type.id];
   const crumbs = [HOME, crumb(type.category), { name: partyLabel(type.id), path: paths.rentalType(type.id) }, { name: item.name, path }];
   const cta = paths.connect({ item: item.id, state: state.slug });
+  const photo = partyPhoto(item.type, item.id, item.name);
   const ask = type.faqs.filter((f): f is Faq => !!f.a).slice(0, 4);
   return (
     <Shell>
@@ -245,9 +266,9 @@ export function PartyItemPage({ item }: { item: PartyItem }) {
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="card overflow-hidden">
-            <Drawing type={type.id} className="aspect-[4/3] w-full object-cover" />
+            <Picture photo={photo} type={type.id} className="aspect-[3/2] w-full object-cover" />
             <div className="p-5">
-              {partyArt(type.id) && <p className="text-xs text-muted">A drawing of this kind of thing, not this one.</p>}
+              {photo ? <p className="text-xs text-muted">The same kind of thing, not this one. Ask the company for photos. <PhotoCredit photo={photo} /></p> : partyArt(type.id) && <p className="text-xs text-muted">A drawing of this kind of thing, not this one. Ask the company for photos.</p>}
               <p className="mt-1 text-sm text-ink-soft">Operator based in {state.name}</p>
               <Link href={cta} className="btn-primary mt-4 w-full justify-center" data-testid="party-cta">See who rents it</Link>
               <p className="mt-3 text-xs text-muted">Free. A few questions about your event first, then the company&rsquo;s phone and website.</p>

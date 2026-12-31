@@ -22,6 +22,7 @@ clear kind, packages, and companies the sheet says to check first.
 | The items | Cloudflare KV `carnivalriderental-party-items`, binding `PARTY_ITEMS` | through the pages, without the operator key |
 | Company names, phones, websites | `operator_directory` in the ledger database | after the qualifying form only |
 | Names of kinds, our drawings | `src/lib/party/names.ts` | yes |
+| Which photo stands for which kind | `src/lib/party/photos.ts` (photos: `src/lib/photos`) | yes |
 | Copy of the eleven new categories | `src/lib/party/categories.ts` | yes |
 
 Private columns, never on a page, in code sent to the browser, JSON-LD, metadata, alt text, sitemaps or logs:
@@ -30,7 +31,8 @@ company_website, original_product_name, original_product_url, source_url, source
 rental_price_usd, pricing_unit, product_id, company_id, notes`. `pack.ts` copies a fixed list of public columns by name,
 so a new column in the sheet stays private until someone adds it there. Prices in the sheet are for planning; the form
 shows a range only for kinds with checked prices in `published-prices.ts`, and says so for the others. No photos from
-`primary_image_url`; the pages use our own drawings and say so.
+`primary_image_url`; the pages show a free photo of the same kind of
+thing (or our own drawing where we have none) and say so.
 
 ## Pages
 

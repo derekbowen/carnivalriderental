@@ -118,9 +118,10 @@ describe("the pages", () => {
       expect(h).toContain(paths.saleGo(l.id));
       // The seller's own page is reached through our counter, and nothing of theirs is copied.
       expect(h).not.toMatch(/usedrides\.com\/rides\/|amazonaws|676/);
-      // Pictures are our own drawings, and the page says so.
-      expect([...h.matchAll(/<img[^>]* src="([^"]+)"/g)].every((m) => m[1].startsWith("/illustrations/"))).toBe(true);
-      expect(h).toContain("A drawing, not this one");
+      // Pictures are from the photo library, never the seller's, and the page says they aren't the item.
+      expect([...h.matchAll(/<img[^>]* src="([^"]+)"/g)].every((m) => m[1].startsWith("/photos/"))).toBe(true);
+      expect(h).toMatch(/not the one for sale\.|We have no photo of this kind/);
+      expect(h).toContain("photo-credit");
       expect(h.replace(/<[^>]+>/g, " ").split(/\s+/).length, l.title).toBeGreaterThan(250);
     }
   });
@@ -141,8 +142,10 @@ describe("the pages", () => {
     const ads = await openListings(db);
     for (const h of [renderToStaticMarkup(SaleHome({ ads })), ...SALE_SECTIONS.map((section) => renderToStaticMarkup(SaleSectionPage({ section, ads }))), await html("u101")]) {
       const links = [...h.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== "/" && x !== paths.privacy() && !x.startsWith("#"));
-      expect(links.filter((x) => !x.startsWith("/rides-for-sale") && !x.startsWith("/api/sale/"))).toEqual([]);
+      expect(links.filter((x) => !x.startsWith("https://www.loc.gov/item/") && !x.startsWith("/rides-for-sale") && !x.startsWith("/api/sale/"))).toEqual([]);
       expect(h).not.toMatch(/"@type":"(Product|Offer)"/);
+      // A photo on a card is of another one like it, and is tagged so.
+      expect(h.match(/<img [^>]*src="\/photos\/[^"]+" alt=""/g)?.length ?? 0).toBe(h.match(/data-testid="photo-tag"/g)?.length ?? 0);
     }
     // And no rental page reads the sale ads.
     const importers: string[] = [];

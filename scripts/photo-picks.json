@@ -1,0 +1,1408 @@
+{
+ "ferris-wheel": [
+  {
+   "id": "2015634076",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34000:34060/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015634076/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  },
+  {
+   "id": "2013632994",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22537/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632994/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  },
+  {
+   "id": "2013632982",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22525/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632982/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  },
+  {
+   "id": "2013633010",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22553/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013633010/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  },
+  {
+   "id": "2017882513",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:45700:45765/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017882513/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  },
+  {
+   "id": "2017881025",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:44100:44143/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017881025/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  },
+  {
+   "id": "2013632081",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:21600:21621/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632081/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Ferris wheel",
+   "crop": null
+  }
+ ],
+ "kiddie-ferris-wheel": [
+  {
+   "id": "2016630293",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39475/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630293/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small Ferris wheel",
+   "crop": null
+  }
+ ],
+ "carousel": [
+  {
+   "id": "2010640549",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:08700:08736/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2010640549/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2010640552",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:08700:08739/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2010640552/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2016632407",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:41500:41589/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016632407/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2016632408",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:41500:41590/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016632408/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2017885351",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:48700:48721/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017885351/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2016630316",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39498/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630316/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2017711610",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09524v.jpg",
+   "page": "https://www.loc.gov/item/2017711610/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "swings": [
+  {
+   "id": "2013633014",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22557/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013633014/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  },
+  {
+   "id": "2013633017",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22560/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013633017/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  },
+  {
+   "id": "2013633005",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22548/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013633005/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  },
+  {
+   "id": "2013630667",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:21200:21239/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013630667/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  },
+  {
+   "id": "2013630665",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:21200:21237/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013630665/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  }
+ ],
+ "zipper": [
+  {
+   "id": "2013632992",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22535/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632992/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Zipper ride at a state fair",
+   "crop": null
+  },
+  {
+   "id": "2017712204",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10118v.jpg",
+   "page": "https://www.loc.gov/item/2017712204/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Zipper ride at a state fair",
+   "crop": [
+    0.06,
+    0.08,
+    0.94,
+    0.5
+   ]
+  },
+  {
+   "id": "2017711812",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09700/09726v.jpg",
+   "page": "https://www.loc.gov/item/2017711812/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Zipper ride at a state fair",
+   "crop": [
+    0.06,
+    0.08,
+    0.94,
+    0.52
+   ]
+  }
+ ],
+ "looping-ring": [
+  {
+   "id": "2013632991",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22534/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632991/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A looping ring ride at a state fair",
+   "crop": null
+  },
+  {
+   "id": "2013632990",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22533/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632990/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A looping ring ride at a state fair",
+   "crop": null
+  }
+ ],
+ "pendulum": [
+  {
+   "id": "2015631919",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31800:31844/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015631919/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A pendulum ride seen from below",
+   "crop": null
+  }
+ ],
+ "octopus": [
+  {
+   "id": "2017712240",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10154v.jpg",
+   "page": "https://www.loc.gov/item/2017712240/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A spider ride with cars on long arms",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "bobsled": [
+  {
+   "id": "2017711654",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09568v.jpg",
+   "page": "https://www.loc.gov/item/2017711654/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A bobsled-style ride that runs in a fast circle",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "pirate-ship": [
+  {
+   "id": "2017712399",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10300/10313v.jpg",
+   "page": "https://www.loc.gov/item/2017712399/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A swinging pirate ship ride",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017712392",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10300/10306v.jpg",
+   "page": "https://www.loc.gov/item/2017712392/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A swinging pirate ship ride",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "trabant": [
+  {
+   "id": "2016630298",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39480/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630298/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A tilting disc ride at a state fair",
+   "crop": null
+  },
+  {
+   "id": "2016630299",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39481/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630299/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A tilting disc ride at a state fair",
+   "crop": null
+  }
+ ],
+ "kiddie-planes": [
+  {
+   "id": "2013630660",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:21200:21232/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013630660/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A kiddie ride with small helicopters",
+   "crop": null
+  }
+ ],
+ "kiddie-cars": [
+  {
+   "id": "2015631917",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31800:31842/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015631917/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A kiddie ride with small cars and motorcycles",
+   "crop": null
+  },
+  {
+   "id": "2017712264",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10178v.jpg",
+   "page": "https://www.loc.gov/item/2017712264/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A kiddie ride with small cars and motorcycles",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "family-coaster": [
+  {
+   "id": "2015634075",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34000:34059/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015634075/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A dragon coaster at a state fair",
+   "crop": null
+  }
+ ],
+ "coaster": [
+  {
+   "id": "2017711730",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09600/09644v.jpg",
+   "page": "https://www.loc.gov/item/2017711730/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A steel roller coaster",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017712251",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10165v.jpg",
+   "page": "https://www.loc.gov/item/2017712251/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A steel roller coaster",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017712043",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09900/09957v.jpg",
+   "page": "https://www.loc.gov/item/2017712043/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A steel roller coaster",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017711719",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09600/09633v.jpg",
+   "page": "https://www.loc.gov/item/2017711719/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A steel roller coaster",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "wooden-coaster": [
+  {
+   "id": "2013630668",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:21200:21240/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013630668/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A wooden roller coaster",
+   "crop": null
+  },
+  {
+   "id": "2015631921",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31800:31846/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015631921/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A wooden roller coaster",
+   "crop": null
+  },
+  {
+   "id": "2017881818",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:45000:45004/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017881818/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A wooden roller coaster",
+   "crop": null
+  },
+  {
+   "id": "2017881027",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:44100:44145/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017881027/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A wooden roller coaster",
+   "crop": null
+  },
+  {
+   "id": "2017882175",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:45400:45426/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017882175/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A wooden roller coaster",
+   "crop": null
+  }
+ ],
+ "haunted-house": [
+  {
+   "id": "2015631918",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31800:31843/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015631918/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A haunted house ride",
+   "crop": null
+  },
+  {
+   "id": "2017712400",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10300/10314v.jpg",
+   "page": "https://www.loc.gov/item/2017712400/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A haunted house ride",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017711716",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09600/09630v.jpg",
+   "page": "https://www.loc.gov/item/2017711716/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A haunted house ride",
+   "crop": [
+    0.06,
+    0.12,
+    0.94,
+    0.52
+   ]
+  },
+  {
+   "id": "2017712048",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09900/09962v.jpg",
+   "page": "https://www.loc.gov/item/2017712048/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A haunted house ride",
+   "crop": [
+    0.06,
+    0.3,
+    0.94,
+    0.7
+   ]
+  }
+ ],
+ "game-stand": [
+  {
+   "id": "2013632984",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22527/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632984/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival game stand",
+   "crop": null
+  },
+  {
+   "id": "2013632988",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22531/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632988/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival game stand",
+   "crop": null
+  },
+  {
+   "id": "2013632996",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22539/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632996/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival game stand",
+   "crop": null
+  },
+  {
+   "id": "2013632987",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22530/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632987/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival game stand",
+   "crop": null
+  },
+  {
+   "id": "2020720963",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/62600/62698v.jpg",
+   "page": "https://www.loc.gov/item/2020720963/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival game stand",
+   "crop": null
+  }
+ ],
+ "shooting-game": [
+  {
+   "id": "2020720963",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/62600/62698v.jpg",
+   "page": "https://www.loc.gov/item/2020720963/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A shooting gallery game stand",
+   "crop": null
+  }
+ ],
+ "water-race": [
+  {
+   "id": "2013632987",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22530/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632987/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A water gun game stand",
+   "crop": null
+  },
+  {
+   "id": "2020720728",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/62400/62463v.jpg",
+   "page": "https://www.loc.gov/item/2020720728/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A water gun game stand",
+   "crop": null
+  }
+ ],
+ "food-stand": [
+  {
+   "id": "2017685081",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34500:34598/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017685081/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  },
+  {
+   "id": "2016630318",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39500:39500/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630318/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  },
+  {
+   "id": "2016630286",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39468/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630286/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  },
+  {
+   "id": "2016630321",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39500:39503/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630321/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  },
+  {
+   "id": "2013632986",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22529/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632986/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  },
+  {
+   "id": "2020720960",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/62600/62695v.jpg",
+   "page": "https://www.loc.gov/item/2020720960/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  },
+  {
+   "id": "2017879973",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:43000:43069/full/pct:100/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017879973/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A fair food stand",
+   "crop": null
+  }
+ ],
+ "funnel-cake": [
+  {
+   "id": "2017685081",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34500:34598/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017685081/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A stand selling funnel cakes",
+   "crop": null
+  },
+  {
+   "id": "2013632986",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22529/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632986/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A stand selling funnel cakes",
+   "crop": null
+  }
+ ],
+ "lemonade": [
+  {
+   "id": "2014631851",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:27600:27651/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2014631851/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A lemonade stand at a fair",
+   "crop": null
+  },
+  {
+   "id": "2017883024",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:46200:46276/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017883024/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A lemonade stand at a fair",
+   "crop": null
+  }
+ ],
+ "popcorn": [
+  {
+   "id": "2023697422",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/70900/70934v.jpg",
+   "page": "https://www.loc.gov/item/2023697422/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A corn popper at work",
+   "crop": null
+  }
+ ],
+ "food-truck": [
+  {
+   "id": "2024642039",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/72400/72495v.jpg",
+   "page": "https://www.loc.gov/item/2024642039/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A food truck",
+   "crop": null
+  }
+ ],
+ "giant-slide": [
+  {
+   "id": "2018701744",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/53700/53708v.jpg",
+   "page": "https://www.loc.gov/item/2018701744/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A giant slide at a fair",
+   "crop": [
+    0,
+    0.12,
+    1,
+    0.55
+   ]
+  },
+  {
+   "id": "2017712269",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10183v.jpg",
+   "page": "https://www.loc.gov/item/2017712269/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A giant slide at a fair",
+   "crop": [
+    0.08,
+    0.2,
+    0.92,
+    0.62
+   ]
+  }
+ ],
+ "park-train": [
+  {
+   "id": "2016632572",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:41700:41754/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016632572/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small train that carries passengers through a park",
+   "crop": null
+  },
+  {
+   "id": "2016632577",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:41700:41759/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016632577/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small train that carries passengers through a park",
+   "crop": null
+  },
+  {
+   "id": "2017688865",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:38900:38973/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017688865/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small train that carries passengers through a park",
+   "crop": null
+  },
+  {
+   "id": "2017688866",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:38900:38974/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017688866/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small train that carries passengers through a park",
+   "crop": null
+  }
+ ],
+ "go-karts": [
+  {
+   "id": "2010638506",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:07000:07092/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2010638506/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Go-karts on a track",
+   "crop": null
+  },
+  {
+   "id": "2017711649",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09563v.jpg",
+   "page": "https://www.loc.gov/item/2017711649/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Go-karts on a track",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "mini-golf": [
+  {
+   "id": "2018700288",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/52100/52169v.jpg",
+   "page": "https://www.loc.gov/item/2018700288/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A miniature golf course",
+   "crop": null
+  },
+  {
+   "id": "2018663280",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/49500/49562v.jpg",
+   "page": "https://www.loc.gov/item/2018663280/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A miniature golf course",
+   "crop": null
+  },
+  {
+   "id": "2010638500",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:07000:07086/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2010638500/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A miniature golf course",
+   "crop": null
+  },
+  {
+   "id": "2017705405",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/03200/03295v.jpg",
+   "page": "https://www.loc.gov/item/2017705405/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A miniature golf course",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017705479",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/03300/03369v.jpg",
+   "page": "https://www.loc.gov/item/2017705479/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A miniature golf course",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017705491",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/03300/03381v.jpg",
+   "page": "https://www.loc.gov/item/2017705491/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A miniature golf course",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "petting-zoo": [
+  {
+   "id": "2019688858",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/56300/56374v.jpg",
+   "page": "https://www.loc.gov/item/2019688858/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Farm animals in a petting zoo",
+   "crop": null
+  },
+  {
+   "id": "2015631864",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31700:31789/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015631864/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Farm animals in a petting zoo",
+   "crop": null
+  },
+  {
+   "id": "2020744317",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/66500/66508v.jpg",
+   "page": "https://www.loc.gov/item/2020744317/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Farm animals in a petting zoo",
+   "crop": null
+  }
+ ],
+ "bumper-cars": [
+  {
+   "id": "2012631545",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:20100:20136/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2012631545/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A bumper car",
+   "crop": null
+  }
+ ],
+ "ticket-box": [
+  {
+   "id": "2017712270",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10184v.jpg",
+   "page": "https://www.loc.gov/item/2017712270/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A ticket booth",
+   "crop": [
+    0.08,
+    0.2,
+    0.92,
+    0.68
+   ]
+  }
+ ],
+ "arcade": [
+  {
+   "id": "2017711587",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09501v.jpg",
+   "page": "https://www.loc.gov/item/2017711587/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Arcade game machines",
+   "crop": [
+    0.08,
+    0.25,
+    0.95,
+    0.72
+   ]
+  },
+  {
+   "id": "2017709053",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/06900/06961v.jpg",
+   "page": "https://www.loc.gov/item/2017709053/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Arcade game machines",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017711573",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09400/09487v.jpg",
+   "page": "https://www.loc.gov/item/2017711573/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Arcade game machines",
+   "crop": [
+    0.06,
+    0.08,
+    0.94,
+    0.5
+   ]
+  }
+ ],
+ "midway": [
+  {
+   "id": "2015634080",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34000:34064/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2015634080/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival midway",
+   "crop": null
+  },
+  {
+   "id": "2017685082",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34500:34599/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017685082/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival midway",
+   "crop": null
+  },
+  {
+   "id": "2017711679",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09593v.jpg",
+   "page": "https://www.loc.gov/item/2017711679/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival midway",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017711648",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09562v.jpg",
+   "page": "https://www.loc.gov/item/2017711648/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival midway",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2013633013",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22556/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013633013/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival midway",
+   "crop": null
+  },
+  {
+   "id": "2017712206",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10120v.jpg",
+   "page": "https://www.loc.gov/item/2017712206/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A carnival midway",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "elephants": [
+  {
+   "id": "2017712308",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10200/10222v.jpg",
+   "page": "https://www.loc.gov/item/2017712308/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A flying elephant ride for children",
+   "crop": [
+    0.05,
+    0.1,
+    0.72,
+    0.9
+   ]
+  }
+ ],
+ "water-slide": [
+  {
+   "id": "2017711864",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09700/09778v.jpg",
+   "page": "https://www.loc.gov/item/2017711864/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A water slide",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017712153",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10000/10067v.jpg",
+   "page": "https://www.loc.gov/item/2017712153/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A water slide",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ],
+ "skee-ball": [
+  {
+   "id": "2017709053",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/06900/06961v.jpg",
+   "page": "https://www.loc.gov/item/2017709053/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Skee ball lanes in an arcade",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017711575",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09400/09489v.jpg",
+   "page": "https://www.loc.gov/item/2017711575/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Skee ball lanes in an arcade",
+   "crop": [
+    0.06,
+    0.12,
+    0.94,
+    0.55
+   ]
+  }
+ ],
+ "ice-cream": [
+  {
+   "id": "2017709534",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/07400/07442v.jpg",
+   "page": "https://www.loc.gov/item/2017709534/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "An ice cream stand",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  },
+  {
+   "id": "2017709438",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/07300/07346v.jpg",
+   "page": "https://www.loc.gov/item/2017709438/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "An ice cream stand",
+   "crop": [
+    0.05,
+    0.06,
+    0.95,
+    0.94
+   ]
+  }
+ ]
+}

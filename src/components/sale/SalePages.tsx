@@ -3,7 +3,8 @@ import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
 import { Breadcrumbs, JsonLd } from "@/components/pseo";
 import { BuyerForm } from "@/components/sale/BuyerForm";
 import type { Kind } from "@/lib/explain";
-import { artOf } from "@/lib/sale/art";
+import { artOf, type SaleArt } from "@/lib/sale/art";
+import { PhotoCredit } from "@/components/PhotoCredit";
 import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS } from "@/lib/sale/inquiry";
 import { badges, goingRate, ratesByKind, rateText, type Badge, type GoingRate } from "@/lib/sale/market";
 import { OWN, type PublicAd } from "@/lib/sale/own";
@@ -23,6 +24,9 @@ const sourceName = (l: SaleListing) => (l.source === OWN ? "this site" : sourceB
 const titled = (s: string) => s.replace(/\b(?!and\b|or\b|for\b)[a-z]/g, (c) => c.toUpperCase());
 const HOME = { name: "Rides for sale", path: paths.sale() };
 
+/** On the photo itself: a card must never look like it shows the thing for sale when it doesn't. */
+const TAG: Record<SaleArt["match"], string> = { same: "Same kind, not this one", alike: "Similar, not this one", midway: "Not this one" };
+
 const TONES: Record<Badge["tone"], string> = { good: "bg-ok-wash text-ok", plain: "bg-canvas text-ink-soft ring-1 ring-inset ring-line-strong", careful: "bg-warn-wash text-warn" };
 const Chip = ({ b }: { b: Badge }) => <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${TONES[b.tone]}`}>{b.label}</span>;
 
@@ -31,8 +35,13 @@ function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; pictu
   const chips = badges(l, ads).slice(0, 2);
   return (
     <Link href={listingPath(l)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink" data-testid="sale-card">
-      {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize */}
-      {picture && <img src={l.photos ? paths.salePhoto(l.id, 1) : artOf(l).src} alt="" width={800} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />}
+      {picture && (
+        <span className="relative block">
+          {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+          <img src={l.photos ? paths.salePhoto(l.id, 1) : artOf(l).src} alt="" width={960} height={640} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+          {!l.photos && <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-white" data-testid="photo-tag">{TAG[artOf(l).match]}</span>}
+        </span>
+      )}
       <span className="flex flex-1 flex-col p-5">
         <span className="text-lg font-extrabold">{priceText(l)}</span>
         <span className="mt-1 font-bold leading-snug">{l.title}</span>
@@ -308,9 +317,9 @@ export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleLi
               ))}
             </ul>
           ) : <figure className="mt-6">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing of our own, nothing to resize */}
-            <img src={art.src} alt={art.alt} width={800} height={600} className="aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
-            <figcaption className="mt-2 text-xs text-muted">A drawing, not this one. {l.source === OWN ? "The seller sent no photos, so ask for some." : <>The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</>}</figcaption>
+            {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+            <img src={art.src} alt={`${art.alt}, not the one for sale`} width={960} height={640} className="aspect-[3/2] w-full rounded-2xl border border-line object-cover" />
+            <figcaption className="mt-2 text-xs text-muted">{art.match === "midway" ? "A carnival midway. We have no photo of this kind of equipment yet." : art.match === "alike" ? "Something similar, not the one for sale." : "The same kind of thing, not the one for sale."} <PhotoCredit photo={art} /> {l.source === OWN ? "The seller sent no photos, so ask for some." : <>The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</>}</figcaption>
           </figure>}
           {own && (
             <section className="mt-8" aria-labelledby="seller-says" data-testid="seller-says">
