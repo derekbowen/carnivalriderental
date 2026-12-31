@@ -28,6 +28,17 @@ export function rideDetail(id: string): RideDetail | null {
   return r ? { ...toCard(r), photos: r.photo ? [{ src: r.photo, alt: `${r.title} — photo 1` }] : [], facts: r.facts } : null;
 }
 
+/**
+ * Browser and search title of a ride page: "Zipper Carnival Ride Rental in Ohio". Many operators list the
+ * same ride, so the state tells the pages apart; the words "carnival ride" are left out when the ride's own
+ * name says "ride" or when they would push the title past what search results show.
+ */
+export function rideListingTitle(title: string, stateName: string | null): string {
+  const where = stateName ? ` in ${stateName}` : "";
+  const full = `${title} Carnival Ride Rental${where}`;
+  return /\brides?\b/i.test(title) || full.length > 60 ? `${title} Rental${where}` : full;
+}
+
 export interface ClassShowcase {
   id: string;
   label: string;

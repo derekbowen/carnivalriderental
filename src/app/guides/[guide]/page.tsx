@@ -8,7 +8,8 @@ import { FOOTER_EVENTS, FOOTER_RIDE_TYPES } from "@/lib/seo/footer-links";
 import { seoMetadata } from "@/lib/seo/metadata";
 import { guideGate } from "@/lib/seo/pseo";
 import { paths } from "@/lib/seo/routes";
-import { pageGraph } from "@/lib/seo/structured-data";
+import { articleNode, pageGraph } from "@/lib/seo/structured-data";
+import { BRAND } from "@/lib/config";
 
 /**
  * Buyer education: free, public, substantial. Indexable only for the exact paths in the approved
@@ -17,6 +18,8 @@ import { pageGraph } from "@/lib/seo/structured-data";
 export const dynamicParams = false;
 
 type P = { guide: string };
+
+const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 export function generateStaticParams(): P[] {
   return GUIDES.map((g) => ({ guide: g.id }));
@@ -34,19 +37,26 @@ export default async function GuidePage({ params }: { params: Promise<P> }) {
   const path = paths.guide(g.id);
   const crumbs = [{ name: "Home", path: paths.home() }, { name: g.title, path }];
   const checklistTitle = g.checklistTitle ?? "Quote comparison checklist";
+  const contents = [...(g.figures ? [{ id: "figures", heading: g.figures.heading }] : []), ...g.sections, { id: "checklist", heading: checklistTitle }];
   const related = (g.related ?? []).flatMap((r) => {
     const other = guideById(r.id);
     return other ? [{ ...r, title: other.title, href: paths.guide(other.id) }] : [];
   });
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <JsonLd nodes={pageGraph({ path, name: g.title, description: g.metaDescription, type: "WebPage", crumbs, faq: g.faq, video: g.video && { ...g.video, name: g.video.title } })} />
+      <JsonLd nodes={[...pageGraph({ path, name: g.title, description: g.metaDescription, type: "WebPage", crumbs, faq: g.faq, video: g.video && { ...g.video, name: g.video.title }, hasArticle: true }), articleNode({ path, headline: g.title, description: g.answer, published: g.published, updated: g.updated })]} />
       <Breadcrumbs items={crumbs} />
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_320px]">
-        <article>
+        {/* min-w-0: a grid cell grows to its widest content otherwise, and the figures table would widen the page on phones. */}
+        <article className="min-w-0">
           <p className="eyebrow">Buyer guide</p>
           <h1 className="mt-2 text-4xl sm:text-5xl">{g.title}</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">{g.intro}</p>
+          <p className="mt-3 text-sm text-muted">By {BRAND.name} · Updated <time dateTime={g.updated}>{longDate(g.updated)}</time></p>
+          <div className="mt-5 max-w-3xl rounded-2xl border border-line bg-accent-wash p-5" data-testid="guide-answer">
+            <p className="text-sm font-semibold">Short answer</p>
+            <p className="mt-1 text-lg leading-relaxed">{g.answer}</p>
+          </div>
+          <p className="mt-6 max-w-3xl leading-relaxed text-ink-soft">{g.intro}</p>
 
           {g.video && (
             <section aria-labelledby="video-heading" className="mt-8 grid items-start gap-6 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[240px_1fr]">
@@ -72,10 +82,32 @@ export default async function GuidePage({ params }: { params: Promise<P> }) {
           <nav aria-label="In this guide" className="mt-8 rounded-2xl border border-line bg-surface p-5">
             <p className="text-sm font-semibold">In this guide</p>
             <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
-              {g.sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`} className="text-ink-soft hover:text-ink hover:underline">{i + 1}. {s.heading}</a></li>)}
-              <li><a href="#checklist" className="text-ink-soft hover:text-ink hover:underline">{g.sections.length + 1}. {checklistTitle}</a></li>
+              {contents.map((c, i) => <li key={c.id}><a href={`#${c.id}`} className="text-ink-soft hover:text-ink hover:underline">{i + 1}. {c.heading}</a></li>)}
             </ol>
           </nav>
+
+          {g.figures && (
+            <section id="figures" className="mt-12 scroll-mt-24" aria-labelledby="figures-heading">
+              <h2 id="figures-heading" className="text-3xl">{g.figures.heading}</h2>
+              {/* Scrolls sideways on a phone; focusable so it can be scrolled from the keyboard. */}
+              <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface" tabIndex={0} role="region" aria-labelledby="figures-heading">
+                <table className="w-full min-w-[560px] text-left text-sm" data-testid="guide-figures">
+                  <thead className="border-b border-line-strong">
+                    <tr>{g.figures.columns.map((c) => <th key={c} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold">{c}</th>)}</tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {g.figures.rows.map(([name, ...cells]) => (
+                      <tr key={name}>
+                        <th scope="row" className="px-4 py-2.5 font-medium">{name}</th>
+                        {cells.map((c, i) => <td key={i} className="whitespace-nowrap px-4 py-2.5 text-ink-soft">{c}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm text-muted">{g.figures.note}</p>
+            </section>
+          )}
 
           {g.sections.map((s) => (
             <section key={s.id} id={s.id} className="mt-12 scroll-mt-24" aria-labelledby={`${s.id}-heading`}>

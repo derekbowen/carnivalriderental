@@ -23,6 +23,7 @@ export const ids = {
   breadcrumb: (path: string) => `${canonicalUrl(path)}#breadcrumb`,
   itemList: (path: string) => `${canonicalUrl(path)}#itemlist`,
   service: (path: string) => `${canonicalUrl(path)}#service`,
+  article: (path: string) => `${canonicalUrl(path)}#article`,
   faq: (path: string) => `${canonicalUrl(path)}#faq`,
   video: (path: string) => `${canonicalUrl(path)}#video`,
 };
@@ -35,6 +36,7 @@ export function organizationNode(): Json {
     name: BRAND.name,
     legalName: BRAND.legalEntity,
     url: siteUrl(),
+    logo: { "@type": "ImageObject", url: canonicalUrl("/brand/carnival-ride-rental-icon-512.png"), width: 512, height: 512 },
     sameAs: SOCIAL_LINKS.map((s) => s.href),
     areaServed: { "@type": "Country", name: "United States" },
   };
@@ -74,7 +76,7 @@ export function breadcrumbs(items: { name: string; path: string }[]): Json {
 /** The page itself. `type` CollectionPage for hubs that list offerings. */
 export type PageType = "CollectionPage" | "WebPage" | "ItemPage";
 
-export function webPage(opts: { path: string; name: string; description: string; type?: PageType; hasItemList?: boolean; hasService?: boolean; hasBreadcrumb?: boolean; hasVideo?: boolean }): Json {
+export function webPage(opts: { path: string; name: string; description: string; type?: PageType; hasItemList?: boolean; hasService?: boolean; hasBreadcrumb?: boolean; hasVideo?: boolean; hasArticle?: boolean }): Json {
   return {
     "@type": opts.type ?? "CollectionPage",
     "@id": ids.page(opts.path),
@@ -85,7 +87,7 @@ export function webPage(opts: { path: string; name: string; description: string;
     isPartOf: ref(ids.website()),
     publisher: ref(ids.organization()),
     ...(opts.hasBreadcrumb === false ? {} : { breadcrumb: ref(ids.breadcrumb(opts.path)) }),
-    ...(opts.hasItemList ? { mainEntity: ref(ids.itemList(opts.path)) } : {}),
+    ...(opts.hasItemList ? { mainEntity: ref(ids.itemList(opts.path)) } : opts.hasArticle ? { mainEntity: ref(ids.article(opts.path)) } : {}),
     ...(opts.hasService ? { about: ref(ids.service(opts.path)) } : {}),
     ...(opts.hasVideo ? { video: ref(ids.video(opts.path)) } : {}),
     // The operator-side offer shown in the footer strip on every page.
@@ -141,6 +143,22 @@ export function faqPage(faq: Faq[], path: string): Json {
   };
 }
 
+/** A buyer guide as an article: its visible title, short answer, author line and dates. */
+export function articleNode(opts: { path: string; headline: string; description: string; published: string; updated: string }): Json {
+  return {
+    "@type": "Article",
+    "@id": ids.article(opts.path),
+    headline: opts.headline,
+    description: opts.description,
+    datePublished: opts.published,
+    dateModified: opts.updated,
+    inLanguage: "en-US",
+    isPartOf: ref(ids.page(opts.path)),
+    author: ref(ids.organization()),
+    publisher: ref(ids.organization()),
+  };
+}
+
 export interface VideoInfo {
   name: string;
   description: string;
@@ -188,10 +206,12 @@ export function pageGraph(opts: {
   list?: { name: string; cards: ListingCardModel[] };
   faq?: Faq[];
   video?: VideoInfo;
+  /** The page also carries articleNode() (buyer guides). */
+  hasArticle?: boolean;
 }): Json[] {
   const hasList = !!opts.list && opts.list.cards.length > 0;
   return [
-    webPage({ path: opts.path, name: opts.name, description: opts.description, type: opts.type, hasItemList: hasList, hasService: !!opts.service, hasBreadcrumb: !!opts.crumbs, hasVideo: !!opts.video }),
+    webPage({ path: opts.path, name: opts.name, description: opts.description, type: opts.type, hasItemList: hasList, hasService: !!opts.service, hasBreadcrumb: !!opts.crumbs, hasVideo: !!opts.video, hasArticle: opts.hasArticle }),
     ...(opts.crumbs ? [breadcrumbs(opts.crumbs)] : []),
     ...(opts.service
       ? [rentalService({ path: opts.path, name: opts.service.name ?? opts.name, description: opts.description, serviceType: opts.service.serviceType, areaServed: opts.service.areaServed })]

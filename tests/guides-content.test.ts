@@ -5,9 +5,11 @@
  */
 import { describe, expect, it } from "vitest";
 import { GUIDES, guideById } from "@/lib/content/guides";
+import { RIDES } from "@/lib/inventory";
+import { figuresFaq, footprintText, rideFigures, spaceFigure } from "@/lib/inventory/ride-figures";
 
 const textOf = (g: (typeof GUIDES)[number]) =>
-  [g.title, g.metaTitle, g.metaDescription, g.intro, g.checklistTitle, g.checklistIntro, ...g.sections.flatMap((s) => [s.heading, s.intro, s.note, ...s.items]), ...g.checklist.flatMap((c) => [c.group, ...c.questions]), ...g.faq.flatMap((f) => [f.q, f.a]), ...(g.related ?? []).map((r) => r.text)]
+  [g.title, g.metaTitle, g.metaDescription, g.answer, g.intro, g.figures?.heading, g.figures?.note, g.checklistTitle, g.checklistIntro, ...g.sections.flatMap((s) => [s.heading, s.intro, s.note, ...s.items]), ...g.checklist.flatMap((c) => [c.group, ...c.questions]), ...g.faq.flatMap((f) => [f.q, f.a]), ...(g.related ?? []).map((r) => r.text)]
     .filter(Boolean)
     .join("\n");
 
@@ -54,5 +56,57 @@ describe("buyer guides", () => {
     expect(wedding.related?.map((r) => r.id)).toContain("ferris-wheel-rental-cost");
     for (const id of ["whats-included"]) expect(cost.sections.find((s) => s.id === id)!.items.every((i) => i.endsWith("?")), id).toBe(true);
     for (const id of ["venue", "timing", "operator-questions"]) expect(wedding.sections.find((s) => s.id === id)!.items.every((i) => i.endsWith("?")), id).toBe(true);
+  });
+});
+
+describe("short answers and dates", () => {
+  it("every guide opens with a short answer that stands on its own, and dates that make sense", () => {
+    for (const g of GUIDES) {
+      const words = g.answer.split(/\s+/).length;
+      expect(words, g.id).toBeGreaterThanOrEqual(30);
+      expect(words, g.id).toBeLessThanOrEqual(75);
+      expect(g.published, g.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(g.updated >= g.published, g.id).toBe(true);
+      expect(g.metaTitle.length, g.id).toBeLessThanOrEqual(60);
+      expect(g.metaDescription.length, g.id).toBeLessThanOrEqual(165);
+    }
+  });
+});
+
+describe("ride figures from our listings", () => {
+  const f = rideFigures();
+
+  it("show a ride type only with enough listings behind it, and match the listings", () => {
+    expect(f.space.length).toBeGreaterThanOrEqual(10);
+    expect(f.height.length).toBeGreaterThanOrEqual(20);
+    for (const s of f.space) expect(s.listings, s.rideType).toBeGreaterThanOrEqual(5);
+    for (const h of f.height) expect(h.listings, h.rideType).toBeGreaterThanOrEqual(10);
+    const counted = RIDES.filter((r) => r.rideType === "carousel" && r.facts.some((x) => x.label === "Space needed (operator's figure)")).length;
+    expect(spaceFigure("carousel")!.listings).toBe(counted);
+  });
+
+  it("keep the sizes and heights in order and plausible", () => {
+    const area = (p: { long: number; short: number }) => p.long * p.short;
+    for (const s of f.space) {
+      expect(area(s.low), s.rideType).toBeLessThanOrEqual(area(s.middle));
+      expect(area(s.middle), s.rideType).toBeLessThanOrEqual(area(s.high));
+      expect(area(s.high), s.rideType).toBeLessThanOrEqual(area(s.largest));
+      expect(s.middle.long, s.rideType).toBeGreaterThanOrEqual(s.middle.short);
+    }
+    for (const h of f.height) {
+      expect(h.low, h.rideType).toBeGreaterThanOrEqual(24);
+      expect(h.low <= h.middle && h.middle <= h.high, h.rideType).toBe(true);
+      expect(h.high, h.rideType).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("the same number appears in the guide, its answer and the ride pages", () => {
+    const wheel = footprintText(spaceFigure("ferris-wheel")!.middle);
+    const g = guideById("carnival-ride-space-requirements")!;
+    expect(g.answer).toContain(wheel);
+    expect(g.figures!.rows.find((r) => r[0] === "Ferris wheel")![1]).toBe(wheel);
+    expect(figuresFaq("ferris-wheel")!.a).toContain(wheel);
+    for (const r of [...g.figures!.rows, ...guideById("carnival-ride-height-requirements")!.figures!.rows]) expect(r.every(Boolean)).toBe(true);
+    expect(figuresFaq("not-a-ride-type")).toBeNull();
   });
 });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs, FaqSection, JsonLd, LinkGrid } from "@/components/pseo";
 import { CTA_BODY, RequestCta } from "@/components/RequestCta";
+import { figuresFaq } from "@/lib/inventory/ride-figures";
 import { accessFaq, accessPriceCopy } from "@/lib/access/copy";
 import { accessProductsForDisplay } from "@/lib/access/runtime";
 import { RideResult } from "@/components/search/RideResult";
@@ -159,9 +160,11 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
   const sameRideElsewhere = linkedRideCities(c, t.id);
   const lowerLabel = copy.label.charAt(0).toLowerCase() + copy.label.slice(1);
   const operators = operatorCount(matches);
+  const figures = figuresFaq(t.id);
   const intro = `${copy.hook} Explore ${/^[A-Z]/.test(copy.label) && !/^(Ferris|Scrambler|Zipper)/.test(copy.label) ? lowerLabel : copy.label} listings and connect with the ride operators who list them.`;
   const faq: Faq[] = [
     { q: `How many ${copy.many} can I browse near ${c.name}?`, a: `${countNoun(matches.length, copy)} from operators based within ${R} miles of ${c.name}, ${c.stateAbbr}. Availability on your date and delivery are confirmed with the operator directly.` },
+    ...(figures ? [figures] : []),
     PRICE_FAQ,
     REQUEST_FAQ,
     accessFaq(pricing),
@@ -194,7 +197,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
 
       <LinkGrid title={`More ride types near ${c.name}`} links={otherTypes.map((x) => ({ href: paths.rideCity(x.type.id, c.stateSlug, c.slug), label: `${rideTypeCopy(x.type.id, x.type.name).label} rentals (${fmt(x.count)})` }))} />
       <LinkGrid title={`${copy.label} rentals in nearby cities`} links={sameRideElsewhere.map((x) => ({ href: paths.rideCity(t.id, x.stateSlug, x.slug), label: `${x.name}, ${x.state.toUpperCase()}` }))} />
-      <LinkGrid title="More" links={[{ href: paths.city(c.stateSlug, c.slug), label: `All carnival rides near ${c.name}` }, { href: paths.state(c.stateSlug), label: `Carnival rides in ${c.stateName}` }, { href: paths.directoryState(c.stateSlug), label: `All ${c.stateName} locations` }]} />
+      <LinkGrid title="More" links={[{ href: paths.city(c.stateSlug, c.slug), label: `All carnival rides near ${c.name}` }, { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" }, { href: paths.guide("carnival-ride-space-requirements"), label: "How much space each ride needs" }, { href: paths.guide("carnival-ride-height-requirements"), label: "Rider height requirements" }, { href: paths.state(c.stateSlug), label: `Carnival rides in ${c.stateName}` }, { href: paths.directoryState(c.stateSlug), label: `All ${c.stateName} locations` }]} />
     </div>
   );
 }

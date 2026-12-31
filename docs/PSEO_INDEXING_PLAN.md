@@ -364,13 +364,13 @@ The retired catalog's live offerings still count when there are any.
 - The operator program page.
 - The events index, legal and contact pages (`SITE_PAGES`).
 
-**Size.** 29,602 indexable URLs, all in one sitemap (the protocol limit is 50,000):
+**Size.** 29,605 indexable URLs (29,602 before 2026-12-31), all in one sitemap (the protocol limit is 50,000):
 
 | Family | Pages |
 |---|---|
 | Core | 2 |
 | Operator page | 1 |
-| Guides | 4 |
+| Guides | 6 |
 | Category hubs | 5 |
 | States | 50 |
 | Events | 75 |
@@ -379,10 +379,26 @@ The retired catalog's live offerings still count when there are any.
 | Ride + city | 20,463 |
 | Directory | 52 |
 | Ride listings | 4,512 |
-| Site pages | 6 |
+| Site pages | 7 |
 
 **One list.** `sitemapRoutes()` (`src/lib/seo/sitemap-routes.ts`) feeds the sitemap, `npm run seo:indexnow` and `scripts/verify-release.ts` (`--sample N` checks every Nth URL).
 
 **Risk the founder accepted.** Most of the new URLs are near-duplicates: neighbouring cities share most listings, and event + state pages share their template. Google may index only some of them or pick its own canonical, and a large share of similar pages can weigh on how the whole site ranks. Watch Search Console's Pages report ("Duplicate, Google chose different canonical", "Crawled – currently not indexed") over the next weeks.
 
 **Rollback.** Set `OPEN_INDEXING.enabled` to false and redeploy. Waves 1–3 apply again, the near-duplicate gate returns, and the rollback tests in `tests/pseo-pilot.test.ts` cover that state.
+
+## 11. Search and AI answers (founder request 2026-12-31)
+
+**Two data guides.** `/guides/carnival-ride-space-requirements` and `/guides/carnival-ride-height-requirements` answer questions people search for with figures nobody else publishes: totals over our own listings.
+- The figures are computed in `src/lib/inventory/ride-figures.ts` and never typed. The same numbers feed the Ferris wheel and carousel hubs and the ride + city FAQ.
+- A ride type appears only with enough listings from enough operators (`MIN`). Totals only; nothing points at a listing or an operator.
+
+**Every guide** opens with a short answer (`Guide.answer`) and shows its dates, which `articleNode()` repeats as Article markup. Change `updated` only when the content changes.
+
+**Ride page titles** are "Zipper Carnival Ride Rental in Ohio" (`rideListingTitle`), not "Zipper | Carnival Ride Rental", which many pages shared.
+
+**`/about`** says who runs the site, where listings come from and what we don't do. The Organization markup has the logo.
+
+**Speed.** The fonts are our own files (`src/app/fonts`, SIL Open Font License) instead of a Google Fonts stylesheet that held back the first text. The header and footer logos are WebP at twice their shown size.
+
+**Not done, on purpose.** No `llms.txt` (no major engine says it reads one), no split sitemap and no `lastmod` (we don't track when a page's content changed). ChatGPT's search crawler is still blocked (`blocked-crawlers.ts`); opening it needs a founder decision.

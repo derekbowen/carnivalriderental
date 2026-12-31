@@ -1,11 +1,12 @@
 import type { Faq } from "../taxonomy";
+import { dataGuides } from "./data-guides";
 
 /**
  * Buyer education (/guides/{id}). Public and free: the site must be useful before anyone pays.
  *
  * Copy rules: requirements vary by ride, operator, venue and jurisdiction, so everything is phrased
  * as questions to ask or things to have ready, never as universal rules. No prices, no capacities,
- * no legal claims, no supplier counts.
+ * no legal claims, no supplier counts. The only figures are the computed ones in data-guides.ts.
  */
 export interface GuideSection {
   id: string;
@@ -33,12 +34,26 @@ export interface GuideVideo {
   transcript: string[];
 }
 
+/** A table of figures computed from our own listings (data-guides.ts). The first column names the row. */
+export interface GuideFigures {
+  heading: string;
+  columns: string[];
+  rows: string[][];
+  note: string;
+}
+
 export interface Guide {
   id: string;
+  /** ISO dates, shown on the page and in the Article markup. Change `updated` only when the content changes. */
+  published: string;
+  updated: string;
   title: string;
   metaTitle: string;
   metaDescription: string;
+  /** The question in the title, answered in two or three sentences that make sense on their own. */
+  answer: string;
   intro: string;
+  figures?: GuideFigures;
   sections: GuideSection[];
   /** The standardised questions for comparing quotes from several operators. */
   checklist: { group: string; questions: string[] }[];
@@ -54,9 +69,12 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     id: "how-to-rent-carnival-rides",
+    published: "2026-10-14",
+    updated: "2026-12-31",
+    answer: "To rent carnival rides, settle your date, location, hours, expected attendance and setup area, then ask several operators near you for quotes on the same details. Ask each one about transport, power, staffing, insurance, permits and weather terms, and compare the total for your event. You sign and pay the operator directly.",
     title: "How to rent carnival rides for an event",
     metaTitle: "How to Rent Carnival Rides: A Buyer’s Guide",
-    metaDescription: "What to have ready before you call a carnival ride operator, the questions to ask about transport, power, staffing, insurance, permits and weather, and a checklist for comparing quotes.",
+    metaDescription: "How to rent carnival rides: what to decide first, what to ask operators about power, staffing, insurance, permits and weather, and how to compare quotes.",
     intro:
       "Renting a carnival ride is a logistics job as much as a booking. The operator brings a large piece of equipment, a crew and a schedule to your site, and the price depends on all three. This guide covers what operators will ask you, what you should ask them, and how to compare quotes from more than one company. Requirements vary by ride, operator, venue and jurisdiction, so treat every item here as a question to settle with the operator, not a rule.",
     sections: [
@@ -208,9 +226,12 @@ export const GUIDES: Guide[] = [
   },
   {
     id: "ride-owner-vs-rental-broker",
+    published: "2026-10-17",
+    updated: "2026-12-31",
+    answer: "A ride owner sends their own equipment and crew, and you contract with them directly. A rental broker takes your booking and arranges for another company to supply the ride. Either can work well, so ask who owns the ride, who runs it on the day, and whose insurance and inspection papers cover it.",
     title: "Ride owner vs. rental broker: what’s the difference?",
     metaTitle: "Ride Owner vs. Rental Broker: What’s the Difference?",
-    metaDescription: "How direct carnival ride rentals and brokered rentals work, who you contract with in each, and the questions to ask any rental company about ride ownership, operating crews, insurance and inspections.",
+    metaDescription: "Renting from a ride owner or through a broker: who you contract with, who supplies the ride, and what to ask about ownership, crews, insurance and inspections.",
     intro:
       "When you rent a carnival ride, you deal either with the business that owns and runs the ride, or with a company that arranges the rental for you and books the ride from someone else. Both are legitimate ways to rent. They differ in who you sign with, who shows up on the day and who answers for the equipment, so it helps to know which one you are talking to. This guide explains both and gives you the questions to ask any company before you sign. Answers vary by company, ride, venue and state, so treat every item as something to confirm, not a rule.",
     sections: [
@@ -313,9 +334,12 @@ export const GUIDES: Guide[] = [
   {
     // Search Console 2026-10-24: "ferris wheel rental cost", "how much to rent a ferris wheel" and similar.
     id: "ferris-wheel-rental-cost",
+    published: "2026-10-24",
+    updated: "2026-12-31",
+    answer: "There is no standard price: each operator quotes per event. The wheel’s size, the distance it travels, the days and hours, the crew, power and permits change the quote most. Send the same details to several operators and compare the total, including travel, setup and overtime.",
     title: "How much does it cost to rent a Ferris wheel?",
     metaTitle: "How Much Does It Cost to Rent a Ferris Wheel?",
-    metaDescription: "Ferris wheel rental prices are set by each operator, per event. What changes the quote (the wheel, travel, days and hours, crew, power, permits) and how to compare quotes like for like.",
+    metaDescription: "What changes a Ferris wheel rental quote: wheel size, travel, hours, crew, power and permits. What a quote should include, and what to ask each operator.",
     intro:
       "There is no standard price list for renting a Ferris wheel. Each operator quotes per event, after hearing your date, location, hours and site, and two quotes for the same day can differ a lot because they include different things. This guide explains what changes a Ferris wheel quote, what to ask about what's included, and how to compare quotes like for like. Carnival Ride Rental doesn't set or collect rental prices: you get quotes directly from the operators.",
     sections: [
@@ -391,9 +415,12 @@ export const GUIDES: Guide[] = [
   {
     // Search Console 2026-10-24: "rent ferris wheel for wedding" ranks on page one with no page written for it.
     id: "ferris-wheel-wedding-rental",
+    published: "2026-10-24",
+    updated: "2026-12-31",
+    answer: "Yes, you can rent a Ferris wheel for a wedding, if the venue allows it and has a firm, level spot that trucks can reach. Ask the venue first, then ask operators which wheel fits your space, who runs it during the reception, and what insurance papers they can give the venue.",
     title: "Renting a Ferris wheel for a wedding",
     metaTitle: "Renting a Ferris Wheel for a Wedding: What to Know",
-    metaDescription: "Planning a Ferris wheel at your wedding? What to check with your venue, the space, access and power a wheel needs, timing around the reception, and the questions to ask operators.",
+    metaDescription: "Renting a Ferris wheel for a wedding: what to ask the venue, space and access, timing around the ceremony and reception, and questions for operators.",
     intro:
       "A Ferris wheel at a wedding gives guests a ride and gives you photos with a view. It is also a large piece of equipment arriving at a venue that may never have hosted one, so the planning starts with the venue. This guide covers what to check with your venue, what an operator will need from you, and the questions to ask before you sign. Requirements vary by wheel, operator, venue and location, so treat every item as something to confirm.",
     sections: [
@@ -472,6 +499,7 @@ export const GUIDES: Guide[] = [
       { id: "how-to-rent-carnival-rides", text: "Adding other rides? How to rent carnival rides covers transport, power, staffing, permits and weather." },
     ],
   },
+  ...dataGuides(),
 ];
 
 export const guideById = (id: string) => GUIDES.find((g) => g.id === id);

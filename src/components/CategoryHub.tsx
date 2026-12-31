@@ -11,6 +11,7 @@ import { guideById } from "@/lib/content/guides";
 import { cityBySlugs, countNear, PSEO_INVENTORY, rideTypesInCategory, type TypeStats } from "@/lib/inventory";
 import { PSEO_PILOT } from "@/lib/inventory/pilot";
 import { CATEGORY_CONTEXT } from "@/lib/access/pricing";
+import { figuresFaq } from "@/lib/inventory/ride-figures";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { FOOTER_CITIES } from "@/lib/seo/footer-links";
 import { paths } from "@/lib/seo/routes";
@@ -135,7 +136,10 @@ export function CategoryHub({
   const cities = FOOTER_CITIES.slice(0, 8);
   const related = page.related.map((id) => categoryPageById(id)).filter((p): p is CategoryPage => !!p);
   // The visible FAQ and FAQPage JSON-LD are the same list, including the price entry.
-  const faqs = [...page.faqs, accessFaq(pricing)];
+  const figures = hubType ? figuresFaq(hubType) : null;
+  // Our own listing figures answer the space question; they take the place of a written answer to the same one.
+  const written = page.faqs.map((f) => (figures && f.q === figures.q ? figures : f));
+  const faqs = [...written, ...(figures && !written.includes(figures) ? [figures] : []), accessFaq(pricing)];
 
   return (
     <div data-cat-theme={page.theme}>

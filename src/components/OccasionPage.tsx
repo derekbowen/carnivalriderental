@@ -105,7 +105,7 @@ export function OccasionPage({ o, s, snap }: { o: Occasion; s?: UsState; snap: C
         <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-soft">{group.planningNotes.map((n) => <li key={n}>{n}</li>)}</ul>
       </section>
 
-      <LinkGrid title="Buyer guides" links={[...(o.guides ?? []), "how-to-rent-carnival-rides"].flatMap((id, i, all) => { const g = all.indexOf(id) === i ? guideById(id) : undefined; return g ? [{ href: paths.guide(g.id), label: g.title }] : []; })} />
+      <LinkGrid title="Buyer guides" links={[...(o.guides ?? []), "how-to-rent-carnival-rides", "carnival-ride-space-requirements", "carnival-ride-height-requirements"].flatMap((id, i, all) => { const g = all.indexOf(id) === i ? guideById(id) : undefined; return g ? [{ href: paths.guide(g.id), label: g.title }] : []; })} />
 
       {s ? (
         <>

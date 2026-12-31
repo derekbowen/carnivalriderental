@@ -79,7 +79,8 @@ describe("wave 3: event pages and buyer guides (founder 2026-10-24)", () => {
     const events = new Set(OCCASIONS.map((o) => paths.occasion(o.id)));
     for (const p of WAVE_3.eventPaths) expect(events.has(p), p).toBe(true);
     const guides = new Set(GUIDES.map((g) => paths.guide(g.id)));
-    expect([...WAVE_3.guidePaths].sort()).toEqual([...guides].sort());
+    // Later guides are approved by OPEN_INDEXING, not by this wave.
+    for (const p of WAVE_3.guidePaths) expect(guides.has(p), p).toBe(true);
     for (const p of [...WAVE_3.eventPaths, ...WAVE_3.guidePaths]) expect(inPilot(p), p).toBe(true);
     // Only the listed event pages: the state versions and other events stay out.
     expect(inPilot("/events/weddings/texas")).toBe(false);

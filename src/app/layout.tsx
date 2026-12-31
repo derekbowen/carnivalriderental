@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { EnvBanner, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { BRAND, publicIndexingEnabled, SITE_DESCRIPTION, siteUrl } from "@/lib/config";
 import "./globals.css";
@@ -6,6 +7,11 @@ import { ChatWidget } from "@/components/concierge/ChatWidget";
 import { SupportChat } from "@/components/SupportChat";
 import { conciergeEnabled } from "@/lib/concierge/flags";
 import { supportChatUrl } from "@/lib/concierge/support-chat";
+
+// Our own copies of the two fonts (Latin, SIL Open Font License in ./fonts): no request to another host
+// before the first text can be drawn.
+const inter = localFont({ src: "./fonts/inter-latin.woff2", weight: "400 700", variable: "--font-inter", display: "swap" });
+const bricolage = localFont({ src: "./fonts/bricolage-latin.woff2", weight: "600 800", variable: "--font-bricolage", display: "swap" });
 
 export function generateMetadata(): Metadata {
   return {
@@ -36,13 +42,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const chatUrl = supportChatUrl();
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
       <body className="min-h-dvh bg-canvas">
         <EnvBanner />
         <SiteHeader />

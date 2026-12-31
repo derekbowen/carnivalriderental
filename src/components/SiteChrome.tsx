@@ -15,10 +15,10 @@ export function EnvBanner() {
 }
 
 function Logo({ dark = false }: { dark?: boolean }) {
-  // Founder's logo (public/brand). The dark variant has white lettering for the navy footer.
+  // Founder's logo (public/brand); the .webp files are the .png originals at twice the size shown. The dark variant has white lettering for the navy footer.
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={dark ? "/brand/logo-on-dark.png" : "/brand/logo-header.png"} alt={BRAND.name} width={127} height={48} className="h-12 w-auto" />
+    <img src={dark ? "/brand/logo-on-dark.webp" : "/brand/logo-header.webp"} alt={BRAND.name} width={127} height={48} loading={dark ? "lazy" : undefined} className="h-12 w-auto" />
   );
 }
 
@@ -115,7 +115,10 @@ export function SiteFooter() {
               { href: paths.search(), label: "Find a ride" },
               { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" },
               { href: paths.guide("ride-owner-vs-rental-broker"), label: "Ride owner vs. rental broker" },
+              { href: paths.guide("carnival-ride-space-requirements"), label: "Ride space requirements" },
+              { href: paths.guide("carnival-ride-height-requirements"), label: "Ride height requirements" },
               { href: "/#how-it-works", label: "How it works" },
+              { href: paths.about(), label: "About us" },
               { href: paths.operators(), label: "For ride operators" },
               { href: paths.directory(), label: "Site directory" },
               { href: paths.contact(), label: "Contact" },

@@ -75,7 +75,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
       BOOKED_FAQ("Ferris wheel"),
     ],
     related: ["carousels", "swing-rides", "thrill-rides"],
-    guides: ["ferris-wheel-rental-cost", "ferris-wheel-wedding-rental", "how-to-rent-carnival-rides"],
+    guides: ["ferris-wheel-rental-cost", "ferris-wheel-wedding-rental", "how-to-rent-carnival-rides", "carnival-ride-space-requirements"],
     reviewStatus: "draft",
   },
   {
@@ -106,7 +106,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
       BOOKED_FAQ("carousel"),
     ],
     related: ["kiddie-rides", "ferris-wheels", "swing-rides"],
-    guides: ["how-to-rent-carnival-rides", "ferris-wheel-wedding-rental"],
+    guides: ["how-to-rent-carnival-rides", "ferris-wheel-wedding-rental", "carnival-ride-space-requirements", "carnival-ride-height-requirements"],
     reviewStatus: "draft",
   },
   {
@@ -134,6 +134,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
       BOOKED_FAQ("swing ride"),
     ],
     related: ["ferris-wheels", "thrill-rides", "kiddie-rides"],
+    guides: ["how-to-rent-carnival-rides", "carnival-ride-space-requirements", "carnival-ride-height-requirements"],
     reviewStatus: "draft",
   },
   {
@@ -161,6 +162,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
       BOOKED_FAQ("ride"),
     ],
     related: ["swing-rides", "ferris-wheels"],
+    guides: ["how-to-rent-carnival-rides", "carnival-ride-space-requirements", "carnival-ride-height-requirements"],
     reviewStatus: "draft",
   },
   {
@@ -188,6 +190,7 @@ export const CATEGORY_PAGES: CategoryPage[] = [
       { q: "When are the kiddie rides actually booked?", a: BOOKED_FAQ("rides").a },
     ],
     related: ["carousels", "swing-rides", "ferris-wheels"],
+    guides: ["how-to-rent-carnival-rides", "carnival-ride-space-requirements", "carnival-ride-height-requirements"],
     reviewStatus: "draft",
   },
 ];

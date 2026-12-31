@@ -47,6 +47,7 @@ export const paths = {
   state: (state: string) => `/${seg(state)}`,
   city: (state: string, city: string) => `/${seg(state)}/${seg(city)}`,
   operators: () => "/operators",
+  about: () => "/about",
   /** Operator ride search, nearest first (noindex; query strings only for paging/filters). */
   search: (q: { rideClass?: string; rideType?: string; page?: number; near?: string; state?: string } = {}) => {
     const p = new URLSearchParams();

@@ -47,6 +47,7 @@ export default function DirectoryPage() {
             { href: "/#how-it-works", label: "How it works" },
             { href: paths.connect(), label: "Connect with operators" },
             { href: paths.operators(), label: "For ride operators" },
+            { href: paths.about(), label: "About us" },
             { href: paths.contact(), label: "Contact" },
             { href: paths.accessPolicy(), label: "Event Access policy" },
             { href: paths.terms(), label: "Terms of Use" },

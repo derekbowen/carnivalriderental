@@ -67,3 +67,32 @@ test("Ferris wheel cost and wedding guides render, quote no prices, link to each
   await expect(page.getByRole("link", { name: "Renting a Ferris wheel for a wedding" })).toHaveAttribute("href", "/guides/ferris-wheel-wedding-rental");
   await expect(page).toHaveTitle(/Ferris wheel and carousel rentals for weddings/);
 });
+
+test("data guides: short answer, figures table, Article markup, and no sideways scroll on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, h1] of [
+    ["/guides/carnival-ride-space-requirements", "How much space does a carnival ride need?"],
+    ["/guides/carnival-ride-height-requirements", "Carnival ride height requirements by ride"],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
+    await expect(page.getByTestId("guide-answer")).toContainText("Ferris wheel");
+    await expect(page.getByTestId("guide-figures").getByRole("rowheader", { name: "Ferris wheel", exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
+    const doc = JSON.parse((await page.locator('script[type="application/ld+json"]').allTextContents())[0]);
+    const article = (doc["@graph"] as Record<string, unknown>[]).find((n) => n["@type"] === "Article") as Record<string, string>;
+    expect(article.headline).toBe(h1);
+    expect(article.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
+test("about page and guides are one click from every page, and fonts come from our own site", async ({ page }) => {
+  const hosts = new Set<string>();
+  page.on("request", (r) => hosts.add(new URL(r.url()).host));
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About Carnival Ride Rental");
+  const footer = page.getByRole("navigation", { name: "Footer" });
+  await expect(footer.getByRole("link", { name: "About us" })).toHaveAttribute("href", "/about");
+  await expect(footer.getByRole("link", { name: "Ride space requirements" })).toHaveAttribute("href", "/guides/carnival-ride-space-requirements");
+  expect([...hosts].filter((h) => /fonts\.g/.test(h))).toEqual([]);
+});
