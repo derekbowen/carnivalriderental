@@ -11,20 +11,20 @@ import CHOSEN from "./looks.json";
 const LIKE: Record<string, readonly string[]> = {
   "sky-wheel": ["ferris-wheel"], "kiddie-ferris-wheel": ["kiddie-ferris-wheel", "ferris-wheel"], "tower-swing": ["tower-swing", "swings"],
   inflatable: ["inflatables"], "park-coaster": ["coaster"], "spinning-coaster": ["coaster"],
-  "kiddie-motorcycles": ["kiddie-cars"], "magic-bikes": ["kiddie-planes"], "kiddie-elephants": ["elephants"], "coin-ride": ["kiddie-cars"], whip: ["kiddie-cars"],
-  "music-express": ["bobsled"], "crazy-dance": ["bobsled"], kamikaze: ["pendulum"], "power-surge": ["spin-out"],
-  enterprise: ["round-up"], gravitron: ["round-up"], "disk-coaster": ["trabant"], tornado: ["octopus"], scrambler: ["octopus"], paratrooper: ["octopus"], orbiter: ["octopus"], wizzer: ["octopus"],
+  "kiddie-motorcycles": ["kiddie-cars"], "magic-bikes": ["kiddie-planes"], "kiddie-elephants": ["elephants"], whip: ["kiddie-cars"],
+  "music-express": ["flying-bobs", "bobsled"], "crazy-dance": ["bobsled"], kamikaze: ["kamikaze", "pendulum"], "power-surge": ["spin-out"],
+  tilt: ["tilt-a-whirl"], "disk-coaster": ["trabant"], tornado: ["tornado", "octopus"], paratrooper: ["octopus"], orbiter: ["octopus"], wizzer: ["octopus"],
   "shooting-game": ["shooting-game", "game-stand"], "water-race": ["water-race", "game-stand"], "roll-a-ball": ["game-stand"], "coin-game": ["game-stand"], "game-trailer": ["game-stand"], game: ["game-stand"],
-  "duck-pond": ["game-stand"], basketball: ["basketball", "game-stand"], striker: ["game-stand"], "race-track-game": ["game-stand"], "axe-throwing": ["axe-throwing"],
+  "duck-pond": ["game-stand"], basketball: ["basketball", "game-stand"], striker: ["high-striker", "game-stand"], "race-track-game": ["game-stand"], "axe-throwing": ["axe-throwing"],
   "funnel-cake": ["funnel-cake", "food-stand"], "food-trailer": ["food-stand"], "truss-stand": ["food-stand"], "roll-off": ["food-stand"], grill: ["trailer-grill", "food-stand"], bakery: ["food-stand"], "food-equipment": ["food-stand"],
-  "kiddie-drop": ["drop-tower"], "cold-drinks": ["food-stand"], "popcorn-candy": ["popcorn", "food-stand"],
-  "restroom-trailer": ["trailer"], rv: ["camper"], bunkhouse: ["camper"], housing: ["camper"], vehicle: ["truck"], "zoo-animals": ["elephants"], simulator: ["arcade"],
-  teacups: ["tea-cups"], "berry-go-round": ["tea-cups"], "energy-storm": ["octopus"], "flying-scooters": ["swings"], tagada: ["round-up"], rotor: ["round-up"], "flying-carpet": ["pirate-ship"], "break-dance": ["trabant"],
-  "pony-ride": ["carousel-horse"],
+  "kiddie-drop": ["frog-hopper", "drop-tower"], "cold-drinks": ["food-stand"], "popcorn-candy": ["popcorn", "food-stand"],
+  rv: ["camper"], bunkhouse: ["camper"], housing: ["camper"], vehicle: ["truck"], "zoo-animals": ["elephants"], simulator: ["arcade"],
+  teacups: ["tea-cups"], "energy-storm": ["octopus"], tagada: ["round-up"], rotor: ["round-up"], "flying-carpet": ["pirate-ship"], "break-dance": ["trabant"],
+  "pony-ride": ["mechanical-pony", "carousel-horse"],
 };
 /** Kinds where the photo is of a ride that works alike rather than the same model. The caption then says "similar". */
-const ALIKE = new Set(["tornado", "scrambler", "paratrooper", "orbiter", "wizzer", "enterprise", "gravitron", "kiddie-drop", "disk-coaster", "spin-out", "kamikaze", "music-express", "crazy-dance", "whip", "magic-bikes", "zoo-animals", "park-coaster", "mini-golf", "inflatable", "coin-ride", "spinning-coaster", "sky-wheel", "bunkhouse", "restroom-trailer", "simulator",
-  "berry-go-round", "food-trailer", "energy-storm", "flying-scooters", "tagada", "rotor", "flying-carpet", "break-dance", "pony-ride", "bowling", "ropes-course", "band-organ"]);
+const ALIKE = new Set(["tornado", "paratrooper", "orbiter", "wizzer", "disk-coaster", "spin-out", "kamikaze", "music-express", "crazy-dance", "whip", "magic-bikes", "kiddie-motorcycles", "zoo-animals", "park-coaster", "mini-golf", "inflatable", "coin-ride", "spinning-coaster", "sky-wheel", "bunkhouse", "simulator",
+  "food-trailer", "energy-storm", "tagada", "rotor", "flying-carpet", "break-dance", "pony-ride", "bowling", "ropes-course", "band-organ"]);
 
 export interface SaleArt extends LibraryPhoto {
   /** "same": the same kind of thing. "alike": something close. "midway": we have no photo of this kind yet, so its section's or the fair's. */
@@ -35,11 +35,16 @@ const LOOKS: Record<string, readonly [RegExp, readonly string[] | null, "same" |
   coaster: [[/worm|wurm|dra[gd]on|gator|caterpillar|kiddie|wiggle|brucomela|apple|miner mike|orient express/i, ["family-coaster"], "same"]],
   "park-coaster": [[/toboggan|wood/i, ["wooden-coaster"], "same"]],
   "water-boats": [[/pedal|paddle/i, ["swan-boats"], "same"], [/bumper/i, ["bumper-boats"], "same"], [/./, null, "same"]],
+  scrambler: [[/scorpion/i, ["scrambler"], "alike"]], enterprise: [[/mini/i, ["enterprise"], "alike"]], "fun-house": [[/raiders|castle mania/i, null, "same"]],
   truck: [[/kenworth|peterbilt|freightliner|\bsemi\b|western star|\bmack\b/i, ["semi-truck"], "same"], [/international|stock truck/i, ["semi-truck"], "alike"], [/./, null, "same"]],
   motorcycle: [[/./, ["motorcycle"], "alike"]], "tip-top": [[/tip ?top/i, ["tea-cups"], "alike"]], lighting: [[/christmas/i, ["christmas-lights"], "same"]], "ride-parts": [[/^carousel horses?$/i, ["carousel-horse"], "same"]],
   "kiddie-ferris-wheel": [[/balloon/i, null, "same"]],
-  "kiddie-elephants": [[/bee/i, ["kiddie-planes"], "alike"]],
-  "zoo-animals": [[/inflat|kidzone/i, ["inflatables"], "alike"]],
+  "kiddie-elephants": [[/bee/i, ["kiddie-bees"], "same"]], "kiddie-planes": [[/heli/i, ["kiddie-helicopters"], "same"], [/jet ?ski/i, ["kiddie-planes"], "alike"]], "kiddie-boats": [[/canoe|\bsub\b|twist/i, null, "same"]],
+  teacups: [[/bear/i, ["bear-affair"], "same"], [/dragon/i, ["dizzy-dragons"], "same"], [/tubs|barrel/i, ["berry-go-round"], "alike"]], "berry-go-round": [[/dragon/i, ["dizzy-dragons"], "same"], [/bear/i, ["bear-affair"], "same"], [/berry|apple/i, ["berry-go-round"], "same"], [/./, ["berry-go-round"], "alike"]], "coin-ride": [[/coin/i, ["coin-ride"], "same"]], "pony-ride": [[/champion|mechanical/i, ["mechanical-pony"], "same"]],
+  basketball: [[/mole/i, ["whac-a-mole"], "same"]], striker: [[/boxer/i, null, "same"]],
+  tornado: [[/\btornado$/i, ["tornado"], "same"]], kamikaze: [[/kam[ai]kaze/i, ["kamikaze"], "same"]], swings: [[/yo-?yo/i, ["yo-yo"], "same"]],
+  "music-express": [[/bobs\b/i, ["flying-bobs"], "same"]],
+  "zoo-animals": [[/inflat|kidzone/i, ["inflatables"], "alike"], [/\bbugs?\b|beetle/i, ["kiddie-bees"], "alike"]], generator: [[/\brv\b|portable|inverter/i, ["generator-small"], "alike"]],
   inflatable: [[/bounce/i, ["bounce-house", "inflatables"], "alike"], [/slide/i, ["inflatable-slide"], "same"]],
   carousel: [[/swing/i, ["swings"], "alike"]],
   "cold-drinks": [[/lemon/i, ["lemonade", "food-stand"], "same"], [/beer/i, ["drink-stand"], "same"], [/slush|italian ice/i, ["popcorn-stand"], "alike"], [/smoothie|soda|coke/i, ["lemonade-2018700387"], "alike"], [/stand|trailer|concession/i, ["food-stand"], "alike"], [/./, null, "same"]],
@@ -49,7 +54,7 @@ const LOOKS: Record<string, readonly [RegExp, readonly string[] | null, "same" |
 const NOT_FOR: Record<string, RegExp> = {
   "game-stand": /quiz|game show|micro reality|race track|dozer|auction|striker|boxer|axe|scale|aluminum|joints|fishing|fish center/i,
   "food-stand": /truss|fryer|machine|top only|freezer|cooler|equipment|business/i,
-  "shooting-game": /laser/i, "climbing-wall": /ropeway/i, "giant-slide": /attractions/i, "bungee-trampoline": /trampoline park/i, "bumper-boats": /\bsub\b|twist/i, "tea-cups": /barrel/i,
+  "shooting-game": /laser/i, "climbing-wall": /ropeway/i, "giant-slide": /attractions/i, "bungee-trampoline": /trampoline park/i, "bumper-boats": /\bsub\b|twist/i,
 };
 /** Without a photo of its own kind, an ad shows its section: a food machine a food stand, not a Ferris wheel. The rest show the midway. */
 const SECTION: Record<string, readonly string[]> = {

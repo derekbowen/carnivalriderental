@@ -12,7 +12,7 @@ import { PARTY_NAMES } from "@/lib/party/names";
 
 const all = photoTopics().flatMap((t) => photosOf(t));
 /** Only these two kinds of licence let a directory like this one show a photo; "free" with a ban on business use doesn't. */
-const FREE = /^(No known restrictions|Public domain|CC0( 1\.0)?|CC BY(-SA)? \d\.\d)$/;
+const FREE = /^(No known restrictions|Public domain|CC0( 1\.0)?|CC BY(-SA)? \d\.\d( [a-z]{2})?)$/;
 
 describe("the photo library", () => {
   it("has a file and a pick for every photo, and nothing else", () => {
@@ -29,6 +29,14 @@ describe("the photo library", () => {
       if (p.license.startsWith("CC BY")) expect(p.licenseUrl, p.src).toMatch(/^https:\/\/creativecommons\.org\//);
     }
   });
+  it("no rule names a photo we don't have", () => {
+    const known = new Set([...photoTopics(), ...all.map((p) => p.src.slice(8, -5))]);
+    for (const f of ["src/lib/party/photos.ts", "src/lib/sale/art.ts"]) {
+      const named = [...fs.readFileSync(f, "utf8").matchAll(/\/i?, \[((?:"[a-z0-9-]+"(?:, )?)+)\]/g)].flatMap((m) => m[1].match(/[a-z0-9-]{2,}/g)!);
+      expect(named.length, f).toBeGreaterThan(30);
+      expect(named.filter((t) => !known.has(t)), f).toEqual([]);
+    }
+  });
   it("gives an item the same photo every time", () => {
     expect(photoFor(["ferris-wheel"], "a")).toEqual(photoFor(["ferris-wheel"], "a"));
     expect(photoFor(["no-such-topic"], "a")).toBeNull();
@@ -43,31 +51,37 @@ describe("photos on party rentals", () => {
   });
   it("a food machine gets a photo only when its name says which", () => {
     expect(partyPhoto("food-carts-and-machines", "k", "Popcorn cart")?.src).toContain("/photos/popcorn-");
-    expect(partyPhoto("food-carts-and-machines", "k", "Nacho warmer").match).toBe("scene");
+    expect(partyPhoto("food-carts-and-machines", "k", "Nacho warmer")).toMatchObject({ match: "alike", src: expect.stringContaining("/photos/nachos-") });
+    expect(partyPhoto("food-carts-and-machines", "k", "Omelet Bar/Crepe Bar").match).toBe("scene");
   });
   it("the item's name decides where one photo can't stand for a whole kind", () => {
     const src = (t: string, n: string) => { const p = partyPhoto(t, "k", n); return p.match === "scene" ? null : p.src; };
     expect(src("giant-games", "Giant Jenga")).toContain("tumble-tower");
     expect(src("giant-games", "Giant Checkers")).toBeNull();
-    expect(src("furniture-and-lounge", "White Folding Chair")).toContain("tent-tables-chairs");
-    expect(src("furniture-and-lounge", "Red Table Runner")).toContain("table-setting");
+    expect(src("furniture-and-lounge", "White Folding Chair")).toContain("folding-chairs");
+    expect(src("furniture-and-lounge", "Red Table Runner")).toMatch(/linen-tables|tablecloth/);
     for (const n of ["Tufted Loveseat", "Santa Throne Chair", "Satin Red Cherry"]) expect(src("furniture-and-lounge", n), n).toBeNull();
     expect(src("furniture-and-lounge", "Round Tables 60 inch")).toContain("round-tables");
-    expect(src("tents-barriers-and-support", "20x40 Frame Tent")).toContain("/photos/tent-army");
+    expect(src("tents-barriers-and-support", "20x40 Frame Tent")).toContain("/photos/tent-");
     expect(src("ferris-wheel", "Kiddie Ferris Wheel")).toContain("kiddie-ferris-wheel");
     expect(partyPhoto("golf", "k", "9 Hole Mini Golf")?.match).toBe("alike");
     expect(src("golf", "Custom Golf Balls 50")).toBeNull();
-    for (const n of ["Tent Fans", "Generator 04", "Tent Sidewalls-Windows"]) expect(src("tents-barriers-and-support", n), n).toBeNull();
+    expect(src("tents-barriers-and-support", "Generator 04")).toContain("generator");
+    for (const n of ["Tent Fans", "Tent Sidewalls-Windows"]) expect(src("tents-barriers-and-support", n), n).toBeNull();
     for (const n of ["100 Popcorn Bags 1 oz", "Hot Dog Roller Grill", "Funnel Tunnel Dry Slide"]) expect(src("food-carts-and-machines", n), n).toBeNull();
   });
   it("keeps what the photo review of 2026-12-31 found", () => {
-    const at = (t: string, n: string) => { const p = partyPhoto(t, "k", n); return p.match !== "scene" ? `${p.match} ${p.src.replace(/-(army-)?[0-9a-f]+\.webp$/, "").slice(8)}` : null; };
+    const at = (t: string, n: string) => { const p = partyPhoto(t, "k", n); return p.match !== "scene" ? `${p.match} ${p.src.replace(/-(army-|wm-)?[0-9a-f]+\.webp$/, "").slice(8)}` : null; };
     expect(at("bungee-and-spin", "Gyros / Shish Kabobs")).toBeNull();
     expect(at("tents-barriers-and-support", "Tent Permit")).toBeNull();
     expect(at("tents-barriers-and-support", "10x10 Pop Up Tent")).toBe("same canopy");
     expect(at("bounce-houses", "Attendant Per Hour")).toBeNull();
     expect(at("bounce-houses", "Jack O Lantern Bounce House")).toBe("same bounce-house");
     expect(at("bounce-houses", "Zoo Playland")).toBe("alike bounce-house");
+    expect(at("bounce-houses", "Castle Combo with Slide")).toBe("same bounce-combo");
+    expect(at("water-slides", "Tropical Combo Water Slide")).toBe("alike bounce-combo");
+    expect(at("water-slides", "Slip n Slide Double")).toBe("same slip-and-slide");
+    expect(at("water-slides", "Purple Monster Water Slide")).toBe("same water-slide-inflatable");
     expect(at("climbing-walls", "18 ft Inflatable Rock Wall")).toBe("alike climbing-wall");
     expect(at("mechanical-bulls", "Mechanical bull - SHARK")).toBe("alike mechanical-bull");
     expect(at("dance-floors-podiums-and-cages", "Chekered Dance Floor")).toBe("alike dance-floor");
@@ -93,5 +107,9 @@ describe("photos on party rentals", () => {
     expect(artOf({ id, title: "Something else", section: "food" }).src).toBe(`/photos/${look![0]}.webp`);
     // Nothing of ours looks like it: the fair, and never the guess from the title.
     expect(artOf({ id: seen.find(([, l]) => !l)![0], title: "Tilt-A-Whirl", section: "rides" }).match).toBe("midway");
+    // The rides that got a photo of their own with the Wikimedia photos (2026-12-31).
+    for (const [title, topic] of [["Tilt-A-Whirl", "tilt-a-whirl"], ["Gravitron", "gravitron"], ["Enterprise", "enterprise"], ["Majestic Flying Scooters", "flying-scooters"], ["Scrambler", "scrambler"], ["240 KW Generator", "generator"],
+      ["Tornado", "tornado"], ["YoYo", "yo-yo"], ["Kamakaze", "kamikaze"], ["Berry Go Round", "berry-go-round"], ["Bear Affair", "bear-affair"], ["Dizzy Dragons", "dizzy-dragons"], ["Frog Hopper", "frog-hopper"], ["Skycoaster", "skycoaster"], ["Bumble Bee Ride", "kiddie-bees"]])
+      expect(artOf({ title, section: "rides" }), title).toMatchObject({ match: "same", src: expect.stringContaining(`/photos/${topic}-`) });
   });
 });

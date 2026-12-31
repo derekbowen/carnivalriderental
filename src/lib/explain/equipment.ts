@@ -232,7 +232,7 @@ export const EQUIPMENT_KINDS: Kind[] = [
     buy: ["Check seams, nets and foam blocks.", "Ask whether the blower or pump is included."],
   },
   {
-    id: "inflatable", name: "Inflatable", many: "inflatables", section: "inflatables", match: /bounce|inflatable|moon ?walk|kraken|samurai|toxic twister|island tunnel|dual slide|combo.*slide/,
+    id: "inflatable", name: "Inflatable", many: "inflatables", section: "inflatables", match: /bounce|magic jump|inflatable|moon ?walk|kraken|samurai|toxic twister|island tunnel|dual slide|combo.*slide/,
     what: "A bounce house, slide or obstacle course made of heavy vinyl and kept up by an electric blower.",
     how: "It unrolls, is staked or weighted down, and is up a few minutes after the blower starts.",
     who: "Party rental companies, churches, schools and camps.",

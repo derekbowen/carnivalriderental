@@ -63,7 +63,7 @@ describe("photos on ads", () => {
     expect(of("Looping Star - Schwarzkopf")).toMatch(/^alike \/photos\/coaster-/);
     expect(of("Philadelphia Toboggan Coasters")).toMatch(/^same \/photos\/wooden-coaster-/);
     expect(of("Jet Star 2 - Schwarzkopf")).toMatch(/^same \/photos\/coaster-/);
-    expect(of("Scrambler - Eli")).toMatch(/^alike \/photos\/octopus-/);
+    expect(of("Scrambler - Eli")).toMatch(/^same \/photos\/scrambler-/);
     expect(of("Power surge")).toMatch(/^same \/photos\/spin-out-/);
     expect(of("Adventureglass Pedal Boats")).toMatch(/^same \/photos\/swan-boats-/);
     for (const t of ["F34 Truss system", "Propane donut fryer", "Dole Whip F-34 Truss System"]) expect(of(t, "food-stands"), t).toMatch(/^midway/);

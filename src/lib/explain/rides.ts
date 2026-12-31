@@ -210,7 +210,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask for the inspection reports on the brakes, the cable and the tower sections.", "Ask what wind limit the maker sets.", "Get a quote for moving it before you agree a price: tall towers are heavy."],
   },
   {
-    id: "kiddie-drop", name: "Kiddie drop tower", many: "kiddie drop towers", types: ["kiddie-drop-tower"], section: "kiddie-rides", match: /spring ride|frog hopper|jump(ing?)? ?(n ?)?star|jolly jump|kiddie drop/,
+    id: "kiddie-drop", name: "Kiddie drop tower", many: "kiddie drop towers", types: ["kiddie-drop-tower"], section: "kiddie-rides", match: /spring ride|frog hopper|(?<!magic )jump(ing?)? ?(n ?)?star|jolly jump|kiddie drop/,
     what: "A small tower with one row of seats, made for children. The seat goes up and then comes down in little hops.",
     how: "It feels like being bounced on a knee: a small lift, a small drop, lots of giggles.",
     who: "Young children. Some let a parent ride along.",

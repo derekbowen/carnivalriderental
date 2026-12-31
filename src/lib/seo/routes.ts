@@ -118,6 +118,8 @@ export const paths = {
   accessibility: () => "/accessibility",
   accessPolicy: () => "/access-policy",
   contact: () => "/contact",
+  /** Who took the library photos; never indexed. */
+  photoCredits: () => "/photo-credits",
   directory: () => "/directory",
   directoryState: (state: string) => `/directory/${seg(state)}`,
   occasions: () => "/events",

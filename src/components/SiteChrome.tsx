@@ -93,6 +93,7 @@ const COMPANY_LINKS: FooterLink[] = [
   { href: paths.terms(), label: "Terms of Use" },
   { href: paths.privacy(), label: "Privacy" },
   { href: paths.accessibility(), label: "Accessibility" },
+  { href: paths.photoCredits(), label: "Photo credits" },
 ];
 const SALE_LINKS = SALE_SECTIONS.map((s) => ({ href: paths.saleSection(s.id), label: s.name }));
 
