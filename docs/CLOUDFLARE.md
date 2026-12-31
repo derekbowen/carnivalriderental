@@ -3,9 +3,9 @@
 Founder decision 2026-12-30: the site moves from Vercel to Cloudflare Workers, because of the cost (Vercel was
 about $55 in December, mostly bots; Workers Paid is $5 a month and includes 10 million requests).
 
-**Status (2026-12-30):** live at `https://carnivalriderental.us`, released by pushes to `main` (Cloudflare Workers
-Builds). A full $99 purchase passed with Stripe's test card on the trial address before the move. Checkout says
-"opening soon" and customer email goes to the test inbox until the founder opens them ("Opening checkout" below).
+**Status (2026-12-31):** live at `https://carnivalriderental.us`, released by pushes to `main` (Cloudflare Workers
+Builds). A full $99 purchase passed with Stripe's test card on the trial address before the move. Checkout
+takes real payments and customer email is live since 2026-12-31 (founder's yes; "Opening checkout" below).
 
 ## How it fits together
 
@@ -86,7 +86,7 @@ hand first. Email (MX, SPF, DKIM) records stay. `www` and plain http are sent to
 `carnivalriderental.us` and for `www`, both to `04a1d810912a99d1.vercel-dns-017.com`. The trial address
 (`workers_dev`) is off, so the site is not online twice.
 
-**Opening checkout** (needs the founder's yes): with a live Stripe key the site keeps saying "opening soon" until all of
+**Opening checkout** (founder's yes 2026-12-31): with a live Stripe key the site keeps saying "opening soon" until all of
 this is there (`accessAvailability()`): `STRIPE_SECRET_KEY` (live) and `STRIPE_WEBHOOK_SECRET` (endpoint
 `https://carnivalriderental.us/api/access/webhook`), `EMAILIT_API_KEY`, and `EMAIL_MODE` `"live"` in `wrangler.jsonc`.
 Set `crons` to `["*/10 * * * *"]` in the same release. Then check a webhook delivery and the first scheduled run.

@@ -20,16 +20,16 @@
   // Errors and our own log lines only: request logs would record private pass links.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
 
-  // LIVE on the domain and open to search engines (founder's yes 2026-12-30). Checkout says "opening soon" until a live
-  // Stripe key is set: "production" refuses a test key. Still waiting for the founder's yes: EMAIL_MODE "live" and
-  // crons ["*/10 * * * *"]; until then customer email goes to the test inbox and nothing is sent on a schedule.
+  // LIVE on the domain and open to search engines (founder's yes 2026-12-30), with real payments, customer email and
+  // the 10-minute schedule (founder's yes 2026-12-31). Checkout closes by itself, saying "opening soon", when the live
+  // Stripe key, the webhook secret or the email key is missing. EMAIL_MODE "test" sends all email to the test inbox.
   "routes": [
     { "pattern": "carnivalriderental.us", "custom_domain": true },
     { "pattern": "www.carnivalriderental.us", "custom_domain": true }
   ],
   "workers_dev": false,
   "preview_urls": false,
-  "triggers": { "crons": [] },
+  "triggers": { "crons": ["*/10 * * * *"] },
   // Public settings only. Secrets are set with `wrangler secret put` or in the Cloudflare dashboard.
   "vars": {
     "APP_ENV": "production",
@@ -37,7 +37,7 @@
     "PUBLIC_INDEXING": "true",
     "ALLOW_DEMO_CONTENT": "false",
     "PAYMENTS_MODE": "demo",
-    "EMAIL_MODE": "test",
+    "EMAIL_MODE": "live",
     "EMAIL_APPROVED_CAMPAIGNS": "lifecycle-v1",
     "CONCIERGE_ENABLED": "true",
     "CONCIERGE_MODEL": "openai/gpt-4o-mini",
