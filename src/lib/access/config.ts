@@ -28,14 +28,17 @@ export interface AccessProduct {
   active: boolean;
 }
 
-/** Founder's initial commercial configuration (2026-10-06). The live price is the database's: $19.99 since 2026-12-30. */
+/**
+ * Founder's commercial configuration (2026-10-06; $19.99 since 2026-12-30, was $99). Changeable in the database, which
+ * wins. Change the price here too: pages built without a database show this one until their first refresh.
+ */
 export const DEFAULT_PRODUCT: Omit<AccessProduct, "active"> = {
   id: "prod_event_access_v1",
   slug: "event-access",
   name: "Event Access",
   description: "Direct contact details for matching independent carnival operators, for one event.",
   stripePriceId: null,
-  priceCents: 9900,
+  priceCents: 1999,
   currency: "usd",
   unlockLimit: 5,
   validityDays: 30,

@@ -1,5 +1,5 @@
 /**
- * The chat assistant after the 2026-10-17 transcript ("How much is it" → "$99 for up to 5 operators",
+ * The chat assistant after the 2026-10-17 transcript ("How much is it" → "$19.99 for up to 5 operators",
  * no help finding pages, never offering to email): every price says it is the one-time contact fee,
  * the assistant knows the site's pages and only those become links, and the application itself
  * offers once to email the options, sending them when the chat completes the details.
@@ -22,16 +22,16 @@ const products = { standard: { ...DEFAULT_PRODUCT, active: true }, ferris: { ...
 
 describe("price answers explain what the fee buys", () => {
   it("adds the contact-fee note to a bare price, and leaves an explained one alone", () => {
-    const bare = "Event Access is $99 for up to 5 operators for 30 days, and Ferris Wheel Event Access is $199.";
+    const bare = "Event Access is $19.99 for up to 5 operators for 30 days, and Ferris Wheel Event Access is $199.";
     expect(withPriceContext(bare)).toBe(`${bare} ${PRICE_NOTE}`);
-    const explained = "Event Access is $99, a one-time fee for the operators' contact details; the rental is priced by each operator.";
+    const explained = "Event Access is $19.99, a one-time fee for the operators' contact details; the rental is priced by each operator.";
     expect(withPriceContext(explained)).toBe(explained);
     expect(withPriceContext("Tell me where your event is.")).toBe("Tell me where your event is.");
   });
 
   it("the no-AI price answer says it is not the ride rental", () => {
     const price = faqAnswer("How much is it", products)!;
-    expect(price).toContain("$99");
+    expect(price).toContain("$19.99");
     expect(price).toContain("$199");
     expect(price).toContain("one-time fee for direct contact details");
     expect(price).toContain("not the ride rental");
@@ -140,10 +140,10 @@ describe("why Event Access costs money, how direct contact works, broker questio
   };
 
   it("explains the access fee: what it buys, that browsing is free, up to the limit with the real number, no commission", () => {
-    for (const q of ["Why does Event Access cost money?", "Why should I pay you?", "what am I paying for", "Why isn't it free?", "is it worth $99?", "What's the catch"]) {
+    for (const q of ["Why does Event Access cost money?", "Why should I pay you?", "what am I paying for", "Why isn't it free?", "is it worth $19.99?", "What's the catch"]) {
       const a = faqAnswer(q, products)!;
       expect(a, q).toContain("seeing how many operators match your event is free");
-      expect(a, q).toContain("$99");
+      expect(a, q).toContain("$19.99");
       expect(a, q).toContain("$199");
       expect(a, q).toContain("up to 5 matching independent operators");
       expect(a, q).toContain("all of them when fewer match");
@@ -177,7 +177,7 @@ describe("why Event Access costs money, how direct contact works, broker questio
 
   it("leaves ordinary ride and price questions to their own answers", () => {
     const price = faqAnswer("How much is it", products)!;
-    expect(price).toContain("$99");
+    expect(price).toContain("$19.99");
     expect(price).toContain("exact number of contacts");
     expect(faqAnswer("Do you have ferris wheels in Ohio?", products)).toBeNull();
   });

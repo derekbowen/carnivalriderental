@@ -74,17 +74,17 @@ describe("pricing resolver (one source for matching and pricing)", () => {
 
   it("copy is built from the product rows: Ferris surfaces name the Ferris tier, general surfaces name both", () => {
     const products = { standard: { ...DEFAULT_PRODUCT, active: true }, ferris: { ...FERRIS_PRODUCT, active: true } };
-    expect(bothTiersSentence(products)).toBe("Event Access is $99. Ferris Wheel Event Access is $199.");
+    expect(bothTiersSentence(products)).toBe("Event Access is $19.99. Ferris Wheel Event Access is $199.");
     expect(accessPriceCopy(products, "giant-ferris-wheel").headline).toBe("Ferris Wheel Event Access — $199");
-    expect(accessPriceCopy(products, "carousel").headline).toBe("Event Access — $99");
-    expect(accessPriceCopy(products, null).sentence).toContain("Event Access is $99. Ferris Wheel Event Access is $199.");
+    expect(accessPriceCopy(products, "carousel").headline).toBe("Event Access — $19.99");
+    expect(accessPriceCopy(products, null).sentence).toContain("Event Access is $19.99. Ferris Wheel Event Access is $199.");
     expect(accessPriceCopy(products, "ferris-wheel").terms).toBe("One event, up to 5 distinct operators, 30 days of access.");
     const priceChanged = { ...products, ferris: { ...products.ferris, priceCents: 24900 } };
     expect(accessPriceCopy(priceChanged, "mini-ferris-wheel").headline).toBe("Ferris Wheel Event Access — $249");
     const noFerris = { ...products, ferris: null };
     expect(accessPriceCopy(noFerris, "ferris-wheel").headline).toBe("Ferris Wheel Event Access");
     expect(accessPriceCopy(noFerris, "ferris-wheel").sentence).toMatch(/isn't available right now/);
-    expect(bothTiersSentence(noFerris)).toBe("Event Access is $99.");
+    expect(bothTiersSentence(noFerris)).toBe("Event Access is $19.99.");
   });
 
   it("the pass email states the product and the amount actually paid", () => {
@@ -108,7 +108,7 @@ describe("two-tier Event Access ledger", () => {
 
   it("seeds both products idempotently and never resets a database-managed price", async () => {
     const p = await activeProducts(db);
-    expect(p.standard).toMatchObject({ id: DEFAULT_PRODUCT.id, slug: "event-access", priceCents: 9900, unlockLimit: 5, validityDays: 30, minimumMatches: 3, active: true });
+    expect(p.standard).toMatchObject({ id: DEFAULT_PRODUCT.id, slug: "event-access", priceCents: 1999, unlockLimit: 5, validityDays: 30, minimumMatches: 3, active: true });
     expect(p.ferris).toMatchObject({ id: FERRIS_PRODUCT.id, slug: "ferris-wheel-access", name: "Ferris Wheel Event Access", priceCents: 19900, currency: "usd", unlockLimit: 5, validityDays: 30, minimumMatches: 3, active: true });
     await db.query(`UPDATE access_products SET price_cents = 24900 WHERE id = ?`, [FERRIS_PRODUCT.id]);
     expect((await productForTier(db, "ferris"))!.priceCents).toBe(24900); // the seed ran again inside and changed nothing
@@ -124,27 +124,27 @@ describe("two-tier Event Access ledger", () => {
     expect(product.slug).toBe("event-access");
     expect(event).toMatchObject({ tier: "standard", productId: DEFAULT_PRODUCT.id, rideType: "carousel", rideClass: null, listingId: null });
     const { purchase } = await createCheckout(db, stripe, event.id, SITE);
-    expect(purchase).toMatchObject({ productId: DEFAULT_PRODUCT.id, amountCents: 9900, currency: "usd", unlockLimit: 5, validityDays: 30 });
+    expect(purchase).toMatchObject({ productId: DEFAULT_PRODUCT.id, amountCents: 1999, currency: "usd", unlockLimit: 5, validityDays: 30 });
     const s = stripe.sessions.get(purchase.stripeCheckoutSessionId!)!;
-    expect(s.amountTotal).toBe(9900);
+    expect(s.amountTotal).toBe(1999);
     expect(s.productName).toBe("Event Access");
   });
 
   it("a price with cents set in the database is what the customer reads, pays and gets back", async () => {
     await activeProducts(db);
-    await db.query(`UPDATE access_products SET price_cents = 1999 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
+    await db.query(`UPDATE access_products SET price_cents = 2550 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
     const products = await activeProducts(db);
-    expect(bothTiersSentence(products)).toBe("Event Access is $19.99. Ferris Wheel Event Access is $199.");
-    expect(accessPriceCopy(products, "carousel").headline).toBe("Event Access — $19.99");
+    expect(bothTiersSentence(products)).toBe("Event Access is $25.50. Ferris Wheel Event Access is $199.");
+    expect(accessPriceCopy(products, "carousel").headline).toBe("Event Access — $25.50");
     const { event } = await startEventRequest(db, source, standard, cache());
     const { purchase } = await pay(db, stripe, event.id);
-    expect(purchase).toMatchObject({ status: "paid", amountCents: 1999 });
-    expect(stripe.sessions.get(purchase.stripeCheckoutSessionId!)!.amountTotal).toBe(1999);
+    expect(purchase).toMatchObject({ status: "paid", amountCents: 2550 });
+    expect(stripe.sessions.get(purchase.stripeCheckoutSessionId!)!.amountTotal).toBe(2550);
     // A request made at the old price is charged the new one, never the old.
     await db.query(`UPDATE access_products SET price_cents = 2499 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
     const later = await startEventRequest(db, source, { ...standard, email: "second@example.com" }, cache());
-    await db.query(`UPDATE access_products SET price_cents = 1999 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
-    expect((await createCheckout(db, stripe, later.event.id, SITE)).purchase.amountCents).toBe(1999);
+    await db.query(`UPDATE access_products SET price_cents = 2550 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
+    expect((await createCheckout(db, stripe, later.event.id, SITE)).purchase.amountCents).toBe(2550);
   });
 
   it("a Ferris request is quoted and charged at the Ferris product, with Stripe's line item named accordingly", async () => {
@@ -185,11 +185,11 @@ describe("two-tier Event Access ledger", () => {
     }
     // The reverse: a standard listing with a claimed Ferris type stays standard.
     const { product } = await startEventRequest(db, source, { ...base, listingId: carouselListing.id, rideType: "ferris-wheel" }, cache());
-    expect(product.priceCents).toBe(9900);
+    expect(product.priceCents).toBe(1999);
   });
 
   it("client-posted price, product and amount fields are ignored", async () => {
-    const { event, product } = await startEventRequest(db, source, { ...ferris, priceCents: "9900", price: "99", productId: DEFAULT_PRODUCT.id, product: "event-access", amount: "99", tier: "standard" }, cache());
+    const { event, product } = await startEventRequest(db, source, { ...ferris, priceCents: "1999", price: "19.99", productId: DEFAULT_PRODUCT.id, product: "event-access", amount: "99", tier: "standard" }, cache());
     expect(product.priceCents).toBe(19900);
     const { purchase } = await createCheckout(db, stripe, event.id, SITE);
     expect(purchase.amountCents).toBe(19900);
@@ -198,17 +198,17 @@ describe("two-tier Event Access ledger", () => {
 
   it("a general or class search stays standard even when a matched operator also owns a Ferris wheel", async () => {
     const { event, product } = await startEventRequest(db, source, { ...base, rideClass: "kiddie" }, cache());
-    expect(product.priceCents).toBe(9900);
+    expect(product.priceCents).toBe(1999);
     expect(event.tier).toBe("standard");
     const wheels = RIDES.filter((r) => r.rideType === "ferris-wheel" && r.homeState === "oh").map((r) => r.id);
     const owners = new Set((await source.authorsFor(wheels)).values());
     const overlap = event.operators.filter((o) => owners.has(o.operatorId));
     expect(overlap.length).toBeGreaterThan(0); // precondition: some matched operator does own a Ferris wheel
     const { purchase } = await createCheckout(db, stripe, event.id, SITE);
-    expect(purchase.amountCents).toBe(9900);
+    expect(purchase.amountCents).toBe(1999);
   });
 
-  it("when the Ferris product is missing or inactive, Ferris checkout is unavailable (never $99), standard is unaffected", async () => {
+  it("when the Ferris product is missing or inactive, Ferris checkout is unavailable (never $19.99), standard is unaffected", async () => {
     const before = await startEventRequest(db, source, ferris, cache());
     await db.query(`UPDATE access_products SET active = 0 WHERE id = ?`, [FERRIS_PRODUCT.id]);
     await expect(startEventRequest(db, source, ferris, cache())).rejects.toMatchObject({ code: "unavailable", message: /Ferris Wheel Event Access is not available/ });
@@ -218,7 +218,7 @@ describe("two-tier Event Access ledger", () => {
     expect((await db.query(`SELECT * FROM access_purchases`)).length).toBe(0);
     expect(stripe.sessions.size).toBe(0);
     const ok = await startEventRequest(db, source, standard, cache());
-    expect((await createCheckout(db, stripe, ok.event.id, SITE)).purchase.amountCents).toBe(9900);
+    expect((await createCheckout(db, stripe, ok.event.id, SITE)).purchase.amountCents).toBe(1999);
     // Re-running the seed (every product lookup does) never flips a deliberately inactive row back on.
     await activeProducts(db);
     expect(await productForTier(db, "ferris")).toBeNull();
@@ -237,11 +237,11 @@ describe("two-tier Event Access ledger", () => {
 
   it("requote: an unpaid Ferris quote stored at the old standard terms is expired (ledger and Stripe) and requoted at the Ferris price", async () => {
     const { event } = await startEventRequest(db, source, ferris, cache());
-    // Simulate a request created before the Ferris tier existed: stored against the standard product with a $99 pending checkout.
+    // Simulate a request created before the Ferris tier existed: stored against the standard product with a $19.99 pending checkout.
     await db.query(`UPDATE access_event_requests SET product_id = ? WHERE id = ?`, [DEFAULT_PRODUCT.id, event.id]);
-    const oldSession = await stripe.createCheckoutSession({ purchaseId: "old", email: base.email, amountCents: 9900, currency: "usd", productName: "Event Access", productDescription: "", successUrl: "", cancelUrl: "" });
+    const oldSession = await stripe.createCheckoutSession({ purchaseId: "old", email: base.email, amountCents: 1999, currency: "usd", productName: "Event Access", productDescription: "", successUrl: "", cancelUrl: "" });
     await db.query(
-      `INSERT INTO access_purchases (id, event_request_id, product_id, email, unlock_limit, validity_days, amount_cents, currency, stripe_checkout_session_id, status, created_at, updated_at) VALUES ('old', ?, ?, ?, 5, 30, 9900, 'usd', ?, 'pending', '2026-10-01T00:00:00.000Z', '2026-10-01T00:00:00.000Z')`,
+      `INSERT INTO access_purchases (id, event_request_id, product_id, email, unlock_limit, validity_days, amount_cents, currency, stripe_checkout_session_id, status, created_at, updated_at) VALUES ('old', ?, ?, ?, 5, 30, 1999, 'usd', ?, 'pending', '2026-10-01T00:00:00.000Z', '2026-10-01T00:00:00.000Z')`,
       [event.id, DEFAULT_PRODUCT.id, base.email, oldSession.id],
     );
     const stale = (await getEventRequest(db, event.id))!;
@@ -256,16 +256,16 @@ describe("two-tier Event Access ledger", () => {
     expect(stripe.sessions.get(oldSession.id)!.status).toBe("expired");
     expect((await getEventRequest(db, event.id))!.productId).toBe(FERRIS_PRODUCT.id);
     expect((await quoteForEvent(db, (await getEventRequest(db, event.id))!)).requoted).toBe(false);
-    // The expired $99 session can no longer be activated as paid... (it was never paid)
+    // The expired $19.99 session can no longer be activated as paid... (it was never paid)
     expect((await activateFromSession(db, stripe, "old", oldSession.id, SITE)).state).toBe("expired");
   });
 
   it("a stale quote the customer already paid is honoured at its own terms, never voided by a requote", async () => {
     const { event } = await startEventRequest(db, source, ferris, cache());
     await db.query(`UPDATE access_event_requests SET product_id = ? WHERE id = ?`, [DEFAULT_PRODUCT.id, event.id]);
-    const paidSession = await stripe.createCheckoutSession({ purchaseId: "paid-old", email: base.email, amountCents: 9900, currency: "usd", productName: "Event Access", productDescription: "", successUrl: "", cancelUrl: "" });
+    const paidSession = await stripe.createCheckoutSession({ purchaseId: "paid-old", email: base.email, amountCents: 1999, currency: "usd", productName: "Event Access", productDescription: "", successUrl: "", cancelUrl: "" });
     await db.query(
-      `INSERT INTO access_purchases (id, event_request_id, product_id, email, unlock_limit, validity_days, amount_cents, currency, stripe_checkout_session_id, status, created_at, updated_at) VALUES ('paid-old', ?, ?, ?, 5, 30, 9900, 'usd', ?, 'pending', '2026-10-01T00:00:00.000Z', '2026-10-01T00:00:00.000Z')`,
+      `INSERT INTO access_purchases (id, event_request_id, product_id, email, unlock_limit, validity_days, amount_cents, currency, stripe_checkout_session_id, status, created_at, updated_at) VALUES ('paid-old', ?, ?, ?, 5, 30, 1999, 'usd', ?, 'pending', '2026-10-01T00:00:00.000Z', '2026-10-01T00:00:00.000Z')`,
       [event.id, DEFAULT_PRODUCT.id, base.email, paidSession.id],
     );
     stripe.complete(paidSession.id, "paid"); // the customer paid in another tab before the webhook landed
@@ -274,7 +274,7 @@ describe("two-tier Event Access ledger", () => {
     const r = await activateFromSession(db, stripe, "paid-old", paidSession.id, SITE);
     expect(r.state).toBe("paid");
     const p = (await getPurchase(db, "paid-old"))!;
-    expect(p).toMatchObject({ status: "paid", amountCents: 9900, productId: DEFAULT_PRODUCT.id });
+    expect(p).toMatchObject({ status: "paid", amountCents: 1999, productId: DEFAULT_PRODUCT.id });
     expect((await passView(db, (r as { pass: { id: string } }).pass.id))!.product.slug).toBe("event-access");
   });
 
@@ -289,14 +289,14 @@ describe("two-tier Event Access ledger", () => {
     expect((await db.query(`SELECT * FROM access_passes`)).length).toBe(1);
   });
 
-  it("refunds judge full vs partial by the amount actually purchased: $99 back on a $199 pass is partial, $199 revokes", async () => {
+  it("refunds judge full vs partial by the amount actually purchased: $19.99 back on a $199 pass is partial, $199 revokes", async () => {
     const { event } = await startEventRequest(db, source, ferris, cache());
     const { purchase, pass } = await pay(db, stripe, event.id);
     expect(purchase.amountCents).toBe(19900);
     const pi = purchase.stripePaymentIntentId!;
-    expect(await handleStripeEvent(db, { id: "evt_r1", type: "charge.refunded", data: { object: { object: "charge", amount: 19900, amount_refunded: 9900, payment_intent: pi } } }, SITE)).toBe("partial refund");
+    expect(await handleStripeEvent(db, { id: "evt_r1", type: "charge.refunded", data: { object: { object: "charge", amount: 19900, amount_refunded: 1999, payment_intent: pi } } }, SITE)).toBe("partial refund");
     expect((await getPass(db, pass.id))!.status).toBe("active");
-    expect((await getPurchase(db, purchase.id))!).toMatchObject({ status: "partially_refunded", refundCents: 9900 });
+    expect((await getPurchase(db, purchase.id))!).toMatchObject({ status: "partially_refunded", refundCents: 1999 });
     // Even when Stripe's payload omits the charge amount, the ledger's snapshot decides.
     expect(await handleStripeEvent(db, { id: "evt_r2", type: "charge.refunded", data: { object: { object: "charge", amount_refunded: 19900, payment_intent: pi } } }, SITE)).toBe("refunded, pass revoked");
     expect((await getPass(db, pass.id))!.status).toBe("revoked");
@@ -329,12 +329,12 @@ describe("two-tier Event Access ledger", () => {
     await db.query(`UPDATE access_event_requests SET ride_type = 'ferris-wheel', product_id = ? WHERE id = ?`, [FERRIS_PRODUCT.id, s.event.id]);
     const view = (await passView(db, pass.id))!;
     expect(view.product.slug).toBe("event-access");
-    expect(view.purchase).toMatchObject({ id: purchase.id, amountCents: 9900 });
+    expect(view.purchase).toMatchObject({ id: purchase.id, amountCents: 1999 });
     expect(view.event.operators.map((o) => o.operatorId)).toEqual(s.event.operators.map((o) => o.operatorId));
     await expect(unlockOperator(db, source, pass.id, ferrisOnly.operatorId, { ipHash: null, userAgent: null })).rejects.toMatchObject({ code: "forbidden" });
     // And a new checkout for that rewritten request is a new, separately priced purchase, not a conversion of the paid one.
     const again = await createCheckout(db, stripe, s.event.id, SITE);
     expect(again.purchase.amountCents).toBe(19900);
-    expect((await getPurchase(db, purchase.id))!).toMatchObject({ status: "paid", amountCents: 9900 });
+    expect((await getPurchase(db, purchase.id))!).toMatchObject({ status: "paid", amountCents: 1999 });
   });
 });

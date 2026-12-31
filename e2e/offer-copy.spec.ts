@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ON_CLOUDFLARE } from "./ledger";
 
 /**
- * The Event Access offer as customers read it (founder brief 2026-10-17): $99 / $199 for up to five
+ * The Event Access offer as customers read it (founder brief 2026-10-17): $19.99 / $199 for up to five
  * matching operator contacts, the exact number per search, direct contact and quotes, an access fee
  * with no commission or markup, and no ownership claims. Desktop and phone widths.
  */
@@ -26,7 +26,7 @@ async function noSideScroll(page: Page, label: string) {
 test("connect page states both tiers, up to five contacts, direct quotes and no commission or markup", async ({ page }) => {
   await page.goto("/connect");
   const terms = page.getByTestId("connect-terms");
-  await expect(terms).toContainText("$99 for up to 5 matching carnival ride operator contacts, for one event.");
+  await expect(terms).toContainText("$19.99 for up to 5 matching carnival ride operator contacts, for one event.");
   await expect(terms).toContainText("$199 for up to 5 matching Ferris wheel operator contacts (standard, giant or mini), for one event.");
   await expect(terms).toContainText("the offer states exactly how many contacts you get");
   await expect(terms).toContainText("You contact each operator directly, compare their quotes and arrange the rental with them");

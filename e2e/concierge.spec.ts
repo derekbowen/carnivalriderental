@@ -38,7 +38,7 @@ test("anonymous search, refusal, unconfirmed availability and durable request", 
   const r = await request.post("/api/concierge", { data: { action: "status" }, headers: { origin: "https://evil.example" } });
   expect(r.status()).toBe(403);
 });
-for (const [ride, price] of [["carousel", "$99"], ["ferris-wheel", "$199"]]) {
+for (const [ride, price] of [["carousel", "$19.99"], ["ferris-wheel", "$199"]]) {
   test(`${ride}: existing checkout, same conversation, pass and eligible contact unlock`, async ({ page }) => {
     await event(page, ride);
     await page.getByRole("button", { name: "See Event Access offer" }).click();

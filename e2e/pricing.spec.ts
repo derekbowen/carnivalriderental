@@ -21,7 +21,7 @@ const pick = (pred: (r: SnapRide) => boolean, what: string) => {
 const FERRIS_LISTING = pick((r) => r.rideType === "ferris-wheel" && r.homeState === "oh", "Ferris wheel based in Ohio");
 const GIANT_LISTING = pick((r) => r.rideType === "giant-ferris-wheel", "giant Ferris wheel");
 const EVENT = { eventDate: "2030-06-15", city: "Columbus", state: "OH", email: "buyer@example.com" };
-const BOTH = "Event Access is $99. Ferris Wheel Event Access is $199.";
+const BOTH = "Event Access is $19.99. Ferris Wheel Event Access is $199.";
 const FERRIS = "Ferris Wheel Event Access — $199";
 
 async function fillAndSubmit(page: Page, ev = EVENT) {
@@ -42,11 +42,11 @@ async function expectOffer(page: Page, product: string, price: string) {
   await expect(page.getByTestId("offer-price")).toHaveText(price);
   await expect(page.getByTestId("pay-button")).toContainText(price);
 }
-/** A Ferris-tier request: the $199 offer when enough operators match, otherwise the "won't charge" box naming the Ferris product. Never $99. */
+/** A Ferris-tier request: the $199 offer when enough operators match, otherwise the "won't charge" box naming the Ferris product. Never $19.99. */
 async function expectFerrisTier(page: Page) {
   if (await page.getByTestId("offer").count()) await expectOffer(page, "Ferris Wheel Event Access", "$199");
   else await expect(page.getByTestId("not-sellable")).toContainText("Ferris Wheel Event Access");
-  await expect(page.locator("main")).not.toContainText("$99");
+  await expect(page.locator("main")).not.toContainText("$19.99");
 }
 async function payAndOpenPass(page: Page) {
   await page.getByTestId("pay-button").click();
@@ -82,7 +82,7 @@ test("every Ferris entry point is priced at the Ferris tier: category hub, ride-
 
   // Selector on /connect: the note follows the choice; the server prices what is submitted.
   await page.goto("/connect");
-  await expect(page.getByTestId("connect-price")).toHaveText("Event Access — $99");
+  await expect(page.getByTestId("connect-price")).toHaveText("Event Access — $19.99");
   const note = page.getByTestId("price-note");
   await expect(note).toHaveAttribute("data-tier", "standard");
   await expect(note).toContainText(BOTH);
@@ -91,7 +91,7 @@ test("every Ferris entry point is priced at the Ferris tier: category hub, ride-
   await expect(note).toContainText("Ferris Wheel Event Access — $199 applies to this request");
   await fillAndSubmit(page);
   await expectOffer(page, "Ferris Wheel Event Access", "$199");
-  await expect(page.locator("main")).not.toContainText("$99");
+  await expect(page.locator("main")).not.toContainText("$19.99");
 });
 
 test("giant and mini variants are $199; fewer than 3 qualifying operators prevents checkout at either tier", async ({ page, request }) => {
@@ -111,13 +111,13 @@ test("giant and mini variants are $199; fewer than 3 qualifying operators preven
   expect(forced.headers()["location"]).toContain("error=not_sellable");
 });
 
-test("standard requests stay $99 (even when matched operators own Ferris wheels), and general pages state both tiers", async ({ page }) => {
+test("standard requests stay $19.99 (even when matched operators own Ferris wheels), and general pages state both tiers", async ({ page }) => {
   await submit(page, "/connect?type=carousel");
-  await expectOffer(page, "Event Access", "$99");
+  await expectOffer(page, "Event Access", "$19.99");
   await page.goto("/connect");
   await page.selectOption("#rideType", "class:kiddie");
   await fillAndSubmit(page);
-  await expectOffer(page, "Event Access", "$99");
+  await expectOffer(page, "Event Access", "$19.99");
   await expect(page.locator("main")).not.toContainText("$199");
 
   await page.goto("/");
@@ -132,16 +132,16 @@ test("standard requests stay $99 (even when matched operators own Ferris wheels)
   await expect(page.getByTestId("pricing-notice")).toContainText(BOTH);
 });
 
-test("tampering: posted price/product fields and a false ride type cannot buy a Ferris pass for $99; a standard pass is never converted", async ({ page, request, context }) => {
-  // A Ferris listing with a claimed carousel type, a $99 price and the standard product id posted directly to the API.
-  const start = await request.post("/api/access/start", { form: { ...EVENT, listingId: FERRIS_LISTING, rideType: "carousel", rideClass: "kiddie", priceCents: "9900", productId: "prod_event_access_v1", product: "event-access", amount: "99", tier: "standard" }, maxRedirects: 0 });
+test("tampering: posted price/product fields and a false ride type cannot buy a Ferris pass for $19.99; a standard pass is never converted", async ({ page, request, context }) => {
+  // A Ferris listing with a claimed carousel type, a $19.99 price and the standard product id posted directly to the API.
+  const start = await request.post("/api/access/start", { form: { ...EVENT, listingId: FERRIS_LISTING, rideType: "carousel", rideClass: "kiddie", priceCents: "1999", productId: "prod_event_access_v1", product: "event-access", amount: "99", tier: "standard" }, maxRedirects: 0 });
   expect(start.status()).toBe(303);
   const matches = start.headers()["location"]!;
   expect(matches).toMatch(/^\/connect\/[0-9a-f-]{36}$/);
   await page.goto(matches);
   await expectOffer(page, "Ferris Wheel Event Access", "$199");
   const id = matches.split("/").pop()!;
-  const co = await request.post("/api/access/checkout", { form: { event: id, amount: "9900", price: "99", product: "event-access", productId: "prod_event_access_v1" }, maxRedirects: 0 });
+  const co = await request.post("/api/access/checkout", { form: { event: id, amount: "1999", price: "19.99", product: "event-access", productId: "prod_event_access_v1" }, maxRedirects: 0 });
   expect(co.status()).toBe(303);
   const checkout = co.headers()["location"]!;
   expect(checkout).toMatch(/^\/api\/access\/dev-checkout\?cs=cs_test_fake_/);
@@ -155,9 +155,9 @@ test("tampering: posted price/product fields and a false ride type cannot buy a 
   // A standard pass is bound to its own request: a later Ferris request is separate, and the pass
   // can't unlock an operator that only the Ferris request matched.
   await submit(page, "/connect?type=kiddie-jets");
-  await expectOffer(page, "Event Access", "$99");
+  await expectOffer(page, "Event Access", "$19.99");
   const { passId } = await payAndOpenPass(page);
-  await expect(page.getByTestId("pass-product")).toContainText("Event Access · $99 paid");
+  await expect(page.getByTestId("pass-product")).toContainText("Event Access · $19.99 paid");
   const standardOps = await operatorIds(page);
   await submit(page, "/connect?type=ferris-wheel", { ...EVENT, email: "other@example.com" });
   const ferrisOnly = (await operatorIds(page)).find((o) => !standardOps.includes(o))!;
@@ -167,10 +167,10 @@ test("tampering: posted price/product fields and a false ride type cannot buy a 
   expect(refused.headers()["location"]).toContain("error=forbidden");
   await page.goto(`/pass/${passId}`);
   await expect(page.getByTestId("pass-status")).toContainText("0 of 5 unlocked");
-  await expect(page.getByTestId("pass-product")).toContainText("Event Access · $99 paid");
+  await expect(page.getByTestId("pass-product")).toContainText("Event Access · $19.99 paid");
 });
 
-test("refunds use the purchased amount: $99 back on a $199 pass is partial, $199 revokes; duplicate notifications change nothing", async ({ page, request }) => {
+test("refunds use the purchased amount: $19.99 back on a $199 pass is partial, $199 revokes; duplicate notifications change nothing", async ({ page, request }) => {
   await submit(page, "/connect?type=ferris-wheel");
   await expectOffer(page, "Ferris Wheel Event Access", "$199");
   const { cs } = await payAndOpenPass(page);
@@ -182,7 +182,7 @@ test("refunds use the purchased amount: $99 back on a $199 pass is partial, $199
   expect(await (await hook(`evt_again_${cs}`, { type: "checkout.session.completed", data: { object: { id: cs, object: "checkout.session", payment_status: "paid", status: "complete", payment_intent: pi } } })).json()).toMatchObject({ result: "already active" });
   expect(await ledger(`SELECT p.id FROM access_passes p JOIN access_purchases pu ON pu.id = p.purchase_id WHERE pu.stripe_checkout_session_id = ?`, [cs])).toHaveLength(1);
 
-  expect(await (await refund(`evt_part_${cs}`, 9900)).json()).toMatchObject({ result: "partial refund" });
+  expect(await (await refund(`evt_part_${cs}`, 1999)).json()).toMatchObject({ result: "partial refund" });
   await page.reload();
   await expect(page.getByTestId("pass-status")).toContainText("Active");
   expect(await (await refund(`evt_full_${cs}`, 19900)).json()).toMatchObject({ result: "refunded, pass revoked" });
@@ -223,13 +223,13 @@ test("the emailed pass link opens the pass in a fresh browser; re-opening an unl
   expect(bad.headers()["location"]).toContain("/pass/recover?invalid=1");
 });
 
-test("requote: a Ferris request stored at the old standard product shows and charges $199, and the stale $99 quote is expired", async ({ page }) => {
+test("requote: a Ferris request stored at the old standard product shows and charges $199, and the stale $19.99 quote is expired", async ({ page }) => {
   const id = await submit(page, "/connect?type=ferris-wheel");
   await page.getByTestId("pay-button").click(); // a $199 pending checkout exists; now simulate the pre-change state
   await expect(page).toHaveURL(/\/api\/access\/dev-checkout\?cs=/);
   const cs = new URL(page.url()).searchParams.get("cs")!;
   await ledger(`UPDATE access_event_requests SET product_id = 'prod_event_access_v1' WHERE id = ?`, [id]);
-  await ledger(`UPDATE access_purchases SET product_id = 'prod_event_access_v1', amount_cents = 9900 WHERE stripe_checkout_session_id = ?`, [cs]);
+  await ledger(`UPDATE access_purchases SET product_id = 'prod_event_access_v1', amount_cents = 1999 WHERE stripe_checkout_session_id = ?`, [cs]);
 
   await page.goto(`/connect/${id}`);
   await expect(page.getByTestId("requoted")).toContainText("Ferris Wheel Event Access at $199");
@@ -238,9 +238,9 @@ test("requote: a Ferris request stored at the old standard product shows and cha
   await expect(page.getByTestId("pass-product")).toContainText("Ferris Wheel Event Access · $199 paid");
 
   expect(await ledger(`SELECT product_id FROM access_event_requests WHERE id = ?`, [id])).toEqual([{ product_id: "prod_ferris_wheel_access_v1" }]);
-  expect(await ledger(`SELECT status, amount_cents FROM access_purchases WHERE stripe_checkout_session_id = ?`, [cs])).toEqual([{ status: "expired", amount_cents: 9900 }]);
+  expect(await ledger(`SELECT status, amount_cents FROM access_purchases WHERE stripe_checkout_session_id = ?`, [cs])).toEqual([{ status: "expired", amount_cents: 1999 }]);
   expect(await ledger(`SELECT status, amount_cents, product_id FROM access_purchases WHERE stripe_checkout_session_id = ?`, [paid.cs])).toEqual([{ status: "paid", amount_cents: 19900, product_id: "prod_ferris_wheel_access_v1" }]);
-  // The stale $99 session can no longer be paid.
+  // The stale $19.99 session can no longer be paid.
   await page.goto(`/api/access/dev-checkout?cs=${cs}&outcome=paid`);
   await expect(page).not.toHaveURL(/\/pass\/[0-9a-f-]{36}$/);
 });

@@ -50,7 +50,7 @@ test("find → evaluate → connect: honest match count, server-side price, no c
 test("pay → pass → unlock → contact; re-open is free; limit enforced; entitlement boundary", async ({ page, request, context }) => {
   await startRequest(page, "/ohio/columbus"); // first card is a kiddie ride: standard tier
   await expect(page.getByTestId("offer-product")).toHaveText("Event Access");
-  await expect(page.getByTestId("offer-price")).toHaveText("$99");
+  await expect(page.getByTestId("offer-price")).toHaveText("$19.99");
   await page.getByTestId("pay-button").click();
   await expect(page).toHaveURL(/\/api\/access\/dev-checkout\?cs=cs_test_fake_/);
   await page.locator("#pay").click();
@@ -112,7 +112,7 @@ test("refund revokes the pass and blocks new unlocks (webhook by purchase lookup
   await page.locator("#pay").click();
   await expect(page).toHaveURL(/\/pass\//);
   const passId = page.url().split("/").pop()!;
-  const r = await request.post("/api/access/webhook", { headers: { "stripe-signature": "fake", "content-type": "application/json" }, data: { id: `evt_refund_${cs}`, type: "charge.refunded", data: { object: { object: "charge", amount: 9900, amount_refunded: 9900, payment_intent: `pi_fake_${cs.slice(-8)}` } } } });
+  const r = await request.post("/api/access/webhook", { headers: { "stripe-signature": "fake", "content-type": "application/json" }, data: { id: `evt_refund_${cs}`, type: "charge.refunded", data: { object: { object: "charge", amount: 1999, amount_refunded: 1999, payment_intent: `pi_fake_${cs.slice(-8)}` } } } });
   expect(await r.json()).toMatchObject({ result: "refunded, pass revoked" });
   const dup = await request.post("/api/access/webhook", { headers: { "stripe-signature": "fake", "content-type": "application/json" }, data: { id: `evt_refund_${cs}`, type: "charge.refunded", data: { object: {} } } });
   expect(await dup.json()).toMatchObject({ result: "duplicate" });
@@ -181,7 +181,7 @@ test("zero exact matches: closest alternatives first, labelled as alternatives, 
   await expect(page.getByTestId("alternative-notice")).toContainText("Alternative to your trackless train request, not an exact match. These operators list kiddie trains, not trackless trains.");
   await expect(page.getByTestId("match-heading")).toContainText("with kiddie trains near Fresno, CA");
   await expect(page.getByTestId("offer-product")).toHaveText("Event Access");
-  await expect(page.getByTestId("offer-price")).toHaveText("$99");
+  await expect(page.getByTestId("offer-price")).toHaveText("$19.99");
   expect(await (await request.get(page.url())).text()).not.toMatch(FIXTURE_CONTACT);
 
   // "Email me these results" is wired; e2e has no email provider, so it says it couldn't send (never claims it did).

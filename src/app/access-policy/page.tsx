@@ -9,6 +9,8 @@ import { sitePageRobots } from "@/lib/seo/pseo";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
 
+/** The prices come from the ledger, which a build cannot reach. */
+export const revalidate = 3600;
 export const metadata: Metadata = { title: `Event Access policy | ${BRAND.name}`, alternates: { canonical: canonicalUrl(paths.accessPolicy()) }, robots: sitePageRobots(paths.accessPolicy()) };
 
 /**
@@ -48,7 +50,7 @@ export default async function AccessPolicyPage() {
 
       <h2 className="mt-8 text-2xl">Refunds</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
-        <li>If you have not unlocked any operator, email <a className="underline" href={`mailto:support@${BRAND.domain}`}>support@{BRAND.domain}</a> within 14 days of purchase for a full refund of the amount you paid ({products.standard ? `${formatPrice(p.priceCents, p.currency)}${f ? ` or ${formatPrice(f.priceCents, f.currency)}` : ""}, ` : ""}as shown on your receipt).</li>
+        <li>If you have not unlocked any operator, email <a className="underline" href={`mailto:support@${BRAND.domain}`}>support@{BRAND.domain}</a> within 14 days of purchase for a full refund of the amount you paid ({formatPrice(p.priceCents, p.currency)}{f ? ` or ${formatPrice(f.priceCents, f.currency)}` : ""}, as shown on your receipt).</li>
         <li>If a contact you unlocked does not work (number disconnected, email bounces, website gone), use &ldquo;This contact didn&rsquo;t work&rdquo; on your pass. We check it and restore the unlock when we confirm the contact was dead. Where most of your unlocks were dead we refund.</li>
         <li>We do not refund because an operator was busy on your date, quoted more than you hoped, or did not reply. Those are the operator&rsquo;s decisions, not a defect in the access you bought.</li>
         <li>A full refund or a card dispute revokes the pass. Operators you already unlocked stay visible on it. A partial refund leaves the pass active.</li>

@@ -94,7 +94,7 @@ describe("per-search surfaces state the real number", () => {
   it("lifecycle emails use the real number too", () => {
     const v: LifecycleVars = {
       city: "Columbus", state: "OH", eventDate: "2030-06-01", eventType: null, ride: "carousel", ridePlural: "carousels", alternativeTo: null,
-      operators: 3, nearestMiles: 20, radiusMiles: 200, listings: [], nearby: [], product: { name: "Event Access", price: "$99", unlockLimit: 5, validityDays: 30 },
+      operators: 3, nearestMiles: 20, radiusMiles: 200, listings: [], nearby: [], product: { name: "Event Access", price: "$19.99", unlockLimit: 5, validityDays: 30 },
       pass: { unlockLimit: 5, expiresOn: "Monday, July 1, 2030" }, ctaUrl: `${SITE}/connect/x`, unsubscribeUrl: `${SITE}/u`, postalAddress: "PO Box 1, Austin, TX 78701", intro: null,
     };
     const paid = renderLifecycle("purchased_no_unlock_2h", v).text;

@@ -70,14 +70,20 @@ const SEEDED: AccessProducts = { standard: { ...DEFAULT_PRODUCT, active: true },
 let displayCache: { at: number; value: AccessProducts } | null = null;
 /**
  * Prices for public copy (FAQs, category hubs, listing pages): the live product rows when the
- * ledger is reachable, else the seeded defaults so static pages still read correctly. A tier that
+ * ledger is reachable (also while checkout is closed), else the seeded defaults so static pages still read correctly. A tier that
  * is deliberately inactive in the database comes back null and the copy says it is unavailable.
  * Memoised briefly: pSEO pages render in bulk and must not query the ledger per page.
  */
 export async function accessProductsForDisplay(): Promise<AccessProducts> {
   if (displayCache && Date.now() - displayCache.at < 60_000) return displayCache.value;
-  const live = await activeProductsOrNull();
-  const value = live ?? SEEDED;
+  let value = SEEDED;
+  if (accessStorageMode().kind !== "disabled") {
+    try {
+      value = await activeProducts(await accessDb());
+    } catch (e) {
+      console.error("[access] ledger unavailable:", (e as Error).message);
+    }
+  }
   displayCache = { at: Date.now(), value };
   return value;
 }

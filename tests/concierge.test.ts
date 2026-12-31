@@ -49,7 +49,7 @@ describe("Carnival Ride Concierge", () => {
     const rows = await db.query(`SELECT token_hash FROM concierge_sessions WHERE id = ?`, [c.session.id]);
     expect(rows[0].token_hash).not.toBe(c.token);
   });
-  it.each([["carousel", 9900], ["ferris-wheel", 19900]])("reuses the authoritative %s tier and verified payment", async (rideType, price) => {
+  it.each([["carousel", 1999], ["ferris-wheel", 19900]])("reuses the authoritative %s tier and verified payment", async (rideType, price) => {
     const { checkout, pass, result } = await paid(String(rideType));
     expect(checkout.purchase.amountCents).toBe(price);
     expect(result.event.sourcePath).toBe("/concierge");

@@ -30,7 +30,7 @@ describe("Event Access ledger", () => {
 
   it("pricing is configuration: the product row, not code, sets price, limit, validity and minimum", async () => {
     const p = (await activeProduct(db))!;
-    expect(p).toMatchObject({ slug: "event-access", priceCents: 9900, currency: "usd", unlockLimit: 5, validityDays: 30, minimumMatches: 3 });
+    expect(p).toMatchObject({ slug: "event-access", priceCents: 1999, currency: "usd", unlockLimit: 5, validityDays: 30, minimumMatches: 3 });
     await db.query(`UPDATE access_products SET price_cents = 4900, unlock_limit = 3, validity_days = 7, minimum_matches = 2 WHERE id = ?`, [DEFAULT_PRODUCT.id]);
     const changed = (await activeProduct(db))!;
     expect(changed).toMatchObject({ priceCents: 4900, unlockLimit: 3, validityDays: 7, minimumMatches: 2 });
@@ -73,7 +73,7 @@ describe("Event Access ledger", () => {
     const { event } = await startEventRequest(db, source, columbus, { cache: memoryContactCache() });
     const { purchase } = await createCheckout(db, stripe, event.id, SITE);
     const s = stripe.sessions.get(purchase.stripeCheckoutSessionId!)!;
-    expect(s.amountTotal).toBe(9900);
+    expect(s.amountTotal).toBe(1999);
     expect(s.purchaseId).toBe(purchase.id);
     expect(purchase.status).toBe("pending");
     expect(await getPass(db, "x")).toBeNull();
@@ -167,11 +167,11 @@ describe("Event Access ledger", () => {
     await expect(unlockOperator(db, source, pass.id, event.operators[1].operatorId, { ipHash: null, userAgent: null }, later)).rejects.toMatchObject({ code: "expired" });
     expect((await passView(db, pass.id, later))!.usable).toBe(false);
 
-    const refund = { id: "evt_r", type: "charge.refunded", data: { object: { object: "charge", amount: 9900, amount_refunded: 9900, payment_intent: purchase.stripePaymentIntentId ?? `pi_fake_${purchase.stripeCheckoutSessionId!.slice(-8)}` } } };
+    const refund = { id: "evt_r", type: "charge.refunded", data: { object: { object: "charge", amount: 1999, amount_refunded: 1999, payment_intent: purchase.stripePaymentIntentId ?? `pi_fake_${purchase.stripeCheckoutSessionId!.slice(-8)}` } } };
     expect(await handleStripeEvent(db, refund, SITE)).toBe("refunded, pass revoked");
     const p = (await getPurchase(db, purchase.id))!;
     expect(p.status).toBe("refunded");
-    expect(p.refundCents).toBe(9900);
+    expect(p.refundCents).toBe(1999);
     const v = (await passView(db, pass.id))!;
     expect(v.pass.status).toBe("revoked");
     expect(v.unlocks.length).toBe(1);
@@ -181,7 +181,7 @@ describe("Event Access ledger", () => {
   it("partial refunds keep the pass; disputes revoke it", async () => {
     const { pass, purchase } = await paidPass(db, source);
     const pi = purchase.stripePaymentIntentId ?? `pi_fake_${purchase.stripeCheckoutSessionId!.slice(-8)}`;
-    expect(await handleStripeEvent(db, { id: "evt_p", type: "charge.refunded", data: { object: { object: "charge", amount: 9900, amount_refunded: 2000, payment_intent: pi } } }, SITE)).toBe("partial refund");
+    expect(await handleStripeEvent(db, { id: "evt_p", type: "charge.refunded", data: { object: { object: "charge", amount: 1999, amount_refunded: 500, payment_intent: pi } } }, SITE)).toBe("partial refund");
     expect((await getPass(db, pass.id))!.status).toBe("active");
     expect(await handleStripeEvent(db, { id: "evt_d", type: "charge.dispute.created", data: { object: { object: "dispute", payment_intent: pi } } }, SITE)).toBe("disputed, pass revoked");
     expect((await getPass(db, pass.id))!.status).toBe("revoked");

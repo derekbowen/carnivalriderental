@@ -88,7 +88,7 @@ describe("zero-match fallback in the ledger", () => {
     expect(quote).toMatchObject({ tier: "standard", sellable: true });
     const stripe = fakeStripe(SITE);
     const { purchase } = await createCheckout(db, stripe, first.event.id, SITE);
-    expect(stripe.sessions.get(purchase.stripeCheckoutSessionId!)!.amountTotal).toBe(9900);
+    expect(stripe.sessions.get(purchase.stripeCheckoutSessionId!)!.amountTotal).toBe(1999);
     // The same choice again reopens the same request; the click is counted once.
     const again = await createAlternativeRequest(db, source, event.id, 0, { cache: memoryContactCache() });
     expect(again).toMatchObject({ reused: true, event: { id: first.event.id } });

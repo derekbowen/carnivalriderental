@@ -27,7 +27,7 @@ describe("team alerts", () => {
     expect(await alertTeamOfSearch(db, event.id, { send })).toEqual({ sent: true });
     expect(mail[0]).toMatchObject({ to: "support@carnivalriderental.us", subject: "New search: carousel near Columbus, OH (2030-06-01)" });
     expect(mail[0].text).toContain("planner@fastmail.com");
-    expect(mail[0].text).toContain("Event Access, $99");
+    expect(mail[0].text).toContain("Event Access, $19.99");
     expect(mail[0].text).toContain("/internal/leads");
     expect(`${mail[0].text}${mail[0].html}`).not.toMatch(OPERATOR);
     const again = await search(db, { rideType: "ferris-wheel" });
@@ -61,7 +61,7 @@ describe("team alerts", () => {
     for (let i = 0; i < 2; i++) await activateFromSession(db, stripe, purchase.id, purchase.stripeCheckoutSessionId!, "https://carnivalriderental.us");
     expect(sent.map((m) => m.to)).toEqual(["planner@fastmail.com", "support@carnivalriderental.us"]);
     // The fake checkout is a test payment, and the notice says so.
-    expect(sent[1].subject).toBe("Test sale: $99 Event Access, carousel near Columbus, OH");
+    expect(sent[1].subject).toBe("Test sale: $19.99 Event Access, carousel near Columbus, OH");
     expect(sent[1].text).toContain("No real money moved");
     expect(sent[1].text).not.toMatch(OPERATOR);
     expect(sent[1].text).not.toMatch(/pass\/open/); // the customer's private link stays with the customer

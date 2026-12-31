@@ -44,7 +44,7 @@ describe("policy answers without AI", () => {
     expect(faqAnswer("Can I get a refund?", products)).toContain("within 14 days");
     expect(faqAnswer("I lost my pass link", products)).toContain("/pass/recover");
     const price = faqAnswer("How much does it cost?", products)!;
-    expect(price).toContain("$99");
+    expect(price).toContain("$19.99");
     expect(price).toContain("$199");
     expect(faqAnswer("Can I book the carousel for Saturday?", products)).toContain("We don't book rides");
     expect(faqAnswer("I want to talk to a real person", products)).toContain("support@carnivalriderental.us");
