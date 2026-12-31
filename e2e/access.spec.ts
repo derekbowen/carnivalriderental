@@ -101,16 +101,16 @@ test("a client can't talk its way past the questions: claims in the request are 
 });
 
 test("nobody nearby: similar rides first, labelled as similar, then a free search by hand", async ({ page, request }) => {
-  // No trackless train within 200 miles of Cedar Falls; kiddie trains are close.
-  await page.goto("/connect?type=trackless-train");
-  await sendForm(page, { city: "Cedar Falls", state: "IA", email: "cedar-falls@example.com" });
+  // No swinging pirate ship within 200 miles of Wichita; a kiddie pirate ship is close. New supply can change that.
+  await page.goto("/connect?type=swinging-pirate-ship");
+  await sendForm(page, { city: "Wichita", state: "KS", email: "wichita@example.com" });
   await expect(page).toHaveURL(/\/connect\//);
   const original = page.url();
-  await expect(page.getByTestId("match-heading")).toHaveText("We didn’t find a trackless train operator within 200 miles of Cedar Falls");
+  await expect(page.getByTestId("match-heading")).toHaveText(/^We didn’t find a .*pirate ship.* operator within 200 miles of Wichita$/);
   expect(await (await request.get(original)).text()).not.toMatch(FIXTURE_CONTACT);
   await page.getByTestId("alternative-related").click();
   await expect(page).toHaveURL(/\/pass\/[0-9a-f-]{36}$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("near Cedar Falls, IA");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("near Wichita, KS");
   expect(await page.getByTestId("revealed-contact").count()).toBeGreaterThan(0);
 
   // Far from everything: still saved, and we can look by hand.

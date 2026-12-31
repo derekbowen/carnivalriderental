@@ -67,8 +67,8 @@ describe("who gets the phone numbers", () => {
   });
 
   it("a wider or similar search made from a saved one keeps the answers: no way around the stop", async () => {
-    // No trackless train near Cedar Falls: the page offers similar rides.
-    const quiet = { ...READY, city: "Cedar Falls", state: "IA", ride: "trackless-train", budget: "2500-5000" };
+    // No swinging pirate ship near Wichita: the page offers similar rides.
+    const quiet = { ...READY, city: "Wichita", state: "KS", ride: "swinging-pirate-ship", budget: "2500-5000" };
     for (const [email, ready, opens] of [["no-train@fastmail.com", "no", false], ["train@fastmail.com", "yes", true]] as const) {
       await post(start, "/api/access/start", { ...quiet, email, ready });
       const row = await last();

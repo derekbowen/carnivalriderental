@@ -57,6 +57,7 @@ describe("photos on ads", () => {
   });
   it("an ad we can't name gets the midway, not a guess", () => {
     expect(artOf({ title: "Moby Dick", section: "carnival-rides" }).match).toBe("midway");
+    expect(artOf({ title: "Concession sink", section: "food-stands" })).toMatchObject({ match: "midway", src: expect.stringContaining("/food-stand-") });
     // What the photo review of 2026-12-31 found: these showed another kind of ride under "same kind".
     const of = (title: string, section = "carnival-rides") => { const a = artOf({ title, section }); return `${a.match} ${a.src}`; };
     expect(of("Looping Star - Schwarzkopf")).toMatch(/^alike \/photos\/coaster-/);

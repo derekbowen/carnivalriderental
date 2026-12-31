@@ -4,8 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ItemCards } from "@/components/party/PartyPages";
 import picks from "../scripts/photo-picks.json";
-import { photoFor, photosOf, photoTopics } from "@/lib/photos";
-import { partyPhoto, typePhoto } from "@/lib/party/photos";
+import { photoFor, photoNamed, photosOf, photoTopics } from "@/lib/photos";
+import looks from "@/lib/sale/looks.json";
+import { artOf } from "@/lib/sale/art";
+import { PARTY_CAPTION, partyPhoto, typePhoto } from "@/lib/party/photos";
 import { PARTY_NAMES } from "@/lib/party/names";
 
 const all = photoTopics().flatMap((t) => photosOf(t));
@@ -41,14 +43,15 @@ describe("photos on party rentals", () => {
   });
   it("a food machine gets a photo only when its name says which", () => {
     expect(partyPhoto("food-carts-and-machines", "k", "Popcorn cart")?.src).toContain("/photos/popcorn-");
-    expect(partyPhoto("food-carts-and-machines", "k", "Nacho warmer")).toBeNull();
+    expect(partyPhoto("food-carts-and-machines", "k", "Nacho warmer").match).toBe("scene");
   });
   it("the item's name decides where one photo can't stand for a whole kind", () => {
-    const src = (t: string, n: string) => partyPhoto(t, "k", n)?.src ?? null;
+    const src = (t: string, n: string) => { const p = partyPhoto(t, "k", n); return p.match === "scene" ? null : p.src; };
     expect(src("giant-games", "Giant Jenga")).toContain("tumble-tower");
     expect(src("giant-games", "Giant Checkers")).toBeNull();
     expect(src("furniture-and-lounge", "White Folding Chair")).toContain("tent-tables-chairs");
-    for (const n of ["Red Table Runner", "Santa Throne Chair", "Satin Red Cherry"]) expect(src("furniture-and-lounge", n), n).toBeNull();
+    expect(src("furniture-and-lounge", "Red Table Runner")).toContain("table-setting");
+    for (const n of ["Tufted Loveseat", "Santa Throne Chair", "Satin Red Cherry"]) expect(src("furniture-and-lounge", n), n).toBeNull();
     expect(src("furniture-and-lounge", "Round Tables 60 inch")).toContain("round-tables");
     expect(src("tents-barriers-and-support", "20x40 Frame Tent")).toContain("/photos/tent-army");
     expect(src("ferris-wheel", "Kiddie Ferris Wheel")).toContain("kiddie-ferris-wheel");
@@ -58,7 +61,7 @@ describe("photos on party rentals", () => {
     for (const n of ["100 Popcorn Bags 1 oz", "Hot Dog Roller Grill", "Funnel Tunnel Dry Slide"]) expect(src("food-carts-and-machines", n), n).toBeNull();
   });
   it("keeps what the photo review of 2026-12-31 found", () => {
-    const at = (t: string, n: string) => { const p = partyPhoto(t, "k", n); return p ? `${p.match} ${p.src.replace(/-(army-)?[0-9a-f]+\.webp$/, "").slice(8)}` : null; };
+    const at = (t: string, n: string) => { const p = partyPhoto(t, "k", n); return p.match !== "scene" ? `${p.match} ${p.src.replace(/-(army-)?[0-9a-f]+\.webp$/, "").slice(8)}` : null; };
     expect(at("bungee-and-spin", "Gyros / Shish Kabobs")).toBeNull();
     expect(at("tents-barriers-and-support", "Tent Permit")).toBeNull();
     expect(at("tents-barriers-and-support", "10x10 Pop Up Tent")).toBe("same canopy");
@@ -67,17 +70,28 @@ describe("photos on party rentals", () => {
     expect(at("bounce-houses", "Zoo Playland")).toBe("alike bounce-house");
     expect(at("climbing-walls", "18 ft Inflatable Rock Wall")).toBe("alike climbing-wall");
     expect(at("mechanical-bulls", "Mechanical bull - SHARK")).toBe("alike mechanical-bull");
-    expect(at("dance-floors-podiums-and-cages", "Chekered Dance Floor")).toBeNull();
+    expect(at("dance-floors-podiums-and-cages", "Chekered Dance Floor")).toBe("alike dance-floor");
+    expect(at("dance-floors-podiums-and-cages", "Sub Floor for 15x15 Dance Floor")).toBeNull();
     expect(typePhoto("golf")?.match).toBe("alike");
   });
   it("an inflatable without a photo of its own kind shows inflatables at an event, and the tag doesn't call it the same kind", () => {
-    const p = partyPhoto("interactive-inflatables", "k", "Human Foosball")!;
+    const p = partyPhoto("interactive-inflatables", "k", "Human Foosball");
     expect(p.match).toBe("scene");
     const card = renderToStaticMarkup(ItemCards({ cards: [{ id: "interactive-inflatables/x", name: "Human Foosball", line: null, state: "TX" } as never] }));
     expect(card).toContain(">Not this one<");
     expect(card).not.toContain("Same kind");
   });
-  it("a kind without a photo has none, rather than a photo of something else", () => {
-    for (const t of Object.keys(PARTY_NAMES)) { const p = typePhoto(t); if (p) expect(fs.existsSync(`public${p.src}`), t).toBe(true); }
+  it("every kind and every item has a real photo, and one from an event says so (founder, 2026-12-31: no drawings)", () => {
+    for (const t of Object.keys(PARTY_NAMES)) for (const p of [typePhoto(t), partyPhoto(t, "k", "Something nobody has heard of")]) expect(fs.existsSync(`public${p.src}`), t).toBe(true);
+    expect(PARTY_CAPTION.scene).toContain("not this item");
+    for (const f of ["src/components/party/PartyPages.tsx", "src/components/sale/SalePages.tsx"]) expect(fs.readFileSync(f, "utf8"), f).not.toContain("/illustrations/");
+  });
+  it("the photo chosen for an ad after looking at the ad exists, and wins over the rules", () => {
+    const seen = Object.entries(looks as Record<string, string[] | null>);
+    for (const [id, look] of seen) if (look) { expect(photoNamed(look[0]), id).toBeTruthy(); expect(["same", "alike"], id).toContain(look[1]); }
+    const [id, look] = seen.find(([, l]) => l)!;
+    expect(artOf({ id, title: "Something else", section: "food" }).src).toBe(`/photos/${look![0]}.webp`);
+    // Nothing of ours looks like it: the fair, and never the guess from the title.
+    expect(artOf({ id: seen.find(([, l]) => !l)![0], title: "Tilt-A-Whirl", section: "rides" }).match).toBe("midway");
   });
 });

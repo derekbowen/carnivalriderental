@@ -36,6 +36,9 @@ test("every ad has a page: price, date, what the thing is, what others ask, and 
   await expect(page.getByTestId("sale-facts")).toBeVisible();
   expect((await page.getByTestId("sale-explained").innerText()).length).toBeGreaterThan(300);
   // The ad opens through our counter; only its own address is ever a destination.
+  const see = page.getByTestId("sale-see-photos").first();
+  await expect(see).toHaveText(/See this one.s photos/);
+  expect(await see.getAttribute("href")).toContain("/api/sale/go?ad=");
   const go = page.getByTestId("sale-go");
   await expect(go).toHaveAttribute("rel", /nofollow/);
   const res = await request.get((await go.getAttribute("href"))!, { maxRedirects: 0 });

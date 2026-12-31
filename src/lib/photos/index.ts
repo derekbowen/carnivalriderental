@@ -25,13 +25,25 @@ const TOPICS = LIBRARY as Record<string, LibraryPhoto[]>;
 export const photoTopics = (): string[] => Object.keys(TOPICS);
 export const photosOf = (topic: string): readonly LibraryPhoto[] => TOPICS[topic] ?? [];
 
+const NAMED = new Map(Object.values(TOPICS).flat().map((p) => [p.src.slice("/photos/".length, -".webp".length), p]));
+/** One photo by its file name without ".webp", or null when it was taken out. */
+export const photoNamed = (name: string): LibraryPhoto | null => NAMED.get(name) ?? null;
+
 /** The same item always gets the same photo; items of one kind next to each other get different ones. */
 const spread = (key: string) => [...key].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
 
-/** The first topic we have photos of, or null. */
+/** The first topic we have photos of, or null. A topic can also be one photo's name. */
 export function photoFor(topics: readonly string[], key: string): (LibraryPhoto & { topic: string }) | null {
-  const topic = topics.find((t) => photosOf(t).length > 0);
-  if (!topic) return null;
-  const of = photosOf(topic);
-  return { ...of[spread(key) % of.length], topic };
+  for (const topic of topics) {
+    const one = photoNamed(topic);
+    const of = one ? [one] : photosOf(topic);
+    if (of.length) return { ...of[spread(key) % of.length], topic };
+  }
+  return null;
+}
+
+/** Any photo out of several topics, for a general picture of an event. */
+export function photoAmong(topics: readonly string[], key: string): LibraryPhoto {
+  const of = topics.flatMap((t) => photosOf(t));
+  return (of.length ? of : photosOf("midway"))[spread(key) % (of.length || photosOf("midway").length)];
 }

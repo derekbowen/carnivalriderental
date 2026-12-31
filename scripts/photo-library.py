@@ -7,7 +7,7 @@ to use and that someone looked at. Photos already made stay as they are, so a ne
   python3 scripts/photo-library.py --check    # downloads nothing: every pick has its file and every file its pick
 
 A pick: {"id", "url", "page", "by", "source", "license", "licenseUrl", "alt", "crop": [left, top, right, bottom] as shares
-of the picture}. One request at a time, straight from the library that holds the photo.
+of the picture, "blur": boxes with a business name, as shares of the finished photo}. One request at a time, straight from the library that holds the photo.
 """
 import io, json, os, subprocess, sys, time
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -20,12 +20,14 @@ def fetch(url):
     time.sleep(0.3)
     return r.stdout
 
-def frame(raw, crop):
-    from PIL import Image, ImageOps, ImageStat
+def frame(raw, crop, blur=()):
+    from PIL import Image, ImageFilter, ImageOps, ImageStat
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
     l, t, r, b = crop or (0, 0, 1, 1)
     im = im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
     im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.5))
+    for a in blur:
+        box = tuple(int(v * n) for v, n in zip(a, (W, H, W, H))); im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(5)), box)
     if ImageStat.Stat(im.convert("L")).stddev[0] < 5: raise SystemExit("the picture is blank: the library's file is broken, take another size")
     for q in (80, 72, 64, 56):
         buf = io.BytesIO(); im.save(buf, "WEBP", quality=q, method=6)
@@ -40,7 +42,7 @@ def main():
             name = f"{topic}-{p['id'].lower()}.webp"; files.add(name); path = os.path.join(OUT, name)
             if not os.path.exists(path):
                 if "--check" in sys.argv: raise SystemExit(f"missing {name}")
-                made = frame(fetch(p["url"]), p.get("crop"))
+                made = frame(fetch(p["url"]), p.get("crop"), p.get("blur", ()))
                 open(path, "wb").write(made)
             elif not os.path.getsize(path): raise SystemExit(f"empty file {name}: remove it and run this again")
             library.setdefault(topic, []).append({"src": f"/photos/{name}", **{k: p.get(k) for k in ("alt", "by", "source", "page", "license", "licenseUrl")}})

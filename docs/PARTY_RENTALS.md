@@ -21,7 +21,7 @@ clear kind, packages, and companies the sheet says to check first.
 | Which opaque operator key lists which kinds, in which town (0.1°) | `src/lib/party/operators.json` | server only |
 | The items | Cloudflare KV `carnivalriderental-party-items`, binding `PARTY_ITEMS` | through the pages, without the operator key |
 | Company names, phones, websites | `operator_directory` in the ledger database | after the qualifying form only |
-| Names of kinds, our drawings | `src/lib/party/names.ts` | yes |
+| Names of kinds | `src/lib/party/names.ts` | yes |
 | Which photo stands for which kind | `src/lib/party/photos.ts` (photos: `src/lib/photos`) | yes |
 | Copy of the eleven new categories | `src/lib/party/categories.ts` | yes |
 
@@ -35,12 +35,13 @@ shows a range only for kinds with checked prices in `published-prices.ts`, and s
 
 ## Photos
 
-The pages show a free photo of the same kind of thing and say it is not the item (`src/lib/party/photos.ts`): "Same
-kind", "Similar", or, for inflatables without a photo of their own, inflatables at an event. For kinds that mix many
-things (food machines, furniture, tents, arcade games) the item's name decides, so popcorn bags don't get a popcorn
-machine. Where nothing fits, our own drawing stays. On 2026-12-31 about 18,500 of the 28,237 items had a photo. The
-photos come from the Library of Congress and army.mil (one request every five seconds, as its robots.txt asks; no
-photos credited as "courtesy"). Wikimedia Commons has far more, but it wants to know who is downloading.
+Every item shows a real, free photo and the page says it is not the item (`src/lib/party/photos.ts`): "Same kind",
+"Similar", or "Not this one" for a photo from an event where such things are used. No drawings (founder, 2026-12-31).
+For kinds that mix many things (food machines, furniture, tents, games) the item's name decides, so popcorn bags don't
+get a popcorn machine. On 2026-12-31 about 19,300 of the 28,237 items had a photo of their own kind or something close;
+the rest show an event. The photos come from the Library of Congress and army.mil (one request every five seconds, as
+its robots.txt asks; no photos credited as "courtesy"). Wikimedia Commons has far more, but it wants to know who is
+downloading.
 
 ## Pages
 

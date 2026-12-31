@@ -27,6 +27,9 @@ const HOME = { name: "Rides for sale", path: paths.sale() };
 /** On the photo itself: a card must never look like it shows the thing for sale when it doesn't. */
 const TAG: Record<SaleArt["match"], string> = { same: "Same kind, not this one", alike: "Similar, not this one", midway: "Not this one" };
 
+/** The seller's own photos stay on the website they are on; this button goes straight to them (founder, 2026-12-31). */
+const SEE_PHOTOS = "See this one\u2019s photos";
+
 const TONES: Record<Badge["tone"], string> = { good: "bg-ok-wash text-ok", plain: "bg-canvas text-ink-soft ring-1 ring-inset ring-line-strong", careful: "bg-warn-wash text-warn" };
 const Chip = ({ b }: { b: Badge }) => <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${TONES[b.tone]}`}>{b.label}</span>;
 
@@ -34,7 +37,7 @@ function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; pictu
   const { kind, sure } = kindOf(l);
   const chips = badges(l, ads).slice(0, 2);
   return (
-    <Link href={listingPath(l)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink" data-testid="sale-card">
+    <div className="card relative flex h-full flex-col overflow-hidden transition-colors hover:border-ink">
       {picture && (
         <span className="relative block">
           {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
@@ -44,12 +47,14 @@ function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; pictu
       )}
       <span className="flex flex-1 flex-col p-5">
         <span className="text-lg font-extrabold">{priceText(l)}</span>
-        <span className="mt-1 font-bold leading-snug">{l.title}</span>
+        {/* The whole card opens our page about the ad; the button below lies on top of it and opens the ad itself. */}
+        <Link href={listingPath(l)} className="mt-1 font-bold leading-snug after:absolute after:inset-0" data-testid="sale-card">{l.title}</Link>
         <span className="mt-1 text-sm text-ink-soft">{sure ? kind.name : sectionById(l.section)?.name}{l.place ? `, ${l.place}` : ""}</span>
         {chips.length > 0 && <span className="mt-3 flex flex-wrap gap-1.5" data-testid="sale-badges">{chips.map((b) => <Chip key={b.id} b={b} />)}</span>}
         <span className="mt-auto pt-3 text-xs text-muted">{l.postedOn ? `Advertised ${shortDay(l.postedOn)} on` : "On"} {sourceName(l)}</span>
+        {picture && l.source !== OWN && !l.endedAt && <a href={paths.saleGo(l.id)} rel="nofollow noopener" target="_blank" className="btn-ghost relative z-10 mt-3 self-start text-sm" data-testid="sale-see-photos">{SEE_PHOTOS} <ExternalLinkIcon className="h-4 w-4" aria-hidden="true" /></a>}
       </span>
-    </Link>
+    </div>
   );
 }
 
@@ -319,7 +324,8 @@ export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleLi
           ) : <figure className="mt-6">
             {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
             <img src={art.src} alt={`${art.alt}, not the one for sale`} width={960} height={640} className="aspect-[3/2] w-full rounded-2xl border border-line object-cover" />
-            <figcaption className="mt-2 text-xs text-muted">{art.match === "midway" ? "A carnival midway. We have no photo of this kind of equipment yet." : art.match === "alike" ? "Something similar, not the one for sale." : "The same kind of thing, not the one for sale."} <PhotoCredit photo={art} /> {l.source === OWN ? "The seller sent no photos, so ask for some." : <>The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</>}</figcaption>
+            <figcaption className="mt-2 text-xs text-muted">{art.match === "midway" ? "A general photo, not the one for sale. We have none like it yet." : art.match === "alike" ? "Something similar, not the one for sale." : "The same kind of thing, not the one for sale."} <PhotoCredit photo={art} /> {l.source === OWN ? "The seller sent no photos, so ask for some." : <>The seller&rsquo;s own photos are {ended ? "gone with the ad" : `on ${sourceName(l)}`}.</>}</figcaption>
+            {l.source !== OWN && !ended && <a href={paths.saleGo(l.id)} rel="nofollow noopener" target="_blank" className="btn-primary mt-4" data-testid="sale-see-photos">{SEE_PHOTOS} <ExternalLinkIcon className="h-4 w-4" aria-hidden="true" /></a>}
           </figure>}
           {own && (
             <section className="mt-8" aria-labelledby="seller-says" data-testid="seller-says">

@@ -48,6 +48,77 @@
    "page": "https://www.army.mil/article/275858/sun_shines_on_hohenfels_military_childrens_fest",
    "license": "Public domain",
    "licenseUrl": null
+  },
+  {
+   "src": "/photos/archery-army-bbeee825.webp",
+   "alt": "Two people shooting bows at an outdoor range",
+   "by": "Christine Aurigema",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/243220/army_recovery_care_program_soldiers_take_up_ax_throwing_and_archery",
+   "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "axe-throwing": [
+  {
+   "src": "/photos/axe-throwing-army-dae862d4.webp",
+   "alt": "An axe throwing lane with a round wooden target",
+   "by": "Christine Aurigema",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/243220/army_recovery_care_program_soldiers_take_up_ax_throwing_and_archery",
+   "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "band-organ": [
+  {
+   "src": "/photos/band-organ-2016630968.webp",
+   "alt": "A carved fairground band organ with moving figures",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016630968/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "banquet-tables": [
+  {
+   "src": "/photos/banquet-tables-2011636219.webp",
+   "alt": "Round banquet tables with white tablecloths and padded chairs",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011636219/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/banquet-tables-2010719658.webp",
+   "alt": "Round tables with white tablecloths and red chairs",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2010719658/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/banquet-tables-2011631640.webp",
+   "alt": "A ballroom full of round tables set for a dinner",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011631640/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "basketball-hoop": [
+  {
+   "src": "/photos/basketball-hoop-2020720646.webp",
+   "alt": "A basketball hoop on a painted outdoor court",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2020720646/",
+   "license": "No known restrictions",
+   "licenseUrl": null
   }
  ],
  "bobsled": [
@@ -87,6 +158,17 @@
    "source": "U.S. Army",
    "page": "https://www.army.mil/article/248302/66th_military_intelligence_organization_day_builds_teams_and_relationships",
    "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "bowling": [
+  {
+   "src": "/photos/bowling-2019690743.webp",
+   "alt": "Bowling lanes with orange seats",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2019690743/",
+   "license": "No known restrictions",
    "licenseUrl": null
   }
  ],
@@ -237,6 +319,97 @@
    "licenseUrl": null
   }
  ],
+ "carousel-horse": [
+  {
+   "src": "/photos/carousel-horse-2011631222.webp",
+   "alt": "A white and pink carousel horse",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011631222/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/carousel-horse-2018700034.webp",
+   "alt": "A black carousel horse with a tan saddle",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018700034/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "casino": [
+  {
+   "src": "/photos/casino-2011631854.webp",
+   "alt": "A big prize wheel behind a casino table",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011631854/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "centerpiece": [
+  {
+   "src": "/photos/centerpiece-2010719215.webp",
+   "alt": "Roses in a bowl on a table",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2010719215/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "chandelier": [
+  {
+   "src": "/photos/chandelier-2013634041.webp",
+   "alt": "A bronze chandelier with ten lights",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2013634041/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/chandelier-2010719479.webp",
+   "alt": "A gold chandelier",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2010719479/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "christmas-lights": [
+  {
+   "src": "/photos/christmas-lights-2020722952.webp",
+   "alt": "Santa and candy canes made of Christmas lights",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2020722952/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/christmas-lights-2020723104.webp",
+   "alt": "A gingerbread house made of Christmas lights",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2020723104/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/christmas-lights-army-a55b5999.webp",
+   "alt": "A Christmas tree covered in lights",
+   "by": "Paul Lara",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/282262/fort_belvoir_families_gather_for_winterfest_to_kick_off_holiday_season",
+   "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
  "climbing-wall": [
   {
    "src": "/photos/climbing-wall-army-314f8733.webp",
@@ -254,6 +427,17 @@
    "source": "U.S. Army",
    "page": "https://www.army.mil/article/285044/the_month_of_the_military_child_celebration_brings_joy_to_the_kids_who_sacrifice_the_most",
    "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "clown": [
+  {
+   "src": "/photos/clown-2018699242.webp",
+   "alt": "A parade clown in a patchwork costume",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018699242/",
+   "license": "No known restrictions",
    "licenseUrl": null
   }
  ],
@@ -295,6 +479,17 @@
    "licenseUrl": null
   }
  ],
+ "corn-stand": [
+  {
+   "src": "/photos/corn-stand-2018701740.webp",
+   "alt": "A stand selling roasted corn, turkey legs and lemonade",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018701740/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
  "cornhole": [
   {
    "src": "/photos/cornhole-army-562811.webp",
@@ -317,6 +512,17 @@
    "licenseUrl": null
   }
  ],
+ "cotton-candy-stand": [
+  {
+   "src": "/photos/cotton-candy-stand-2013630194.webp",
+   "alt": "A round red stand selling cotton candy",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2013630194/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
  "dance-floor": [
   {
    "src": "/photos/dance-floor-army-bd5d2d7a.webp",
@@ -324,6 +530,48 @@
    "by": "U.S. Army photo by Ayumi Davis",
    "source": "U.S. Army",
    "page": "https://www.army.mil/article/284358/wild_west_night_is_ace_high_rootin_tootin_success_at_the_great_place",
+   "license": "Public domain",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/dance-floor-2016630703.webp",
+   "alt": "A big wooden dance floor",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016630703/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "dining-table": [
+  {
+   "src": "/photos/dining-table-2021755899.webp",
+   "alt": "A long wooden dining table with chairs",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2021755899/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "drink-stand": [
+  {
+   "src": "/photos/drink-stand-2018701739.webp",
+   "alt": "A stand selling beer and cold drinks",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018701739/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "driving-simulator": [
+  {
+   "src": "/photos/driving-simulator-army-243497.webp",
+   "alt": "A driving simulator with a steering wheel and big screens",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/78176/simulator_provides_virtual_experience_of_driving_drunk",
    "license": "Public domain",
    "licenseUrl": null
   }
@@ -520,6 +768,33 @@
    "page": "https://www.loc.gov/item/2018701742/",
    "license": "No known restrictions",
    "licenseUrl": null
+  },
+  {
+   "src": "/photos/food-stand-2018701741.webp",
+   "alt": "The counter of a fair stand selling hot dogs, burgers and drinks",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018701741/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/food-stand-2016630287.webp",
+   "alt": "A fair stand selling steak sandwiches and chips",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016630287/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/food-stand-2016630295.webp",
+   "alt": "A long fair stand selling corn dogs, sausages and funnel cakes",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016630295/",
+   "license": "No known restrictions",
+   "licenseUrl": null
   }
  ],
  "food-truck": [
@@ -529,6 +804,26 @@
    "by": "Mike Strasser",
    "source": "U.S. Army",
    "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "foosball": [
+  {
+   "src": "/photos/foosball-army-576288.webp",
+   "alt": "A foosball table in play",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/232411/right_arm_night_event_at_fort_detrick_builds_a_team_of_teams",
+   "license": "Public domain",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/foosball-army-389982.webp",
+   "alt": "A wooden foosball table",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/146662/rotational_troops_get_a_morale_boost_in_usag_bavaria",
    "license": "Public domain",
    "licenseUrl": null
   }
@@ -549,15 +844,6 @@
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2013632986/",
-   "license": "No known restrictions",
-   "licenseUrl": null
-  },
-  {
-   "src": "/photos/funnel-cake-2018701746.webp",
-   "alt": "The sign on top of a funnel cake stand at a fair",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "page": "https://www.loc.gov/item/2018701746/",
    "license": "No known restrictions",
    "licenseUrl": null
   }
@@ -753,6 +1039,28 @@
    "licenseUrl": null
   }
  ],
+ "jousting": [
+  {
+   "src": "/photos/jousting-army-20785.webp",
+   "alt": "Padded jousting sticks crossed in a match",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/11622/unit_family_have_fun_day_at_blora",
+   "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "kettle-corn": [
+  {
+   "src": "/photos/kettle-corn-2016632330.webp",
+   "alt": "Kettle corn popping in an iron kettle",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016632330/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
  "kiddie-cars": [
   {
    "src": "/photos/kiddie-cars-2015631917.webp",
@@ -804,6 +1112,17 @@
    "licenseUrl": null
   }
  ],
+ "lawn-chairs": [
+  {
+   "src": "/photos/lawn-chairs-2018663316.webp",
+   "alt": "A row of colorful metal lawn chairs",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018663316/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
  "lemonade": [
   {
    "src": "/photos/lemonade-2014631851.webp",
@@ -811,6 +1130,15 @@
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2014631851/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/lemonade-2018700387.webp",
+   "alt": "A yellow lemonade stand shaped like a lemon",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018700387/",
    "license": "No known restrictions",
    "licenseUrl": null
   }
@@ -831,6 +1159,17 @@
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2013632990/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "maze": [
+  {
+   "src": "/photos/maze-2020724475.webp",
+   "alt": "A garden hedge maze",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2020724475/",
    "license": "No known restrictions",
    "licenseUrl": null
   }
@@ -945,6 +1284,17 @@
    "by": "John Margolies",
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2017705491/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "motorcycle": [
+  {
+   "src": "/photos/motorcycle-2014632492.webp",
+   "alt": "A row of parked motorcycles",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2014632492/",
    "license": "No known restrictions",
    "licenseUrl": null
   }
@@ -1078,6 +1428,17 @@
    "licenseUrl": null
   }
  ],
+ "pizza-stand": [
+  {
+   "src": "/photos/pizza-stand-2016630286.webp",
+   "alt": "A pizza stand at a fair",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016630286/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
  "pool-table": [
   {
    "src": "/photos/pool-table-2016632161.webp",
@@ -1086,6 +1447,15 @@
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2016632161/",
    "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/pool-table-army-b6cf801b.webp",
+   "alt": "A pool table with a green top",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/252554/your_place_fort_campbells_reopened_warrior_zone_offers_space_for_soldiers_to_relax",
+   "license": "Public domain",
    "licenseUrl": null
   }
  ],
@@ -1098,6 +1468,15 @@
    "page": "https://www.loc.gov/item/2023697422/",
    "license": "No known restrictions",
    "licenseUrl": null
+  },
+  {
+   "src": "/photos/popcorn-2023697446.webp",
+   "alt": "A popcorn machine tipping out a fresh batch",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2023697446/",
+   "license": "No known restrictions",
+   "licenseUrl": null
   }
  ],
  "popcorn-stand": [
@@ -1108,6 +1487,37 @@
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2016630335/",
    "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "prize-wheel": [
+  {
+   "src": "/photos/prize-wheel-army-48173.webp",
+   "alt": "A colorful prize wheel",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/26061/yee_haw_recreation_round_up_showcases_best_of_fmwr",
+   "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "ropes-course": [
+  {
+   "src": "/photos/ropes-course-army-558385.webp",
+   "alt": "Hanging wooden steps on a ropes course",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/224209/no_such_thing_as_a_fear_of_heights",
+   "license": "Public domain",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/ropes-course-army-558386.webp",
+   "alt": "A climber in a red helmet crossing ropes in the trees",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "page": "https://www.army.mil/article/224209/no_such_thing_as_a_fear_of_heights",
+   "license": "Public domain",
    "licenseUrl": null
   }
  ],
@@ -1138,6 +1548,28 @@
    "by": "John Margolies",
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2017712040/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "santa": [
+  {
+   "src": "/photos/santa-2011633682.webp",
+   "alt": "Santa in a chair next to a Christmas tree",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011633682/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "semi-truck": [
+  {
+   "src": "/photos/semi-truck-2020743905.webp",
+   "alt": "A white semi truck on the road",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2020743905/",
    "license": "No known restrictions",
    "licenseUrl": null
   }
@@ -1192,6 +1624,17 @@
    "source": "U.S. Army",
    "page": "https://www.army.mil/article/268096/freedom_fest_kicks_off_independence_day_weekend",
    "license": "Public domain",
+   "licenseUrl": null
+  }
+ ],
+ "string-lights": [
+  {
+   "src": "/photos/string-lights-2016630703.webp",
+   "alt": "Strings of lights hung across a dance hall ceiling",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2016630703/",
+   "license": "No known restrictions",
    "licenseUrl": null
   }
  ],
@@ -1287,6 +1730,37 @@
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "page": "https://www.loc.gov/item/2016630294/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "table-setting": [
+  {
+   "src": "/photos/table-setting-2011634102.webp",
+   "alt": "A table with a white cloth, candles, plates and flowers",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011634102/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/table-setting-2011631508.webp",
+   "alt": "A table set with plates, glasses and flowers",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2011631508/",
+   "license": "No known restrictions",
+   "licenseUrl": null
+  }
+ ],
+ "tea-cups": [
+  {
+   "src": "/photos/tea-cups-2017880871.webp",
+   "alt": "A tea cup ride with a teapot in the middle",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2017880871/",
    "license": "No known restrictions",
    "licenseUrl": null
   }
@@ -1401,6 +1875,15 @@
    "source": "U.S. Army",
    "page": "https://www.army.mil/article/266096/enhance_your_fort_mccoy_outdoor_rec_opportunities_with_items_from_posts_recreational_equipment_checkout",
    "license": "Public domain",
+   "licenseUrl": null
+  },
+  {
+   "src": "/photos/trailer-grill-2018701767.webp",
+   "alt": "Turkey legs on a long smoking grill at a fair",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018701767/",
+   "license": "No known restrictions",
    "licenseUrl": null
   }
  ],

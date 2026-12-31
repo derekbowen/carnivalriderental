@@ -5,7 +5,7 @@ import { categoryPageById } from "@/lib/content/category-pages";
 import { partyLabel, PARTY_TYPES, partyType, statesOf, typesInCategory, typesInState, type PartyType } from "@/lib/party";
 import { PARTY_CATEGORIES, partyCategory, type PartyCategory } from "@/lib/party/categories";
 import { PhotoCredit } from "@/components/PhotoCredit";
-import { PARTY_NAMES, partyArt } from "@/lib/party/names";
+import { PARTY_NAMES } from "@/lib/party/names";
 import type { PartyCard, PartyItem } from "@/lib/party/pack";
 import { PARTY_CAPTION, PARTY_TAG, partyPhoto, typePhoto } from "@/lib/party/photos";
 import type { LibraryPhoto } from "@/lib/photos";
@@ -22,12 +22,11 @@ const categoryName = (id: string) => partyCategory(id)?.name ?? categoryPageById
 const crumb = (id: string) => ({ name: categoryName(id), path: paths.category(id) });
 const total = (types: PartyType[]) => types.reduce((n, t) => n + t.items, 0);
 
-/** A real photo of the same kind of thing; our own drawing for the kinds we have no photo of yet. */
-function Picture({ photo, type, className }: { photo: LibraryPhoto | null; type: string; className: string }) {
-  const src = photo?.src ?? partyArt(type);
+/** `beside`: the picture stands next to the words that name it, so a screen reader needn't read it out too. */
+const Picture = ({ photo, className, beside }: { photo: LibraryPhoto; className: string; beside?: boolean }) => (
   // eslint-disable-next-line @next/next/no-img-element -- already the right size
-  return src ? <img src={src} alt={photo?.alt ?? ""} width={960} height={640} loading="lazy" decoding="async" className={className} /> : null;
-}
+  <img src={photo.src} alt={beside ? "" : photo.alt} width={960} height={640} loading="lazy" decoding="async" className={className} />
+);
 
 export function TypeCards({ types, state }: { types: { type: PartyType; items: number }[]; state?: string }) {
   return (
@@ -35,7 +34,7 @@ export function TypeCards({ types, state }: { types: { type: PartyType; items: n
       {types.map(({ type, items: n }) => (
         <li key={type.id}>
           <Link href={state ? paths.rental(`${type.id}/${state}`) : paths.rentalType(type.id)} className="card flex h-full items-center gap-4 overflow-hidden p-4 transition-colors hover:border-ink">
-            <Picture photo={typePhoto(type.id)} type={type.id} className="h-16 w-24 shrink-0 rounded-lg object-cover" />
+            <Picture beside photo={typePhoto(type.id)} className="h-16 w-24 shrink-0 rounded-lg object-cover" />
             <span className="min-w-0 flex-1"><span className="block font-bold leading-snug">{partyLabel(type.id)}</span><span className="text-sm text-muted">{items(n)}</span></span>
             <ArrowRightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
@@ -52,13 +51,11 @@ export const ItemCards = ({ cards }: { cards: PartyCard[] }) => (
       return (
         <li key={c.id}>
           <Link href={paths.rental(c.id)} className="card flex h-full flex-col overflow-hidden transition-colors hover:border-ink">
-            {photo && (
-              <span className="relative block">
-                {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
-                <img src={photo.src} alt="" width={960} height={640} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
-                <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-white" data-testid="photo-tag">{PARTY_TAG[photo.match]}</span>
-              </span>
-            )}
+            <span className="relative block">
+              {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+              <img src={photo.src} alt="" width={960} height={640} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+              <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-white" data-testid="photo-tag">{PARTY_TAG[photo.match]}</span>
+            </span>
             <span className="flex flex-1 flex-col p-5">
               <span className="font-bold leading-snug">{c.name}</span>
               {c.line && <span className="mt-1 text-sm text-ink-soft">{c.line}</span>}
@@ -162,8 +159,8 @@ export function PartyTypePage({ type, cards }: { type: PartyType; cards: PartyCa
           <Link href={paths.connect({ rideType: type.id })} className="btn-primary mt-5">Get the companies near me <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <figure>
-          <Picture photo={face} type={type.id} className="aspect-[3/2] w-full rounded-2xl object-cover" />
-          {face && <figcaption className="mt-2 text-xs text-muted">An example. <PhotoCredit photo={face} /></figcaption>}
+          <Picture photo={face} className="aspect-[3/2] w-full rounded-2xl object-cover" />
+          <figcaption className="mt-2 text-xs text-muted">{face.match === "scene" ? "From an event." : "An example."} <PhotoCredit photo={face} /></figcaption>
         </figure>
       </div>
       <section className="mt-12" aria-labelledby="by-state">
@@ -266,9 +263,9 @@ export function PartyItemPage({ item }: { item: PartyItem }) {
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="card overflow-hidden">
-            <Picture photo={photo} type={type.id} className="aspect-[3/2] w-full object-cover" />
+            <Picture photo={photo} className="aspect-[3/2] w-full object-cover" />
             <div className="p-5">
-              {photo ? <p className="text-xs text-muted">{PARTY_CAPTION[photo.match]} <PhotoCredit photo={photo} /></p> : partyArt(type.id) && <p className="text-xs text-muted">A drawing of this kind of thing, not this one. Ask the company for photos.</p>}
+              <p className="text-xs text-muted">{PARTY_CAPTION[photo.match]} <PhotoCredit photo={photo} /></p>
               <p className="mt-1 text-sm text-ink-soft">Operator based in {state.name}</p>
               <Link href={cta} className="btn-primary mt-4 w-full justify-center" data-testid="party-cta">See who rents it</Link>
               <p className="mt-3 text-xs text-muted">Free. A few questions about your event first, then the company&rsquo;s phone and website.</p>

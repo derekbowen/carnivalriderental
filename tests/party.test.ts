@@ -7,7 +7,7 @@ import { resolveCriteria } from "@/lib/access/pricing";
 import { whatToSettle } from "@/lib/access/qualify";
 import { isRentalType, matchRadius, PARTY_TYPES, partyNear, partyType, statesOf, typesInCategory, withFacts } from "@/lib/party";
 import { PARTY_CATEGORIES } from "@/lib/party/categories";
-import { PARTY_NAMES, partyArt } from "@/lib/party/names";
+import { PARTY_NAMES } from "@/lib/party/names";
 import { packItems, readRows, tooBig, type SheetRow } from "@/lib/party/pack";
 import OPERATORS from "@/lib/party/operators.json";
 import { itemGate, PARTY_FLOORS, partyRoutes } from "@/lib/party/routes";
@@ -107,8 +107,6 @@ describe("kinds and pages", () => {
       expect(PARTY_NAMES[t.id], t.id).toBeTruthy();
       expect(PARTY_CATEGORIES.some((c) => c.id === t.category) || !!categoryPageById(t.category), `${t.id}: ${t.category}`).toBe(true);
       expect(statesOf(t).reduce((n, s) => n + s.items, 0), t.id).toBe(t.items);
-      const art = partyArt(t.id);
-      if (art) expect(fs.existsSync(`public${art}`), art).toBe(true);
     }
     for (const c of PARTY_CATEGORIES) {
       expect(typesInCategory(c.id).length, c.id).toBeGreaterThan(0);
