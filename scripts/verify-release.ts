@@ -57,6 +57,7 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   // The expected indexed set: the gates, evaluated as production (the same list the sitemap and IndexNow use).
   Object.assign(process.env, { APP_ENV: "production", PUBLIC_INDEXING: "true", SITE_URL: CANONICAL });
   const { sitemapRoutes } = await import("../src/lib/seo/sitemap-routes");
+  const { PARTY_TYPES } = await import("../src/lib/party");
   const { inventoryRoutes } = await import("../src/lib/inventory");
   const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
   // robots.txt
@@ -77,9 +78,15 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   const isSale = (u: string) => u.startsWith(`${CANONICAL}${paths.sale()}`);
   const sale = locs.filter(isSale);
   check("for-sale URLs are its front page, sections and ads", sale.every((u) => /^\/rides-for-sale(\/[a-z-]+(\/[a-z0-9-]+-[a-z]\d+)?)?$/.test(u.replace(CANONICAL, ""))), `${sale.length} listed`);
+  // The party rental items come from storage, like the ads from the database: one per line of the private sheet.
+  const ours = new Set(routes.map((r) => `${CANONICAL}${r.path}`));
+  const isItem = (u: string) => /^\/rentals\/[a-z0-9-]+\/[a-z0-9-]+$/.test(u.replace(CANONICAL, "")) && !ours.has(u);
+  const items = locs.filter(isItem);
+  const itemCount = PARTY_TYPES.reduce((n, t) => n + t.items, 0);
+  check("every party rental item is listed", items.length === itemCount, `${items.length} listed, ${itemCount} expected`);
   const expected = routes.filter((r) => r.gate.indexable).map((r) => `${CANONICAL}${r.path === "/" ? "" : r.path}`);
   const norm = (u: string) => u.replace(/\/$/, "");
-  const got = new Set(locs.filter((u) => !isSale(u)).map(norm));
+  const got = new Set(locs.filter((u) => !isSale(u) && !isItem(u)).map(norm));
   const want = new Set(expected.map(norm));
   check("sitemap.xml answers 200", sm.status === 200);
   check("sitemap lists exactly the indexable set", got.size === want.size && [...want].every((u) => got.has(u)), `listed ${got.size}, expected ${want.size}; missing ${[...want].filter((u) => !got.has(u)).join(" ") || "none"}; extra ${[...got].filter((u) => !want.has(u)).join(" ") || "none"}`);

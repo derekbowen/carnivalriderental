@@ -12,7 +12,9 @@
   // Stored pages (KV namespace `carnivalriderental-cache`) and the photos of ads people place with us (`carnivalriderental-ad-photos`).
   "kv_namespaces": [
     { "binding": "NEXT_INC_CACHE_KV", "id": "37fcd423a57744f2a02b91c01f3e267c" },
-    { "binding": "AD_PHOTOS", "id": "daa37ede78ff4a318a1d32488e3cef1f" }
+    { "binding": "AD_PHOTOS", "id": "daa37ede78ff4a318a1d32488e3cef1f" },
+    // Party rental items (scripts/party-items.ts): public wording only.
+    { "binding": "PARTY_ITEMS", "id": "763ae0aab20942359ef37085ae2d9610" }
   ],
   // The ledger database. Query caching is off there: a customer must never see an old pass or unlock count.
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e2a52f6a04714f70a51d27146526bd2a" }],

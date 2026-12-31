@@ -167,7 +167,7 @@ export function whatToSettle(reason: Reason, cost: CostRange): { title: string; 
     case "no_place":
       return { title: "Find a place for it", text: "Rides come on trucks and need clear, level ground, and the owner has to say yes." };
     case "no_budget":
-      return { title: "Set a budget", text: `Rental companies publish prices of ${costText(cost)} for ${cost.noun}, before delivery and extras.` };
+      return { title: "Set a budget", text: cost.companies ? `Rental companies publish prices of ${costText(cost)} for ${cost.noun}, before delivery and extras.` : `Decide what you can spend on ${cost.noun}, with delivery on top. Companies ask, and it decides what they offer you.` };
     case "low_budget":
       return { title: "Raise the budget or pick a smaller ride", text: `The lowest price we found published for ${cost.noun} is about ${usdText(cost.lowUsd)}, before delivery and extras.` };
     case "not_ready":

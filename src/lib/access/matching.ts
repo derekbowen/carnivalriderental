@@ -8,6 +8,8 @@
  */
 import { CITIES, PSEO_INVENTORY, ridesNear, type NearRide } from "../inventory";
 import { STATE_CENTERS } from "../taxonomy/state-centers";
+import { matchRadius, partyNear } from "../party";
+import { itemOperator } from "../party/store";
 import { MATCH_RADIUS_MILES, MAX_MATCHED_OPERATORS } from "./config";
 import { channelsOf, isContactable, type ContactChannels, type OperatorSource } from "./contacts";
 import { isHeldOperator } from "./holds";
@@ -20,6 +22,8 @@ export interface MatchInput {
   listingId?: string | null;
   rideType?: string | null;
   rideClass?: string | null;
+  /** The page the search started from. A party rental item's page puts the operator who lists it first. */
+  fromPath?: string | null;
 }
 export interface MatchedListing {
   id: string;
@@ -42,6 +46,10 @@ export interface MatchedOperator {
   /** Which kinds of contact we hold (never the values). Absent on requests saved before 2026-12-28. */
   channels?: ContactKind[];
   listings: MatchedListing[];
+  /** We know this operator's state and nothing closer: `miles` is a guess for sorting, never shown. */
+  stateOnly?: boolean;
+  /** Lists the very item the search started from: its name. */
+  asked?: string;
 }
 export type ContactKind = "phone" | "email" | "website";
 const kindsOf = (ch: ContactChannels): ContactKind[] => [...(ch.hasPhone ? (["phone"] as const) : []), ...(ch.hasEmail ? (["email"] as const) : []), ...(ch.hasWebsite ? (["website"] as const) : [])];
@@ -97,8 +105,9 @@ const toMatched = (r: NearRide): MatchedListing => ({ id: r.id, title: r.title, 
  * resolved requirement, never from the filter.
  */
 export async function matchOperators(input: MatchInput, source: OperatorSource, cache: ContactStatusCache, opts: { radiusMiles?: number; maxCandidates?: number; now?: () => Date; filter?: (r: NearRide) => boolean } = {}): Promise<MatchResult> {
-  const radius = opts.radiusMiles ?? Math.max(MATCH_RADIUS_MILES, PSEO_INVENTORY.radiusMiles);
   const { rideType, rideClass, listing, tier } = resolveCriteria(input);
+  const party = rideType ? matchRadius(rideType) : MATCH_RADIUS_MILES;
+  const radius = opts.radiusMiles ?? (party < MATCH_RADIUS_MILES ? party : Math.max(party, PSEO_INVENTORY.radiusMiles));
   const keep = opts.filter ?? ((r: NearRide) => (rideType ? r.rideType === rideType : rideClass ? r.rideClass === rideClass : true));
   let candidates = ridesNear(input.lat, input.lng, radius).filter(keep);
   if (listing && !candidates.some((c) => c.id === listing.id)) {
@@ -113,6 +122,19 @@ export async function matchOperators(input: MatchInput, source: OperatorSource, 
     const op = authors.get(c.id);
     if (!op) continue;
     byOperator.set(op, [...(byOperator.get(op) ?? []), c]);
+  }
+
+  // Party rentals: one entry per operator and kind. The item the search came from brings its operator from further away.
+  const place = { lat: input.lat, lng: input.lng, state: input.state };
+  const item = /^\/rentals\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(input.fromPath ?? "")?.[1];
+  const asked = item && rideType && item.startsWith(`${rideType}/`) ? await itemOperator(item).catch(() => null) : null; // Storage down: a plain search.
+  const stateOnly = new Set<string>();
+  if (rideType) {
+    for (const p of partyNear(place, rideType, asked ? Math.max(radius, MATCH_RADIUS_MILES) : radius)) {
+      if (p.miles > radius && p.placed && p.operatorKey !== asked?.key) continue;
+      byOperator.set(p.operatorKey, [...(byOperator.get(p.operatorKey) ?? []), p]);
+      if (!p.placed) stateOnly.add(p.operatorKey);
+    }
   }
 
   // Held operators (holds.ts) keep their public listings but are never counted or sold.
@@ -135,10 +157,12 @@ export async function matchOperators(input: MatchInput, source: OperatorSource, 
         contactable: isContactable(ch),
         channels: kindsOf(ch),
         listings: rides.slice(0, 6).map(toMatched),
+        ...(stateOnly.has(operatorId) ? { stateOnly: true } : {}),
+        ...(asked?.key === operatorId ? { asked: asked.name } : {}),
       };
     })
     .filter((o) => o.contactable)
-    .sort((a, b) => Number(b.servesState) - Number(a.servesState) || a.miles - b.miles || b.listings.length - a.listings.length || Number(b.claimed) - Number(a.claimed) || a.operatorId.localeCompare(b.operatorId))
+    .sort((a, b) => Number(!!b.asked) - Number(!!a.asked) || Number(b.servesState) - Number(a.servesState) || a.miles - b.miles || b.listings.length - a.listings.length || Number(b.claimed) - Number(a.claimed) || a.operatorId.localeCompare(b.operatorId))
     .slice(0, MAX_MATCHED_OPERATORS)
     .map((o, i) => ({ ...o, label: `Operator ${String.fromCharCode(65 + (i % 26))}${i >= 26 ? Math.floor(i / 26) + 1 : ""}` }));
 

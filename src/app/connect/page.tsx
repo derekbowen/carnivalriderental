@@ -9,6 +9,8 @@ import { accessAvailability } from "@/lib/access/runtime";
 import { visitorPlace } from "@/lib/access/visitor-place";
 import { BRAND } from "@/lib/config";
 import { liveListingIdFor, RIDES, rideTypeFor } from "@/lib/inventory";
+import { isRentalType, partyType } from "@/lib/party";
+import { partyItem } from "@/lib/party/store";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { paths } from "@/lib/seo/routes";
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type SP = Partial<Record<"listing" | "type" | "class" | "state" | "city" | "occasion" | "category" | "error" | "field", string>>;
+type SP = Partial<Record<"listing" | "type" | "class" | "state" | "city" | "occasion" | "category" | "item" | "error" | "field", string>>;
 /** The query as single strings: a repeated parameter arrives as an array. */
 const single = (q: Record<string, string | string[] | undefined>): SP => Object.fromEntries(Object.entries(q).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -37,7 +39,8 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
   const listingId = sp.listing && /^[0-9a-f-]{36}$/.test(sp.listing) ? (RIDES.some((r) => r.id === sp.listing) ? sp.listing : liveListingIdFor(sp.listing) ?? sp.listing) : null;
   const listing = listingId ? RIDES.find((r) => r.id === listingId) ?? null : null;
   const category = sp.category ? CATEGORY_CONTEXT[sp.category] : undefined;
-  const rideType = listing?.rideType ?? (sp.type && rideTypeFor(sp.type) ? sp.type : category?.rideType ?? null);
+  const item = sp.item && partyType(sp.item.split("/")[0]) ? await partyItem(sp.item).catch(() => null) : null;
+  const rideType = listing?.rideType ?? item?.type ?? (sp.type && isRentalType(sp.type) ? sp.type : category?.rideType ?? null);
   const rideClass = listing && !listing.rideType ? listing.rideClass : sp.class ?? category?.rideClass ?? null;
   const occasion = sp.occasion ? occasionById(sp.occasion) : undefined;
   const crumbs = [{ name: "Home", path: paths.home() }, { name: "Find ride operators", path: "/connect" }];
@@ -45,7 +48,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
   // Our own links carry slugs ("ohio", "columbus"); the form's error redirect carries what was typed ("OH", "St. Louis").
   const stateRow = sp.state ? stateBySlug(sp.state.toLowerCase()) ?? stateByCode(sp.state) : undefined;
   const fromStatePage = stateRow && sp.state === stateRow.slug ? stateRow.slug : null;
-  const sourcePath = [listingId && paths.rideListing(listingId), sp.category && categoryPageById(sp.category) && paths.category(sp.category), sp.occasion && occasion && paths.occasion(occasion.id), fromStatePage && (sp.city && SLUG.test(sp.city) ? paths.city(fromStatePage, sp.city) : !sp.city && paths.state(fromStatePage))].find(Boolean) as string | undefined;
+  const sourcePath = [listingId && paths.rideListing(listingId), item && paths.rental(item.id), sp.category && categoryPageById(sp.category) && paths.category(sp.category), sp.occasion && occasion && paths.occasion(occasion.id), fromStatePage && (sp.city && SLUG.test(sp.city) ? paths.city(fromStatePage, sp.city) : !sp.city && paths.state(fromStatePage))].find(Boolean) as string | undefined;
   // Where the event is: the page's own place first, else the visitor's approximate location.
   const pageState = stateRow?.abbr ?? null;
   const pageCity = sp.city ? (SLUG.test(sp.city) ? sp.city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : sp.city.slice(0, 80)) : null;
@@ -63,7 +66,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
           <p className="eyebrow">Free</p>
           <h1 className="mt-2 text-4xl">{`Find ${rideType ? requirementNoun(rideType, null) : "carnival ride"} operators near your event`}</h1>
           <p className="mt-3 max-w-2xl text-ink-soft">
-            Tell us about your event and see what a ride costs. If you&rsquo;re ready to rent, you get the name, phone, email and website of the operators near you that list one.
+            {rideType && !rideTypeFor(rideType) ? "Tell us about your event." : "Tell us about your event and see what a ride costs."} If you&rsquo;re ready to rent, you get the name, phone, email and website of the operators near you that list one.
           </p>
           {!accessAvailability().enabled ? (
             <div className="mt-8 card p-6" data-testid="access-unavailable">
@@ -73,11 +76,19 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
             </div>
           ) : (
             <div className="mt-8">
-              <ConnectForm rideLabel={listing?.title ?? typeLabel} prefill={{ listingId: listing?.id ?? null, rideType, rideClass, state: prefillState, city: prefillCity, locationGuess, eventType: occasion ? occasionToEventType(occasion.id) : null, sourcePath }} today={new Date().toISOString().slice(0, 10)} error={sp.error ?? null} errorField={sp.field ?? null} />
+              <ConnectForm rideLabel={listing?.title ?? item?.name ?? typeLabel} prefill={{ listingId: listing?.id ?? null, rideType, rideClass, state: prefillState, city: prefillCity, locationGuess, eventType: occasion ? occasionToEventType(occasion.id) : null, sourcePath }} today={new Date().toISOString().slice(0, 10)} error={sp.error ?? null} errorField={sp.field ?? null} />
             </div>
           )}
         </div>
         <aside className="space-y-4 text-sm">
+          {item && (
+            <div className="card p-5" data-testid="connect-context">
+              <p className="text-xs font-semibold text-muted">You picked</p>
+              <h2 className="text-lg">{item.name}</h2>
+              <p className="text-ink-soft">Operator based in {stateByCode(item.state)?.name}</p>
+              <p className="mt-2 text-xs text-muted">You get the company that lists it, if your event is within its reach, and others near your event.</p>
+            </div>
+          )}
           {listing && (
             <div className="card overflow-hidden" data-testid="connect-context">
               {listing.photo && (

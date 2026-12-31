@@ -1,5 +1,6 @@
 import type { CatalogSnapshot } from "../catalog/source";
 import { coreRoutes, directoryRoutes, inventoryRoutes, listingRoutes } from "../inventory";
+import { partyRoutes } from "../party/routes";
 import { pseoRoutes, sitePageRoutes } from "./pseo";
 import { allSeoRoutes } from "./publication";
 
@@ -9,5 +10,5 @@ import { allSeoRoutes } from "./publication";
  * results, previews) are never in it.
  */
 export function sitemapRoutes(snap: CatalogSnapshot): { path: string; family: string; gate: { indexable: boolean; reasons: string[] } }[] {
-  return [...coreRoutes(), ...allSeoRoutes(), ...pseoRoutes(snap), ...inventoryRoutes(), ...directoryRoutes(), ...listingRoutes(), ...sitePageRoutes()];
+  return [...coreRoutes(), ...allSeoRoutes(), ...pseoRoutes(snap), ...inventoryRoutes(), ...directoryRoutes(), ...listingRoutes(), ...partyRoutes(), ...sitePageRoutes()];
 }

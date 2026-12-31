@@ -17,6 +17,9 @@ import { siteUrl } from "../config";
  *   /directory, /directory/{state}          site directory (every location, ride type, listing)
  *   /connect, /connect/{eventRequest}       the free search for operator contacts (noindex, no-store)
  *   /pass/{pass}                            a customer's access pass (private, no-store, noindex)
+ *   /rentals, /rentals/{type}               party rentals: every kind, one kind (src/lib/party)
+ *   /rentals/{type}/{state}                 that kind from operators based in a state
+ *   /rentals/{type}/{item}                  one item (addresses fixed by the founder's sheet)
  *   /guides/{guide}                        buyer education (how to rent carnival rides)
  *   /rides-for-sale, /{section}, /{section}/{title}-{ad}   the for-sale side: ads on other websites, a page each
  *   /terms, /privacy, /accessibility, /access-policy, /contact
@@ -66,7 +69,7 @@ export const paths = {
     return `/s/${listingId}`;
   },
   /** The free search. Context from the originating page is carried as query params (never canonical). */
-  connect: (ctx: { listing?: string; rideType?: string; rideClass?: string; state?: string; city?: string; occasion?: string; category?: string } = {}) => {
+  connect: (ctx: { listing?: string; rideType?: string; rideClass?: string; state?: string; city?: string; occasion?: string; category?: string; item?: string } = {}) => {
     const q = new URLSearchParams();
     if (ctx.listing) {
       if (!/^[0-9a-f-]{36}$/.test(ctx.listing)) throw new Error(`Invalid listing id: "${ctx.listing}"`);
@@ -78,6 +81,7 @@ export const paths = {
     if (ctx.city) q.set("city", seg(ctx.city));
     if (ctx.occasion) q.set("occasion", seg(ctx.occasion));
     if (ctx.category) q.set("category", seg(ctx.category));
+    if (ctx.item) q.set("item", ctx.item.split("/").map(seg).join("/"));
     const s = q.toString();
     return s ? `/connect?${s}` : "/connect";
   },
@@ -100,6 +104,14 @@ export const paths = {
   salePhoto: (id: string, n: number) => `/ad-photos/${seg(id)}/${n}`,
   /** Opens an ad on the website it is on, and counts the click. */
   saleGo: (id: string) => `/api/sale/go?ad=${seg(id)}`,
+  /** Party rentals: "bounce-houses", or "bounce-houses/texas" and "bounce-houses/3d-unicorn-bouncer-alabama". */
+  rentals: () => "/rentals",
+  rentalType: (type: string) => `/rentals/${seg(type)}`,
+  rental: (id: string) => {
+    const [type, slug, ...rest] = id.split("/");
+    if (rest.length) throw new Error(`Invalid rental id: "${id}"`);
+    return `/rentals/${seg(type)}/${seg(slug ?? "")}`;
+  },
   guide: (guide: string) => `/guides/${seg(guide)}`,
   terms: () => "/terms",
   privacy: () => "/privacy",

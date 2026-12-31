@@ -2,6 +2,7 @@ import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, FerrisWheelIcon, MapPinIco
 import { headers } from "next/headers";
 import Link from "next/link";
 import { HOW_IT_WORKS } from "@/components/RequestCta";
+import { TypeCards } from "@/components/party/PartyPages";
 import { PlaceholderImage } from "@/components/RideImage";
 import { RideResult } from "@/components/search/RideResult";
 import { FaqSection, JsonLd } from "@/components/pseo";
@@ -10,6 +11,7 @@ import { ipLocation, US_CENTER } from "@/lib/catalog/operator-search";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/config";
 import { coreHubGate, operatorCount, RIDES } from "@/lib/inventory";
 import { rideClassShowcase, searchRides } from "@/lib/inventory/listings";
+import { PARTY_TYPES } from "@/lib/party";
 import { FOOTER_CITIES, FOOTER_EVENTS } from "@/lib/seo/footer-links";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -190,6 +192,18 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* 2b. Everything for a party that isn't a ride */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-10 lg:pb-20" aria-labelledby="party-heading">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="party-heading" className="text-4xl">Party rentals</h2>
+            <p className="mt-2 max-w-lg text-muted">Bounce houses, water slides, games, tents and more from rental companies across the country.</p>
+          </div>
+          <Link href={paths.rentals()} className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent-strong">See all party rentals <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+        <TypeCards types={PARTY_TYPES.slice(0, 6).map((type) => ({ type, items: type.items }))} />
       </section>
 
       {/* 3. Rides near the visitor */}

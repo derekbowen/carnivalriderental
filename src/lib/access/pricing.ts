@@ -15,7 +15,8 @@
  *
  * Nothing here reads a price: prices live in access_products (config.ts) and are looked up by tier.
  */
-import { CLASS_LABELS, liveListingIdFor, RIDES, rideTypeFor, type InventoryRide } from "../inventory";
+import { CLASS_LABELS, liveListingIdFor, RIDES, type InventoryRide } from "../inventory";
+import { isRentalType } from "../party";
 
 export type AccessTier = "standard" | "ferris";
 
@@ -41,7 +42,7 @@ export interface ResolvedCriteria {
   basis: "listing" | "ride-type" | "ride-class" | "any";
 }
 
-const canonicalRideType = (t: string | null | undefined): string | null => (t && rideTypeFor(t) ? t : null);
+const canonicalRideType = (t: string | null | undefined): string | null => (t && isRentalType(t) ? t : null);
 const canonicalRideClass = (c: string | null | undefined): string | null => (c && CLASS_LABELS.has(c) ? c : null);
 
 export function resolveCriteria(input: CriteriaInput): ResolvedCriteria {

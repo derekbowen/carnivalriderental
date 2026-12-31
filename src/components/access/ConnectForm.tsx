@@ -1,6 +1,7 @@
 import { QualifyForm } from "@/components/access/QualifyForm";
 import { RIDE_CLASSES } from "@/lib/catalog/operator-search";
-import { RIDE_TYPES } from "@/lib/inventory";
+import { RIDE_TYPES, rideTypeFor } from "@/lib/inventory";
+import { partyLabel, PARTY_TYPES } from "@/lib/party";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
 import { US_STATES } from "@/lib/taxonomy";
 
@@ -27,6 +28,7 @@ export function ConnectForm({ prefill, rideLabel, today, error, errorField }: { 
       locked={locked}
       classOptions={RIDE_CLASSES.map((c) => ({ value: `class:${c.id}`, label: `Any ${classNoun(c.label)}` }))}
       typeOptions={RIDE_TYPES.map((t) => ({ value: t.id, label: rideTypeCopy(t.id, t.name).label }))}
+      partyOptions={PARTY_TYPES.filter((t) => !rideTypeFor(t.id)).map((t) => ({ value: t.id, label: partyLabel(t.id) }))}
       states={US_STATES.map((s) => ({ abbr: s.abbr.toUpperCase(), name: s.name }))}
       prefill={{ ride: prefill.rideClass ? `class:${prefill.rideClass}` : "", city: prefill.city ?? "", state: prefill.state?.toUpperCase() ?? "", locationGuess: !!prefill.locationGuess, eventType: prefill.eventType ?? "", sourcePath: prefill.sourcePath ?? "" }}
       today={today}

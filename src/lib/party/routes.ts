@@ -1,0 +1,41 @@
+import { approvedForIndexing } from "../inventory/pilot";
+import { publicIndexingEnabled } from "../config";
+import type { GateResult } from "../seo/publication";
+import { paths } from "../seo/routes";
+import { PARTY_TYPES, statesOf, typesInCategory } from "./index";
+import { PARTY_CATEGORIES } from "./categories";
+import { allItemIds, storeReady } from "./store";
+
+/** Fewer items than this and the page exists for visitors but stays out of search engines. */
+export const PARTY_FLOORS = { type: 3, typeState: 8, category: 3 } as const;
+
+export function partyGate(path: string, supply?: { items: number; floor: number }): GateResult {
+  const reasons = [
+    ...(publicIndexingEnabled() ? [] : ["public indexing disabled in this environment"]),
+    ...(approvedForIndexing(path) ? [] : ["not in the approved indexing cohort"]),
+    ...(supply && supply.items < supply.floor ? [`only ${supply.items} items`] : []),
+  ];
+  return { indexable: reasons.length === 0, reasons };
+}
+
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+export const typeGate = (path: string, items: number) => partyGate(path, { items, floor: PARTY_FLOORS.type });
+export const typeStateGate = (path: string, items: number) => partyGate(path, { items, floor: PARTY_FLOORS.typeState });
+export const categoryGate = (id: string) => partyGate(paths.category(id), { items: sum(typesInCategory(id).map((t) => t.items)), floor: PARTY_FLOORS.category });
+
+/** Every party rental page except the items, for the sitemap and the release check. */
+export function partyRoutes(): { path: string; family: string; gate: GateResult }[] {
+  return [
+    { path: paths.rentals(), family: "party", gate: partyGate(paths.rentals()) },
+    ...PARTY_CATEGORIES.map((c) => ({ path: paths.category(c.id), family: "party-category", gate: categoryGate(c.id) })),
+    ...PARTY_TYPES.flatMap((t) => [
+      { path: paths.rentalType(t.id), family: "party-type", gate: typeGate(paths.rentalType(t.id), t.items) },
+      ...statesOf(t).map((s) => { const path = paths.rental(`${t.id}/${s.slug}`); return { path, family: "party-type-state", gate: typeStateGate(path, s.items) }; }),
+    ]),
+  ];
+}
+/** The items, from storage. None while the site is being built; they join at the first refresh. */
+export async function partyItemRoutes(): Promise<{ path: string; family: string; gate: GateResult }[]> {
+  if (!storeReady()) return [];
+  return (await allItemIds()).map((id) => { const path = paths.rental(id); return { path, family: "party-item", gate: partyGate(path) }; });
+}

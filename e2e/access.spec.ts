@@ -101,16 +101,16 @@ test("a client can't talk its way past the questions: claims in the request are 
 });
 
 test("nobody nearby: similar rides first, labelled as similar, then a free search by hand", async ({ page, request }) => {
-  // No trackless train within 200 miles of Fresno; kiddie trains are close.
+  // No trackless train within 200 miles of Cedar Falls; kiddie trains are close.
   await page.goto("/connect?type=trackless-train");
-  await sendForm(page, { city: "Fresno", state: "CA", email: "fresno@example.com" });
+  await sendForm(page, { city: "Cedar Falls", state: "IA", email: "cedar-falls@example.com" });
   await expect(page).toHaveURL(/\/connect\//);
   const original = page.url();
-  await expect(page.getByTestId("match-heading")).toHaveText("We didn’t find a trackless train operator within 200 miles of Fresno");
+  await expect(page.getByTestId("match-heading")).toHaveText("We didn’t find a trackless train operator within 200 miles of Cedar Falls");
   expect(await (await request.get(original)).text()).not.toMatch(FIXTURE_CONTACT);
   await page.getByTestId("alternative-related").click();
   await expect(page).toHaveURL(/\/pass\/[0-9a-f-]{36}$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("near Fresno, CA");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("near Cedar Falls, IA");
   expect(await page.getByTestId("revealed-contact").count()).toBeGreaterThan(0);
 
   // Far from everything: still saved, and we can look by hand.
@@ -121,7 +121,7 @@ test("nobody nearby: similar rides first, labelled as similar, then a free searc
 });
 
 test("public pages never carry operator contacts, old checkout copy or a price for them", async ({ request }) => {
-  for (const path of ["/", "/s", "/ohio/columbus", "/ohio/columbus/ferris-wheel", `/s/${A_LISTING}`, "/directory/ohio", "/rides", "/operators", "/connect", "/access-policy", "/concierge", "/categories/ferris-wheels", "/texas"]) {
+  for (const path of ["/", "/s", "/ohio/columbus", "/ohio/columbus/ferris-wheel", `/s/${A_LISTING}`, "/directory/ohio", "/rides", "/operators", "/connect", "/access-policy", "/concierge", "/categories/ferris-wheels", "/texas", "/rentals", "/rentals/bounce-houses", "/rentals/bounce-houses/texas", "/rentals/bounce-houses/sample-castle-bouncer-texas", "/categories/inflatables"]) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(200);
     const html = await res.text();

@@ -57,8 +57,8 @@ describe("Cloudflare limits", () => {
   it("rendered pages have a store, and the one in the settings is the one the build uses", () => {
     const id = expect.stringMatching(/^[0-9a-f]{32}$/);
     // Sellers' photos have a store of their own: emptying the page cache must never touch them.
-    expect(wrangler.kv_namespaces).toEqual([{ binding: "NEXT_INC_CACHE_KV", id }, { binding: "AD_PHOTOS", id }]);
-    expect(new Set(wrangler.kv_namespaces.map((n: { id: string }) => n.id)).size).toBe(2);
+    expect(wrangler.kv_namespaces).toEqual([{ binding: "NEXT_INC_CACHE_KV", id }, { binding: "AD_PHOTOS", id }, { binding: "PARTY_ITEMS", id }]);
+    expect(new Set(wrangler.kv_namespaces.map((n: { id: string }) => n.id)).size).toBe(3);
     expect(fs.readFileSync("open-next.config.ts", "utf8")).toContain("withRegionalCache(kvIncrementalCache");
   });
 

@@ -141,6 +141,8 @@ export function fixtureSource(): OperatorSource {
       return new Map(ids.filter((id) => byId.has(id) || /^[0-9a-f-]{36}$/.test(id)).map((id) => [id, `op-fixture-${state(id)}-${bucket(id)}`]));
     },
     async contact(operatorId) {
+      // Party rental companies come with their opaque key (party/operators.json): one made-up contact for all of them.
+      if (/^[0-9a-f]{12}$/.test(operatorId)) return { companyName: `Fixture Party Rentals ${operatorId.slice(0, 4)}`, contactName: null, phone: "+1 555 010 0007", email: null, website: "https://fixture-party.example.test", hqCity: null, hqState: null, claimed: false };
       const m = /^op-fixture-([a-z]{2})-(\d)$/.exec(operatorId);
       if (!m) return null;
       const b = Number(m[2]);

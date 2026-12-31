@@ -9,6 +9,7 @@
  */
 import { z } from "zod";
 import { operatorKeyFor, RIDES } from "../inventory";
+import { isPartyOperator } from "../party";
 import { EMAIL_RE, normalizePhone, normalizeWebsite, type OperatorContact } from "./contacts";
 import { nowIso, type AccessDb, type Row, type Sql } from "./db";
 
@@ -93,7 +94,7 @@ export async function saveContactByHand(db: AccessDb, input: unknown): Promise<v
   const parsed = byHandSchema.safeParse(input);
   if (!parsed.success) throw new ContactInputError("Check the form: a field is missing or too long.");
   const { operatorKey, ...typed } = parsed.data;
-  if (!RIDES.some((r) => operatorKeyFor(r.id) === operatorKey)) throw new ContactInputError("No ride on the site belongs to that operator.");
+  if (!isPartyOperator(operatorKey) && !RIDES.some((r) => operatorKeyFor(r.id) === operatorKey)) throw new ContactInputError("No ride on the site belongs to that operator.");
   const phone = normalizePhone(typed.phone);
   const website = normalizeWebsite(typed.website);
   if (typed.phone && !phone) throw new ContactInputError("That phone number is too short. Include the area code.");

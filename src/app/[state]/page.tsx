@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PricingNotice } from "@/components/PricingNotice";
+import { PartyInState } from "@/components/party/PartyPages";
 import { NearbyRides } from "@/components/search/NearbyRides";
 import { InventoryTypeGrid } from "@/components/InventoryTypeGrid";
 import { CITIES, countNear, PSEO_INVENTORY, typeStatsForState } from "@/lib/inventory";
@@ -82,6 +83,8 @@ export default async function StatePage({ params }: { params: Promise<P> }) {
         <SupplySource snap={snap} />
         <PricingNotice className="mt-6" />
       </section>
+
+      <PartyInState code={s.code} slug={s.slug} name={s.name} />
 
       <NearbyRides stateCode={s.code} stateSlug={s.slug} label={s.name} />
 

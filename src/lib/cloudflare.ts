@@ -9,6 +9,8 @@ export interface CloudflareBindings {
   HYPERDRIVE?: { connectionString: string };
   /** Photos of the ads people place with us (lib/sale/photos.ts). */
   AD_PHOTOS?: { get(key: string, type: "arrayBuffer"): Promise<ArrayBuffer | null>; put(key: string, value: ArrayBuffer | Uint8Array): Promise<void>; delete(key: string): Promise<void> };
+  /** Party rental items (lib/party/store.ts); written by scripts/party-items.ts, only read here. */
+  PARTY_ITEMS?: { get(key: string, opts: { type: "json"; cacheTtl?: number }): Promise<unknown> };
   /** Form posts per visitor per minute (wrangler.jsonc). */
   FORM_LIMITER?: { limit(input: { key: string }): Promise<{ success: boolean }> };
 }

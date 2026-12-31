@@ -40,6 +40,8 @@ export async function POST(req: Request) {
     if (e instanceof AccessError) {
       const back = new URLSearchParams();
       for (const k of ["listing", "type", "class", "state", "city"]) if (raw[k === "type" ? "rideType" : k === "class" ? "rideClass" : k === "listing" ? "listingId" : k]) back.set(k, raw[k === "type" ? "rideType" : k === "class" ? "rideClass" : k === "listing" ? "listingId" : k]);
+      const item = /^\/rentals\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(raw.sourcePath ?? "")?.[1];
+      if (item) back.set("item", item);
       back.set("error", e.code);
       // Which field to fix, never what was typed in it (validation messages start with the field name).
       const field = e.code === "invalid" ? new RegExp(`^(${FIELDS})\\b`).exec(e.message)?.[1] : undefined;

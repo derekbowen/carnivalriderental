@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { ProtectedForm } from "@/components/access/ProtectedForm";
 import { EVENT_TYPES } from "@/lib/access/event-types";
 import { BUDGETS, CROWDS, DURATIONS, PERMISSIONS, ROLES, SITES, STAGES, TIMINGS, type Option } from "@/lib/access/qualify";
-import { costFor, costText, PRICES_CHECKED } from "@/lib/pricing/published-prices";
+import { costFor, costText, NO_PRICES, PRICES_CHECKED } from "@/lib/pricing/published-prices";
 import { paths } from "@/lib/seo/routes";
 
 export interface RideOption {
@@ -18,6 +18,7 @@ export interface QualifyFormProps {
   locked: { listingId: string | null; rideType: string | null; rideClass: string | null; label: string } | null;
   classOptions: RideOption[];
   typeOptions: RideOption[];
+  partyOptions: RideOption[];
   states: { abbr: string; name: string }[];
   prefill: { ride: string; city: string; state: string; locationGuess: boolean; eventType: string; sourcePath: string };
   today: string;
@@ -71,7 +72,7 @@ const Optional = () => <span className="font-normal text-muted">(optional)</span
  * with JavaScript, one long form without it. The server decides who sees phone numbers (lib/access/qualify.ts);
  * this only says early when an answer will stop them.
  */
-export function QualifyForm({ locked, classOptions, typeOptions, states, prefill, today, error, errorField }: QualifyFormProps) {
+export function QualifyForm({ locked, classOptions, typeOptions, partyOptions, states, prefill, today, error, errorField }: QualifyFormProps) {
   const root = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(errorField ? STEP_OF[errorField] ?? 0 : 0);
   const [ride, setRide] = useState(prefill.ride);
@@ -160,11 +161,12 @@ export function QualifyForm({ locked, classOptions, typeOptions, states, prefill
           <legend tabIndex={-1} className="mb-4 text-xl font-bold outline-none">Your event</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             {!locked && (
-              <Field id="ride" label="What ride do you want?" wide>
+              <Field id="ride" label="What do you want to rent?" wide>
                 <select className="input" id="ride" name="ride" value={ride} onChange={(e) => setRide(e.target.value)}>
                   <option value="">Any carnival ride</option>
                   <optgroup label="Kinds of rides">{classOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</optgroup>
                   <optgroup label="Specific rides">{typeOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</optgroup>
+                  <optgroup label="Party rentals">{partyOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</optgroup>
                 </select>
               </Field>
             )}
@@ -190,9 +192,9 @@ export function QualifyForm({ locked, classOptions, typeOptions, states, prefill
           <legend tabIndex={-1} className="mb-4 text-xl font-bold outline-none">What it costs</legend>
           <div className="rounded-2xl border border-line bg-accent-wash p-5" data-testid="cost-guide">
             <p className="text-sm font-semibold">Renting {cost.noun}</p>
-            <p className="mt-1 text-3xl font-extrabold" data-testid="cost-range">{costText(cost)}</p>
+            {cost.companies > 0 && <p className="mt-1 text-3xl font-extrabold" data-testid="cost-range">{costText(cost)}</p>}
             <p className="mt-2 text-sm text-ink-soft">
-              {cost.companies === 1 ? "That’s the price one U.S. rental company publishes" : `That’s what ${cost.companies} U.S. rental companies publish`} for one ride, for a few hours up to a day, checked {checkedOn}. The operators you call set their own prices.
+              {cost.companies === 0 ? NO_PRICES : <>{cost.companies === 1 ? "That’s the price one U.S. rental company publishes" : `That’s what ${cost.companies} U.S. rental companies publish`} for one, for a few hours up to a day, checked {checkedOn}. The operators you call set their own prices.</>}
             </p>
             <p className="mt-3 text-sm font-semibold">Usually on top of that</p>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-soft">
@@ -203,7 +205,7 @@ export function QualifyForm({ locked, classOptions, typeOptions, states, prefill
             </ul>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Pick id="budget" label="What can you spend on the ride?" options={BUDGETS} value={budget} onChange={setBudget} wide />
+            <Pick id="budget" label={cost.companies ? "What can you spend on the ride?" : "What can you spend on it?"} options={BUDGETS} value={budget} onChange={setBudget} wide />
             {tooLow && (
               <p role="status" className="rounded-lg border border-pop/40 bg-pop/10 px-4 py-3 text-sm sm:col-span-2" data-testid="budget-low">
                 That’s below any price we found for {cost.noun}. We only give out phone numbers when the budget fits the ride, so pick a smaller ride or a higher budget.
@@ -231,7 +233,7 @@ export function QualifyForm({ locked, classOptions, typeOptions, states, prefill
           </div>
           <div role="radiogroup" aria-labelledby="ready-q" className="mt-6 rounded-2xl border border-line-strong p-5">
             <p id="ready-q" className="font-bold">This is a real rental with real money. Are you ready?</p>
-            <p className="mt-1 text-sm text-ink-soft">Expect {costText(cost)} for {cost.noun}, plus delivery and extras. The numbers we give you belong to working ride companies.</p>
+            <p className="mt-1 text-sm text-ink-soft">{cost.companies > 0 ? `Expect ${costText(cost)} for ${cost.noun}, plus delivery and extras.` : `You pay the company for ${cost.noun}, plus delivery and extras.`} The numbers we give you belong to working ride companies.</p>
             <label className="mt-4 flex items-start gap-3"><input type="radio" name="ready" value="yes" required className="mt-1 h-5 w-5 shrink-0" /><span>Yes. I have a real event and I’m ready to talk to ride companies.</span></label>
             <label className="mt-3 flex items-start gap-3"><input type="radio" name="ready" value="no" required className="mt-1 h-5 w-5 shrink-0" /><span>Not yet. Tell me what to settle first.</span></label>
           </div>

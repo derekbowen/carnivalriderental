@@ -19,12 +19,13 @@
  */
 import crypto from "node:crypto";
 import { MATCH_RADIUS_MILES } from "../access/config";
+import { matchRadius } from "../party";
 import type { AccessDb, Row } from "../access/db";
 import { nowIso } from "../access/db";
 import { eventTypeNoun } from "../access/event-types";
 import { freeDirectory } from "../access/mode";
 import { chatFollowupConsent, CONCIERGE_SOURCE_PATH } from "./events";
-import { RELATED_RIDE_TYPES, requirementNoun, requirementPlural } from "../access/fallback";
+import { nearestMiles, RELATED_RIDE_TYPES, requirementNoun, requirementPlural } from "../access/fallback";
 import { fallbackView, getEventRequest, issueMagicLink, priceLabel, purchaseValidHere, quoteForEvent, type EventRequest } from "../access/service";
 import type { EmailConfig } from "../email/config";
 import { normalizeEmail, unsubscribeUrl, type SendFn } from "../email/outbox";
@@ -147,10 +148,11 @@ export async function lifecycleVars(db: AccessDb, c: Candidate, cfg: EmailConfig
     ridePlural: requirementPlural(event.rideType, event.rideClass),
     alternativeTo: origin ? requirementNoun(origin.requestedRideType, origin.requestedRideClass) : null,
     operators: event.matchedOperators,
-    nearestMiles: event.operators.length ? Math.min(...event.operators.map((o) => o.miles)) : null,
-    radiusMiles: origin?.offer.kind === "radius" ? origin.offer.radiusMiles : MATCH_RADIUS_MILES,
+    nearestMiles: nearestMiles(event.operators),
+    radiusMiles: origin?.offer.kind === "radius" ? origin.offer.radiusMiles : matchRadius(event.rideType),
     // Photos are paths on this site; mail clients need the absolute URL.
-    listings: event.operators.slice(0, 3).flatMap((o) => (o.listings[0] ? [{ title: o.listings[0].title, rideLabel: o.listings[0].rideType ? rideTypeFor(o.listings[0].rideType)?.name ?? null : null, miles: o.listings[0].miles, thumb: o.listings[0].thumb && new URL(o.listings[0].thumb, siteUrl).toString(), operatorLabel: o.label }] : [])),
+    // An operator we can only place in a state has no distance to quote.
+    listings: event.operators.filter((o) => !o.stateOnly).slice(0, 3).flatMap((o) => (o.listings[0] ? [{ title: o.listings[0].title, rideLabel: o.listings[0].rideType ? rideTypeFor(o.listings[0].rideType)?.name ?? null : null, miles: o.listings[0].miles, thumb: o.listings[0].thumb && new URL(o.listings[0].thumb, siteUrl).toString(), operatorLabel: o.label }] : [])),
     nearby,
     product: quote.product ? { name: quote.product.name, price: priceLabel(quote.product), unlockLimit: quote.product.unlockLimit, validityDays: quote.product.validityDays } : null,
     pass: pass ? { unlockLimit: Number(pass.unlock_limit), expiresOn: longDate(String(pass.expires_at).slice(0, 10)) } : null,

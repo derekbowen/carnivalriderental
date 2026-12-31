@@ -6,6 +6,8 @@
  * Nothing here is estimated, and none of it is ever shown as the price of a listing (public-price.ts): operators
  * quote per event. To change a range, change the prices it comes from.
  */
+import { PARTY_NAMES } from "../party/names";
+
 export const PRICES_CHECKED = "2026-12-31";
 
 export type CostGroupId = "train" | "kiddie" | "attraction" | "family" | "carousel" | "ferris-wheel" | "big";
@@ -109,10 +111,23 @@ const TYPE_GROUP: Record<string, CostGroupId> = {
   "zipper-style-ride": "big", gravitron: "big", "drop-tower": "big", "pendulum-ride": "big", "ring-of-fire": "big",
   kamikaze: "big", orbiter: "big", "round-up": "big", inverter: "big", "freak-out": "big", "tornado-ride": "big",
 };
+/** Kinds in both lists: the carnival ride's own price group counts. */
+const RIDES_WITH_PARTY_NAME = new Set(["bumper-cars", "giant-slide", "chair-swing-ride", "spinning-teacups", "swinging-pirate-ship"]);
 const KIDDIE = /^(kiddie|mini|helicopter|pony)/;
 
-/** The published prices that say something about this search. Without a closer match, the range over every ride. */
+/** Kinds of party rental that a price group above covers. */
+const PARTY_GROUP: Record<string, CostGroupId> = { "mechanical-bulls": "attraction", "climbing-walls": "attraction", "bungee-and-spin": "attraction", "more-kiddie-rides": "kiddie" };
+/** Said in place of a range for a kind nobody has checked prices for yet. */
+export const NO_PRICES = "We haven’t checked prices for this yet. Every company sets its own, so ask each one what’s included.";
+
+/** The published prices that say something about this search. `companies` 0: we have none for this kind. Without a closer match, the range over every ride. */
 export function costFor(rideType: string | null, rideClass: string | null): CostRange {
+  const party = rideType && !TYPE_GROUP[rideType] && !RIDES_WITH_PARTY_NAME.has(rideType) ? PARTY_NAMES[rideType] : undefined;
+  if (rideType && party) {
+    const known = COST_RANGES.find((r) => r.id === PARTY_GROUP[rideType]);
+    const article = /^[aeiou]/i.test(party.one) ? "an" : "a";
+    return known ?? { id: "any", noun: `${article} ${party.one}`, label: party.label, lowUsd: 0, highUsd: 0, companies: 0 };
+  }
   const group: CostGroupId | null = rideType
     ? (TYPE_GROUP[rideType] ?? (KIDDIE.test(rideType) ? "kiddie" : "family"))
     : rideClass === "kiddie" || rideClass === "family"

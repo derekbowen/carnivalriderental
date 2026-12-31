@@ -23,14 +23,18 @@ export function OperatorMatch({ op, unlock, passId, usable, remaining, reported 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{op.label}</p>
-          <h3 className="mt-1 text-xl">{c ? c.companyName ?? "Operator" : `Carnival operator${op.homeState ? ` based in ${op.homeState}` : ""}`}</h3>
-          <p className="mt-1 flex items-center gap-1 text-sm text-ink-soft"><MapPinIcon className="h-4 w-4" aria-hidden="true" />~{op.miles.toLocaleString("en-US")} mi from your event{op.servesState ? " · serves your state" : ""}{c?.hqCity ? ` · ${c.hqCity}${c.hqState ? `, ${c.hqState}` : ""}` : ""}</p>
+          <h3 className="mt-1 text-xl">{c ? c.companyName ?? "Operator" : `${op.listings.some((l) => l.id.includes("/")) ? "Rental company" : "Carnival operator"}${op.homeState ? ` based in ${op.homeState}` : ""}`}</h3>
+          <p className="mt-1 flex items-center gap-1 text-sm text-ink-soft"><MapPinIcon className="h-4 w-4" aria-hidden="true" />{op.stateOnly ? `Somewhere in ${op.homeState}, ask how far they travel` : `~${op.miles.toLocaleString("en-US")} mi from your event`}{op.servesState ? " · serves your state" : ""}{c?.hqCity ? ` · ${c.hqCity}${c.hqState ? `, ${c.hqState}` : ""}` : ""}</p>
+          {op.asked && <p className="mt-1 text-sm font-semibold" data-testid="asked-item">Lists the one you picked: {op.asked}</p>}
           {!c && !!op.channels?.length && <p className="mt-1 flex items-center gap-1 text-sm text-ink-soft" data-testid="contact-kinds"><PhoneIcon className="h-4 w-4" aria-hidden="true" />We have their {listOf(op.channels)}</p>}
         </div>
       </div>
 
       <ul className="mt-4 flex gap-3 overflow-x-auto">
-        {op.listings.map((l) => (
+        {op.listings.filter((l) => l.id.includes("/")).map((l) => (
+          <li key={l.id}><Link href={paths.rental(l.id)} className="inline-block rounded-full border border-line-strong px-3 py-1.5 text-sm font-medium hover:border-ink">Lists {l.title}</Link></li>
+        ))}
+        {op.listings.filter((l) => !l.id.includes("/")).map((l) => (
           <li key={l.id} className="w-36 shrink-0">
             <Link href={paths.rideListing(l.id)} className="block">
               {l.thumb || l.photo ? (

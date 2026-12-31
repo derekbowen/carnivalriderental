@@ -23,7 +23,7 @@ import { BRAND } from "../config";
 import { contactsEmail, idempotencyUuid, magicLinkEmail, manualSearchEmail, passEmail, saleAlertEmail, sendNow, teamAddress } from "./email";
 import { CONCIERGE_SOURCE_PATH, recordLifecycleEvent, sourceOfPath } from "../lifecycle/events";
 import { conciergeEnabled } from "../concierge/flags";
-import { computeFallbacks, matchForSpec, requirementNoun, sameOffer, specForOffer, type FallbackOffer } from "./fallback";
+import { computeFallbacks, matchForSpec, nearestMiles, requirementNoun, sameOffer, specForOffer, type FallbackOffer } from "./fallback";
 import { isHeldOperator } from "./holds";
 import { contactFlags, geocode, matchOperators, type ContactStatusCache, type MatchedOperator } from "./matching";
 import { freeDirectory } from "./mode";
@@ -171,7 +171,7 @@ export async function startEventRequest(db: AccessDb, source: OperatorSource, ra
   const geo = geocode(input.city, input.state);
   if (!geo) throw new AccessError("geocode", "We couldn't place that city");
   const cache = opts.cache ?? dbContactCache(db);
-  const match = await matchOperators({ lat: geo.lat, lng: geo.lng, state: input.state, listingId: criteria.listingId, rideType: criteria.rideType, rideClass: criteria.rideClass }, source, cache);
+  const match = await matchOperators({ lat: geo.lat, lng: geo.lng, state: input.state, listingId: criteria.listingId, rideType: criteria.rideType, rideClass: criteria.rideClass, fromPath: input.sourcePath }, source, cache);
   if (match.criteria.tier !== criteria.tier || match.criteria.rideType !== criteria.rideType) throw new Error("matching and pricing resolved different criteria");
   const sellable = match.contactableCount >= product.minimumMatches;
   const id = crypto.randomUUID();
@@ -282,7 +282,7 @@ export async function createAlternativeRequest(db: AccessDb, source: OperatorSou
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, 'matched', ?, ?, ?, ?, ?, ?, ?)`,
       [id, original.email, original.eventDate, original.city, original.state, original.zip, original.eventType, m.criteria.rideType, m.criteria.rideClass, original.attendance, original.budgetCents, original.lat, original.lng, JSON.stringify(m.operators), m.contactableCount, product.id, sourcePath, nowIso(), original.person?.name ?? null, original.person?.phone ?? null, original.person?.organization ?? null, original.answers ? JSON.stringify(original.answers) : null, ready],
     );
-    await recordFunnel(tx, { name: "fallback_match_clicked", eventRequestId: original.id, resultEventRequestId: id, requestedRideType: original.rideType, requestedRideClass: original.rideClass, offer, detail: { ...offer, operators: m.contactableCount, nearestMiles: Math.min(...m.operators.map((o) => o.miles)) } });
+    await recordFunnel(tx, { name: "fallback_match_clicked", eventRequestId: original.id, resultEventRequestId: id, requestedRideType: original.rideType, requestedRideClass: original.rideClass, offer, detail: { ...offer, operators: m.contactableCount, nearestMiles: nearestMiles(m.operators) } });
   });
   return { event: (await getEventRequest(db, id))!, reused: false };
 }
@@ -320,7 +320,7 @@ export async function refreshMatches(db: AccessDb, source: OperatorSource, event
   if ((await db.query(`SELECT id FROM access_passes WHERE event_request_id = ?`, [event.id])).length) return { ...event, operators: [], matchedOperators: 0, status: "insufficient" };
   const product = await productForTier(db, event.tier);
   if (!product) return event;
-  const at = { lat: event.lat, lng: event.lng, state: event.state };
+  const at = { lat: event.lat, lng: event.lng, state: event.state, fromPath: event.sourcePath };
   const { origin } = await fallbackView(db, event.id);
   // The entry listing only counts while it still resolves to the ride this request was priced for.
   const listingId = event.listingId && resolveCriteria({ listingId: event.listingId, rideType: event.rideType, rideClass: event.rideClass }).rideType === event.rideType ? event.listingId : null;

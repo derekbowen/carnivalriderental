@@ -22,11 +22,14 @@ import { CLASS_LABELS, RIDE_TYPES, rideTypeFor, ridesNear, type NearRide } from 
 import { rideTypeCopy } from "../inventory/ride-type-copy";
 import { MATCH_RADIUS_MILES } from "./config";
 import type { OperatorSource } from "./contacts";
+import { matchRadius, partyNear } from "../party";
 import { matchOperators, type ContactStatusCache, type MatchResult } from "./matching";
 import { resolveCriteria, type AccessTier } from "./pricing";
 
 /** Wider radii tried for the requested ride, smallest first; the first viable one is offered. */
 export const FALLBACK_RADII_MILES: readonly number[] = [400, 750];
+/** The same for party rentals, which are looked for closer to the event (party/index.ts). */
+export const PARTY_FALLBACK_RADII_MILES: readonly number[] = [100, 200];
 /** At most this many related ride types are offered (curated order). */
 const MAX_RELATED_OFFERS = 2;
 
@@ -187,7 +190,7 @@ function filterFor(o: Pick<FallbackOffer, "kind" | "rideType" | "rideClass" | "c
 
 /** The fallback chain for a resolved requirement, in the order offers are preferred. */
 export function fallbackSpecs(req: { rideType: string | null; rideClass: string | null }): FallbackSpec[] {
-  const base = { rideClass: null as string | null, categoryId: null as string | null, requestedRideType: req.rideType, radiusMiles: MATCH_RADIUS_MILES };
+  const base = { rideClass: null as string | null, categoryId: null as string | null, requestedRideType: req.rideType, radiusMiles: matchRadius(req.rideType) };
   const specs: Omit<FallbackSpec, "filter">[] = [];
   if (req.rideType) {
     if (aliasPhrases(req.rideType).length) specs.push({ ...base, kind: "alias", rideType: req.rideType });
@@ -195,7 +198,7 @@ export function fallbackSpecs(req: { rideType: string | null; rideClass: string 
     const cat = RIDE_TYPES.find((t) => t.id === req.rideType)?.categoryId ?? null;
     if (cat) specs.push({ ...base, kind: "category", rideType: null, categoryId: cat });
   }
-  for (const radiusMiles of FALLBACK_RADII_MILES) specs.push({ ...base, kind: "radius", rideType: req.rideType, rideClass: req.rideType ? null : req.rideClass, radiusMiles });
+  for (const radiusMiles of matchRadius(req.rideType) < MATCH_RADIUS_MILES ? PARTY_FALLBACK_RADII_MILES : FALLBACK_RADII_MILES) specs.push({ ...base, kind: "radius", rideType: req.rideType, rideClass: req.rideType ? null : req.rideClass, radiusMiles });
   return specs.map((s) => ({ ...s, filter: filterFor(s) }));
 }
 
@@ -252,18 +255,24 @@ export async function computeFallbacks(input: FallbackInput, source: OperatorSou
     // Cheap screen before any API call: a company needs at least one listing, so too few listings can't be viable.
     if (!rides.has(spec.radiusMiles)) rides.set(spec.radiusMiles, ridesNear(input.lat, input.lng, spec.radiusMiles));
     const candidates = rides.get(spec.radiusMiles)!.filter(spec.filter);
-    if (candidates.length < minimum) continue;
+    if (candidates.length + (spec.rideType ? partyNear(input, spec.rideType, spec.radiusMiles).length : 0) < minimum) continue;
     // An alias offer must add rides the exact search didn't already have.
     if (spec.kind === "alias" && !candidates.some((r) => r.rideType !== spec.rideType)) continue;
     const m = await matchForSpec(input, spec, src, cache);
     if (m.contactableCount < minimum) continue;
     if ((spec.kind === "alias" || spec.kind === "radius") && m.contactableCount <= exactOperators) continue;
-    offers.push({ kind: spec.kind, rideType: spec.rideType, rideClass: spec.rideClass, categoryId: spec.categoryId, requestedRideType: spec.requestedRideType, radiusMiles: spec.radiusMiles, operators: m.contactableCount, nearestMiles: Math.min(...m.operators.map((o) => o.miles)), tier });
+    offers.push({ kind: spec.kind, rideType: spec.rideType, rideClass: spec.rideClass, categoryId: spec.categoryId, requestedRideType: spec.requestedRideType, radiusMiles: spec.radiusMiles, operators: m.contactableCount, nearestMiles: nearestMiles(m.operators) ?? spec.radiusMiles, tier });
     if (spec.kind === "related") related++;
     if (spec.kind === "radius") radiusOffered = true;
   }
   return offers;
 }
+
+/** Null when we know no more than the state of every operator. */
+export const nearestMiles = (operators: { miles: number; stateOnly?: boolean }[]): number | null => {
+  const miles = operators.filter((o) => !o.stateOnly).map((o) => o.miles);
+  return miles.length ? Math.min(...miles) : null;
+};
 
 /** Same offer (kind, requirement, radius)? Used to reuse an alternative request instead of duplicating it. */
 export const sameOffer = (a: Pick<FallbackOffer, "kind" | "rideType" | "rideClass" | "categoryId" | "radiusMiles">, b: typeof a) =>

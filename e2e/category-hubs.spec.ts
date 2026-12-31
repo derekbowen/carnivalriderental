@@ -37,7 +37,7 @@ test("all five hubs render the shared template, noindex, with themed hero and se
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   }
   expect((await request.get("/categories/merry-go-rounds")).status()).toBe(404);
-  expect((await request.get("/categories/family-rides")).status()).toBe(404);
+  expect((await request.get("/categories/party-boats")).status()).toBe(404);
 });
 
 test("cards: real inventory first, test samples labelled, no demo fixtures, pricing and sourcing text, destinations resolve", async ({ page, request }) => {

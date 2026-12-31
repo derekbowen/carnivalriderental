@@ -85,6 +85,8 @@ export const tierOfProduct = (p: Pick<AccessProduct, "slug">): AccessTier | null
 
 /** Straight-line miles considered "near" the event; the same radius the public pages use. */
 export const MATCH_RADIUS_MILES = 200;
+/** The same for party rentals, which are delivered by van (party/index.ts). Proposed; the founder has yet to settle it. */
+export const PARTY_RADIUS_MILES = 50;
 /** Candidate operators kept in a match snapshot (the pass can unlock `unlockLimit` of them). */
 export const MAX_MATCHED_OPERATORS = 25;
 

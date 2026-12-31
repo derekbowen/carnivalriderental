@@ -5,14 +5,14 @@ import { Alternatives } from "@/components/access/Alternatives";
 import { OperatorMatch } from "@/components/access/OperatorMatch";
 import { ProtectedForm } from "@/components/access/ProtectedForm";
 import { Breadcrumbs, JsonLd } from "@/components/pseo";
-import { MATCH_RADIUS_MILES } from "@/lib/access/config";
 import { operatorSource } from "@/lib/access/contacts";
 import { accessDb } from "@/lib/access/db";
 import { categoryNoun, requirementNoun, requirementPlural } from "@/lib/access/fallback";
 import { accessAvailability } from "@/lib/access/runtime";
 import { whatToSettle } from "@/lib/access/qualify";
 import { ensureFallbacks, fallbackView, freePassFor, getEventRequest, reasonsFor, refreshMatches, type EventRequest } from "@/lib/access/service";
-import { costFor, costText } from "@/lib/pricing/published-prices";
+import { matchRadius } from "@/lib/party";
+import { costFor, costText, NO_PRICES } from "@/lib/pricing/published-prices";
 import { BRAND } from "@/lib/config";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -29,7 +29,7 @@ const ERRORS: Record<string, string> = {
 /** Back to the form with the same ride and place; the other answers are still in the visitor's own browser. */
 const formHref = (e: EventRequest) => {
   const q = new URLSearchParams({ ...(e.listingId ? { listing: e.listingId } : e.rideType ? { type: e.rideType } : e.rideClass ? { class: e.rideClass } : {}), state: e.state, city: e.city });
-  return `/connect?${q}`;
+  return `/connect?${q}${/^\/rentals\/[a-z0-9-]+\/[a-z0-9-]+$/.test(e.sourcePath ?? "") ? `&item=${e.sourcePath!.slice("/rentals/".length)}` : ""}`;
 };
 
 /** Contacts are free but only for people who are ready to rent (qualify.ts): what to settle first, and no operator details. */
@@ -61,8 +61,12 @@ function NotReady({ event, crumbs }: { event: EventRequest; crumbs: { name: stri
       )}
       <div className="mt-6 rounded-2xl border border-line bg-accent-wash p-5 text-sm">
         <p className="font-semibold">What {cost.noun} costs</p>
-        <p className="mt-1 text-2xl font-extrabold">{costText(cost)}</p>
-        <p className="mt-1 text-ink-soft">What U.S. rental companies publish for one ride, before delivery and extras. Operators set their own prices.</p>
+        {cost.companies ? (
+          <>
+            <p className="mt-1 text-2xl font-extrabold">{costText(cost)}</p>
+            <p className="mt-1 text-ink-soft">What U.S. rental companies publish for one, before delivery and extras. Operators set their own prices.</p>
+          </>
+        ) : <p className="mt-1 text-ink-soft">{NO_PRICES}</p>}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={formHref(event)} className="btn-primary" data-testid="update-answers">{asked ? "I’ve sorted it, update my answers" : "Answer the questions"}</Link>
@@ -96,7 +100,7 @@ export default async function MatchesPage({ params, searchParams }: { params: Pr
   const fb = await fallbackView(db, id);
   const origin = fb.origin;
   const asked = origin ? requirementNoun(origin.requestedRideType, origin.requestedRideClass) : null;
-  const radius = origin?.offer.kind === "radius" ? origin.offer.radiusMiles : MATCH_RADIUS_MILES;
+  const radius = origin?.offer.kind === "radius" ? origin.offer.radiusMiles : matchRadius(event.rideType);
   const noun = requirementNoun(event.rideType, event.rideClass);
 
   return (

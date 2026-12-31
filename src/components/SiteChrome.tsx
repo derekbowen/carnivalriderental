@@ -27,6 +27,7 @@ function Logo({ dark = false }: { dark?: boolean }) {
 const NAV = [
   { href: paths.search(), label: "Find a ride" },
   { href: paths.rides(), label: "Ride types" },
+  { href: paths.rentals(), label: "Party rentals" },
   { href: paths.occasions(), label: "Events" },
   { href: paths.directory(), label: "Locations" },
   { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent" },

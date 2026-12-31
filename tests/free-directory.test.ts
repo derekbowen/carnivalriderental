@@ -67,10 +67,10 @@ describe("who gets the phone numbers", () => {
   });
 
   it("a wider or similar search made from a saved one keeps the answers: no way around the stop", async () => {
-    // No trackless train near Fresno: the page offers similar rides.
-    const fresno = { ...READY, city: "Fresno", state: "CA", ride: "trackless-train", budget: "2500-5000" };
+    // No trackless train near Cedar Falls: the page offers similar rides.
+    const quiet = { ...READY, city: "Cedar Falls", state: "IA", ride: "trackless-train", budget: "2500-5000" };
     for (const [email, ready, opens] of [["no-train@fastmail.com", "no", false], ["train@fastmail.com", "yes", true]] as const) {
-      await post(start, "/api/access/start", { ...fresno, email, ready });
+      await post(start, "/api/access/start", { ...quiet, email, ready });
       const row = await last();
       const res = await post(alternative, "/api/access/alternative", { event: String(row.id), offer: "0" });
       expect(whereTo(res), email).toMatch(opens ? /\/pass\// : /\/connect\/[0-9a-f-]{36}$/);

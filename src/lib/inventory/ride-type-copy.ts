@@ -5,6 +5,8 @@
  * inclusion claims: those depend on the listing. Status: draft until the founder approves copy
  * (PSEO_INVENTORY.copyApproved).
  */
+import { PARTY_NAMES } from "../party/names";
+
 export interface RideTypeCopy {
   /** "Ferris wheel" → used as "Ferris wheel rentals", "Ferris wheel listings". */
   label: string;
@@ -70,6 +72,8 @@ export const RIDE_TYPE_COPY: Record<string, RideTypeCopy> = {
 };
 
 export function rideTypeCopy(id: string, fallbackName: string): RideTypeCopy {
+  const party = RIDE_TYPE_COPY[id] ? undefined : PARTY_NAMES[id];
+  if (party) return C(party.label, party.one, party.many, "");
   return RIDE_TYPE_COPY[id] ?? C(fallbackName, fallbackName.toLowerCase(), `${fallbackName.toLowerCase()} rides`, "Add a carnival ride to your celebration.");
 }
 

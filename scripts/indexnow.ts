@@ -28,7 +28,7 @@ process.env.SITE_URL = SITE;
   const { canonicalUrl } = await import("../src/lib/seo/routes");
   const empty = { records: [], rejected: [], fetchedAt: new Date().toISOString(), source: "live-catalog" as const };
   const routes = sitemapRoutes(empty).filter((r) => r.gate.indexable);
-  // For-sale pages live in the site's database: take them from the live sitemap.
+  // For-sale pages live in the site's database: take them from the live sitemap. Party rental items are left to the sitemap.
   const live = await (await fetch(`${SITE}/sitemap.xml`, { signal: AbortSignal.timeout(60_000) })).text();
   const sale = [...live.matchAll(/<loc>([^<]+\/rides-for-sale[^<]*)<\/loc>/g)].map((m) => m[1]);
   const urls = [...new Set([...routes.map((r) => canonicalUrl(r.path)), ...sale])];
