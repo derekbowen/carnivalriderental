@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:e2e:cloudflare": "APP_ENV=development ALLOW_DEMO_CONTENT=true SITE_URL=http://localhost:3000 npm run cf:build && playwright test -c playwright.cloudflare.config.ts",
+    "test:e2e:cloudflare": "SUPPORT_CHAT_URL= APP_ENV=development ALLOW_DEMO_CONTENT=true SITE_URL=http://localhost:3000 npm run cf:build && playwright test -c playwright.cloudflare.config.ts",
     "content:check": "tsx scripts/check-content.ts",
     "setup": "tsx scripts/setup.ts",
     "db:seed-demo": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts",

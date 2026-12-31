@@ -3,7 +3,9 @@ import { EnvBanner, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { BRAND, publicIndexingEnabled, SITE_DESCRIPTION, siteUrl } from "@/lib/config";
 import "./globals.css";
 import { ChatWidget } from "@/components/concierge/ChatWidget";
+import { SupportChat } from "@/components/SupportChat";
 import { conciergeEnabled } from "@/lib/concierge/flags";
+import { supportChatUrl } from "@/lib/concierge/support-chat";
 
 export function generateMetadata(): Metadata {
   return {
@@ -32,6 +34,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const chatUrl = supportChatUrl();
   return (
     <html lang="en">
       <head>
@@ -45,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        {conciergeEnabled() && <ChatWidget />}
+        {chatUrl ? <SupportChat url={chatUrl} /> : conciergeEnabled() && <ChatWidget />}
       </body>
     </html>
   );

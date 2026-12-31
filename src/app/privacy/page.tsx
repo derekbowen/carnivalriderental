@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       <ul className="mt-2 list-disc space-y-2 pl-5 text-ink-soft">
         <li>Operator contact details are shown only to customers with a valid, paid pass, one operator at a time, and never to search engines or anonymous visitors.</li>
         <li>Customer details are never shown to operators by us; you choose what to tell an operator when you contact them.</li>
-        <li>Processors we use: Stripe (payments), Supabase (our access ledger and operator directory), Cloudflare (hosting and visit counts), and our email provider (pass emails). Each receives only what its job needs.</li>
+        <li>Processors we use: Stripe (payments), Supabase (our access ledger and operator directory), Cloudflare (hosting and visit counts), our email provider (pass emails) and our chat service (what you write in the chat window). Each receives only what its job needs.</li>
         <li>We don&rsquo;t sell personal data and we don&rsquo;t share it for advertising.</li>
       </ul>
 

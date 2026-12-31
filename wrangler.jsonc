@@ -40,6 +40,8 @@
     "EMAIL_MODE": "live",
     "EMAIL_APPROVED_CAMPAIGNS": "lifecycle-v1",
     "CONCIERGE_ENABLED": "true",
+    // The founder's own chat, in place of the built-in chat button. Remove the line to bring that one back.
+    "SUPPORT_CHAT_URL": "https://app.poolrentalnearme.com/chat/ewKjZjMs8ujzpZRH4z",
     "CONCIERGE_MODEL": "openai/gpt-4o-mini",
     "LIFECYCLE_AI_MODEL": "anthropic/claude-haiku-5.5"
   }

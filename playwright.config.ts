@@ -19,6 +19,8 @@ export const E2E_ENV: Record<string, string> = {
   SHARETRIBE_INTEGRATION_CLIENT_ID: "",
   SHARETRIBE_CLIENT_ID: "",
   SHARETRIBE_INTEGRATION_CLIENT_SECRET: "",
+  // The built-in chat is under test, and nothing outside is contacted.
+  SUPPORT_CHAT_URL: "",
   // Event Access in e2e: fake Stripe gateway (no STRIPE_SECRET_KEY), SQLite ledger, fictional operators.
   STRIPE_SECRET_KEY: "",
   ACCESS_DATABASE_URL: "",

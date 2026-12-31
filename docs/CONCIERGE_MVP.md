@@ -26,6 +26,8 @@ No production fixes, secret rotations, external database migration, real charges
 
 ## Customer flow and scope
 
+Since 2026-12-31 the floating button opens the founder's own chat instead (`SUPPORT_CHAT_URL`, `src/components/SupportChat.tsx`); the built-in chat below remains at `/concierge` and returns as the button when that variable is removed.
+
 Primary entry: the floating **Chat with us** widget on public pages. It answers customer-service questions using AI Gateway, searches through the existing narrow API and offers explicit checkout, availability-request and pass actions. The structured `/concierge` page remains an optional event review interface; it is not the primary product. Chat history is retained in browser-tab session storage (bounded to 24 messages), not sent with protected contact cards to the model.
 
 **Model boundary.** The model gets the customer's message, recent chat history, the event facts (never the stored name, email or phone: `modelInput`), public inventory cards and the server-loaded product terms. It never gets operator identity or contact data, pass or unlock records, Sharetribe or Stripe credentials, or tools. It cannot authorize contact access: unlocks happen only through the `unlock` action, which checks the signed pass cookie before any contact read. `tests/concierge-model-privacy.test.ts` captures every model call in a paid flow with unlocked contacts and checks this.
