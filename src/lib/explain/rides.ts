@@ -22,7 +22,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Check the doors and latches on every tub.", "Ask whether adults may ride: it decides how many tickets it sells."],
   },
   {
-    id: "ferris-wheel", name: "Ferris wheel", many: "Ferris wheels", types: ["ferris-wheel", "giant-ferris-wheel"], match: /ferris|gondola|eli (wheel|hy|eagle|bridge)|\beli\b|big eli|observation wheel|giant wheel|century wheel|ruota|\bwheel\b(?!.*(hitch|whee?ler))/,
+    id: "ferris-wheel", name: "Ferris wheel", many: "Ferris wheels", types: ["ferris-wheel", "giant-ferris-wheel"], match: /ferris|gondola|eli (wheel|hy|eagle|bridge)|(?<!scrambler.*)\beli\b(?!.*scrambler)|big eli|observation wheel|giant wheel|century wheel|ruota|\bwheel\b(?!.*(hitch|whee?ler))/,
     what: "The big upright wheel everyone knows from a fair. There are two common sorts: wheels with open bench seats, and gondola wheels, where a small group sits facing each other in a covered tub.",
     how: "The wheel turns slowly and stops now and then to let people on and off, so everybody gets a moment at the top. It is a view ride, not a thrill ride.",
     who: "Nearly every age, couples and families above all. It is often the ride people photograph and the one an event puts at the centre.",
@@ -73,7 +73,7 @@ export const RIDE_KINDS: Kind[] = [
     buy: ["Ask about the train's wheels and drive tires and how often they are changed.", "Ask for the inspection history of the ring joints and restraints."],
   },
   {
-    id: "coaster", name: "Small roller coaster", many: "small roller coasters", types: ["family-coaster", "kiddie-coaster"], match: /coaster|caoster|zyklon|pinfari|wind ?sto(rm|mer)|miner mike|toboggan|wild ?cat|jungle twist|wiggle|wacky worm|dra[gd]on wagon|gator|brucomela|spin the apple|runaway (train|mine)|mine train|orient express/,
+    id: "coaster", name: "Small roller coaster", many: "small roller coasters", types: ["family-coaster", "kiddie-coaster"], match: /coaster|caoster|jet ?star|zyklon|pinfari|wind ?sto(rm|mer)|miner mike|toboggan|wild ?cat|jungle twist|wiggle|wacky worm|dra[gd]on wagon|gator|brucomela|spin the apple|runaway (train|mine)|mine train|orient express/,
     what: "A roller coaster small enough to travel. Children's versions run round an oval or figure-eight track with low hills; many are shaped like a worm, a dragon or a train.",
     how: "Usually one train goes round the track several times. It is quick enough to feel like a real coaster and low enough for a first one.",
     who: "Children and families. The larger ones suit teens too.",

@@ -57,6 +57,16 @@ describe("photos on ads", () => {
   });
   it("an ad we can't name gets the midway, not a guess", () => {
     expect(artOf({ title: "Moby Dick", section: "carnival-rides" }).match).toBe("midway");
+    // What the photo review of 2026-12-31 found: these showed another kind of ride under "same kind".
+    const of = (title: string, section = "carnival-rides") => { const a = artOf({ title, section }); return `${a.match} ${a.src}`; };
+    expect(of("Looping Star - Schwarzkopf")).toMatch(/^alike \/photos\/coaster-/);
+    expect(of("Philadelphia Toboggan Coasters")).toMatch(/^same \/photos\/wooden-coaster-/);
+    expect(of("Jet Star 2 - Schwarzkopf")).toMatch(/^same \/photos\/coaster-/);
+    expect(of("Scrambler - Eli")).toMatch(/^alike \/photos\/octopus-/);
+    expect(of("Power surge")).toMatch(/^same \/photos\/spin-out-/);
+    expect(of("Adventureglass Pedal Boats")).toMatch(/^same \/photos\/swan-boats-/);
+    for (const t of ["F34 Truss system", "Propane donut fryer", "Dole Whip F-34 Truss System"]) expect(of(t, "food-stands"), t).toMatch(/^midway/);
+    expect(of("Granny Bugs", "kiddie-rides")).not.toContain("petting-zoo");
     const carousel = artOf({ title: "Chance carousel", section: "carnival-rides" });
     expect([carousel.match, carousel.src.startsWith("/photos/carousel-")]).toEqual(["same", true]);
   });

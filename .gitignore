@@ -25,3 +25,6 @@ imports/migration/
 imports/company-accounts/carnivalrental/
 imports/listings/carnivalrental/
 imports/photos/carnivalrental/
+
+# Python
+__pycache__/

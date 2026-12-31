@@ -21,11 +21,12 @@ def fetch(url):
     return r.stdout
 
 def frame(raw, crop):
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageOps, ImageStat
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
     l, t, r, b = crop or (0, 0, 1, 1)
     im = im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
     im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.5))
+    if ImageStat.Stat(im.convert("L")).stddev[0] < 5: raise SystemExit("the picture is blank: the library's file is broken, take another size")
     for q in (80, 72, 64, 56):
         buf = io.BytesIO(); im.save(buf, "WEBP", quality=q, method=6)
         if buf.tell() <= 110_000: break
@@ -39,7 +40,9 @@ def main():
             name = f"{topic}-{p['id'].lower()}.webp"; files.add(name); path = os.path.join(OUT, name)
             if not os.path.exists(path):
                 if "--check" in sys.argv: raise SystemExit(f"missing {name}")
-                open(path, "wb").write(frame(fetch(p["url"]), p.get("crop")))
+                made = frame(fetch(p["url"]), p.get("crop"))
+                open(path, "wb").write(made)
+            elif not os.path.getsize(path): raise SystemExit(f"empty file {name}: remove it and run this again")
             library.setdefault(topic, []).append({"src": f"/photos/{name}", **{k: p.get(k) for k in ("alt", "by", "source", "page", "license", "licenseUrl")}})
     extra = sorted(set(os.listdir(OUT)) - files)
     if extra: raise SystemExit(f"files without a pick: {extra}")

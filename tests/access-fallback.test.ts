@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PRODUCT } from "@/lib/access/config";
 import { fixtureSource } from "@/lib/access/contacts";
 import { memoryAccessDb, type AccessDb } from "@/lib/access/db";
@@ -8,8 +8,11 @@ import { createAlternativeRequest, createCheckout, ensureFallbacks, fallbackView
 import { fakeStripe } from "@/lib/access/stripe";
 import { RIDE_TYPES } from "@/lib/inventory";
 
+// What happens when nothing matches, whatever the party rental companies list this month: they keep adding rides.
+vi.mock("@/lib/party", async (original) => ({ ...(await original<typeof import("@/lib/party")>()), partyNear: () => [] }));
+
 const SITE = "http://test.local";
-// No trackless train within 200 miles of Cedar Falls, also not from the party rental companies; kiddie trains 31+ miles away.
+// No trackless train within 200 miles of Cedar Falls from the ride operators; kiddie trains 31+ miles away.
 const cedarFalls = { email: "buyer@example.com", eventDate: "2030-06-01", city: "Cedar Falls", state: "IA", rideType: "trackless-train" };
 const canonical = new Set(RIDE_TYPES.map((t) => t.id));
 const funnel = (db: AccessDb) => db.query(`SELECT name, event_request_id, result_event_request_id, fallback_kind, fallback_ride_type FROM access_funnel_events ORDER BY created_at, name`);

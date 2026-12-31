@@ -1,14 +1,14 @@
 # Party rentals
 
-28,254 items that are not carnival rides (bounce houses, water slides, games, tents, photo booths, concession machines)
+28,237 items that are not carnival rides (bounce houses, water slides, games, tents, photo booths, concession machines)
 from 224 rental companies in 38 states, imported from the founder's handoff of 2026-12-31:
 
 - 10,448 rows marked **Ready** in `carnival_inventory_handoff.xlsx`;
-- 17,806 more (`scripts/party-more.py`): the "Needs facts" rows, the "Hold" rows whose name clearly says what they are,
+- 17,789 more (`scripts/party-more.py`): the "Needs facts" rows, the "Hold" rows whose name clearly says what they are,
   and the two Party Works sheets (`imports/party-rentals/extra/*.csv`). The rows without facts were looked up on the
   operator's own product page.
 
-**Short** items (16,517, fewer than two facts) are listed and have a page, but the page is noindex and not in the sitemap, and they don't count towards
+**Short** items (16,499, fewer than two facts) are listed and have a page, but the page is noindex and not in the sitemap, and they don't count towards
 the floors that put a kind or state page in search engines. Still held: rows with a brand or character name, without a
 clear kind, packages, and companies the sheet says to check first.
 
@@ -31,8 +31,16 @@ company_website, original_product_name, original_product_url, source_url, source
 rental_price_usd, pricing_unit, product_id, company_id, notes`. `pack.ts` copies a fixed list of public columns by name,
 so a new column in the sheet stays private until someone adds it there. Prices in the sheet are for planning; the form
 shows a range only for kinds with checked prices in `published-prices.ts`, and says so for the others. No photos from
-`primary_image_url`; the pages show a free photo of the same kind of
-thing (or our own drawing where we have none) and say so.
+`primary_image_url`.
+
+## Photos
+
+The pages show a free photo of the same kind of thing and say it is not the item (`src/lib/party/photos.ts`): "Same
+kind", "Similar", or, for inflatables without a photo of their own, inflatables at an event. For kinds that mix many
+things (food machines, furniture, tents, arcade games) the item's name decides, so popcorn bags don't get a popcorn
+machine. Where nothing fits, our own drawing stays. On 2026-12-31 about 18,500 of the 28,237 items had a photo. The
+photos come from the Library of Congress and army.mil (one request every five seconds, as its robots.txt asks; no
+photos credited as "courtesy"). Wikimedia Commons has far more, but it wants to know who is downloading.
 
 ## Pages
 

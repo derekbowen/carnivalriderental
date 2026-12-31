@@ -142,7 +142,7 @@ describe("the pages", () => {
     const ads = await openListings(db);
     for (const h of [renderToStaticMarkup(SaleHome({ ads })), ...SALE_SECTIONS.map((section) => renderToStaticMarkup(SaleSectionPage({ section, ads }))), await html("u101")]) {
       const links = [...h.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== "/" && x !== paths.privacy() && !x.startsWith("#"));
-      expect(links.filter((x) => !x.startsWith("https://www.loc.gov/item/") && !x.startsWith("/rides-for-sale") && !x.startsWith("/api/sale/"))).toEqual([]);
+      expect(links.filter((x) => !/^https:\/\/www\.(loc\.gov\/item|army\.mil\/article)\//.test(x) && !x.startsWith("/rides-for-sale") && !x.startsWith("/api/sale/"))).toEqual([]);
       expect(h).not.toMatch(/"@type":"(Product|Offer)"/);
       // A photo on a card is of another one like it, and is tagged so.
       expect(h.match(/<img [^>]*src="\/photos\/[^"]+" alt=""/g)?.length ?? 0).toBe(h.match(/data-testid="photo-tag"/g)?.length ?? 0);

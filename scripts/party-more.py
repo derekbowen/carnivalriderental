@@ -65,8 +65,14 @@ def with_facts(r):
 
 # ---- names that must not go up
 BRAND = re.compile(r"(?i)\b(spider ?-?man|pj ?masks|princess and the frog|rescue pups|paw ?patrol|disney|marvel|star ?wars|mickey|minnie|frozen elsa|cocomelon|bluey|peppa|minecraft|fortnite|roblox|pokemon|lego|barbie|batman|avengers|game of thrones|flintstone)\b")
-NOT_ITEM = re.compile(r"(?i)rental(?! (?:tent|chair))|\bpackages?\b|\badults? only|\bgift card|https?:|www\.|\.com\b|\d{3}[-. )]\d{3}[-. ]\d{4}|\bdelivery\b|\bdeposit\b|\bcleaning fee|\bphoto to be added|\bcopy$|\btest\b")
+NOT_ITEM = re.compile(r"(?i)rental(?! (?:tent|chair))|\bpackages?\b|\badults? only|\bgift card|https?:|www\.|\.com\b|\d{3}[-. )]\d{3}[-. ]\d{4}|\bdelivery\b|\bdeposit\b|\bcleaning fee|\bphoto to be added|\bcopy$|\btest\b|\.(?:jpe?g|png|webp)\b|^\d+ (?:pros|tips|reasons|ways|things)\b|^(?:how|where) to\b|\binstructional\b|\bfor [\w ]+ (?:parties and )?events$")
+#: The names of all companies on the list, apart from ones made only of ordinary words ("Bounce House Rental"). An item
+#: called after one of them stays out, whoever lists it: the page would name a company.
+ORDINARY = set("the and of a in for to bounce bouncy house houses party parties rental rentals event events jump jumper jumpers slide slides fun inflatable inflatables carnival amusement amusements water game games".split())
+plain = lambda t: " ".join(re.sub(r"[^a-z0-9]+", " ", re.sub(r"[’']", "", (t or "").lower()).replace("&", " and ")).split())
+NAMES = {n for n in (re.sub(r" (inc|llc|co|ltd|corp)\b", "", plain((c.get("company") or "").split(" | ")[0])) for c in companies.values()) if (" " in n or len(n) > 7) and set(n.split()) - ORDINARY}
 def tells_who(r, c):
+    if any(f" {n} " in f" {plain(r['product_name'])} " for n in NAMES): return True
     n = re.sub(r"[^a-z0-9]", "", r["product_name"].lower())
     host = re.sub(r"^(https?://)?(www\.)?", "", (c["website"] or "").lower()).split("/")[0].rsplit(".", 1)[0]
     city = (c["city"] or "").lower()

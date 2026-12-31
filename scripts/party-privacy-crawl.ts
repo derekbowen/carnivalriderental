@@ -9,14 +9,17 @@
  */
 import fs from "node:fs";
 import { partyRoutes } from "../src/lib/party/routes";
+import library from "../src/lib/photos/library.json";
 import { paths } from "../src/lib/seo/routes";
 
 type Row = Record<string, string | null>;
 const SRC = "imports/party-rentals/source";
 const [base, nth = "1"] = process.argv.slice(2);
 if (!base) throw new Error("usage: party-privacy-crawl.ts <base url> [every Nth item]");
-const items = (JSON.parse(fs.readFileSync(`${SRC}/items.json`, "utf8")) as Row[]).filter((r) => r.publish_status === "Ready");
-const companies = JSON.parse(fs.readFileSync(`${SRC}/companies.json`, "utf8")) as Row[];
+/** The sheet's Ready rows and everything scripts/party-more.py added, the same rows scripts/party-items.ts reads. */
+const more: { items: Row[]; companies: Row[] } = fs.existsSync(`${SRC}/more.json`) ? JSON.parse(fs.readFileSync(`${SRC}/more.json`, "utf8")) : { items: [], companies: [] };
+const items = [...(JSON.parse(fs.readFileSync(`${SRC}/items.json`, "utf8")) as Row[]).filter((r) => r.publish_status === "Ready"), ...more.items];
+const companies = [...(JSON.parse(fs.readFileSync(`${SRC}/companies.json`, "utf8")) as Row[]), ...more.companies];
 
 const plain = (s: string) => ` ${s.toLowerCase().replace(/&#x27;|&rsquo;|[\u2019']/g, "").replace(/&amp;/g, "and").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim()} `;
 /** Names made only of ordinary words ("Bounce House Rental") say nothing about who it is. */
@@ -60,6 +63,8 @@ const hasPhone = windowFinder(phones, 10, /\d{10,}/g);
 const hasKey = windowFinder(keys, 12, /[0-9a-f]{12,}/g);
 const hostSet = new Set(hosts);
 const hasHost = (html: string) => (html.toLowerCase().match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+/g) ?? []).some((h) => { for (let x = h; x.includes("."); x = x.slice(x.indexOf(".") + 1)) if (hostSet.has(x)) return true; return false; });
+/** Photos from our own library (src/lib/photos) are free to use and show nobody's business; any other picture is a finding. */
+const ownPhotos = new Set(Object.values(library).flat().map((p) => p.src));
 const photos = /primary_image|cdn\.|\.(?:jpe?g|png|webp)(?=[?"'])/i;
 
 (async () => {
@@ -79,7 +84,7 @@ const photos = /primary_image|cdn\.|\.(?:jpe?g|png|webp)(?=[?"'])/i;
     if (hasPhone(digits)) own("phone");
     if (hasAddress(texts)) own("address");
     if (hasKey(html)) own("operator key");
-    if (photos.test((/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? "").replace(/\/(?:illustrations|brand|_next)\/[^"']*/g, ""))) own("photo");
+    if (photos.test((/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? "").replace(/\/(?:illustrations|brand|_next)\/[^"']*/g, "").replace(/\/photos\/[a-z0-9.-]+/g, (m) => (ownPhotos.has(m) ? "" : m)))) own("photo");
     done++;
   };
   const queue = [...new Set(pages)];

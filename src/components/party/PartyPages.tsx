@@ -7,7 +7,7 @@ import { PARTY_CATEGORIES, partyCategory, type PartyCategory } from "@/lib/party
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { PARTY_NAMES, partyArt } from "@/lib/party/names";
 import type { PartyCard, PartyItem } from "@/lib/party/pack";
-import { partyPhoto, typePhoto } from "@/lib/party/photos";
+import { PARTY_CAPTION, PARTY_TAG, partyPhoto, typePhoto } from "@/lib/party/photos";
 import type { LibraryPhoto } from "@/lib/photos";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -56,7 +56,7 @@ export const ItemCards = ({ cards }: { cards: PartyCard[] }) => (
               <span className="relative block">
                 {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
                 <img src={photo.src} alt="" width={960} height={640} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
-                <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-white" data-testid="photo-tag">Same kind, not this one</span>
+                <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-white" data-testid="photo-tag">{PARTY_TAG[photo.match]}</span>
               </span>
             )}
             <span className="flex flex-1 flex-col p-5">
@@ -268,7 +268,7 @@ export function PartyItemPage({ item }: { item: PartyItem }) {
           <div className="card overflow-hidden">
             <Picture photo={photo} type={type.id} className="aspect-[3/2] w-full object-cover" />
             <div className="p-5">
-              {photo ? <p className="text-xs text-muted">The same kind of thing, not this one. Ask the company for photos. <PhotoCredit photo={photo} /></p> : partyArt(type.id) && <p className="text-xs text-muted">A drawing of this kind of thing, not this one. Ask the company for photos.</p>}
+              {photo ? <p className="text-xs text-muted">{PARTY_CAPTION[photo.match]} <PhotoCredit photo={photo} /></p> : partyArt(type.id) && <p className="text-xs text-muted">A drawing of this kind of thing, not this one. Ask the company for photos.</p>}
               <p className="mt-1 text-sm text-ink-soft">Operator based in {state.name}</p>
               <Link href={cta} className="btn-primary mt-4 w-full justify-center" data-testid="party-cta">See who rents it</Link>
               <p className="mt-3 text-xs text-muted">Free. A few questions about your event first, then the company&rsquo;s phone and website.</p>

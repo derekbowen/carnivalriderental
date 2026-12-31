@@ -53,18 +53,12 @@
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A Ferris wheel",
-   "crop": null
-  },
-  {
-   "id": "2017881025",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:44100:44143/full/pct:12.5/0/default.jpg",
-   "page": "https://www.loc.gov/item/2017881025/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A Ferris wheel",
-   "crop": null
+   "crop": [
+    0.33,
+    0.02,
+    1,
+    0.69
+   ]
   },
   {
    "id": "2013632081",
@@ -133,7 +127,7 @@
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "Horses on a carousel",
+   "alt": "A giraffe and horses on a carousel",
    "crop": null
   },
   {
@@ -173,6 +167,39 @@
     0.95,
     0.94
    ]
+  },
+  {
+   "id": "2020742854",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/66800/66898v.jpg",
+   "page": "https://www.loc.gov/item/2020742854/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2018699213",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/51000/51011v.jpg",
+   "page": "https://www.loc.gov/item/2018699213/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A tiger and horses on a carousel",
+   "crop": null
+  },
+  {
+   "id": "2019691329",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/58900/58905v.jpg",
+   "page": "https://www.loc.gov/item/2019691329/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A camel and other animals on a carousel",
+   "crop": null
   }
  ],
  "swings": [
@@ -191,17 +218,6 @@
    "id": "2013633017",
    "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22560/full/pct:25/0/default.jpg",
    "page": "https://www.loc.gov/item/2013633017/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A chair swing ride",
-   "crop": null
-  },
-  {
-   "id": "2013633005",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22548/full/pct:25/0/default.jpg",
-   "page": "https://www.loc.gov/item/2013633005/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
@@ -230,6 +246,44 @@
    "licenseUrl": null,
    "alt": "A chair swing ride",
    "crop": null
+  },
+  {
+   "id": "2013633006",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22549/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013633006/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  },
+  {
+   "id": "2013632998",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22541/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632998/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": null
+  },
+  {
+   "id": "2016630294",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39476/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630294/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A chair swing ride",
+   "crop": [
+    0,
+    0,
+    0.84,
+    1
+   ]
   }
  ],
  "zipper": [
@@ -252,7 +306,7 @@
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A Zipper ride at a state fair",
+   "alt": "A Zipper ride",
    "crop": [
     0.06,
     0.08,
@@ -268,7 +322,7 @@
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A Zipper ride at a state fair",
+   "alt": "A Zipper ride",
    "crop": [
     0.06,
     0.08,
@@ -366,22 +420,6 @@
     0.95,
     0.94
    ]
-  },
-  {
-   "id": "2017712392",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10300/10306v.jpg",
-   "page": "https://www.loc.gov/item/2017712392/",
-   "by": "John Margolies",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A swinging pirate ship ride",
-   "crop": [
-    0.05,
-    0.06,
-    0.95,
-    0.94
-   ]
   }
  ],
  "trabant": [
@@ -431,36 +469,68 @@
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A kiddie ride with small cars and motorcycles",
-   "crop": null
+   "crop": [
+    0.4,
+    0.42,
+    1,
+    1
+   ]
   },
   {
    "id": "2017712264",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10178v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:10100:10178u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017712264/",
    "by": "John Margolies",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A kiddie ride with small cars and motorcycles",
+   "alt": "A kiddie ride with small dune buggies on a track",
    "crop": [
-    0.05,
-    0.06,
+    0.5,
+    0.474,
     0.95,
-    0.94
+    0.9079
    ]
-  }
- ],
- "family-coaster": [
+  },
   {
-   "id": "2015634075",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34000:34059/full/pct:12.5/0/default.jpg",
-   "page": "https://www.loc.gov/item/2015634075/",
+   "id": "2011630746",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:12500:12552/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2011630746/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A dragon coaster at a state fair",
+   "alt": "A kiddie ride with small cars and trucks",
    "crop": null
+  }
+ ],
+ "family-coaster": [
+  {
+   "id": "2016630301",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39483/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630301/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small family roller coaster at a state fair",
+   "crop": null
+  },
+  {
+   "id": "2016630302",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39484/full/pct:50/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630302/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A small family roller coaster at a state fair",
+   "crop": [
+    0.28,
+    0.22,
+    0.8,
+    0.74
+   ]
   }
  ],
  "coaster": [
@@ -514,7 +584,7 @@
   },
   {
    "id": "2017711719",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09600/09633v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:09600:09633u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017711719/",
    "by": "John Margolies",
    "source": "Library of Congress",
@@ -522,10 +592,10 @@
    "licenseUrl": null,
    "alt": "A steel roller coaster",
    "crop": [
-    0.05,
-    0.06,
-    0.95,
-    0.94
+    0.374,
+    0.0835,
+    0.932,
+    0.6215
    ]
   }
  ],
@@ -600,34 +670,18 @@
   },
   {
    "id": "2017712400",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10300/10314v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:10300:10314u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017712400/",
    "by": "John Margolies",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A haunted house ride",
+   "alt": "The front of a haunted house attraction",
    "crop": [
-    0.05,
-    0.06,
-    0.95,
-    0.94
-   ]
-  },
-  {
-   "id": "2017711716",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09600/09630v.jpg",
-   "page": "https://www.loc.gov/item/2017711716/",
-   "by": "John Margolies",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A haunted house ride",
-   "crop": [
-    0.06,
-    0.12,
-    0.94,
-    0.52
+    0.221,
+    0.0624,
+    0.878,
+    0.7013
    ]
   },
   {
@@ -661,25 +715,35 @@
   },
   {
    "id": "2013632988",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22531/full/pct:25/0/default.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22531/full/pct:50/0/default.jpg",
    "page": "https://www.loc.gov/item/2013632988/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A carnival game stand",
-   "crop": null
+   "crop": [
+    0.2,
+    0.2,
+    0.8,
+    0.8
+   ]
   },
   {
    "id": "2013632996",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22539/full/pct:25/0/default.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22539/full/pct:50/0/default.jpg",
    "page": "https://www.loc.gov/item/2013632996/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A carnival game stand",
-   "crop": null
+   "alt": "A water gun race game with stools at a fair",
+   "crop": [
+    0.33,
+    0.47,
+    0.8,
+    0.94
+   ]
   },
   {
    "id": "2013632987",
@@ -701,7 +765,12 @@
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A carnival game stand",
-   "crop": null
+   "crop": [
+    0,
+    0.2006,
+    0.87,
+    0.8518
+   ]
   }
  ],
  "shooting-game": [
@@ -714,7 +783,12 @@
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A shooting gallery game stand",
-   "crop": null
+   "crop": [
+    0,
+    0.2006,
+    0.87,
+    0.8518
+   ]
   }
  ],
  "water-race": [
@@ -722,17 +796,6 @@
    "id": "2013632987",
    "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22530/full/pct:25/0/default.jpg",
    "page": "https://www.loc.gov/item/2013632987/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A water gun game stand",
-   "crop": null
-  },
-  {
-   "id": "2020720728",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/62400/62463v.jpg",
-   "page": "https://www.loc.gov/item/2020720728/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
@@ -765,17 +828,6 @@
    "crop": null
   },
   {
-   "id": "2016630286",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39468/full/pct:25/0/default.jpg",
-   "page": "https://www.loc.gov/item/2016630286/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A fair food stand",
-   "crop": null
-  },
-  {
    "id": "2016630321",
    "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39500:39503/full/pct:25/0/default.jpg",
    "page": "https://www.loc.gov/item/2016630321/",
@@ -788,19 +840,24 @@
   },
   {
    "id": "2013632986",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22529/full/pct:25/0/default.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22529/full/pct:50/0/default.jpg",
    "page": "https://www.loc.gov/item/2013632986/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A fair food stand",
-   "crop": null
+   "crop": [
+    0.2,
+    0.46,
+    0.74,
+    1.0
+   ]
   },
   {
-   "id": "2020720960",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/62600/62695v.jpg",
-   "page": "https://www.loc.gov/item/2020720960/",
+   "id": "2017879973",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:43000:43069/full/pct:100/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017879973/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
@@ -809,9 +866,9 @@
    "crop": null
   },
   {
-   "id": "2017879973",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:43000:43069/full/pct:100/0/default.jpg",
-   "page": "https://www.loc.gov/item/2017879973/",
+   "id": "2018701742",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/53700/53706v.jpg",
+   "page": "https://www.loc.gov/item/2018701742/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
@@ -834,14 +891,35 @@
   },
   {
    "id": "2013632986",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22529/full/pct:25/0/default.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22529/full/pct:50/0/default.jpg",
    "page": "https://www.loc.gov/item/2013632986/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "A stand selling funnel cakes",
-   "crop": null
+   "crop": [
+    0.2,
+    0.46,
+    0.74,
+    1.0
+   ]
+  },
+  {
+   "id": "2018701746",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/53700/53710v.jpg",
+   "page": "https://www.loc.gov/item/2018701746/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "The sign on top of a funnel cake stand at a fair",
+   "crop": [
+    0,
+    0.12,
+    1,
+    0.62
+   ]
   }
  ],
  "lemonade": [
@@ -849,17 +927,6 @@
    "id": "2014631851",
    "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:27600:27651/full/pct:25/0/default.jpg",
    "page": "https://www.loc.gov/item/2014631851/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A lemonade stand at a fair",
-   "crop": null
-  },
-  {
-   "id": "2017883024",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:46200:46276/full/pct:12.5/0/default.jpg",
-   "page": "https://www.loc.gov/item/2017883024/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
@@ -877,40 +944,47 @@
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "A corn popper at work",
+   "alt": "A corn popper full of popcorn",
    "crop": null
+  }
+ ],
+ "popcorn-stand": [
+  {
+   "id": "2016630335",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39500:39517/full/pct:50/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630335/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "The sign of a fair stand selling popcorn, cotton candy and sno cones",
+   "crop": [
+    0.03,
+    0,
+    0.8,
+    0.47
+   ]
   }
  ],
  "food-truck": [
   {
-   "id": "2024642039",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/72400/72495v.jpg",
-   "page": "https://www.loc.gov/item/2024642039/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
+   "id": "army-5a1c700a",
+   "url": "https://api.army.mil/e2/c/images/2025/07/03/5a1c700a/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "Mike Strasser",
+   "source": "U.S. Army",
+   "license": "Public domain",
    "licenseUrl": null,
-   "alt": "A food truck",
-   "crop": null
+   "alt": "A red food truck with its serving window closed",
+   "crop": [
+    0,
+    0.05,
+    0.36,
+    0.72
+   ]
   }
  ],
  "giant-slide": [
-  {
-   "id": "2018701744",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/53700/53708v.jpg",
-   "page": "https://www.loc.gov/item/2018701744/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A giant slide at a fair",
-   "crop": [
-    0,
-    0.12,
-    1,
-    0.55
-   ]
-  },
   {
    "id": "2017712269",
    "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10100/10183v.jpg",
@@ -984,11 +1058,16 @@
    "license": "No known restrictions",
    "licenseUrl": null,
    "alt": "Go-karts on a track",
-   "crop": null
+   "crop": [
+    0.552,
+    0.3808,
+    1.0,
+    0.8288
+   ]
   },
   {
    "id": "2017711649",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09563v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:09500:09563u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017711649/",
    "by": "John Margolies",
    "source": "Library of Congress",
@@ -996,10 +1075,10 @@
    "licenseUrl": null,
    "alt": "Go-karts on a track",
    "crop": [
-    0.05,
-    0.06,
+    0.266,
+    0.1062,
     0.95,
-    0.94
+    0.7713
    ]
   }
  ],
@@ -1008,28 +1087,6 @@
    "id": "2018700288",
    "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/52100/52169v.jpg",
    "page": "https://www.loc.gov/item/2018700288/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A miniature golf course",
-   "crop": null
-  },
-  {
-   "id": "2018663280",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/49500/49562v.jpg",
-   "page": "https://www.loc.gov/item/2018663280/",
-   "by": "Carol M. Highsmith",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A miniature golf course",
-   "crop": null
-  },
-  {
-   "id": "2010638500",
-   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:07000:07086/full/pct:25/0/default.jpg",
-   "page": "https://www.loc.gov/item/2010638500/",
    "by": "Carol M. Highsmith",
    "source": "Library of Congress",
    "license": "No known restrictions",
@@ -1055,7 +1112,7 @@
   },
   {
    "id": "2017705479",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/03300/03369v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:03300:03369u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017705479/",
    "by": "John Margolies",
    "source": "Library of Congress",
@@ -1063,10 +1120,10 @@
    "licenseUrl": null,
    "alt": "A miniature golf course",
    "crop": [
-    0.05,
-    0.06,
-    0.95,
-    0.94
+    0.275,
+    0.1534,
+    0.887,
+    0.7426
    ]
   },
   {
@@ -1155,7 +1212,7 @@
  "arcade": [
   {
    "id": "2017711587",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09501v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:09500:09501u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017711587/",
    "by": "John Margolies",
    "source": "Library of Congress",
@@ -1163,10 +1220,10 @@
    "licenseUrl": null,
    "alt": "Arcade game machines",
    "crop": [
-    0.08,
-    0.25,
+    0.2975,
+    0.2851,
     0.95,
-    0.72
+    0.585
    ]
   },
   {
@@ -1242,22 +1299,6 @@
    ]
   },
   {
-   "id": "2017711648",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09500/09562v.jpg",
-   "page": "https://www.loc.gov/item/2017711648/",
-   "by": "John Margolies",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "A carnival midway",
-   "crop": [
-    0.05,
-    0.06,
-    0.95,
-    0.94
-   ]
-  },
-  {
    "id": "2013633013",
    "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:22500:22556/full/pct:25/0/default.jpg",
    "page": "https://www.loc.gov/item/2013633013/",
@@ -1283,12 +1324,28 @@
     0.95,
     0.94
    ]
+  },
+  {
+   "id": "army-312415",
+   "url": "https://api.army.mil/e2/c/images/2013/09/17/312415/original.jpg",
+   "page": "https://www.army.mil/article/111390/oktoberfest_celebrates_180_years_of_tradition",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Rides at a big fair",
+   "crop": [
+    0,
+    0.05,
+    1,
+    0.47
+   ]
   }
  ],
  "elephants": [
   {
    "id": "2017712308",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/10200/10222v.jpg",
+   "url": "https://tile.loc.gov/image-services/iiif/master:pnp:mrg:10200:10222u/full/!2800,2800/0/default.jpg",
    "page": "https://www.loc.gov/item/2017712308/",
    "by": "John Margolies",
    "source": "Library of Congress",
@@ -1296,10 +1353,10 @@
    "licenseUrl": null,
    "alt": "A flying elephant ride for children",
    "crop": [
-    0.05,
-    0.1,
-    0.72,
-    0.9
+    0.184,
+    0.3119,
+    0.6731,
+    0.7855
    ]
   }
  ],
@@ -1339,22 +1396,6 @@
  ],
  "skee-ball": [
   {
-   "id": "2017709053",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/06900/06961v.jpg",
-   "page": "https://www.loc.gov/item/2017709053/",
-   "by": "John Margolies",
-   "source": "Library of Congress",
-   "license": "No known restrictions",
-   "licenseUrl": null,
-   "alt": "Skee ball lanes in an arcade",
-   "crop": [
-    0.05,
-    0.06,
-    0.95,
-    0.94
-   ]
-  },
-  {
    "id": "2017711575",
    "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09400/09489v.jpg",
    "page": "https://www.loc.gov/item/2017711575/",
@@ -1373,35 +1414,871 @@
  ],
  "ice-cream": [
   {
-   "id": "2017709534",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/07400/07442v.jpg",
-   "page": "https://www.loc.gov/item/2017709534/",
+   "id": "2017709435",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/07300/07343v.jpg",
+   "page": "https://www.loc.gov/item/2017709435/",
    "by": "John Margolies",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "An ice cream stand",
+   "alt": "An ice cream stand shaped like a cone",
    "crop": [
-    0.05,
     0.06,
-    0.95,
-    0.94
+    0.2,
+    0.94,
+    0.75
+   ]
+  }
+ ],
+ "round-up": [
+  {
+   "id": "2016630312",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39494/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630312/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A Round Up-style ride tipped on its side at a state fair",
+   "crop": [
+    0.02,
+    0.06,
+    0.88,
+    0.92
    ]
   },
   {
-   "id": "2017709438",
-   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/07300/07346v.jpg",
-   "page": "https://www.loc.gov/item/2017709438/",
+   "id": "2017712040",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09900/09954v.jpg",
+   "page": "https://www.loc.gov/item/2017712040/",
    "by": "John Margolies",
    "source": "Library of Congress",
    "license": "No known restrictions",
    "licenseUrl": null,
-   "alt": "An ice cream stand",
+   "alt": "A Round Up-style ride tipped on its side at a seaside pier",
+   "crop": [
+    0.33,
+    0.2,
+    0.93,
+    0.88
+   ]
+  }
+ ],
+ "spin-out": [
+  {
+   "id": "2016630313",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39400:39495/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2016630313/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A ride with spinning seats on a turning wheel at a state fair",
+   "crop": null
+  }
+ ],
+ "trackless-train": [
+  {
+   "id": "2017712022",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/mrg/09900/09936v.jpg",
+   "page": "https://www.loc.gov/item/2017712022/",
+   "by": "John Margolies",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A trackless train carrying passengers",
+   "crop": [
+    0.24,
+    0.28,
+    0.92,
+    0.86
+   ]
+  },
+  {
+   "id": "2018700884",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/52800/52808v.jpg",
+   "page": "https://www.loc.gov/item/2018700884/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A trackless train carrying passengers",
+   "crop": [
+    0.2572,
+    0.22,
+    0.9176,
+    0.9
+   ]
+  },
+  {
+   "id": "army-393147",
+   "url": "https://api.army.mil/e2/c/images/2015/05/07/393147/original.jpg",
+   "page": "https://www.army.mil/article/148071/Fort_Sill_Spring_Carnival_draws_thousands",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A trackless train pulling open cars",
+   "crop": [
+    0.3,
+    0.05,
+    1,
+    1
+   ]
+  }
+ ],
+ "pool-table": [
+  {
+   "id": "2016632161",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/41300/41343v.jpg",
+   "page": "https://www.loc.gov/item/2016632161/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A pool table",
+   "crop": null
+  }
+ ],
+ "drop-tower": [
+  {
+   "id": "2013632078",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:21600:21618/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2013632078/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A drop tower ride",
+   "crop": null
+  }
+ ],
+ "camper": [
+  {
+   "id": "2018703074",
+   "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/55000/55086v.jpg",
+   "page": "https://www.loc.gov/item/2018703074/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Travel trailers parked among trees",
    "crop": [
     0.05,
-    0.06,
+    0.42,
+    0.61,
+    0.9798
+   ]
+  }
+ ],
+ "zip-line": [
+  {
+   "id": "2017881157",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:44200:44275/full/pct:50/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017881157/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "A zip line launch tower with a rider clipped in",
+   "crop": [
+    0.12,
+    0.0,
+    0.75,
+    0.63
+   ]
+  }
+ ],
+ "swan-boats": [
+  {
+   "id": "2017881885",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:45100:45136/full/pct:12.5/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017881885/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Pedal boats shaped like swans, flamingos and sea dragons at a dock",
+   "crop": null
+  },
+  {
+   "id": "2017881884",
+   "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:45100:45135/full/pct:25/0/default.jpg",
+   "page": "https://www.loc.gov/item/2017881884/",
+   "by": "Carol M. Highsmith",
+   "source": "Library of Congress",
+   "license": "No known restrictions",
+   "licenseUrl": null,
+   "alt": "Pedal boats shaped like a flamingo and a black swan at a dock",
+   "crop": [
+    0,
+    0.2,
+    1,
+    0.95
+   ]
+  }
+ ],
+ "obstacle-course": [
+  {
+   "id": "army-05b3951a",
+   "url": "https://api.army.mil/e2/c/images/2024/10/28/05b3951a/original.jpg",
+   "page": "https://www.army.mil/article/280883/dutch_ministry_of_defense_workforce_at_eygelshoven_hosts_family_day_at_aps_2_site",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Rope net climb on an inflatable obstacle course",
+   "crop": [
+    0.1881,
+    0.536,
+    0.7119,
+    1.0
+   ]
+  },
+  {
+   "id": "army-392177",
+   "url": "https://api.army.mil/e2/c/images/2015/04/30/392177/original.jpg",
+   "page": "https://www.army.mil/article/147626/fort_sill_run_meets_inflated_expectations",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Adults bouncing through a large inflatable course",
+   "crop": [
+    0.03,
+    0.2523,
+    0.7,
+    0.8166
+   ]
+  },
+  {
+   "id": "army-562807",
+   "url": "https://api.army.mil/e2/c/images/2019/08/26/562807/original.jpg",
+   "page": "https://www.army.mil/article/226238/photos_fort_knox_celebrates_summer_with_party_in_the_park",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "An inflatable obstacle run with big red balls",
+   "crop": [
+    0.0,
+    0.0686,
+    0.4617,
+    0.5298
+   ]
+  }
+ ],
+ "inflatables": [
+  {
+   "id": "army-342760",
+   "url": "https://api.army.mil/e2/c/images/2014/04/30/342760/original.jpg",
+   "page": "https://www.army.mil/article/125060/earth_day_shares_annual_fun_fest_spotlight_at_schofield",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A large inflatable dragon slide on a field",
+   "crop": [
+    0.4648,
+    0.42,
+    0.6696,
+    0.624
+   ]
+  },
+  {
+   "id": "army-a2831665",
+   "url": "https://api.army.mil/e2/c/images/2025/07/03/a2831665/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "Mike Strasser",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Inflatables and tents in a row at a large outdoor festival",
+   "crop": [
+    0.29,
+    0.44,
+    0.57,
+    0.72
+   ]
+  }
+ ],
+ "dunk-tank": [
+  {
+   "id": "army-757c2b08",
+   "url": "https://api.army.mil/e2/c/images/2023/08/03/757c2b08/original.jpg",
+   "page": "https://www.army.mil/article/268845/event_brings_police_community_together_for_fun_filled_night_out",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A dunk tank with its target board",
+   "crop": null
+  },
+  {
+   "id": "army-526945",
+   "url": "https://api.army.mil/e2/c/images/2018/08/13/526945/original.jpg",
+   "page": "https://www.army.mil/article/209832/123rd_brigade_support_battalion_gives_time_back_to_soldiers",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "The seat and water tank of a dunk tank",
+   "crop": [
+    0,
+    0.1,
+    0.62,
+    0.98
+   ]
+  },
+  {
+   "id": "army-303951",
+   "url": "https://api.army.mil/e2/c/images/2013/07/12/303951/original.jpg",
+   "page": "https://www.army.mil/article/107336/wtb_organization_day_provides_rest_relaxation_for_soldiers",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A dunk tank on a lawn",
+   "crop": [
+    0,
+    0.1,
+    0.62,
+    0.72
+   ]
+  }
+ ],
+ "stage": [
+  {
+   "id": "army-8f0aad66",
+   "url": "https://api.army.mil/e2/c/images/2025/06/30/8f0aad66/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "An outdoor concert stage with colored lights at night",
+   "crop": [
+    0.158,
+    0.1529,
+    0.572,
+    0.5044
+   ]
+  },
+  {
+   "id": "army-647f4881",
+   "url": "https://api.army.mil/e2/c/images/2023/07/03/647f4881/original.jpg",
+   "page": "https://www.army.mil/article/268096/freedom_fest_kicks_off_independence_day_weekend",
+   "by": "Sgt. Scyrrus Corregidor",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A band on a lit stage at night",
+   "crop": null
+  }
+ ],
+ "tent-tables-chairs": [
+  {
+   "id": "army-1ef6a2b9",
+   "url": "https://api.army.mil/e2/c/images/2025/07/03/1ef6a2b9/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "Mike Strasser",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Folding tables and chairs being set up under an event tent",
+   "crop": null
+  }
+ ],
+ "inflatable-slide": [
+  {
+   "id": "army-298ce4d5",
+   "url": "https://api.army.mil/e2/c/images/2025/07/03/298ce4d5/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "Mike Strasser",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "An inflatable slide being set up",
+   "crop": [
+    0,
+    0.07,
+    1,
+    0.65
+   ]
+  },
+  {
+   "id": "army-38f54826",
+   "url": "https://api.army.mil/e2/c/images/2023/07/03/38f54826/original.jpg",
+   "page": "https://www.army.mil/article/268096/freedom_fest_kicks_off_independence_day_weekend",
+   "by": "Sgt. Scyrrus Corregidor",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "The top of a tall inflatable slide shaped like a tree house",
+   "crop": [
+    0.4425,
+    0.0,
+    0.8572,
+    0.3456
+   ]
+  }
+ ],
+ "giant-games": [
+  {
+   "id": "army-3c9c1230",
+   "url": "https://api.army.mil/e2/c/images/2025/04/02/3c9c1230/original.jpg",
+   "page": "https://www.army.mil/article/284360/fort_gregg_adams_outdoor_recreation_hosts_kids_fun_day",
+   "by": "Ericka Gillespie",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A giant four in a row game with both players' pieces in it",
+   "crop": [
+    0.02,
+    0.4,
+    0.78,
+    0.99
+   ]
+  }
+ ],
+ "mechanical-bull": [
+  {
+   "id": "army-4c78bf7b",
+   "url": "https://api.army.mil/e2/c/images/2024/03/07/4c78bf7b/original.jpg",
+   "page": "https://www.army.mil/article/274352/wild_west_night_benefits_central_texas_community_raises_40k",
+   "by": "Blair Dupre",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A rider on a mechanical bull in its padded ring",
+   "crop": [
+    0.12,
+    0.1,
+    1,
+    0.98
+   ]
+  },
+  {
+   "id": "army-5394b6c3",
+   "url": "https://api.army.mil/e2/c/images/2023/07/25/5394b6c3/original.jpg",
+   "page": "https://www.army.mil/article/268584/panzer_kaserne_opens_gates_to_german_community_for_first_time_in_20_years",
+   "by": "Balmina Sehra",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A person on a mechanical bull in an inflatable ring",
+   "crop": [
+    0.05,
+    0.1,
+    1,
+    1
+   ]
+  }
+ ],
+ "climbing-wall": [
+  {
+   "id": "army-314f8733",
+   "url": "https://api.army.mil/e2/c/images/2021/10/19/314f8733/original.jpg",
+   "page": "https://www.army.mil/article/251302/",
+   "by": "Kelly Pickett",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A climber on a portable rock climbing wall",
+   "crop": [
+    0,
+    0.02,
+    1,
+    0.47
+   ]
+  },
+  {
+   "id": "army-c6c0a7e9",
+   "url": "https://api.army.mil/e2/c/images/2025/04/29/c6c0a7e9/original.jpg",
+   "page": "https://www.army.mil/article/285044/the_month_of_the_military_child_celebration_brings_joy_to_the_kids_who_sacrifice_the_most",
+   "by": "Vanessa Flores",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A portable climbing tower on a trailer",
+   "crop": [
+    0.15,
+    0.02,
     0.95,
-    0.94
+    0.85
+   ]
+  }
+ ],
+ "bumper-boats": [
+  {
+   "id": "army-f813ccf7",
+   "url": "https://api.army.mil/e2/c/images/2024/04/17/f813ccf7/original.jpg",
+   "page": "https://www.army.mil/article/275414/camp_zama_festival_celebrates_youngest_community_members_during_month_of_the_military_child",
+   "by": "Noriko Kudo",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "An inflatable bumper boat in a pool",
+   "crop": [
+    0.38,
+    0.42,
+    0.96,
+    1
+   ]
+  }
+ ],
+ "tumble-tower": [
+  {
+   "id": "army-1097433c",
+   "url": "https://api.army.mil/e2/c/images/2025/05/30/1097433c/original.jpg",
+   "page": "https://www.army.mil/article/285933/afsbn_benelux_org_day_fosters_cohesion_camaraderie_across_borders_and_nations",
+   "by": "George Bellon",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A giant wooden tumble tower game",
+   "crop": [
+    0.4796,
+    0.1616,
+    0.8,
+    0.482
+   ]
+  },
+  {
+   "id": "army-c21c1c61",
+   "url": "https://api.army.mil/e2/c/images/2025/04/02/c21c1c61/original.jpg",
+   "page": "https://www.army.mil/article/284360/fort_gregg_adams_outdoor_recreation_hosts_kids_fun_day",
+   "by": "Ericka Gillespie",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A giant tumble tower on a table, with a bounce house behind it",
+   "crop": [
+    0.44,
+    0.03,
+    1,
+    0.6
+   ]
+  }
+ ],
+ "cornhole": [
+  {
+   "id": "army-562811",
+   "url": "https://api.army.mil/e2/c/images/2019/08/26/562811/original.jpg",
+   "page": "https://www.army.mil/article/226238/photos_fort_knox_celebrates_summer_with_party_in_the_park",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Two people tossing bean bags at a cornhole board",
+   "crop": [
+    0.2707,
+    0.2792,
+    0.6472,
+    0.6656
+   ]
+  }
+ ],
+ "trailer-grill": [
+  {
+   "id": "army-5b91eeca",
+   "url": "https://api.army.mil/e2/c/images/2023/04/25/5b91eeca/original.jpg",
+   "page": "https://www.army.mil/article/266096/enhance_your_fort_mccoy_outdoor_rec_opportunities_with_items_from_posts_recreational_equipment_checkout",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A gas grill built on a trailer",
+   "crop": null
+  },
+  {
+   "id": "army-fba9dbb7",
+   "url": "https://api.army.mil/e2/c/images/2023/04/25/fba9dbb7/original.jpg",
+   "page": "https://www.army.mil/article/266096/enhance_your_fort_mccoy_outdoor_rec_opportunities_with_items_from_posts_recreational_equipment_checkout",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A row of gas grills on trailers",
+   "crop": null
+  }
+ ],
+ "sumo-suits": [
+  {
+   "id": "army-547333",
+   "url": "https://api.army.mil/e2/c/images/2019/03/27/547333/original.jpg",
+   "page": "https://www.army.mil/article/219362/8th_stb_conducts_org_day_at_amr_sports_field",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Padded sumo suits on a blue mat",
+   "crop": [
+    0.145,
+    0.35,
+    0.655,
+    0.86
+   ]
+  }
+ ],
+ "cotton-candy": [
+  {
+   "id": "army-488990",
+   "url": "https://api.army.mil/e2/c/images/2017/08/14/488990/original.jpg",
+   "page": "https://www.army.mil/article/192320/1st_sfg_a_dependents_have_fun_at_back_to_school_night",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Cotton candy being spun in a machine",
+   "crop": [
+    0.4,
+    0.3,
+    0.98,
+    0.95
+   ]
+  }
+ ],
+ "dance-floor": [
+  {
+   "id": "army-bd5d2d7a",
+   "url": "https://api.army.mil/e2/c/images/2025/04/02/bd5d2d7a/original.jpg",
+   "page": "https://www.army.mil/article/284358/wild_west_night_is_ace_high_rootin_tootin_success_at_the_great_place",
+   "by": "U.S. Army photo by Ayumi Davis",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "People in boots line dancing on a wooden dance floor",
+   "crop": [
+    0.4703,
+    0.488,
+    0.8676,
+    0.8848
+   ]
+  }
+ ],
+ "bungee-trampoline": [
+  {
+   "id": "army-302087",
+   "url": "https://api.army.mil/e2/c/images/2013/06/27/302087/original.jpg",
+   "page": "https://www.army.mil/article/106507/fort_carson_event_treats_single_soldiers_to_day_of_fun",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A jumper on bungee cords above a bungee trampoline",
+   "crop": [
+    0,
+    0.02,
+    1,
+    0.47
+   ]
+  }
+ ],
+ "archery": [
+  {
+   "id": "army-4a7d40a8",
+   "url": "https://api.army.mil/e2/c/images/2024/05/01/4a7d40a8/original.jpg",
+   "page": "https://www.army.mil/article/275858/sun_shines_on_hohenfels_military_childrens_fest",
+   "by": "Bryan Gatchell",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Archery targets on a lawn",
+   "crop": [
+    0.05,
+    0.3,
+    0.75,
+    0.95
+   ]
+  }
+ ],
+ "foam": [
+  {
+   "id": "army-302084",
+   "url": "https://api.army.mil/e2/c/images/2013/06/27/302084/original.jpg",
+   "page": "https://www.army.mil/article/106507/fort_carson_event_treats_single_soldiers_to_day_of_fun",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "People in a pit full of foam",
+   "crop": [
+    0,
+    0.15,
+    0.62,
+    0.8
+   ]
+  }
+ ],
+ "inflatable-darts": [
+  {
+   "id": "army-33e49470",
+   "url": "https://api.army.mil/e2/c/images/2025/04/29/33e49470/original.jpg",
+   "page": "https://www.army.mil/article/285044/the_month_of_the_military_child_celebration_brings_joy_to_the_kids_who_sacrifice_the_most",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "The dart board of a big inflatable dart game",
+   "crop": [
+    0.3,
+    0,
+    0.77,
+    0.46
+   ]
+  }
+ ],
+ "bounce-house": [
+  {
+   "id": "army-222840",
+   "url": "https://api.army.mil/e2/c/images/2011/10/12/222840/original.jpg",
+   "page": "https://www.army.mil/article/67133/smdc_hosts_organization_day",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A bounce house with an open front",
+   "crop": [
+    0,
+    0.1,
+    1,
+    0.56
+   ]
+  },
+  {
+   "id": "army-310800",
+   "url": "https://api.army.mil/e2/c/images/2013/09/05/310800/original.jpg",
+   "page": "https://www.army.mil/article/110671/fireworks_cap_fort_carson_end_of_summer_roundup",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "The side and corner tower of a green and yellow bounce house",
+   "crop": [
+    0.1248,
+    0.0,
+    0.6332,
+    0.5084
+   ]
+  },
+  {
+   "id": "army-18505bb8",
+   "url": "https://api.army.mil/e2/c/images/2021/07/08/18505bb8/original.jpg",
+   "page": "https://www.army.mil/article/248302/66th_military_intelligence_organization_day_builds_teams_and_relationships",
+   "by": "Ila Dermanoski",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A bounce house with a colorful arched roof",
+   "crop": [
+    0.5,
+    0.0398,
+    0.925,
+    0.4227
+   ]
+  }
+ ],
+ "tower-swing": [
+  {
+   "id": "army-312417",
+   "url": "https://api.army.mil/e2/c/images/2013/09/17/312417/original.jpg",
+   "page": "https://www.army.mil/article/111390/oktoberfest_celebrates_180_years_of_tradition",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Riders high on a tower swing ride",
+   "crop": null
+  }
+ ],
+ "tent": [
+  {
+   "id": "army-b4d6c2fa",
+   "url": "https://api.army.mil/e2/c/images/2025/06/30/b4d6c2fa/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "Mike Strasser",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A blue and white striped event tent",
+   "crop": [
+    0.6492,
+    0.1848,
+    0.8874,
+    0.528
+   ]
+  }
+ ],
+ "canopy": [
+  {
+   "id": "army-50ec493f",
+   "url": "https://api.army.mil/e2/c/images/2021/07/08/50ec493f/original.jpg",
+   "page": "https://www.army.mil/article/248302/66th_military_intelligence_organization_day_builds_teams_and_relationships",
+   "by": "Ila Dermanoski",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "White and blue pop-up tents on a lawn",
+   "crop": [
+    0.341,
+    0.2073,
+    0.692,
+    0.5579
+   ]
+  }
+ ],
+ "air-dancer": [
+  {
+   "id": "army-47c9b1cb",
+   "url": "https://api.army.mil/e2/c/images/2024/04/05/47c9b1cb/original.jpg",
+   "page": "https://www.army.mil/article/275156/fmwr_outdoor_recreation_hosts_kids_fun_day",
+   "by": "Ericka Gillespie",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "An air dancer in stars and stripes",
+   "crop": [
+    0,
+    0.18,
+    0.45,
+    0.66
+   ]
+  }
+ ],
+ "round-tables": [
+  {
+   "id": "army-09d0e608",
+   "url": "https://api.army.mil/e2/c/images/2025/07/03/09d0e608/original.jpg",
+   "page": "https://www.army.mil/article/286724/a_behind_the_scenes_look_at_fort_drums_mountainfest_week",
+   "by": "Mike Strasser",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "Round tables with blue cloths and chairs in a hall",
+   "crop": [
+    0,
+    0.42,
+    1,
+    1
+   ]
+  }
+ ],
+ "gyroscope": [
+  {
+   "id": "army-370627",
+   "url": "https://api.army.mil/e2/c/images/2014/11/04/370627/original.jpg",
+   "page": "https://www.army.mil/article/137606/air_cav_relaxes_with_fall_fest_activities",
+   "by": "U.S. Army",
+   "source": "U.S. Army",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "alt": "A person strapped into a human gyroscope",
+   "crop": [
+    0.2,
+    0,
+    0.88,
+    0.85
    ]
   }
  ]
