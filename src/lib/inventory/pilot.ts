@@ -72,7 +72,7 @@ export function inPilot(path: string): boolean {
 
 /**
  * Open indexing (2026-10-27): every public page is approved for indexing, not only the waves above,
- * and near-duplicate city pages are no longer held back. It replaces copy approval, the allowlists
+ * and near-duplicate city pages are no longer held back (since 2027-01-01 they are again: TRIM_NEAR_COPIES). It replaces copy approval, the allowlists
  * and the near-duplicate gate, nothing else: public indexing must still be on for the environment,
  * each page must still meet its supply floor (thin pages stay noindex), and private pages (connect,
  * pass, internal, API, search results, previews) stay noindex whatever this says.
@@ -84,6 +84,19 @@ export const OPEN_INDEXING = {
     'Founder instruction, 2026-10-27, after the Search Console overview (412 indexed, 4,417 not indexed): "unleash it, undo all no index".',
   contentReview: "Automated checks (tests, privacy guards, the release crawl); NOT reviewed page by page by the founder.",
 } as const;
+
+/**
+ * Near copies trimmed (2027-01-01): a city or ride + city page that shows nearly the same rides as a page we keep stays
+ * up for visitors but is noindex and out of the sitemap (index-eligible.json, scripts/pseo-duplicates.ts). It takes that
+ * one point back from open indexing; everything else stays open. Rollback: set `enabled` to false and redeploy.
+ */
+export const TRIM_NEAR_COPIES = {
+  enabled: true,
+  authorization:
+    'Founder instruction, 2027-01-01 ("Trim the near copies"), to win Google back after the site was offline: take the near-copy city pages out of Google, keep them up for visitors.',
+} as const;
+/** Near copies are held back while trimming is on, and whenever open indexing is off. */
+export const nearCopiesHeldBack = (): boolean => TRIM_NEAR_COPIES.enabled || !OPEN_INDEXING.enabled;
 
 /** The approval part of every page gate: open indexing, or the exact path in an approved wave. */
 export function approvedForIndexing(path: string): boolean {

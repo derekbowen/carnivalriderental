@@ -387,6 +387,15 @@ The retired catalog's live offerings still count when there are any.
 
 **Rollback.** Set `OPEN_INDEXING.enabled` to false and redeploy. Waves 1–3 apply again, the near-duplicate gate returns, and the rollback tests in `tests/pseo-pilot.test.ts` cover that state.
 
+**Near copies trimmed (2027-01-01).** Founder: "Trim the near copies", to win Google back after the site was offline. `TRIM_NEAR_COPIES` (`src/lib/inventory/pilot.ts`) takes this one point back from open indexing; everything else above stays open.
+- Of 21,930 city and ride + city pages with enough rides, 3,124 stay in Google (417 cities, 2,707 ride + city) and 18,806 are noindex, follow and out of the sitemap. They stay up for visitors, with their own canonical.
+- A page is held back only if a page we keep shows at least 90% the same rides, compared directly (`scripts/pseo-duplicates.ts`). The chained groups used before hid towns behind a city up to 300 miles away with different rides.
+- Always kept: the pages of waves 1 and 2, which Google has known longest, and the city page of every city of 250,000 people or more.
+- The directory links exactly the ride + city pages that stay.
+- Sitemap: 42,873 pages before, about 24,000 after.
+- Rollback: set `TRIM_NEAR_COPIES.enabled` to false and redeploy.
+- Watch in Search Console: "Excluded by 'noindex' tag" goes up, which is meant; "Crawled, currently not indexed" and "Duplicate" should go down.
+
 ## 11. Search and AI answers (founder request 2026-12-31)
 
 **Two data guides.** `/guides/carnival-ride-space-requirements` and `/guides/carnival-ride-height-requirements` answer questions people search for with figures nobody else publishes: totals over our own listings.

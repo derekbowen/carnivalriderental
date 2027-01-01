@@ -9,6 +9,7 @@ const mockWaves = (allowed: (p: string) => boolean) =>
   vi.doMock("@/lib/inventory/pilot", async () => ({
     ...(await vi.importActual<typeof import("@/lib/inventory/pilot")>("@/lib/inventory/pilot")),
     OPEN_INDEXING: { enabled: false },
+    nearCopiesHeldBack: () => true,
     inPilot: allowed,
     approvedForIndexing: allowed,
   }));
@@ -109,14 +110,14 @@ describe("near-duplicate gate (with open indexing off, only group heads can be i
     vi.stubEnv("PUBLIC_INDEXING", "true");
     const inv = await import("@/lib/inventory");
     const head = inv.cityBySlugs("california", "san-francisco")!;
-    const member = inv.cityBySlugs("california", "oakland")!;
+    const member = inv.cityBySlugs("california", "fremont")!;
     expect(inv.inventoryCityGate(head)).toEqual({ indexable: true, reasons: [] });
     const g = inv.inventoryCityGate(member);
     expect(g.indexable).toBe(false);
     expect(g.reasons.join()).toMatch(/near-duplicate/);
-    const meta = inv.inventoryMetadata({ path: "/california/oakland", title: "t", description: "d", gate: g });
+    const meta = inv.inventoryMetadata({ path: "/california/fremont", title: "t", description: "d", gate: g });
     expect(meta.robots).toEqual({ index: false, follow: true });
-    expect(meta.alternates?.canonical).toMatch(/\/california\/oakland$/);
+    expect(meta.alternates?.canonical).toMatch(/\/california\/fremont$/);
     const routes = inv.inventoryRoutes();
     const eligible = JSON.parse(fs.readFileSync("src/lib/inventory/index-eligible.json", "utf8"));
     expect(routes.filter((r) => r.gate.indexable).length).toBe(eligible.count);
@@ -145,7 +146,7 @@ describe("open indexing (founder 2026-10-27)", () => {
     expect(OPEN_INDEXING.contentReview).toMatch(/NOT reviewed page by page by the founder/);
   });
 
-  it("opens every public page with supply, keeps thin pages noindex without a canonical, and nothing outside production", async () => {
+  it("opens every public page with supply but near copies, keeps thin pages noindex without a canonical, and nothing outside production", async () => {
     const inv = await import("@/lib/inventory");
     const pseo = await import("@/lib/seo/pseo");
     const { operatorPageGate } = await import("@/lib/seo/publication");
@@ -154,11 +155,15 @@ describe("open indexing (founder 2026-10-27)", () => {
     const empty = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
     expect(sitemapRoutes(empty).filter((r) => r.gate.indexable)).toEqual([]);
     production();
-    // A near-duplicate of a nearby city page is now indexable, self-canonical.
+    // A big city keeps its own page, self-canonical.
     const oakland = inv.cityBySlugs("california", "oakland")!;
     const g = inv.inventoryCityGate(oakland);
     expect(g).toEqual({ indexable: true, reasons: [] });
     expect(inv.inventoryMetadata({ path: "/california/oakland", title: "t", description: "d", gate: g })).toMatchObject({ robots: { index: true, follow: true }, alternates: { canonical: expect.stringMatching(/\/california\/oakland$/) } });
+    // A near copy of a city page we keep: up for visitors, out of search engines, its links still followed.
+    const fg = inv.inventoryCityGate(inv.cityBySlugs("california", "fremont")!);
+    expect(fg).toEqual({ indexable: false, reasons: ["near-duplicate of a city page we keep"] });
+    expect(inv.inventoryMetadata({ path: "/california/fremont", title: "t", description: "d", gate: fg }).robots).toEqual({ index: false, follow: true });
     // A city with too few rides nearby stays noindex with no canonical.
     const thin = inv.cityBySlugs("colorado", "arvada")!;
     const tg = inv.inventoryCityGate(thin);
@@ -187,10 +192,49 @@ describe("open indexing (founder 2026-10-27)", () => {
     expect(open.length).toBeLessThanOrEqual(50_000); // the sitemap protocol limit per file
     for (const r of inv.RIDES) expect(open.includes(`/s/${r.id}`), r.id).toBe(true);
     expect(open.filter((p) => PRIVATE.test(p))).toEqual([]);
-    // The only reasons left are supply floors (and the managed catalog's own record checks).
+    // The only reasons left are supply floors, near copies (founder, 2027-01-01) and the managed catalog's own record checks.
     for (const r of routes.filter((x) => !x.gate.indexable)) {
-      for (const reason of r.gate.reasons) expect(reason, r.path).toMatch(/^only \d+|\(need \d+\)|parent .* not indexable|no indexable ride offerings|demo fixture|record status|description below|placeholder images|no verified|no sourced local|no verified coverage/);
+      for (const reason of r.gate.reasons) expect(reason, r.path).toMatch(/^near-duplicate of a city page we keep$|^only \d+|\(need \d+\)|parent .* not indexable|no indexable ride offerings|demo fixture|record status|description below|placeholder images|no verified|no sourced local|no verified coverage/);
     }
+  }, 30_000);
+});
+
+describe("near copies trimmed (founder 2027-01-01)", () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); vi.doUnmock("@/lib/inventory/pilot"); });
+  const heads = JSON.parse(fs.readFileSync("reports/pseo-duplicates.json", "utf8")).groupHeadOf as Record<string, string>;
+  const kept = new Set<string>(JSON.parse(fs.readFileSync("src/lib/inventory/index-eligible.json", "utf8")).paths);
+
+  it("records the founder's yes", async () => {
+    const { TRIM_NEAR_COPIES, nearCopiesHeldBack } = await import("@/lib/inventory/pilot");
+    expect(TRIM_NEAR_COPIES.authorization).toMatch(/Founder instruction, 2027-01-01/);
+    expect(nearCopiesHeldBack()).toBe(true);
+  });
+
+  it("holds a page back only when a page we keep really shows the same rides, and keeps big cities and the first waves", async () => {
+    production();
+    const inv = await import("@/lib/inventory");
+    const { PSEO_PILOT } = await import("@/lib/inventory/pilot");
+    const shown = (path: string) => {
+      const [, st, city, type] = path.split("/");
+      const c = inv.cityBySlugs(st, city)!;
+      return new Set(inv.ridesNear(c.lat, c.lng).filter((r) => !type || r.rideType === type).map((r) => r.id));
+    };
+    const held = inv.inventoryRoutes().filter((r) => r.gate.reasons.some((x) => x.startsWith("near-duplicate"))).map((r) => r.path);
+    expect(held.length).toBeGreaterThan(10_000);
+    for (const p of held) expect(kept.has(heads[p]), p).toBe(true);
+    for (const p of held.filter((_, i) => i % 400 === 0)) {
+      const a = shown(p), b = shown(heads[p]);
+      const both = [...a].filter((x) => b.has(x)).length;
+      expect(both / (a.size + b.size - both), `${p} vs ${heads[p]}`).toBeGreaterThanOrEqual(0.9);
+    }
+    for (const p of PSEO_PILOT.paths) expect(kept.has(p), p).toBe(true);
+    for (const c of inv.CITIES.filter((x) => x.pop >= 250_000)) expect(held).not.toContain(inv.inventoryCityPath(c));
+  }, 30_000);
+
+  it("the directory links every ride + city page we keep, and no near copy of one", async () => {
+    const { directoryForState, directoryStates } = await import("@/lib/seo/directory");
+    const linked = directoryStates().flatMap((s) => directoryForState(s.state).cities.flatMap((c) => c.rideTypes.map((t) => t.href)));
+    expect(new Set(linked)).toEqual(new Set([...kept].filter((p) => p.split("/").length === 4)));
   }, 30_000);
 });
 

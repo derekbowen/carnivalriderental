@@ -3,13 +3,13 @@
  * worth visiting. Built from the same data and gates as the pages it links to, so it can never link
  * a page that doesn't exist:
  *   - every city page with enough supply (thin and empty city pages are left out),
- *   - every ride type + city page for index-eligible cities (other cities' ride-type pages are one
- *     click away on the city page itself),
+ *   - every ride type + city page that isn't a near copy of another (the others are one click away on
+ *     the city page itself),
  *   - every ride listing from operators based in the state (/s/{id}),
  *   - national ride-type and event hubs.
  */
 import { CATEGORY_PAGES } from "../content/category-pages";
-import { CITIES, CLASS_LABELS, duplicateGateReason, inventoryCityPath, PSEO_INVENTORY, RIDES, cityStats, type City } from "../inventory";
+import { CITIES, CLASS_LABELS, duplicateGateReason, inventoryCityPath, inventoryRideCityPath, PSEO_INVENTORY, RIDES, cityStats, type City } from "../inventory";
 import { rideTypeCopy } from "../inventory/ride-type-copy";
 import { OCCASIONS, US_STATES, type UsState } from "../taxonomy";
 import { paths } from "./routes";
@@ -30,14 +30,13 @@ export function directoryStates(): (DirLink & { state: UsState })[] {
 export function directoryForState(st: UsState) {
   const cities: DirCity[] = supplyCities(st.code).map(({ c, stats }) => {
     const eligible = !duplicateGateReason(inventoryCityPath(c));
+    const kept = stats.byType.filter((t) => t.count >= PSEO_INVENTORY.rideCityMinRides && !duplicateGateReason(inventoryRideCityPath(c, t.type.id)));
     return {
       href: paths.city(st.slug, c.slug),
       label: c.name,
       count: stats.total,
       eligible,
-      rideTypes: eligible
-        ? stats.byType.filter((t) => t.count >= PSEO_INVENTORY.rideCityMinRides).map((t) => ({ href: paths.rideCity(t.type.id, st.slug, c.slug), label: rideTypeCopy(t.type.id, t.type.name).label, count: t.count }))
-        : [],
+      rideTypes: kept.map((t) => ({ href: paths.rideCity(t.type.id, st.slug, c.slug), label: rideTypeCopy(t.type.id, t.type.name).label, count: t.count })),
     };
   });
   const rides: DirLink[] = RIDES.filter((r) => r.homeState === st.code)

@@ -14,7 +14,7 @@ import rideTypesFile from "../taxonomy/ride-types.json";
 import contract from "../../../contract/operator-listing-contract.json";
 import citiesFile from "../geo/cities.json";
 import eligibleFile from "./index-eligible.json";
-import { approvedForIndexing, OPEN_INDEXING } from "./pilot";
+import { approvedForIndexing, nearCopiesHeldBack, OPEN_INDEXING } from "./pilot";
 import operatorsFile from "./operators.json";
 import ridesFile from "./rides.json";
 import testToLiveFile from "./test-to-live.json";
@@ -369,14 +369,14 @@ const ELIGIBLE = eligibleFile as { inventoryGeneratedAt: string; paths: string[]
 const eligiblePaths = new Set(ELIGIBLE.paths);
 export function duplicateGateReason(path: string): string | null {
   if (ELIGIBLE.inventoryGeneratedAt !== INVENTORY_GENERATED_AT) return "near-duplicate map is stale (run npm run pseo:duplicates)";
-  return eligiblePaths.has(path) ? null : "near-duplicate of a nearby city page (not its group head)";
+  return eligiblePaths.has(path) ? null : "near-duplicate of a city page we keep";
 }
 
 /**
  * Indexable only when ALL hold: public indexing on for the environment; the page is approved for
  * indexing (open indexing, or the template copy approved, or the exact path in an approved wave:
- * pilot.ts); the page meets its supply threshold; and, unless open indexing is on, the page is the
- * head of its near-duplicate group. Approval never bypasses the environment or supply gates.
+ * pilot.ts); the page meets its supply threshold; and, while near copies are
+ * held back (pilot.ts), no page we keep shows nearly the same rides. Approval never bypasses the environment or supply gates.
  */
 export function inventoryCityGate(c: City): GateResult {
   const reasons: string[] = [];
@@ -384,7 +384,7 @@ export function inventoryCityGate(c: City): GateResult {
   if (!PSEO_INVENTORY.copyApproved && !approvedForIndexing(inventoryCityPath(c))) reasons.push("city template copy not founder-approved");
   const total = countNear(c);
   if (total < PSEO_INVENTORY.cityMinRides) reasons.push(`only ${total} rides within ${PSEO_INVENTORY.radiusMiles} mi`);
-  else if (!OPEN_INDEXING.enabled) {
+  else if (nearCopiesHeldBack()) {
     const dup = duplicateGateReason(inventoryCityPath(c));
     if (dup) reasons.push(dup);
   }
@@ -397,7 +397,7 @@ export function inventoryRideCityGate(c: City, rideType: string): GateResult {
   if (!PSEO_INVENTORY.copyApproved && !approvedForIndexing(inventoryRideCityPath(c, rideType))) reasons.push("ride + city template copy not founder-approved");
   const n = countNear(c, rideType);
   if (n < PSEO_INVENTORY.rideCityMinRides) reasons.push(`only ${n} matching rides within ${PSEO_INVENTORY.radiusMiles} mi`);
-  else if (!OPEN_INDEXING.enabled) {
+  else if (nearCopiesHeldBack()) {
     const dup = duplicateGateReason(inventoryRideCityPath(c, rideType));
     if (dup) reasons.push(dup);
   }

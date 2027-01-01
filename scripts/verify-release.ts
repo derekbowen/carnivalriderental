@@ -125,6 +125,14 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
     const noindex = /noindex/.test(robotsMeta) || /noindex/.test(header) || r.status === 404;
     check(`${path}: excluded (noindex or 404) and not in the sitemap`, noindex && !got.has(norm(`${CANONICAL}${path}`)), `status ${r.status}, robots "${robotsMeta}", x-robots-tag "${header}"`);
   }
+  // Near copies of a page we keep: up for visitors, noindex, links followed, not listed (TRIM_NEAR_COPIES).
+  const copies = inventoryRoutes().filter((r) => r.gate.reasons.some((x) => x.startsWith("near-duplicate"))).map((r) => r.path);
+  const some = copies.filter((_, i) => i % Math.ceil(copies.length / 12) === 0);
+  for (const path of some) {
+    const r = await get(path);
+    const robotsMeta = metaRobots(r.text) ?? "";
+    check(`${path}: near copy, up for visitors, noindex and not in the sitemap`, r.status === 200 && /noindex, follow/.test(robotsMeta) && !got.has(norm(`${CANONICAL}${path}`)), `status ${r.status}, robots "${robotsMeta}"`);
+  }
   const pass = await get("/pass/00000000-0000-4000-8000-000000000000");
   check("/pass/{unknown}: no contact data, private", pass.status === 404 || /noindex/.test(pass.headers.get("x-robots-tag") ?? ""), `status ${pass.status}, cache ${pass.headers.get("cache-control")}`);
   const connect = await get("/connect");

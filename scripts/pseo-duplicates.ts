@@ -1,28 +1,32 @@
 /**
- * Near-duplicate report for inventory pSEO pages (read-only; writes reports/pseo-duplicates.json).
- *   npm run pseo:duplicates
+ * Near-copy report for the inventory city pages; decides which of them search engines may list.
+ *   npm run pseo:duplicates   (writes reports/pseo-duplicates.json and src/lib/inventory/index-eligible.json)
  *
- * Adjacent city pages share one template, so what distinguishes them is the listing set and its
- * order. For every pair of supply-sufficient pages whose cities are within PAIR_MILES, compare:
- *   - full: Jaccard overlap of all listing IDs within the radius
- *   - shown: overlap of the 12 cards actually displayed (city) / 24 (ride + city), as a set
- *   - sameOrder: the displayed cards are identical AND in the same order
- * Pages linked by full ≥ DUP_JACCARD AND shown ≥ DUP_SHOWN are grouped (union-find). Each group
- * names a head: the most populous city.
+ * City pages share one template, so what tells them apart is the rides they show. Two pages of a family (city, or one
+ * ride type + city) are near copies when both are at least DUP alike:
+ *   - full: overlap (Jaccard) of all listings within the radius
+ *   - shown: overlap of the 12 (city) or 24 (ride + city) cards on the page
+ * Pages are taken one by one, and a page is held back only if a page already kept is a near copy of it, compared
+ * directly. Order: pages of the indexing waves (Google has known them longest), then by population. A city of BIG_CITY
+ * people or more always keeps its own city page.
  *
- * Founder decision (2026-10-05, option 1): only a group head (or a page in no group) may ever be
- * indexed. This script also writes src/lib/inventory/index-eligible.json, the list of those pages,
- * stamped with the snapshot it was computed from; the inventory gates read it (stale → nothing
- * indexable). Rerun after every inventory export. Nothing is redirected or re-canonicalised.
+ * Until 2027-01-01 groups were chained (A like B, B like C), which hid a page behind a city up to 300 miles away whose
+ * rides were not the same.
+ *
+ * The inventory gates read index-eligible.json, which is stamped with the snapshot it was computed from: stale → no city
+ * page is indexable. Rerun after every inventory change. Nothing is redirected or re-canonicalised.
  */
 import fs from "node:fs";
 import { milesBetween } from "../src/lib/catalog/operator-search";
 import { CITIES, INVENTORY_GENERATED_AT, PSEO_INVENTORY, ridesNear, type City } from "../src/lib/inventory";
+import { PSEO_PILOT } from "../src/lib/inventory/pilot";
 import { US_STATES } from "../src/lib/taxonomy";
 
 const PAIR_MILES = 60;
 const DUP_JACCARD = 0.9;
 const DUP_SHOWN = 0.9;
+const BIG_CITY = 250_000;
+const KNOWN = new Set<string>(PSEO_PILOT.paths);
 const slug = (c: City) => `/${US_STATES.find((s) => s.code === c.state)!.slug}/${c.slug}`;
 
 interface Page { path: string; city: City; ids: string[]; shown: string[] }
@@ -34,8 +38,6 @@ const jaccard = (a: Set<string>, b: Set<string>) => {
 
 function analyse(family: string, pages: Page[]) {
   const sets = pages.map((p) => ({ full: new Set(p.ids), shown: new Set(p.shown) }));
-  const parent = pages.map((_, i) => i);
-  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
   const pairs: { a: string; b: string; miles: number; full: number; shown: number; sameOrder: boolean }[] = [];
   for (let i = 0; i < pages.length; i++) {
     for (let j = i + 1; j < pages.length; j++) {
@@ -45,14 +47,19 @@ function analyse(family: string, pages: Page[]) {
       const shown = jaccard(sets[i].shown, sets[j].shown);
       const sameOrder = pages[i].shown.join() === pages[j].shown.join();
       pairs.push({ a: pages[i].path, b: pages[j].path, miles, full: +full.toFixed(3), shown: +shown.toFixed(3), sameOrder });
-      if (full >= DUP_JACCARD && shown >= DUP_SHOWN) parent[find(i)] = find(j);
     }
   }
-  const groups = new Map<number, Page[]>();
-  pages.forEach((p, i) => groups.set(find(i), [...(groups.get(find(i)) ?? []), p]));
-  const dupGroups = [...groups.values()].filter((g) => g.length > 1)
-    .map((g) => g.sort((a, b) => b.city.pop - a.city.pop))
-    .sort((a, b) => b.length - a.length);
+  // Who is kept, and which kept page each of the others copies.
+  const order = pages.map((_, i) => i).sort((a, b) => +KNOWN.has(pages[b].path) - +KNOWN.has(pages[a].path) || pages[b].city.pop - pages[a].city.pop || pages[a].path.localeCompare(pages[b].path));
+  const kept: number[] = [];
+  const copies = new Map<number, number[]>();
+  for (const i of order) {
+    const own = KNOWN.has(pages[i].path) || (family === "city" && pages[i].city.pop >= BIG_CITY);
+    const like = own ? undefined : kept.find((k) => jaccard(sets[i].full, sets[k].full) >= DUP_JACCARD && jaccard(sets[i].shown, sets[k].shown) >= DUP_SHOWN);
+    if (like === undefined) kept.push(i);
+    else copies.set(like, [...(copies.get(like) ?? []), i]);
+  }
+  const dupGroups = [...copies].map(([k, l]) => [pages[k], ...l.map((i) => pages[i])]).sort((a, b) => b.length - a.length);
   const pct = (n: number) => (pairs.length ? +((100 * n) / pairs.length).toFixed(1) : 0);
   return {
     family,
@@ -88,7 +95,7 @@ const rideCity = [...rideCityPages].map(([t, pages]) => analyse(`ride-city:${t}`
 const sum = (k: "pages" | "distinctPagesAfterGrouping" | "pagesInNearDuplicateGroups") => rideCity.reduce((n, r) => n + r[k], 0);
 const out = {
   generatedFrom: "src/lib/inventory/rides.json + src/lib/geo/cities.json",
-  settings: { radiusMiles: PSEO_INVENTORY.radiusMiles, pairMiles: PAIR_MILES, dupJaccard: DUP_JACCARD, dupShown: DUP_SHOWN },
+  settings: { radiusMiles: PSEO_INVENTORY.radiusMiles, pairMiles: PAIR_MILES, dupJaccard: DUP_JACCARD, dupShown: DUP_SHOWN, bigCity: BIG_CITY },
   city: { ...city, groupHeadOf: undefined },
   rideCitySummary: { pages: sum("pages"), pagesInNearDuplicateGroups: sum("pagesInNearDuplicateGroups"), distinctPagesAfterGrouping: sum("distinctPagesAfterGrouping") },
   rideCityByType: rideCity.map((r) => ({ ...r, groupHeadOf: undefined, largestGroups: r.largestGroups.slice(0, 5) })).sort((a, b) => b.pages - a.pages),
