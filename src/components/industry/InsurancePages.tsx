@@ -22,6 +22,7 @@ const KIND = { carrier: "Insurance company", program: "Insurance program", agenc
 const tel = (phone: string) => `tel:${phone.replace(/ ext\. /, ",").replace(/[^\d+,]/g, "")}`;
 const lower = (c: Cover) => c.name.toLowerCase();
 const join = (list: string[]) => (list.length < 2 ? (list[0] ?? "") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`);
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const stateName = (code: string) => insuranceStates().find((s) => s.code === code)?.name ?? code.toUpperCase();
 const coversOf = (i: Insurer) => i.covers.map((id) => coverById(id)!);
 
@@ -64,6 +65,31 @@ export const InsurerCard = ({ i }: { i: Insurer }) => (
 );
 const Cards = ({ list, testid }: { list: Insurer[]; testid: string }) => <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid={testid}>{list.map((i) => <InsurerCard key={i.slug} i={i} />)}</ul>;
 
+/** A long list, short: one line per company under the state its office is in. */
+export function ByState({ list }: { list: Insurer[] }) {
+  const line = (i: Insurer) => (
+    <li key={i.slug} className="border-t border-line py-2 text-sm" data-covers={i.covers.join(" ")} data-testid="insurer">
+      <Link href={paths.insurer(i.slug)} className="font-semibold hover:underline">{i.name}</Link>
+      {i.place?.includes(",") && <span className="text-ink-soft"> · {i.place.split(",")[0]}</span>}
+      {i.phone && <> · <a className="whitespace-nowrap hover:underline" href={tel(i.phone)}>{i.phone}</a></>}
+    </li>
+  );
+  const none = list.filter((i) => !i.base);
+  return (
+    <div className="mt-4 gap-x-10 sm:columns-2" data-testid="by-state">
+      {insuranceStates().map((s) => ({ s, of: list.filter((i) => i.base === s.code) })).filter((g) => g.of.length).map(({ s, of }) => (
+        <div key={s.code} className="mb-6 break-inside-avoid">
+          <h3 className="text-lg"><Link href={paths.industryInsurance(s.slug)} className="hover:underline">{s.name}</Link></h3>
+          <ul className="mt-1">{of.map(line)}</ul>
+        </div>
+      ))}
+      {none.length > 0 && <div className="mb-6 break-inside-avoid"><h3 className="text-lg">Office not named</h3><ul className="mt-1">{none.map(line)}</ul></div>}
+    </div>
+  );
+}
+/** More cards than this on one page is too much to read: the rest go by state. */
+export const MANY = 40;
+
 /**
  * "What do you need insured?" on a state's page: shows only the companies that name it. Plain CSS, so it works before
  * (and without) any script, and every company stays in the page for search engines.
@@ -90,9 +116,9 @@ const Filter = ({ of }: { of: Insurer[] }) => (
 /** One or two sentences that only fit this company, from its own facts. */
 export function about(i: Insurer): string {
   const covers = coversOf(i).map(lower);
-  const kind = { carrier: "an insurance company", program: "a program that sells this kind of insurance", agency: "an insurance agency" }[i.kind];
+  const kind = { carrier: "an insurance company in", program: "an insurance program run from", agency: "an insurance agency in" }[i.kind];
   const where = i.states === "all" ? " It says it works in the whole country." : i.states?.length ? ` It says it works in ${i.states.length > 3 ? `${i.states.length} states` : join(i.states.map(stateName))}.` : "";
-  return `${i.name} is ${kind}${i.place ? ` in ${i.place}` : ""}. Its website says it insures ${join(covers.length > 5 ? [...covers.slice(0, 4), "more"] : covers)}.${where}`;
+  return `${i.name} is ${i.place ? `${kind} ${i.place}` : kind.replace(/ (run from|in)$/, "")}. Its website says it insures ${join(covers.length > 5 ? [...covers.slice(0, 4), "more"] : covers)}.${where}`;
 }
 export const insurerMeta = (i: Insurer) => {
   const what = specialty(i);
@@ -156,9 +182,9 @@ export function InsurerPage({ insurer: i }: { insurer: Insurer }) {
       <section className="mt-12" aria-labelledby="covers">
         <h2 id="covers" className="text-2xl">What they insure</h2>
         <ul className="mt-4 flex flex-wrap gap-2" data-testid="insures">{covers.map((c) => <li key={c.id}><Link href={paths.insuranceFor(c.id)} className={CHIP}><CheckIcon className="mr-1.5 h-4 w-4 text-pop-strong" aria-hidden="true" />{c.name}</Link></li>)}</ul>
-        {p.equipment.length > 0 && <><h3 className="mt-6 text-lg">They name these</h3><Bullets list={p.equipment} /></>}
-        {p.notCovered.length > 0 && <><h3 className="mt-6 text-lg">They say they don&rsquo;t take</h3><ul className="mt-3 list-disc space-y-1 pl-5" data-testid="not-covered">{p.notCovered.map((t) => <li key={t}>{t}</li>)}</ul></>}
-        {p.customers.length > 0 && <><h3 className="mt-6 text-lg">Who it is for</h3><p className="mt-2 max-w-3xl text-ink-soft">{join(p.customers)}.</p></>}
+        {p.equipment.length > 0 && <><h3 className="mt-6 text-lg">They name these</h3><Bullets list={p.equipment.map(cap)} /></>}
+        {p.notCovered.length > 0 && <><h3 className="mt-6 text-lg">They say they don&rsquo;t take</h3><ul className="mt-3 list-disc space-y-1 pl-5" data-testid="not-covered">{p.notCovered.map((t) => <li key={t}>{cap(t)}</li>)}</ul></>}
+        {p.customers.length > 0 && <><h3 className="mt-6 text-lg">Who it is for</h3><p className="mt-2 max-w-3xl text-ink-soft">{cap(join(p.customers))}.</p></>}
       </section>
 
       <section className="mt-12" aria-labelledby="where" data-testid="insurer-states">
@@ -180,12 +206,12 @@ export function InsurerPage({ insurer: i }: { insurer: Insurer }) {
           {i.place && <Fact name="Office">{p.offices.length > 1 ? p.offices.join(" · ") : i.place}</Fact>}
           {i.phone && <Fact name="Phone"><a href={tel(i.phone)} className="font-semibold text-ink hover:underline">{i.phone}</a></Fact>}
           {i.website && <Fact name="Website"><Out href={i.website}>{host(i.website)}</Out></Fact>}
-          {p.policies.length > 0 && <Fact name="Policies">{join(p.policies)}</Fact>}
-          {p.limits && <Fact name="Limits they publish">{p.limits}</Fact>}
-          {p.priceFrom && <Fact name="Price they publish">{p.priceFrom}</Fact>}
+          {p.policies.length > 0 && <Fact name="Policies">{cap(join(p.policies))}</Fact>}
+          {p.limits && <Fact name="Limits">{p.limits}</Fact>}
+          {p.priceFrom && <Fact name="Price on their site">{p.priceFrom}</Fact>}
           {p.deductible && <Fact name="Deductible">{p.deductible}</Fact>}
-          {p.start.length > 0 && <Fact name="How to buy">{join(p.start)}</Fact>}
-          {p.turnaround && <Fact name="How fast">{p.turnaround}</Fact>}
+          {p.start.length > 0 && <Fact name="How to buy">{cap(join(p.start))}</Fact>}
+          {p.turnaround && <Fact name="How fast">{cap(p.turnaround)}</Fact>}
           {p.certificates && <Fact name="Certificates">{p.certificates}</Fact>}
           {p.carriers.length > 0 && <Fact name="Insurers they work with">{p.carriers.join(", ")}</Fact>}
           {p.members.length > 0 && <Fact name="Member of">{p.members.join(", ")}</Fact>}
@@ -229,6 +255,8 @@ export function InsuranceForPage({ cover }: { cover: Cover }) {
   // First the ones that do this and little else of what we list, then the ones with a long list.
   const focused = all.filter((i) => i.covers.length <= 3);
   const wide = all.filter((i) => i.covers.length > 3);
+  const nationwide = all.filter((i) => i.states === "all");
+  const local = all.length > 2 * MANY ? all.filter((i) => i.states !== "all") : [];
   const photo = photoFor(cover.photo, cover.id);
   const no = insurers.filter((i) => !i.covers.includes(cover.id)).length;
   return (
@@ -243,19 +271,36 @@ export function InsuranceForPage({ cover }: { cover: Cover }) {
         </div>
         {photo && <figure><Picture photo={photo} className="w-full rounded-2xl" /><figcaption className="mt-2 text-xs text-muted"><PhotoCredit photo={photo} /></figcaption></figure>}
       </div>
-      {focused.length > 0 && (
-        <section className="mt-12" aria-labelledby="focus">
-          <h2 id="focus" className="text-2xl">They stick to this and little else</h2>
-          <p className="mt-1 max-w-3xl text-ink-soft">Of the rides, parties and fairs on this site, their website names only one to three kinds.</p>
-          <Cards list={focused} testid="focused" />
-        </section>
-      )}
-      {wide.length > 0 && (
-        <section className="mt-12" aria-labelledby="wide">
-          <h2 id="wide" className="text-2xl">They cover this and a lot more</h2>
-          <p className="mt-1 max-w-3xl text-ink-soft">Good if you own different kinds of equipment and want one policy.</p>
-          <Cards list={wide} testid="wide" />
-        </section>
+      {local.length > 0 ? (
+        <>
+          <section className="mt-12" aria-labelledby="nationwide">
+            <h2 id="nationwide" className="text-2xl">They work nationwide</h2>
+            <p className="mt-1 max-w-3xl text-ink-soft">Wherever you are, you can call these.</p>
+            <Cards list={nationwide} testid="nationwide" />
+          </section>
+          <section className="mt-12" aria-labelledby="local">
+            <h2 id="local" className="text-2xl">Closer to home, by state</h2>
+            <p className="mt-1 max-w-3xl text-ink-soft">Listed under the state their office is in. Many work in more states than that: it says so on their page.</p>
+            <ByState list={local} />
+          </section>
+        </>
+      ) : (
+        <>
+          {focused.length > 0 && (
+            <section className="mt-12" aria-labelledby="focus">
+              <h2 id="focus" className="text-2xl">They stick to this and little else</h2>
+              <p className="mt-1 max-w-3xl text-ink-soft">Of the rides, parties and fairs on this site, their website names only one to three kinds.</p>
+              <Cards list={focused} testid="focused" />
+            </section>
+          )}
+          {wide.length > 0 && (
+            <section className="mt-12" aria-labelledby="wide">
+              <h2 id="wide" className="text-2xl">They cover this and a lot more</h2>
+              <p className="mt-1 max-w-3xl text-ink-soft">Good if you own different kinds of equipment and want one policy.</p>
+              <Cards list={wide} testid="wide" />
+            </section>
+          )}
+        </>
       )}
       <section className="mt-12" aria-labelledby="ask">
         <h2 id="ask" className="text-2xl">What to ask before you buy</h2>
@@ -288,9 +333,9 @@ function StateLaw({ state }: { state: State }) {
     <section className="mt-10 rounded-2xl border border-line-strong bg-surface p-6" aria-labelledby="law" data-testid="ride-law">
       <h2 id="law" className="text-2xl">What {state.name} law asks for</h2>
       <div className="mt-3 max-w-3xl space-y-2">
-        {law?.insurance === "required" && <p><strong>Ride operators must carry insurance.</strong> {law.minimum && <>The lowest amount the law names: {law.minimum.replace(/\.$/, "")}.</>}</p>}
-        {law?.insurance === "not-in-law" && <p><strong>We found no duty to carry insurance in the state&rsquo;s ride law.</strong> The fair, school or venue can still ask for it, so get their amount in writing first.</p>}
-        {!law?.insurance && <p>We couldn&rsquo;t confirm the insurance rule for this state. {office ? <>Ask the state office: {office}.</> : "Ask the fair, school or venue what they need to see, and the state insurance department."}</p>}
+        {law?.insurance === "required" && <p><strong>{law.lead ?? "Ride operators must carry insurance."}</strong> {law.minimum && <>The minimum: {law.minimum.replace(/\.$/, "")}.</>}</p>}
+        {law?.insurance === "not-in-law" && <p><strong>{law.lead}</strong> The fair, school or venue can still ask for it, so get their amount in writing first.</p>}
+        {!law?.insurance && <p>{law?.lead ? <><strong>{law.lead}</strong> A city, county or</> : <>We couldn&rsquo;t confirm the insurance rule for this state. {office && <>Ask the state office: {office}. </>}The fair, school or</>} venue can still ask for insurance, so get their amount in writing first.</p>}
         {law?.permit && <p>{law.permit}</p>}
         {law?.inflatables === "yes" && <p>The ride law covers bounce houses and other inflatables too.</p>}
         {law?.inflatables === "no" && <p>The ride law leaves out bounce houses and other inflatables.</p>}
@@ -321,7 +366,7 @@ export function StateInsurancePage({ state }: { state: State }) {
       <JsonLd nodes={pageGraph({ path, name: `Ride and bounce house insurance in ${state.name}`, description: stateInsuranceMeta(state).description, type: "CollectionPage", crumbs })} />
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-6 text-4xl">Ride and bounce house insurance in {state.name}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-ink-soft">{count(all.length, "company", "companies")} to call for rides, inflatables, party rentals, food stands and events. {based.length + named.length > 0 ? `${based.length + named.length} ${based.length + named.length === 1 ? "is" : "are"} based here or ${based.length + named.length === 1 ? "names" : "name"} ${state.name}; the others say they work nationwide. ` : "They say they work nationwide. "}We don&rsquo;t sell insurance and nobody pays to be on this page.</p>
+      <p className="mt-3 max-w-2xl text-lg text-ink-soft">{count(all.length, "company", "companies")} to call for rides, inflatables, party rentals, food stands and events. {based.length + named.length > 0 ? `${based.length + named.length} ${based.length + named.length === 1 ? "is" : "are"} based here or ${based.length + named.length === 1 ? "names" : "name"} ${state.name}; the others say they work nationwide. ` : "They say they work nationwide. "}We don&rsquo;t sell insurance and nobody pays to be on this page. Companies that name rides or jumpers come first.</p>
       <StateLaw state={state} />
       <FilterRules />
       <div className="insured">

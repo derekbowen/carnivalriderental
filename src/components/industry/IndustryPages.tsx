@@ -6,7 +6,7 @@ import { LISTS, parks, parksIn, parkStates, type Company, type CompanyList, type
 import { photoFor } from "@/lib/photos";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
-import { CoverLinks, InsurerCard, InsuranceStates } from "./InsurancePages";
+import { ByState, CoverLinks, InsurerCard, InsuranceStates, MANY } from "./InsurancePages";
 import { count, HOME, host, HUB, Missing, Out, Picture, Shell } from "./shared";
 
 const PARKS = { name: "Amusement parks", path: paths.industryList("amusement-parks") };
@@ -168,7 +168,11 @@ export function CompanyListPage({ list }: { list: CompanyList }) {
         <section key={g.id} id={g.id} className="mt-12 scroll-mt-24" aria-labelledby={`${g.id}-h`}>
           <h2 id={`${g.id}-h`} className="text-2xl">{g.name}</h2>
           <p className="mt-1 text-ink-soft">{g.text}</p>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="companies">{g.companies.map((c) => (isInsurer(c) ? <InsurerCard key={c.slug} i={c} /> : <CompanyCard key={`${c.name}|${c.website}`} c={c} />))}</ul>
+          {g.companies.length > 2 * MANY && g.companies.every(isInsurer) ? (
+            <ByState list={g.companies} />
+          ) : (
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="companies">{g.companies.map((c) => (isInsurer(c) ? <InsurerCard key={c.slug} i={c} /> : <CompanyCard key={`${c.name}|${c.website}`} c={c} />))}</ul>
+          )}
         </section>
       ))}
       <section className="mt-12" aria-labelledby="ask">

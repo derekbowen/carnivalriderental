@@ -77,6 +77,8 @@ export interface RideLaw {
   state: string;
   /** Null: we could not confirm it either way. */
   insurance: "required" | "not-in-law" | null;
+  /** Instead of the usual first sentence, where the law is narrower than it sounds. */
+  lead: string | null;
   minimum: string | null;
   inflatables: "yes" | "no" | null;
   inflatablesNote: string | null;
@@ -92,7 +94,9 @@ export const parksIn = (state: string) => parks.filter((p) => p.state === state)
 /** States with at least one park, by name. */
 export const parkStates = () => US_STATES.filter((s) => parks.some((p) => p.state === s.code));
 
-export const insurers = INSURERS as Insurer[];
+const first = (i: Insurer) => ["carnival-rides", "bounce-houses", "party-rentals"].findIndex((c) => i.covers.includes(c)) + 1 || 9;
+/** The ones that name rides come first, then jumpers, then party rentals, then the rest; by name within each. */
+export const insurers = [...(INSURERS as Insurer[])].sort((a, b) => first(a) - first(b));
 const named = (i: Insurer, code: string) => Array.isArray(i.states) && i.states.includes(code);
 /** Who can insure you in a state: based there, naming it, or working nationwide. Each company is in one of the three. */
 export const insurersIn = (code: string) => ({

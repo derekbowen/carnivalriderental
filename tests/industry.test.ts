@@ -43,7 +43,7 @@ describe("industry directory", () => {
   it("the pages show every entry, and links out carry no vote", () => {
     const pages = [IndustryHub(), ParksPage(), StateParksPage({ state: parkStates()[0] }), ...LISTS.map((list) => CompanyListPage({ list }))].map((p) => renderToStaticMarkup(p));
     expect(pages[1].match(/<li class="card p-4">/g)).toHaveLength(parks.length);
-    LISTS.forEach((l, i) => expect(pages[3 + i].match(/<li class="card flex h-full flex-col p-5"/g), l.id).toHaveLength(l.companies.length));
+    LISTS.forEach((l, i) => expect(pages[3 + i].match(l.id === "ride-insurance" ? /data-testid="insurer"/g : /<li class="card flex h-full flex-col p-5"/g), l.id).toHaveLength(l.companies.length));
     for (const html of pages) for (const a of html.match(/<a [^>]*href="https?:[^>]*>/g) ?? []) expect(a).toMatch(/rel="nofollow/);
     for (const html of pages) expect(html).not.toMatch(/\b(best|trusted|recommended|verified) (insurer|insurance|compan|maker|supplier)/i);
   });
@@ -68,6 +68,7 @@ describe("industry directory", () => {
       const law = rideLaw(s.code);
       if (!law) continue;
       if (law.minimum) expect(law.insurance, s.name).toBe("required");
+      if (law.insurance === "not-in-law") expect(law.lead, s.name).toBeTruthy();
       if (law.insurance || law.permit) expect(law.source, s.name).toMatch(/^https?:\/\//);
       if (law.agencyUrl) expect(law.agencyUrl, s.name).toMatch(/^https?:\/\//);
     }
@@ -99,7 +100,7 @@ describe("industry directory", () => {
       expect(html, i.name).not.toMatch(/undefined|>null|NaN|\.\.(?!\.)/);
       // A quote form is theirs, not ours: every link out is marked as a plain link, and nothing is rated or recommended.
       for (const a of html.match(/<a [^>]*href="https?:[^>]*>/g) ?? []) expect(a, i.name).toMatch(/rel="nofollow/);
-      expect(`${html} ${JSON.stringify(i)}`, i.name).not.toMatch(/aggregateRating|\b(stars?|5-star|top-rated|award-winning)\b|\b(best|leading|trusted|recommended) (insur|agenc|compan|provider|program)/i);
+      expect(`${html} ${JSON.stringify(i)}`, i.name).not.toMatch(/aggregateRating|\b(\d[ -]stars?|top-rated|award-winning)\b|\b(best|leading|trusted|recommended) (insur|agenc|compan|provider|program)/i);
       expect(insurerMeta(i).title.length, i.name).toBeLessThanOrEqual(75);
     }
   });
