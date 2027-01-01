@@ -58,8 +58,10 @@ office). An amount is shown only with `required`. Laws change: check all fifty e
 "Make like a nice profile for them ... basically like the best free advertising." Each company's page shows what it covers
 (`covers`, from `covers.ts`), the equipment it names, what it says it doesn't take, where it works, policies, published
 limits and prices, how to buy, and what to ask. Every fact comes from its own website; what it doesn't say is left out, not
-guessed. "Jumpers only" and the like (`specialty`) are worked out from `covers`. No people's names, no emails, no reviews or
-ratings, nothing copied word for word. A page with fewer than four kinds of fact is noindex (`insurerGate`). A company's
+guessed. An insurer is under "Carnival rides" only when it names carnivals or rides that travel; one that
+names rides inside parks is under "Parks and fun centers". "Jumpers only" and the like (`specialty`) are worked out from `covers`. No people's names, no emails, no reviews or
+ratings, nothing copied word for word. Many local agencies use the same ready-made website, so a page with
+nothing only that company says is noindex and out of the sitemap, but still listed (`insurerGate`). A company's
 `slug` never changes once live. We don't sell or arrange insurance and nobody pays to be listed.
 
 ## Keeping it right

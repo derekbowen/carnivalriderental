@@ -871,8 +871,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -1190,7 +1189,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -1253,7 +1251,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -1304,7 +1301,6 @@
     "festivals",
     "food trucks and trailers",
     "event vendors",
-    "fundraisers and nonprofits",
     "caterers"
    ],
    "notCovered": [],
@@ -1580,9 +1576,7 @@
    "customers": [],
    "notCovered": [],
    "policies": [
-    "event liability",
-    "liquor liability",
-    "commercial auto"
+    "event liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -1698,9 +1692,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -2239,7 +2231,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -2557,7 +2548,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -3310,7 +3300,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -3565,7 +3554,7 @@
    "Parks and fun centers",
    "Water slides"
   ],
-  "group": "inflatables",
+  "group": "parks",
   "note": null,
   "states": "all",
   "base": "tx",
@@ -3573,7 +3562,6 @@
   "slug": "brown-and-riding",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "bounce-houses",
    "water-slides",
    "mechanical-bulls",
@@ -3665,7 +3653,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -4747,7 +4734,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -5008,7 +4994,7 @@
    "equipment": [
     "carnival rides",
     "vendor booths and carts",
-    "food trucks and trailers"
+    "food vendor trailers"
    ],
    "customers": [
     "carnival and ride operators",
@@ -5379,7 +5365,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -5704,7 +5689,6 @@
    "customers": [
     "festivals",
     "fairs",
-    "food trucks and trailers",
     "event vendors",
     "weddings and private parties",
     "fundraisers and nonprofits",
@@ -5713,13 +5697,8 @@
    ],
    "notCovered": [],
    "policies": [
-    "general liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "product liability",
-    "equipment",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -5747,12 +5726,12 @@
   "us": true,
   "phone": "401-351-0066",
   "does": [
-   "Mechanical rides",
    "Parks and fun centers",
    "Go-karts",
    "Bounce houses and inflatables",
    "Party rentals",
-   "Events"
+   "Events",
+   "Amusement devices"
   ],
   "group": "inflatables",
   "note": null,
@@ -5786,7 +5765,6 @@
   "slug": "decotis-specialty-insurance",
   "kind": "program",
   "covers": [
-   "carnival-rides",
    "bounce-houses",
    "party-rentals",
    "go-karts",
@@ -5843,10 +5821,9 @@
   "us": true,
   "phone": "833-315-4791",
   "does": [
-   "Events",
-   "Carnivals and traveling shows"
+   "Events"
   ],
-  "group": "rides",
+  "group": "events",
   "note": null,
   "states": [
    "tx"
@@ -5856,7 +5833,6 @@
   "slug": "direct-event-insurance",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "events"
   ],
   "profile": {
@@ -5865,18 +5841,13 @@
     "festivals",
     "fairs",
     "food trucks and trailers",
-    "event vendors",
-    "weddings and private parties",
-    "fundraisers and nonprofits",
-    "concerts",
-    "company events"
+    "event vendors"
    ],
    "notCovered": [],
    "policies": [
     "general liability",
     "event liability",
-    "event cancellation",
-    "liquor liability"
+    "event cancellation"
    ],
    "limits": "$1 million per occurrence and $2 million aggregate as standard",
    "priceFrom": "From $895 for a small fair",
@@ -6658,9 +6629,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -7095,9 +7064,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -7161,7 +7128,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -8203,7 +8169,6 @@
    "customers": [],
    "notCovered": [],
    "policies": [
-    "general liability",
     "event cancellation"
    ],
    "limits": null,
@@ -8317,11 +8282,9 @@
    ],
    "notCovered": [],
    "policies": [
-    "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -9272,9 +9235,7 @@
   ],
   "profile": {
    "equipment": [],
-   "customers": [
-    "fundraisers and nonprofits"
-   ],
+   "customers": [],
    "notCovered": [],
    "policies": [
     "event cancellation"
@@ -9447,7 +9408,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -9699,8 +9659,7 @@
    "policies": [
     "general liability",
     "property",
-    "commercial auto",
-    "equipment"
+    "commercial auto"
    ],
    "limits": null,
    "priceFrom": null,
@@ -10225,11 +10184,7 @@
     "company events"
    ],
    "notCovered": [],
-   "policies": [
-    "general liability",
-    "commercial auto",
-    "workers' compensation"
-   ],
+   "policies": [],
    "limits": null,
    "priceFrom": null,
    "deductible": null,
@@ -10446,7 +10401,6 @@
   "slug": "hub-international",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "water-slides",
    "amusement-parks",
    "events"
@@ -10502,50 +10456,6 @@
     "Parks and events are separate programs: the event program refuses rides, the park team insures them",
     "More than 700 offices in North America"
    ]
-  }
- },
- {
-  "name": "Hudson Bailey Insurance",
-  "website": "https://hudsonbaileyins.com/",
-  "page": "https://hudsonbaileyins.com/party-rental-program",
-  "place": "Lewisville, TX",
-  "us": true,
-  "phone": null,
-  "does": [
-   "Party rentals"
-  ],
-  "group": "inflatables",
-  "note": null,
-  "states": null,
-  "base": "tx",
-  "agentsOnly": false,
-  "slug": "hudson-bailey-insurance",
-  "kind": "agency",
-  "covers": [
-   "party-rentals"
-  ],
-  "profile": {
-   "equipment": [],
-   "customers": [
-    "party rental companies"
-   ],
-   "notCovered": [],
-   "policies": [],
-   "limits": null,
-   "priceFrom": null,
-   "deductible": null,
-   "start": [
-    "online quote"
-   ],
-   "quoteUrl": "https://hudsonbaileyins.com/party-rental-program",
-   "turnaround": null,
-   "certificates": null,
-   "founded": null,
-   "carriers": [],
-   "members": [],
-   "offices": [],
-   "languages": [],
-   "goodToKnow": []
   }
  },
  {
@@ -10815,7 +10725,6 @@
   "slug": "iaapa-insurance-solutions",
   "kind": "program",
   "covers": [
-   "carnival-rides",
    "water-slides",
    "amusement-parks",
    "petting-zoos"
@@ -11020,8 +10929,6 @@
     "event liability",
     "event cancellation",
     "liquor liability",
-    "commercial auto",
-    "product liability",
     "workers' compensation"
    ],
    "limits": null,
@@ -11205,9 +11112,7 @@
   "does": [
    "Parks and fun centers",
    "Bounce houses and inflatables",
-   "Go-karts",
-   "Climbing walls",
-   "Zip lines"
+   "Go-karts"
   ],
   "group": "inflatables",
   "note": null,
@@ -11218,8 +11123,6 @@
   "kind": "agency",
   "covers": [
    "bounce-houses",
-   "climbing-walls",
-   "zip-lines",
    "go-karts",
    "amusement-parks"
   ],
@@ -11334,7 +11237,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -11932,7 +11834,6 @@
    "policies": [
     "general liability",
     "event cancellation",
-    "commercial auto",
     "product liability",
     "equipment"
    ],
@@ -12239,7 +12140,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -12261,26 +12161,24 @@
   }
  },
  {
-  "name": "JKJ Party Rental and Inflatable Insurance",
+  "name": "JKJ Inflatable Insurance Program",
   "website": "https://www.partyrentalinsure.com/jkj-inflatable-insurance-program",
   "page": null,
   "place": "Newtown, PA",
   "us": true,
   "phone": "800-343-0107",
   "does": [
-   "Bounce houses and inflatables",
-   "Party rentals"
+   "Bounce houses and inflatables"
   ],
   "group": "inflatables",
   "note": null,
   "states": null,
   "base": "pa",
   "agentsOnly": false,
-  "slug": "jkj-party-rental-and-inflatable-insurance",
+  "slug": "jkj-inflatable-insurance-program",
   "kind": "agency",
   "covers": [
-   "bounce-houses",
-   "party-rentals"
+   "bounce-houses"
   ],
   "profile": {
    "equipment": [
@@ -12338,7 +12236,6 @@
    "customers": [
     "festivals",
     "weddings and private parties",
-    "fundraisers and nonprofits",
     "concerts",
     "company events"
    ],
@@ -12521,8 +12418,7 @@
    "policies": [
     "general liability",
     "liquor liability",
-    "commercial auto",
-    "equipment"
+    "commercial auto"
    ],
    "limits": null,
    "priceFrom": null,
@@ -12886,10 +12782,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "product liability",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -14152,16 +14045,14 @@
     "weddings and private parties",
     "fundraisers and nonprofits",
     "concerts",
-    "company events",
-    "caterers"
+    "company events"
    ],
    "notCovered": [],
    "policies": [
     "general liability",
     "event cancellation",
     "liquor liability",
-    "equipment",
-    "workers' compensation"
+    "equipment"
    ],
    "limits": null,
    "priceFrom": null,
@@ -14268,10 +14159,12 @@
    "carnival-rides",
    "bounce-houses",
    "party-rentals",
+   "mechanical-bulls",
    "climbing-walls",
    "zip-lines",
    "go-karts",
    "amusement-parks",
+   "petting-zoos",
    "food-stands",
    "events"
   ],
@@ -14675,7 +14568,6 @@
   "phone": "877-872-4578",
   "does": [
    "Parks and fun centers",
-   "Water slides",
    "Events"
   ],
   "group": "parks",
@@ -14686,7 +14578,6 @@
   "slug": "main-street-insurance-group",
   "kind": "agency",
   "covers": [
-   "water-slides",
    "amusement-parks",
    "events"
   ],
@@ -15789,8 +15680,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -15891,7 +15781,6 @@
   "slug": "mithril1-insurance-services-llc",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "bounce-houses",
    "water-slides",
    "party-rentals",
@@ -16146,7 +16035,13 @@
   "phone": "877-244-9090",
   "does": [
    "Bounce houses and inflatables",
-   "Events"
+   "Events",
+   "Haunted houses",
+   "Climbing walls",
+   "Zip lines",
+   "Parks and fun centers",
+   "Petting zoos and pony rides",
+   "Food trucks and trailers"
   ],
   "group": "inflatables",
   "note": null,
@@ -16172,6 +16067,12 @@
   "kind": "agency",
   "covers": [
    "bounce-houses",
+   "climbing-walls",
+   "zip-lines",
+   "amusement-parks",
+   "haunted-houses",
+   "petting-zoos",
+   "food-stands",
    "events"
   ],
   "profile": {
@@ -16256,8 +16157,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -16366,8 +16266,7 @@
   "phone": "401-433-4000",
   "does": [
    "Parks and fun centers",
-   "Zip lines",
-   "Mechanical rides"
+   "Zip lines"
   ],
   "group": "parks",
   "note": null,
@@ -16377,7 +16276,6 @@
   "slug": "naughton-insurance",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "zip-lines",
    "amusement-parks"
   ],
@@ -16937,9 +16835,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -17056,7 +16952,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -17179,7 +17074,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -17411,8 +17305,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -17645,7 +17538,6 @@
   "slug": "party-rental-insurance-advisors",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "bounce-houses",
    "water-slides",
    "party-rentals",
@@ -18171,7 +18063,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -18812,7 +18703,6 @@
   "slug": "professional-program-insurance-brokerage",
   "kind": "program",
   "covers": [
-   "carnival-rides",
    "trackless-trains",
    "petting-zoos",
    "food-stands",
@@ -18937,7 +18827,7 @@
   "name": "Provident Financial Group",
   "website": "https://providentfgp.com/",
   "page": "https://providentfgp.com/insurance/amusement-entertainment-liability",
-  "place": null,
+  "place": "Mendham, NJ",
   "us": true,
   "phone": "866-964-6660",
   "does": [
@@ -18978,7 +18868,7 @@
    "vt",
    "wa"
   ],
-  "base": null,
+  "base": "nj",
   "agentsOnly": false,
   "slug": "provident-financial-group",
   "kind": "agency",
@@ -19203,9 +19093,7 @@
    "policies": [
     "general liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -20620,7 +20508,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -21086,7 +20973,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -21228,7 +21114,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -21430,8 +21315,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -21606,9 +21490,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -21873,7 +21755,6 @@
   "does": [
    "Bounce houses and inflatables",
    "Party rentals",
-   "Food trucks and trailers",
    "Events"
   ],
   "group": "inflatables",
@@ -21889,7 +21770,6 @@
   "covers": [
    "bounce-houses",
    "party-rentals",
-   "food-stands",
    "events"
   ],
   "profile": {
@@ -21905,8 +21785,7 @@
    ],
    "customers": [
     "party and event rental businesses",
-    "event and trade show services",
-    "food trucks and caterers"
+    "event and trade show services"
    ],
    "notCovered": [],
    "policies": [],
@@ -22326,7 +22205,6 @@
   "slug": "southwest-commercial-insurance",
   "kind": "agency",
   "covers": [
-   "carnival-rides",
    "bounce-houses",
    "party-rentals",
    "amusement-parks",
@@ -22659,7 +22537,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -22986,9 +22863,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -23112,7 +22987,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -24181,7 +24055,6 @@
     "general liability",
     "liquor liability",
     "commercial auto",
-    "equipment",
     "workers' compensation"
    ],
    "limits": null,
@@ -24596,9 +24469,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,
@@ -25195,8 +25066,7 @@
    ],
    "customers": [
     "food vendors at fairs and festivals",
-    "bounce house operators",
-    "churches and nonprofits holding events"
+    "bounce house operators"
    ],
    "notCovered": [],
    "policies": [],
@@ -25333,7 +25203,6 @@
    "customers": [],
    "notCovered": [],
    "policies": [
-    "general liability",
     "event cancellation"
    ],
    "limits": null,
@@ -25826,9 +25695,7 @@
     "general liability",
     "event liability",
     "event cancellation",
-    "liquor liability",
-    "commercial auto",
-    "workers' compensation"
+    "liquor liability"
    ],
    "limits": null,
    "priceFrom": null,

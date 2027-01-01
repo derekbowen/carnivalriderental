@@ -22,12 +22,17 @@ export function insuranceGate(code: string): GateResult {
   return own ? gate : { indexable: false, reasons: [...gate.reasons, "nothing of its own state"] };
 }
 
-/** A company's page needs enough of its own: how to reach it, and at least four kinds of fact about it. */
+/**
+ * A company's page needs something only it says: many local agencies use the same ready-made website, with the same event
+ * customers and the same policies, and a hundred pages that read alike help nobody. Those stay listed, with a page for
+ * visitors, but out of search engines.
+ */
 export function insurerGate(i: Insurer): GateResult {
   const p = i.profile;
-  const facts = [i.place, i.phone, i.states?.length, i.covers.length > 1, p.equipment.length > 2, p.customers.length, p.policies.length, p.notCovered.length, p.limits ?? p.priceFrom, p.start.length, p.turnaround ?? p.certificates, p.founded, p.carriers.length, p.members.length, p.goodToKnow.length].filter(Boolean).length;
+  const own = [i.covers.length > 2, p.equipment.length > 2, p.notCovered.length, p.limits ?? p.priceFrom, p.turnaround ?? p.certificates, p.founded, p.carriers.length, p.members.length, p.goodToKnow.length].filter(Boolean).length;
+  const reach = !!(i.phone ?? p.quoteUrl ?? i.place ?? i.states);
   const gate = industryGate(INDUSTRY_FLOOR);
-  return facts >= 4 ? gate : { indexable: false, reasons: [...gate.reasons, `only ${facts} facts about it`] };
+  return own >= 1 && reach ? gate : { indexable: false, reasons: [...gate.reasons, own ? "no phone, place or state" : "says nothing of its own"] };
 }
 
 /** Every page of the industry directory, for the sitemap and the release check. */
