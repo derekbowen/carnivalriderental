@@ -29,7 +29,7 @@ export function insuranceGate(code: string): GateResult {
  */
 export function insurerGate(i: Insurer): GateResult {
   const p = i.profile;
-  const own = [i.covers.length > 2, p.equipment.length > 2, p.notCovered.length, p.limits ?? p.priceFrom, p.turnaround ?? p.certificates, p.founded, p.carriers.length, p.members.length, p.goodToKnow.length].filter(Boolean).length;
+  const own = [!i.readyMade && i.covers.length > 2, !i.readyMade && p.equipment.length > 2, p.notCovered.length, p.limits ?? p.priceFrom, p.turnaround ?? p.certificates, p.founded, p.carriers.length, p.members.length, p.goodToKnow.length].filter(Boolean).length;
   const reach = !!(i.phone ?? p.quoteUrl ?? i.place ?? i.states);
   const gate = industryGate(INDUSTRY_FLOOR);
   return own >= 1 && reach ? gate : { indexable: false, reasons: [...gate.reasons, own ? "no phone, place or state" : "says nothing of its own"] };

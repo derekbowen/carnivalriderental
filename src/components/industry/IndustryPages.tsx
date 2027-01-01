@@ -14,7 +14,7 @@ const PARKS = { name: "Amusement parks", path: paths.industryList("amusement-par
 // ------------------------------------------------------------------------------ /industry
 export const HUB_META = {
   title: "Carnival Industry Directory: Parks, Insurance, Makers",
-  description: "Amusement parks by state, companies that insure portable rides, ride manufacturers, and carnival game and prize suppliers. Free, with a link to each one.",
+  description: "Amusement parks and ride insurance by state, ride manufacturers, and carnival game and prize suppliers. Free, with a link to each one.",
 };
 export function IndustryHub() {
   const cards = [

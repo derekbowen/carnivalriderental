@@ -48,6 +48,8 @@ export interface Insurer extends Company {
   /** Its page: /industry/insurance-companies/{slug}. Never changes once live. */
   slug: string;
   kind: "carrier" | "program" | "agency";
+  /** Its page on this is ready-made text that many agencies use; keeps our page out of search engines unless it says more. */
+  readyMade: boolean;
   /** Ids from covers.ts: what its own website says it insures. */
   covers: string[];
   profile: InsurerProfile;

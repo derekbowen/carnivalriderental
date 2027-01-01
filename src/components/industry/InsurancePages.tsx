@@ -65,25 +65,30 @@ export const InsurerCard = ({ i }: { i: Insurer }) => (
 );
 const Cards = ({ list, testid }: { list: Insurer[]; testid: string }) => <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid={testid}>{list.map((i) => <InsurerCard key={i.slug} i={i} />)}</ul>;
 
-/** A long list, short: one line per company under the state its office is in. */
+/** One line per company. */
+const Lines = ({ list, town = true }: { list: Insurer[]; town?: boolean }) => (
+  <ul className="mt-1">
+    {list.map((i) => (
+      <li key={i.slug} className="border-t border-line py-2 text-sm" data-covers={i.covers.join(" ")} data-testid="insurer">
+        <Link href={paths.insurer(i.slug)} className="font-semibold hover:underline">{i.name}</Link>
+        {i.place && <span className="text-ink-soft"> · {town ? i.place.split(", ")[0] : i.place}</span>}
+        {i.phone && <> · <a className="whitespace-nowrap hover:underline" href={tel(i.phone)}>{i.phone}</a></>}
+      </li>
+    ))}
+  </ul>
+);
+/** A long list, short: every company under the state its office is in. */
 export function ByState({ list }: { list: Insurer[] }) {
-  const line = (i: Insurer) => (
-    <li key={i.slug} className="border-t border-line py-2 text-sm" data-covers={i.covers.join(" ")} data-testid="insurer">
-      <Link href={paths.insurer(i.slug)} className="font-semibold hover:underline">{i.name}</Link>
-      {i.place?.includes(",") && <span className="text-ink-soft"> · {i.place.split(",")[0]}</span>}
-      {i.phone && <> · <a className="whitespace-nowrap hover:underline" href={tel(i.phone)}>{i.phone}</a></>}
-    </li>
-  );
   const none = list.filter((i) => !i.base);
   return (
     <div className="mt-4 gap-x-10 sm:columns-2" data-testid="by-state">
       {insuranceStates().map((s) => ({ s, of: list.filter((i) => i.base === s.code) })).filter((g) => g.of.length).map(({ s, of }) => (
-        <div key={s.code} className="mb-6 break-inside-avoid">
+        <div key={s.code} className="mb-6 break-inside-avoid-column">
           <h3 className="text-lg"><Link href={paths.industryInsurance(s.slug)} className="hover:underline">{s.name}</Link></h3>
-          <ul className="mt-1">{of.map(line)}</ul>
+          <Lines list={of} />
         </div>
       ))}
-      {none.length > 0 && <div className="mb-6 break-inside-avoid"><h3 className="text-lg">Office not named</h3><ul className="mt-1">{none.map(line)}</ul></div>}
+      {none.length > 0 && <div className="mb-6 break-inside-avoid-column"><h3 className="text-lg">Office not named</h3><Lines list={none} /></div>}
     </div>
   );
 }
@@ -347,14 +352,25 @@ function StateLaw({ state }: { state: State }) {
   );
 }
 
-const Section = ({ id, title, text, list }: { id: string; title: string; text: string; list: Insurer[] }) =>
-  list.length === 0 ? null : (
+const Section = ({ id, title, text, list }: { id: string; title: string; text: string; list: Insurer[] }) => {
+  // General agencies with one ready-made page on this: worth a call, not worth a card each.
+  const own = list.filter((i) => !i.readyMade);
+  const general = list.filter((i) => i.readyMade);
+  return list.length === 0 ? null : (
     <section className="mt-12" aria-labelledby={id} data-group>
       <h2 id={id} className="text-2xl">{title}</h2>
       <p className="mt-1 max-w-3xl text-ink-soft">{text}</p>
-      <Cards list={list} testid={id} />
+      {own.length > 0 && <Cards list={own} testid={id} />}
+      {general.length > 0 && (
+        <div className="mt-6" data-group>
+          <h3 className="text-lg">{own.length ? "More general agencies" : "General agencies"}</h3>
+          <p className="text-sm text-ink-soft">They sell all kinds of insurance and have a page on events, food stands, parks or haunted houses.</p>
+          <div className="mt-2 gap-x-10 sm:columns-2"><Lines list={general} town={id === "based"} /></div>
+        </div>
+      )}
     </section>
   );
+};
 
 export function StateInsurancePage({ state }: { state: State }) {
   const path = paths.industryInsurance(state.slug);
