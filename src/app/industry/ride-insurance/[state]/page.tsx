@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { StateInsurancePage, stateInsuranceMeta } from "@/components/industry/IndustryPages";
+import { StateInsurancePage, stateInsuranceMeta } from "@/components/industry/InsurancePages";
 import { insuranceStates } from "@/lib/industry";
 import { insuranceGate } from "@/lib/industry/gate";
 import { seoMetadata } from "@/lib/seo/metadata";

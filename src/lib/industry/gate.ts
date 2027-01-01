@@ -1,7 +1,8 @@
 import { publicIndexingEnabled } from "../config";
 import type { GateResult } from "../seo/publication";
 import { paths } from "../seo/routes";
-import { insuranceStates, insurersIn, LISTS, parks, parksIn, parkStates, rideLaw } from "./index";
+import { COVERS } from "./covers";
+import { insuranceStates, insurers, insurersFor, insurersIn, LISTS, parks, parksIn, parkStates, rideLaw, type Insurer } from "./index";
 
 /** A list shorter than this has too little to find in it for a search engine to send people to. */
 export const INDUSTRY_FLOOR = 3;
@@ -21,6 +22,14 @@ export function insuranceGate(code: string): GateResult {
   return own ? gate : { indexable: false, reasons: [...gate.reasons, "nothing of its own state"] };
 }
 
+/** A company's page needs enough of its own: how to reach it, and at least four kinds of fact about it. */
+export function insurerGate(i: Insurer): GateResult {
+  const p = i.profile;
+  const facts = [i.place, i.phone, i.states?.length, i.covers.length > 1, p.equipment.length > 2, p.customers.length, p.policies.length, p.notCovered.length, p.limits ?? p.priceFrom, p.start.length, p.turnaround ?? p.certificates, p.founded, p.carriers.length, p.members.length, p.goodToKnow.length].filter(Boolean).length;
+  const gate = industryGate(INDUSTRY_FLOOR);
+  return facts >= 4 ? gate : { indexable: false, reasons: [...gate.reasons, `only ${facts} facts about it`] };
+}
+
 /** Every page of the industry directory, for the sitemap and the release check. */
 export const industryRoutes = (): { path: string; family: string; gate: GateResult }[] => [
   { path: paths.industry(), family: "industry", gate: industryGate(parks.length) },
@@ -28,4 +37,6 @@ export const industryRoutes = (): { path: string; family: string; gate: GateResu
   ...LISTS.map((l) => ({ path: paths.industryList(l.id), family: "industry", gate: industryGate(l.companies.length) })),
   ...parkStates().map((s) => ({ path: paths.industryParks(s.slug), family: "industry-parks", gate: industryGate(parksIn(s.code).length) })),
   ...insuranceStates().map((s) => ({ path: paths.industryInsurance(s.slug), family: "industry-insurance", gate: insuranceGate(s.code) })),
+  ...COVERS.filter((c) => insurersFor(c.id).length > 0).map((c) => ({ path: paths.insuranceFor(c.id), family: "industry-insurance", gate: industryGate(insurersFor(c.id).length) })),
+  ...insurers.map((i) => ({ path: paths.insurer(i.slug), family: "industry-insurer", gate: insurerGate(i) })),
 ];

@@ -31,7 +31,7 @@ test("the industry directory is a third side: parks, insurers, ride makers, game
   await page.getByTestId("side-tabs").getByRole("link", { name: "Industry" }).click();
   await expect(page).toHaveURL(/\/industry$/);
   await expect(page.getByTestId("side-tabs").getByRole("link", { name: "Industry" })).toHaveAttribute("aria-current", "true");
-  for (const name of ["Amusement parks", "Ride insurance", "Ride makers", "Game suppliers"]) await expect(page.getByRole("contentinfo").or(page.getByRole("banner")).getByRole("link", { name }).first()).toBeAttached();
+  for (const name of ["Amusement parks", "Insurance", "Ride makers", "Game suppliers"]) await expect(page.getByRole("contentinfo").or(page.getByRole("banner")).getByRole("link", { name }).first()).toBeAttached();
   await page.goto("/industry/amusement-parks/california");
   await expect(page.getByTestId("parks").getByRole("listitem").filter({ hasText: "Santa Cruz Beach Boardwalk" }).getByRole("link")).toHaveAttribute("rel", /nofollow/);
   await page.goto("/industry/ride-insurance");
@@ -45,7 +45,21 @@ test("the industry directory is a third side: parks, insurers, ride makers, game
     await page.goto(short);
     await expect(page).toHaveURL(/\/industry\/ride-insurance\/california$/);
   }
-  for (const gone of ["/industry/nothing", "/industry/amusement-parks/nowhere", "/industry/ride-insurance/nowhere"]) expect((await page.goto(gone))?.status()).toBe(404);
+  // "What do you need insured?" keeps only the companies that name it, and each one has a page.
+  const shown = page.locator('[data-testid="insurer"]:visible');
+  const everything = await shown.count();
+  await page.getByTestId("insured-filter").getByText("Bounce houses", { exact: true }).click();
+  expect(await shown.count()).toBeLessThan(everything);
+  for (const covers of await shown.evaluateAll((cards) => cards.map((c) => c.getAttribute("data-covers")))) expect(covers).toContain("bounce-houses");
+  const name = (await shown.first().getByRole("link").first().innerText()).trim();
+  await shown.first().getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/industry\/insurance-companies\/[a-z0-9-]+$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  await expect(page.getByTestId("insurer-facts")).toBeVisible();
+  await page.getByTestId("insures").getByRole("link", { name: "Bounce houses" }).click();
+  await expect(page).toHaveURL(/\/industry\/insurance-for\/bounce-houses$/);
+  await expect(page.getByTestId("insurer").filter({ hasText: name })).toHaveCount(1);
+  for (const gone of ["/industry/nothing", "/industry/amusement-parks/nowhere", "/industry/ride-insurance/nowhere", "/industry/insurance-companies/nobody", "/industry/insurance-for/nothing"]) expect((await page.goto(gone))?.status()).toBe(404);
 });
 
 test("every ad has a page: price, date, what the thing is, what others ask, and a link to the seller's ad", async ({ page, request }) => {

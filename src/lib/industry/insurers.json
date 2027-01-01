@@ -16,7 +16,34 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "a-e-r-i-a",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Alishahi Insurance",
@@ -34,7 +61,32 @@
   "note": "Its page also lists which insurers write rides.",
   "states": "all",
   "base": "ca",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "alishahi-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "ALKEME Insurance Services",
@@ -53,7 +105,34 @@
   "note": null,
   "states": "all",
   "base": "ca",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "alkeme-insurance-services",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "water-slides",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Boring Insurance Agency",
@@ -72,7 +151,34 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "boring-insurance-agency",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "climbing-walls",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Bounce House Insurance",
@@ -88,7 +194,31 @@
   "note": null,
   "states": null,
   "base": "ca",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "bounce-house-insurance",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Brown & Riding",
@@ -110,7 +240,37 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "brown-and-riding",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "water-slides",
+   "mechanical-bulls",
+   "zip-lines",
+   "go-karts",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "CG Insurance Group",
@@ -131,7 +291,36 @@
   "note": null,
   "states": null,
   "base": "md",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "cg-insurance-group",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "mechanical-bulls",
+   "trackless-trains",
+   "zip-lines",
+   "go-karts",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Contractors Choice Agency",
@@ -148,7 +337,32 @@
   "note": null,
   "states": "all",
   "base": "az",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "contractors-choice-agency",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "food-stands"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Cory Washington & Co.",
@@ -168,7 +382,34 @@
   "note": null,
   "states": "all",
   "base": "nv",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "cory-washington-and-co",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "water-slides",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Eventure Insurance",
@@ -186,7 +427,33 @@
   "note": null,
   "states": "all",
   "base": "or",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "eventure-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Family Entertainment Center Insurance",
@@ -206,7 +473,35 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "family-entertainment-center-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "mechanical-bulls",
+   "climbing-walls",
+   "go-karts",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "First Commercial Insurance Agency",
@@ -243,7 +538,37 @@
    "tx"
   ],
   "base": "fl",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "first-commercial-insurance-agency",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "mechanical-bulls",
+   "trackless-trains",
+   "climbing-walls",
+   "zip-lines",
+   "go-karts"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "First Underwriters Insurance Brokers",
@@ -260,7 +585,32 @@
   "note": null,
   "states": null,
   "base": "wa",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "first-underwriters-insurance-brokers",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Haas & Wilkerson Insurance",
@@ -279,7 +629,34 @@
   "note": null,
   "states": null,
   "base": "ks",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "haas-and-wilkerson-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Ieuter Insurance Group",
@@ -299,7 +676,33 @@
    "mi"
   ],
   "base": "mi",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "ieuter-insurance-group",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "water-slides",
+   "go-karts"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Kaliff Insurance",
@@ -316,7 +719,32 @@
   "note": null,
   "states": null,
   "base": "tx",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "kaliff-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Kelly Insurance Group",
@@ -338,7 +766,36 @@
   "note": null,
   "states": null,
   "base": "pa",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "kelly-insurance-group",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "mechanical-bulls",
+   "climbing-walls",
+   "zip-lines",
+   "food-stands"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Kevin Brown Insurance Agency",
@@ -358,7 +815,33 @@
    "nj"
   ],
   "base": "nj",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "kevin-brown-insurance-agency",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Kinro Insurance Services",
@@ -374,7 +857,31 @@
   "note": null,
   "states": null,
   "base": "ca",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "kinro-insurance-services",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Liberty United Insurance Services",
@@ -393,7 +900,34 @@
   "note": null,
   "states": "all",
   "base": "ca",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "liberty-united-insurance-services",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "climbing-walls",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "McGowan Allied Specialty Insurance",
@@ -413,7 +947,34 @@
   "note": null,
   "states": "all",
   "base": "oh",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "mcgowan-allied-specialty-insurance",
+  "kind": "program",
+  "covers": [
+   "carnival-rides",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Mesanko Insurance",
@@ -435,7 +996,34 @@
    "nj"
   ],
   "base": "nj",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "mesanko-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "water-slides",
+   "amusement-parks",
+   "food-stands"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Mithril1 Insurance Services LLC",
@@ -454,7 +1042,32 @@
    "ca"
   ],
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "mithril1-insurance-services-llc",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "water-slides"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Moon Insurance",
@@ -476,7 +1089,35 @@
    "tx"
   ],
   "base": "tx",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "moon-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "mechanical-bulls",
+   "trackless-trains",
+   "zip-lines"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Morency & Associates",
@@ -492,7 +1133,31 @@
   "note": null,
   "states": null,
   "base": "tn",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "morency-and-associates",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "National Indemnity Company",
@@ -513,7 +1178,34 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "national-indemnity-company",
+  "kind": "carrier",
+  "covers": [
+   "bounce-houses",
+   "water-slides",
+   "amusement-parks",
+   "haunted-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "OVD Insurance",
@@ -530,7 +1222,32 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "ovd-insurance",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "mechanical-bulls"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Paragon Insurance Holdings",
@@ -548,7 +1265,32 @@
   "note": null,
   "states": "all",
   "base": "ct",
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "paragon-insurance-holdings",
+  "kind": "program",
+  "covers": [
+   "bounce-houses",
+   "party-rentals"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Party Rental Insurance Advisors",
@@ -570,7 +1312,35 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "party-rental-insurance-advisors",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "mechanical-bulls",
+   "trackless-trains",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Prime Insurance Company",
@@ -593,7 +1363,37 @@
   "note": null,
   "states": "all",
   "base": "ut",
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "prime-insurance-company",
+  "kind": "carrier",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "water-slides",
+   "go-karts",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Pro Insurance Group, LLC",
@@ -611,7 +1411,33 @@
   "note": null,
   "states": null,
   "base": "il",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "pro-insurance-group-llc",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "mechanical-bulls",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Provident Financial Group",
@@ -657,7 +1483,35 @@
    "wa"
   ],
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "provident-financial-group",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "water-slides",
+   "zip-lines",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Really Easy Insurance",
@@ -674,7 +1528,32 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "really-easy-insurance",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "water-slides"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Risk Services of Louisiana",
@@ -691,7 +1570,32 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "risk-services-of-louisiana",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "mechanical-bulls"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "River Valley Underwriters",
@@ -712,7 +1616,33 @@
   "note": null,
   "states": null,
   "base": "ar",
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "river-valley-underwriters",
+  "kind": "program",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "party-rentals"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "RLI",
@@ -733,7 +1663,36 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "rli",
+  "kind": "carrier",
+  "covers": [
+   "carnival-rides",
+   "zip-lines",
+   "go-karts",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "SafePark USA",
@@ -753,7 +1712,34 @@
   "note": null,
   "states": "all",
   "base": "va",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "safepark-usa",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "mechanical-bulls",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Selective MUSIC",
@@ -772,7 +1758,34 @@
   "note": null,
   "states": null,
   "base": "az",
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "selective-music",
+  "kind": "carrier",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "go-karts",
+   "food-stands"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Sheaner Insurance",
@@ -792,7 +1805,33 @@
    "tx"
   ],
   "base": "tx",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "sheaner-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "go-karts"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Societies Insurance",
@@ -857,7 +1896,32 @@
    "wy"
   ],
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "societies-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Soma Insurance",
@@ -874,7 +1938,32 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "soma-insurance",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "water-slides"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Southwest Commercial Insurance",
@@ -891,7 +1980,32 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "southwest-commercial-insurance",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses",
+   "amusement-parks"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Specialty Insurance (Alliance Risk)",
@@ -911,7 +2025,34 @@
   "note": null,
   "states": "all",
   "base": "ny",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "specialty-insurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "amusement-parks",
+   "food-stands"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Specialty Insurance, Ltd.",
@@ -931,7 +2072,35 @@
   "note": null,
   "states": "all",
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "specialty-insurance-ltd",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "water-slides",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Tenet Insurance Services",
@@ -947,7 +2116,31 @@
   "note": null,
   "states": null,
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "tenet-insurance-services",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "TIS Insurance Services",
@@ -967,7 +2160,35 @@
   "note": null,
   "states": null,
   "base": "tn",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "tis-insurance-services",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "water-slides",
+   "go-karts",
+   "amusement-parks",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "United Coverage",
@@ -985,7 +2206,31 @@
    "ny"
   ],
   "base": null,
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "united-coverage",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "West Bend Insurance Company",
@@ -1003,7 +2248,33 @@
   "note": null,
   "states": null,
   "base": "wi",
-  "agentsOnly": true
+  "agentsOnly": true,
+  "slug": "west-bend-insurance-company",
+  "kind": "carrier",
+  "covers": [
+   "bounce-houses",
+   "climbing-walls",
+   "food-stands"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "Wexford Insurance",
@@ -1068,7 +2339,31 @@
    "wy"
   ],
   "base": "in",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "wexford-insurance",
+  "kind": "agency",
+  "covers": [
+   "bounce-houses"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "World Insurance Associates",
@@ -1088,7 +2383,34 @@
   "note": null,
   "states": null,
   "base": "nj",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "world-insurance-associates",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "mechanical-bulls",
+   "climbing-walls",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  },
  {
   "name": "XINSURANCE",
@@ -1111,6 +2433,38 @@
   "note": null,
   "states": "all",
   "base": "ut",
-  "agentsOnly": false
+  "agentsOnly": false,
+  "slug": "xinsurance",
+  "kind": "agency",
+  "covers": [
+   "carnival-rides",
+   "bounce-houses",
+   "water-slides",
+   "mechanical-bulls",
+   "trackless-trains",
+   "go-karts",
+   "amusement-parks",
+   "food-stands",
+   "events"
+  ],
+  "profile": {
+   "equipment": [],
+   "customers": [],
+   "notCovered": [],
+   "policies": [],
+   "limits": null,
+   "priceFrom": null,
+   "deductible": null,
+   "start": [],
+   "quoteUrl": null,
+   "turnaround": null,
+   "certificates": null,
+   "founded": null,
+   "carriers": [],
+   "members": [],
+   "offices": [],
+   "languages": [],
+   "goodToKnow": []
+  }
  }
 ]

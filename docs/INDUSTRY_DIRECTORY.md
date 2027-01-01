@@ -9,6 +9,8 @@ menu), never mixed with renting or buying, and everything on it is free.
 | `/industry/amusement-parks` and `/industry/amusement-parks/{state}` | `src/lib/industry/parks.json` |
 | `/industry/ride-insurance` | `src/lib/industry/insurers.json` |
 | `/industry/ride-insurance/{state}`, 50 pages (`/insurance/ca` and `/insurance/california` lead there) | the same list, and `src/lib/industry/ride-laws.json` |
+| `/industry/insurance-companies/{company}`, a page per insurer | its entry in `insurers.json` (`profile`) |
+| `/industry/insurance-for/{what}`: bounce houses, carnival rides, food stands ... | `src/lib/industry/covers.ts` (our words) and the same list |
 | `/industry/ride-manufacturers` | `src/lib/industry/makers.json` |
 | `/industry/game-suppliers` | `src/lib/industry/game-suppliers.json` |
 
@@ -50,6 +52,15 @@ them, and `null` when it doesn't say (then it is only on the state page of its o
 `not-in-law` (the ride law was read and has no such duty) or `null` (not confirmed; the page says so and names the state
 office). An amount is shown only with `required`. Laws change: check all fifty every January, and change the date in
 `StateLaw` (`IndustryPages.tsx`) only after doing so. A page with nothing of its own state is noindex (`insuranceGate`).
+
+## A page per insurer (founder, 2027-01-01)
+
+"Make like a nice profile for them ... basically like the best free advertising." Each company's page shows what it covers
+(`covers`, from `covers.ts`), the equipment it names, what it says it doesn't take, where it works, policies, published
+limits and prices, how to buy, and what to ask. Every fact comes from its own website; what it doesn't say is left out, not
+guessed. "Jumpers only" and the like (`specialty`) are worked out from `covers`. No people's names, no emails, no reviews or
+ratings, nothing copied word for word. A page with fewer than four kinds of fact is noindex (`insurerGate`). A company's
+`slug` never changes once live. We don't sell or arrange insurance and nobody pays to be listed.
 
 ## Keeping it right
 

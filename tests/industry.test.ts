@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { CompanyListPage, IndustryHub, ParksPage, StateInsurancePage, StateParksPage } from "@/components/industry/IndustryPages";
-import { insuranceStates, insurers, insurersIn, LISTS, parks, parkStates, rideLaw } from "@/lib/industry";
+import { CompanyListPage, IndustryHub, ParksPage, StateParksPage } from "@/components/industry/IndustryPages";
+import { InsuranceForPage, insurerMeta, InsurerPage, StateInsurancePage } from "@/components/industry/InsurancePages";
+import { insuranceStates, insurers, insurersFor, insurersIn, LISTS, parks, parkStates, rideLaw } from "@/lib/industry";
+import { COVERS } from "@/lib/industry/covers";
 import { industryRoutes } from "@/lib/industry/gate";
 import { US_STATES } from "@/lib/taxonomy";
 
@@ -41,7 +43,7 @@ describe("industry directory", () => {
   it("the pages show every entry, and links out carry no vote", () => {
     const pages = [IndustryHub(), ParksPage(), StateParksPage({ state: parkStates()[0] }), ...LISTS.map((list) => CompanyListPage({ list }))].map((p) => renderToStaticMarkup(p));
     expect(pages[1].match(/<li class="card p-4">/g)).toHaveLength(parks.length);
-    LISTS.forEach((l, i) => expect(pages[3 + i].match(/<li class="card flex h-full flex-col p-5">/g), l.id).toHaveLength(l.companies.length));
+    LISTS.forEach((l, i) => expect(pages[3 + i].match(/<li class="card flex h-full flex-col p-5"/g), l.id).toHaveLength(l.companies.length));
     for (const html of pages) for (const a of html.match(/<a [^>]*href="https?:[^>]*>/g) ?? []) expect(a).toMatch(/rel="nofollow/);
     for (const html of pages) expect(html).not.toMatch(/\b(best|trusted|recommended|verified) (insurer|insurance|compan|maker|supplier)/i);
   });
@@ -76,11 +78,40 @@ describe("industry directory", () => {
       const html = renderToStaticMarkup(StateInsurancePage({ state }));
       const { based, named, nationwide } = insurersIn(state.code);
       expect(html).toContain('data-testid="ride-law"');
-      expect(html.match(/<li class="card flex h-full flex-col p-5">/g) ?? []).toHaveLength(based.length + named.length);
-      expect(html.match(/<li class="border-t border-line py-3 text-sm">/g) ?? []).toHaveLength(nationwide.length);
+      expect(html.match(/data-testid="insurer"/g) ?? []).toHaveLength(based.length + named.length + nationwide.length);
       expect(html.match(/href="\/industry\/ride-insurance\/[a-z-]+"/g)).toHaveLength(49);
       expect(html).not.toMatch(/undefined|null|NaN/);
       for (const a of html.match(/<a [^>]*href="https?:[^>]*>/g) ?? []) expect(a).toMatch(/rel="nofollow/);
+    }
+  });
+
+  it("every insurer has its own page with what it covers, where it works and how to reach it", () => {
+    expect(new Set(insurers.map((i) => i.slug)).size).toBe(insurers.length);
+    const ids = new Set(COVERS.map((c) => c.id));
+    for (const i of insurers) {
+      expect(i.covers.length, i.name).toBeGreaterThan(0);
+      for (const c of i.covers) expect(ids.has(c), `${i.name} ${c}`).toBe(true);
+      expect(i.slug, i.name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      const html = renderToStaticMarkup(InsurerPage({ insurer: i }));
+      for (const c of i.covers) expect(html, i.name).toContain(`href="/industry/insurance-for/${c}"`);
+      if (i.phone) expect(html, i.name).toContain(i.phone);
+      if (Array.isArray(i.states)) for (const c of i.states) expect(html, `${i.name} ${c}`).toContain(`href="/industry/ride-insurance/${insuranceStates().find((s) => s.code === c)!.slug}"`);
+      expect(html, i.name).not.toMatch(/undefined|>null|NaN|\.\.(?!\.)/);
+      // A quote form is theirs, not ours: every link out is marked as a plain link, and nothing is rated or recommended.
+      for (const a of html.match(/<a [^>]*href="https?:[^>]*>/g) ?? []) expect(a, i.name).toMatch(/rel="nofollow/);
+      expect(`${html} ${JSON.stringify(i)}`, i.name).not.toMatch(/aggregateRating|\b(stars?|5-star|top-rated|award-winning)\b|\b(best|leading|trusted|recommended) (insur|agenc|compan|provider|program)/i);
+      expect(insurerMeta(i).title.length, i.name).toBeLessThanOrEqual(75);
+    }
+  });
+
+  it("each thing you can insure has a page with exactly the companies that name it", () => {
+    for (const cover of COVERS) {
+      const list = insurersFor(cover.id);
+      if (!list.length) continue;
+      const html = renderToStaticMarkup(InsuranceForPage({ cover }));
+      expect(html.match(/data-testid="insurer"/g), cover.id).toHaveLength(list.length);
+      // Our own general text: no amounts and no prices.
+      expect(`${cover.text} ${cover.ask.join(" ")}`, cover.id).not.toMatch(/[$\d]/);
     }
   });
 

@@ -45,6 +45,32 @@ export interface Insurer extends Company {
   base: string | null;
   /** Sells through insurance agents only. */
   agentsOnly: boolean;
+  /** Its page: /industry/insurance-companies/{slug}. Never changes once live. */
+  slug: string;
+  kind: "carrier" | "program" | "agency";
+  /** Ids from covers.ts: what its own website says it insures. */
+  covers: string[];
+  profile: InsurerProfile;
+}
+/** Everything else its own website says, for its page. Empty or null: it doesn't say. */
+export interface InsurerProfile {
+  equipment: string[];
+  customers: string[];
+  notCovered: string[];
+  policies: string[];
+  limits: string | null;
+  priceFrom: string | null;
+  deductible: string | null;
+  start: string[];
+  quoteUrl: string | null;
+  turnaround: string | null;
+  certificates: string | null;
+  founded: number | null;
+  carriers: string[];
+  members: string[];
+  offices: string[];
+  languages: string[];
+  goodToKnow: string[];
 }
 /** What a state's own law says about rides and insurance, each with the official page it was read on. */
 export interface RideLaw {
@@ -74,6 +100,31 @@ export const insurersIn = (code: string) => ({
   named: insurers.filter((i) => i.base !== code && named(i, code)),
   nationwide: insurers.filter((i) => i.base !== code && i.states === "all"),
 });
+export const insurerBySlug = (slug: string) => insurers.find((i) => i.slug === slug);
+export const insurersFor = (cover: string) => insurers.filter((i) => i.covers.includes(cover));
+/** In a few words, what kind of insurer it is, from what it says it covers. */
+export function specialty(i: Insurer): string {
+  const has = (...ids: string[]) => ids.some((id) => i.covers.includes(id));
+  const only = (...ids: string[]) => i.covers.length > 0 && i.covers.every((c) => ids.includes(c));
+  if (only("bounce-houses", "water-slides")) return "Jumpers only";
+  if (only("bounce-houses", "water-slides", "party-rentals", "mechanical-bulls", "trackless-trains")) return "Jumpers and party rentals";
+  if (i.covers.length >= 9) return "Nearly everything";
+  if (has("carnival-rides")) return has("bounce-houses") ? "Rides and jumpers" : "Carnival rides";
+  if (has("bounce-houses", "party-rentals")) return "Jumpers, party rentals and more";
+  if (only("food-stands")) return "Food stands and trucks";
+  if (only("events", "food-stands")) return "Events and vendors";
+  if (only("petting-zoos")) return "Animal attractions";
+  return has("amusement-parks", "go-karts", "zip-lines", "climbing-walls", "haunted-houses", "water-slides") ? "Parks and attractions" : "Events";
+}
+/** Others to call: the most in common first, then the same state. */
+export const similarInsurers = (i: Insurer, n = 6) =>
+  insurers
+    .filter((o) => o !== i)
+    .map((o) => ({ o, score: o.covers.filter((c) => i.covers.includes(c)).length / Math.max(o.covers.length, i.covers.length, 1) + (o.base && o.base === i.base ? 0.5 : 0) }))
+    .sort((a, b) => b.score - a.score || a.o.name.localeCompare(b.o.name))
+    .slice(0, n)
+    .map((x) => x.o);
+
 /** The 50 states: one insurance page each. */
 export const insuranceStates = () => US_STATES.filter((s) => s.code !== "dc");
 export const rideLaw = (code: string) => (RIDE_LAWS as RideLaw[]).find((l) => l.state === code);
@@ -96,7 +147,7 @@ export interface CompanyList {
 export const LISTS: CompanyList[] = [
   {
     id: "ride-insurance",
-    label: "Ride insurance",
+    label: "Insurance",
     h1: "Who insures carnival rides, bounce houses and fairs",
     title: "Carnival Ride & Bounce House Insurance Companies",
     description: "Insurance companies and agencies that say they cover carnival rides, inflatables, party rentals, parks, food stands and fairs, by state. With a link to each one.",
