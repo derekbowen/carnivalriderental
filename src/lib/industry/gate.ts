@@ -19,7 +19,7 @@ export function insuranceGate(code: string): GateResult {
   const { based, named, nationwide } = insurersIn(code);
   const own = based.length + named.length > 0 || !!rideLaw(code)?.insurance;
   const gate = industryGate(based.length + named.length + nationwide.length);
-  return own ? gate : { indexable: false, reasons: [...gate.reasons, "nothing of its own state"] };
+  return own ? gate : { indexable: false, reasons: [...gate.reasons, "only 0 facts of this state (need 1)"] };
 }
 
 /**
@@ -32,7 +32,7 @@ export function insurerGate(i: Insurer): GateResult {
   const own = [!i.readyMade && i.covers.length > 2, !i.readyMade && p.equipment.length > 2, p.notCovered.length, p.limits ?? p.priceFrom, p.turnaround ?? p.certificates, p.founded, p.carriers.length, p.members.length, p.goodToKnow.length].filter(Boolean).length;
   const reach = !!(i.phone ?? p.quoteUrl ?? i.place ?? i.states);
   const gate = industryGate(INDUSTRY_FLOOR);
-  return own >= 1 && reach ? gate : { indexable: false, reasons: [...gate.reasons, own ? "no phone, place or state" : "says nothing of its own"] };
+  return own >= 1 && reach ? gate : { indexable: false, reasons: [...gate.reasons, own ? "only 0 ways to reach them (need 1)" : "only 0 facts of its own (need 1)"] };
 }
 
 /** Every page of the industry directory, for the sitemap and the release check. */
