@@ -118,6 +118,7 @@ export function specialty(i: Insurer): string {
   if (has("carnival-rides")) return has("bounce-houses") ? "Rides and jumpers" : "Carnival rides";
   if (has("bounce-houses", "party-rentals")) return "Jumpers, party rentals and more";
   if (only("food-stands")) return "Food stands and trucks";
+  if (only("events")) return "Events";
   if (only("events", "food-stands")) return "Events and vendors";
   if (only("petting-zoos")) return "Animal attractions";
   return has("amusement-parks", "go-karts", "zip-lines", "climbing-walls", "haunted-houses", "water-slides") ? "Parks and attractions" : "Events";
