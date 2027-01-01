@@ -12,6 +12,14 @@ describe("inventory snapshot", () => {
     expect(raw).not.toMatch(/https?:\/\/(?!sharetribe\.imgix\.net)/);
     expect(raw).not.toMatch(/@[\w-]+\.(com|net|org|us)/);
   });
+  it("never shows a maximum height as the minimum", () => {
+    for (const r of RIDES) {
+      const fact = (label: string) => r.facts.find((f) => f.label === label)?.value ?? "";
+      const min = fact("Minimum rider height").split(" ")[0];
+      if (min) expect(fact("Rider rules"), r.title).not.toMatch(new RegExp(`^(Child must be at least 2 years old to ride )?${min}" max|^[^.;]*between \\d+ and ${min} inches tall`, "i"));
+    }
+  });
+
   it("cities are real Census places with coordinates", () => {
     expect(CITIES.length).toBeGreaterThan(1500);
     const austin = cityBySlugs("texas", "austin")!;
