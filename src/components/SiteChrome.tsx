@@ -70,14 +70,6 @@ export function SiteHeader() {
 const SUPPORT_EMAIL = `support@${BRAND.domain}`;
 const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["name"], typeof FacebookIcon> = { Facebook: FacebookIcon, Instagram: InstagramIcon, YouTube: YoutubeIcon };
 
-/**
- * Independent security scan of the public site (docs/SECURITY_SCAN_2026-10-15.md). The badge image and
- * the verification page are served by the scanner, so each page view makes one request to that host.
- */
-const VAS_SCAN = "0ea8a509a017260c07e6eb10dba2ffc24e3951eaf8508d930bef2ca3b2b8e13e";
-const VAS_VERIFY_URL = `https://vibeappscanner.com/verify/${VAS_SCAN}`;
-const VAS_BADGE_URL = `https://api.vibeappscanner.com/badge/${VAS_SCAN}.svg`;
-
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
@@ -161,6 +153,7 @@ export function SiteFooter() {
               title={BRAND.name}
               links={[
                 { href: paths.search(), label: "Find a ride" },
+                { href: paths.rentals(), label: "Party rentals" },
                 { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" },
                 { href: paths.guide("ride-owner-vs-rental-broker"), label: "Ride owner vs. rental broker" },
                 { href: paths.guide("carnival-ride-space-requirements"), label: "Ride space requirements" },
@@ -192,16 +185,12 @@ export function SiteFooter() {
         </div>
       </nav></Rent>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
           <p className="text-xs text-white/60">
             {BRAND.name} is owned and operated by {BRAND.legalEntity}.{" "}
             <Rent>Ride operators listed here are independent businesses. This directory is free. The rental itself, including price, availability, contract and payment, is agreed directly with the operator.</Rent>
             <Sale>The equipment here is advertised by others, on the sites we link to or with an ad placed here. We don&rsquo;t sell it, inspect it or take a fee. The sale is between buyer and seller.</Sale>
           </p>
-          <a href={VAS_VERIFY_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={VAS_BADGE_URL} alt="Audited by VAS" width={150} height={36} loading="lazy" />
-          </a>
         </div>
       </div>
     </footer>

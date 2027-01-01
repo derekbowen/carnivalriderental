@@ -55,6 +55,15 @@ h3,
   background-image: repeating-linear-gradient(90deg, #e5352b 0, #e5352b 28px, #ffffff 28px, #ffffff 56px);
 }
 
+/* A booth's awning with a scalloped edge (home page). --stripe: its colour. The mask cuts the half circles. */
+.booth-awning {
+  height: 30px;
+  background-image: repeating-linear-gradient(90deg, var(--stripe) 0, var(--stripe) 24px, #ffffff 24px, #ffffff 48px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 19px no-repeat, radial-gradient(circle at 50% 0, #000 11.5px, transparent 12px) 0 18px / 24px 12px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% 19px no-repeat, radial-gradient(circle at 50% 0, #000 11.5px, transparent 12px) 0 18px / 24px 12px repeat-x;
+  filter: drop-shadow(0 2px 2px rgb(11 27 63 / 0.35));
+}
+
 :focus-visible {
   outline: 2px solid var(--color-pop);
   outline-offset: 2px;

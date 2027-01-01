@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ipLocation, milesBetween, parseNear, PER_PAGE, rideFacts } from "@/lib/catalog/operator-search";
 import { operatorKeyFor, RIDES } from "@/lib/inventory";
-import { rideClassShowcase, rideDetail, searchRides } from "@/lib/inventory/listings";
+import { rideDetail, searchRides } from "@/lib/inventory/listings";
 import { paths } from "@/lib/seo/routes";
 
 const austin = { lat: 30.27, lng: -97.74 };
@@ -38,15 +38,6 @@ describe("ride search (committed snapshot, no live catalog)", () => {
     expect(JSON.stringify([d, searchRides({ origin: austin })])).not.toContain(key);
     for (const k of ["operator", "operatorId", "operatorKey", "companyName", "author", "lat", "lng"]) expect(Object.keys(d)).not.toContain(k);
     expect(rideDetail("00000000-0000-0000-0000-000000000000")).toBeNull();
-  });
-
-  it("the homepage showcase counts real rides with a real photo each", () => {
-    const show = rideClassShowcase();
-    expect(show.length).toBeGreaterThan(2);
-    for (const c of show) {
-      expect(c.count).toBe(RIDES.filter((r) => r.rideClass === c.id).length);
-      expect(fs.existsSync(path.join("public", c.photo!.src))).toBe(true);
-    }
   });
 
   it("detail facts: approved public fields only", () => {

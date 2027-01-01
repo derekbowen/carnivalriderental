@@ -26,7 +26,7 @@ export function RequestCta({ href, title, body }: { href: string; title: string;
 /** The standard CTA body on inventory pages: what the free search does, in one sentence. */
 export const CTA_BODY = "Tell us about your event and see what a ride costs. If you're ready to rent, you get who to call, compare their quotes and book with them. We take no commission or markup on the rental.";
 
-/** The four steps, in consumer language. Shown on the homepage and every category hub. */
+/** The four steps, in consumer language. Shown on every category hub and state page. */
 export const HOW_IT_WORKS = [
   { title: "Find the right rides", body: "Browse carnival rides by type and location. See photos, equipment details and the areas each operator serves." },
   { title: "Compare your options", body: "See several relevant rides and operators serving your area, instead of hunting through dozens of separate websites." },

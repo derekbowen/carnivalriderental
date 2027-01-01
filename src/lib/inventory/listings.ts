@@ -3,7 +3,7 @@
  * Sharetribe queries on 2026-12-26 (founder decision: the site runs without Sharetribe). Public facts
  * only; no operator identity or contact is in the snapshot.
  */
-import { isRideClass, milesBetween, PER_PAGE, RIDE_CLASSES, type LatLng, type OperatorCard, type SearchResult } from "../catalog/operator-search";
+import { isRideClass, milesBetween, PER_PAGE, type LatLng, type OperatorCard, type SearchResult } from "../catalog/operator-search";
 import { RIDES, toCard } from "./index";
 
 /** Rides nearest first from a point, optionally of one ride class. */
@@ -37,20 +37,4 @@ export function rideListingTitle(title: string, stateName: string | null): strin
   const where = stateName ? ` in ${stateName}` : "";
   const full = `${title} Carnival Ride Rental${where}`;
   return /\brides?\b/i.test(title) || full.length > 60 ? `${title} Rental${where}` : full;
-}
-
-export interface ClassShowcase {
-  id: string;
-  label: string;
-  count: number;
-  photo: { src: string; alt: string } | null;
-}
-
-/** Ride counts and one real photo per ride class (homepage "Browse by ride type"); empty classes are left out. */
-export function rideClassShowcase(): ClassShowcase[] {
-  return RIDE_CLASSES.flatMap((c) => {
-    const rides = RIDES.filter((r) => r.rideClass === c.id);
-    const pick = rides.find((r) => r.photo);
-    return rides.length ? [{ id: c.id, label: c.label, count: rides.length, photo: pick ? { src: pick.photo!, alt: pick.title } : null }] : [];
-  });
 }

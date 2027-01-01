@@ -47,4 +47,4 @@ The scanner also could not read discovery files or candidate source maps for the
 
 ## Badge
 
-The scanner's "Audited by VAS" badge is in the footer bottom bar (`src/components/SiteChrome.tsx`), added 2026-10-15 at the founder's request. It links to the scan's verification page. The image and that page are served by vibeappscanner.com, so every page view makes one request to that host; self-hosting the SVG would stop that but would freeze the badge at this scan.
+The scanner's "Audited by VAS" badge was in the footer from 2026-10-15 to 2027-01-01. It came off with the new home page (founder's yes, 2027-01-01) because the scanner had changed the picture to "Not Verified".

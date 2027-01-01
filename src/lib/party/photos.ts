@@ -143,7 +143,9 @@ export function partyPhoto(type: string, key: string, name = ""): PartyPhoto {
 }
 /** One photo that stands for a whole kind, on its own page and in the lists of kinds. */
 const FACE: Record<string, readonly string[]> = {
-  "food-carts-and-machines": ["popcorn"], "furniture-and-lounge": ["tent-tables-chairs"], "tents-barriers-and-support": ["tent"], "sound-lighting-and-screens": ["stage"], "staging-and-trussing": ["stage"],
+  "water-slides": ["water-slide-inflatable-wm-e18a8b20db"], "obstacle-courses": ["obstacle-course-wm-e72a0e6fd6"], "dry-slides": ["inflatable-slide-wm-73dd3d1d17"], "midway-and-booth-games": ["game-stand-2013632987"], "props-and-decor": ["backdrop"],
+  "photo-booths-and-photo-experiences": ["photo-booth"], "strength-testers-and-novelty-machines": ["high-striker"], "laser-tag-and-laser-mazes": ["laser-maze"], "drink-dessert-and-candy-stations": ["lemonade-2014631851"], "water-games-and-attractions": ["water-race"],
+  "food-carts-and-machines": ["popcorn"], "furniture-and-lounge": ["banquet-tables-2011636219"], "tents-barriers-and-support": ["tent"], "sound-lighting-and-screens": ["stage"], "staging-and-trussing": ["stage"],
   "giant-games": ["giant-games"], "bar-and-table-games": ["pool-table"], "arcade-games": ["arcade"], golf: ["mini-golf"], "climbing-walls": ["climbing-wall"], "bumper-cars": ["bumper-cars"], "ferris-wheel": ["ferris-wheel"],
   "zip-lines": ["zip-line"], "dunk-tanks": ["dunk-tank"], "mechanical-bulls": ["mechanical-bull"],
   "live-animals-and-hay-rides": ["petting-zoo"], "booths-and-midway-equipment": ["ticket-box"], "more-kiddie-rides": ["kiddie-cars"],
@@ -151,7 +153,7 @@ const FACE: Record<string, readonly string[]> = {
   "bounce-houses": ["bounce-house"], "chair-swing-ride": ["swings"], "bungee-and-spin": ["bungee-trampoline"], "dance-floors-podiums-and-cages": ["dance-floor"], "axe-archery-and-target-games": ["archery"], "foam-parties": ["foam"],
   "prize-wheels-and-money-booths": ["prize-wheel"], "casino-tables-and-equipment": ["casino"], "spinning-teacups": ["tea-cups"], "simulators-and-virtual-reality": ["driving-simulator"],
 };
-const FACE_ALIKE = new Set(["golf", "soccer", "football", "baseball", "staging-and-trussing", "sound-lighting-and-screens", "axe-archery-and-target-games", "casino-tables-and-equipment", "simulators-and-virtual-reality"]);
+const FACE_ALIKE = new Set(["midway-and-booth-games", "drink-dessert-and-candy-stations", "water-games-and-attractions", "golf", "soccer", "football", "baseball", "staging-and-trussing", "sound-lighting-and-screens", "axe-archery-and-target-games", "casino-tables-and-equipment", "simulators-and-virtual-reality"]);
 export function typePhoto(type: string): PartyPhoto {
   const face = FACE[type] ? photoFor(FACE[type], type) : null;
   return face ? { ...face, match: FACE_ALIKE.has(type) ? "alike" : "same" } : partyPhoto(type, type);

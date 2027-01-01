@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { NearMeButton } from "@/components/search/NearMeButton";
 import { RideResult } from "@/components/search/RideResult";
 import { ipLocation, isRideClass, parseNear, RIDE_CLASSES, US_CENTER, type OperatorCard } from "@/lib/catalog/operator-search";
+import { partyType, statesOf } from "@/lib/party";
 import { RIDE_TYPES, rideTypeFor, snapshotSearch } from "@/lib/inventory";
 import { searchRides } from "@/lib/inventory/listings";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
@@ -42,7 +44,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const where = exact ? "your location" : picked && pickedCenter ? picked.name : (approx ?? US_CENTER).label;
   const stateSlug = picked && pickedCenter ? picked.slug : undefined;
   const rideType = sp.type ? rideTypeFor(sp.type) : null;
-  const rideClass = !rideType && isRideClass(sp.class) ? sp.class : undefined;
+  // The home page's search box has one list for everything, so ?type= can also be a ride class or a kind of party rental.
+  const party = !rideType ? partyType(sp.type) : undefined;
+  if (party) redirect(picked && statesOf(party).some((s) => s.slug === picked.slug) ? paths.rental(`${party.id}/${picked.slug}`) : paths.rentalType(party.id));
+  const rideClass = rideType ? undefined : [sp.class, sp.type].find(isRideClass);
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const near = exact ? sp.near : undefined;
   const loc = { near, state: stateSlug };

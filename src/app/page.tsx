@@ -1,17 +1,18 @@
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, FerrisWheelIcon, MapPinIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, FerrisWheelIcon, MapPinIcon } from "lucide-react";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { HOW_IT_WORKS } from "@/components/RequestCta";
+import { Booths, Heading, NamedRides, Nearby, PricesAndGuides } from "@/components/home/HomeSections";
 import { TypeCards } from "@/components/party/PartyPages";
-import { PlaceholderImage } from "@/components/RideImage";
-import { RideResult } from "@/components/search/RideResult";
-import { FaqSection, JsonLd } from "@/components/pseo";
+import { PhotoCredit } from "@/components/PhotoCredit";
+import { JsonLd } from "@/components/pseo";
 import { CTA_LABEL, FREE_FAQ } from "@/lib/access/free-copy";
 import { ipLocation, US_CENTER } from "@/lib/catalog/operator-search";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/config";
+import { NAMED_RIDES, nearbyMix, SEARCH_CHOICES } from "@/lib/home";
 import { coreHubGate, operatorCount, RIDES } from "@/lib/inventory";
-import { rideClassShowcase, searchRides } from "@/lib/inventory/listings";
 import { PARTY_TYPES } from "@/lib/party";
+import { photoNamed } from "@/lib/photos";
+import { ANY_RIDE_COST, COST_RANGES, costText } from "@/lib/pricing/published-prices";
 import { FOOTER_CITIES, FOOTER_EVENTS } from "@/lib/seo/footer-links";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
@@ -28,71 +29,40 @@ export function generateMetadata() {
   return { title: TITLE, description: SITE_DESCRIPTION, alternates: { canonical: canonicalUrl("/") }, openGraph: { title: TITLE, description: SITE_DESCRIPTION, url: canonicalUrl("/"), images: [{ url: "/brand/carnival-ride-rental-logo.png", alt: BRAND.name }] }, robots: gate.indexable ? { index: true, follow: true } : { index: false, follow: true } };
 }
 
-const GUIDE = paths.guide("how-to-rent-carnival-rides");
-
-const COMPARISON = [
-  { label: "Finding rides", old: "Search many individual company websites", ours: "Browse equipment from operators across the country in one place" },
-  { label: "Who serves your area", old: "Guess which companies travel to you", ours: "Search by location and see rides from operators based near you" },
-  { label: "Comparing options", old: "Call one company at a time", ours: "Compare several relevant rides and operators side by side" },
-  { label: "If they can’t do your date", old: "Start over from scratch", ours: "Call the next operator on your list" },
-  { label: "Rental logistics", old: "Work out transport, power and insurance questions yourself", ours: "Use our buyer guide and checklist before you call" },
-];
-
-const BEFORE_YOU_RENT = [
-  { title: "Know your event", body: "Date, location, operating hours, attendance, age range and the ride types you want. Operators quote faster with the facts in hand." },
-  { title: "Know your site", body: "Setup area, surface, truck and trailer access, overhead lines and where power is. These decide what fits as much as budget does." },
-  { title: "Ask about logistics", body: "Transport and mobilization, generators and fuel, staffing, setup and teardown time. Requirements vary by ride and operator." },
-  { title: "Ask about paperwork", body: "Certificates of insurance, additional-insured requests, permits and inspections. Rules vary by venue, city and state." },
-];
-
-const WHAT_YOU_GET = [
-  "Company name, phone, email and website of the operators near you, as far as they list them",
-  "Every matching operator we can reach, not just one",
-  "The nearest operators first",
-  "Similar rides or a wider area when nobody near you has the one you want",
-  "A copy by email, so you can open the list again",
-  "Our guide to what to ask before you sign anything",
-  "You deal with the operator directly: no middleman",
-  "No fee, no commission, no markup on the rental",
-];
-
+const wheels = COST_RANGES.find((r) => r.id === "ferris-wheel")!;
 const FAQ: Faq[] = [
   { q: "Does Carnival Ride Rental rent the rides?", a: "No. Every ride here is listed by an independent carnival ride operator. We show their inventory, help you find the rides that fit your event and area, and, once you're ready to rent, give you the operators' contact details, free. The rental is arranged and paid directly with the operator." },
   { q: "Is a ride available on my date?", a: "Only the operator knows. A listing means an operator lists the ride and serves the area; it is not a confirmation that the ride is free on your date. Confirm availability with each operator you contact." },
-  { q: "How much does it cost to rent a carnival ride?", a: "Operators price per event. Travel distance, hours, crew, power, permits and insurance all change the figure, so operators quote after hearing your date, location and site details. We don't set or collect rental prices." },
+  { q: "How much does it cost to rent a carnival ride?", a: `The prices ${ANY_RIDE_COST.companies} U.S. rental companies publish run from ${costText(ANY_RIDE_COST)} for one ride, and a Ferris wheel from ${costText(wheels)}. Most operators price per event: travel distance, hours, crew, power, permits and insurance all change the figure, so they quote after hearing your date, location and site details. We don't set or collect rental prices.` },
   { ...FREE_FAQ },
   { q: "Why do you ask for my event and email?", a: "The ride, place and date decide which operators we show you, and we email you a copy of the list. We save your search and may pass it on to ride companies that can help with your event. The privacy page has the details." },
 ];
 
-/**
- * Hero: four real operator photos from the public snapshot, one each of a Ferris wheel, a thrill
- * ride, a family ride and a kiddie ride (deduplicated by photo). Deterministic, no network.
- */
-function heroShowcase(): { id: string; label: string; photo: { src: string; alt: string } }[] {
-  const used = new Set<string>();
-  const pick = (label: string, pred: (r: (typeof RIDES)[number]) => boolean) => {
-    const r = RIDES.find((x) => x.photo && pred(x) && !used.has(x.photo!));
-    if (!r) return null;
-    used.add(r.photo!);
-    return { id: r.id, label, photo: { src: r.photo!, alt: `${r.title}, a ${label.toLowerCase()} listed by an independent carnival operator` } };
-  };
-  return [
-    pick("Ferris wheel", (r) => r.rideType === "ferris-wheel"),
-    pick("Thrill ride", (r) => r.rideClass === "spectacular" || r.rideClass === "major"),
-    pick("Family ride", (r) => r.rideClass === "family"),
-    pick("Kiddie ride", (r) => r.rideClass === "kiddie"),
-  ].filter((x): x is NonNullable<typeof x> => !!x);
-}
+const STEPS = [
+  { title: "Pick your rides", body: "Look through real rides with photos, and see which companies are close to you." },
+  { title: "Tell us about your event", body: "The ride, the place, the date and your budget. We show what that kind of ride costs before you go on." },
+  { title: "Call the operators", body: "If you’re ready to rent, you get the phone, email and website of the companies near you. You agree the date, price and contract with them." },
+];
+const FREE_POINTS = ["No fee and no commission", "You deal with the ride company directly", "A copy of your list by email"];
 
+const HERO = photoNamed("ferris-wheel-2013633010")!;
+const HERO_MORE = ["carousel-2010640549", "family-coaster-2016630301", "swings-2013633014"].map((n) => photoNamed(n)!);
+
+/** Chips that link to pages: events and cities. */
+const Chips = ({ links }: { links: { href: string; label: string }[] }) => (
+  <ul className="mt-4 flex flex-wrap gap-2">
+    {links.map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface px-3.5 text-[15px] font-medium hover:border-ink">{l.label}</Link></li>)}
+  </ul>
+);
+
+/**
+ * The front door (founder, 2027-01-01): carnival rides first, every other part of the site one tap away, prices out in
+ * the open, and nothing said twice. Keep it short on phones: e2e/home.spec.ts holds it to a length.
+ */
 export default async function HomePage() {
   const approx = ipLocation(await headers());
-  const where = approx ?? US_CENTER;
-  const classes = rideClassShowcase();
-  const nearby = searchRides({ origin: where });
-  const total = classes.reduce((n, c) => n + c.count, 0) || RIDES.length;
-  const operators = operatorCount(RIDES);
-  const heroPhotos = heroShowcase();
-  const nearbyCards = nearby.cards.filter((c) => c.photo).slice(0, 8);
+  const nearby = nearbyMix(approx ?? US_CENTER, 8);
+  const total = RIDES.filter((r) => r.rideClass !== null).length;
   const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <>
@@ -107,30 +77,34 @@ export default async function HomePage() {
         })}
       />
 
-      {/* 1. Hero + search */}
-      <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10 lg:pb-24 lg:pt-16">
+      <section className="relative isolate overflow-hidden bg-ink text-white">
+        {/* On phones the big photo sits behind the headline instead of below the search. */}
+        <div className="absolute inset-x-0 top-0 -z-10 h-[360px] lg:hidden" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+          <img src={HERO.src} alt="" width={960} height={640} fetchPriority="high" className="h-full w-full object-cover object-[50%_30%]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/35 via-ink/55 to-ink" />
+        </div>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-8 pt-8 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10 lg:pb-16 lg:pt-14">
           <div className="lg:col-span-6">
             <p className="font-display text-lg font-semibold text-accent sm:text-xl">Adding a touch of magic to every event.</p>
-            <h1 className="mt-3 text-[42px] leading-[1.02] text-white sm:text-[58px] lg:text-[66px]">Carnival Ride Rentals Nationwide</h1>
-            <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/80">
-              Browse real carnival ride inventory from operators across the country. Find the rides that fit your event, then get the phone numbers and emails of the operators near you. Free.
+            <h1 className="mt-2 text-[42px] leading-[1.02] text-white sm:text-[58px] lg:text-[66px]">Carnival Ride Rentals Nationwide</h1>
+            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/90">
+              Look through {fmt(total)} carnival rides from {fmt(operatorCount(RIDES))} independent operators, then get the phone numbers and emails of the ones near you. Free.
             </p>
-            <form action={paths.search()} method="get" className="mt-8 rounded-2xl bg-surface p-5 text-ink shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)]" aria-label="Find carnival rides near your event">
-              <p className="mb-3 font-semibold">What are you looking for?</p>
+            <form action={paths.search()} method="get" data-chat-clear="" className="mt-6 rounded-2xl bg-surface p-5 text-ink shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)]" aria-label="Find carnival rides near your event">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="label">Ride type</span>
+                  <span className="label">What are you looking for?</span>
                   <span className="relative block">
                     <FerrisWheelIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pop" aria-hidden="true" />
-                    <select name="class" className="input pl-9" defaultValue="">
+                    <select name="type" className="input pl-9" defaultValue="">
                       <option value="">All carnival rides</option>
-                      {classes.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                      {SEARCH_CHOICES.map((g) => <optgroup key={g.group} label={g.group}>{g.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</optgroup>)}
                     </select>
                   </span>
                 </label>
                 <label className="block">
-                  <span className="label">Location</span>
+                  <span className="label">Where is your event?</span>
                   <span className="relative block">
                     <MapPinIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pop" aria-hidden="true" />
                     <select name="state" className="input pl-9" defaultValue="">
@@ -141,247 +115,79 @@ export default async function HomePage() {
                 </label>
               </div>
               <button className="btn-primary mt-4 w-full">Find carnival rides <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></button>
-              <p className="mt-3 text-center text-sm text-muted">
-                Browse {fmt(total)} carnival rides from {fmt(operators)} independent operators across the U.S. Availability for your date is confirmed with the operator.
-              </p>
             </form>
           </div>
-          <div className="lg:col-span-6">
-            {heroPhotos.length >= 4 ? (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={heroPhotos[0].photo.src} alt={heroPhotos[0].photo.alt} width={1200} height={900} fetchPriority="high" className="aspect-[4/3] w-full rounded-2xl object-cover" />
-                <div className="mt-4 grid grid-cols-3 gap-4">
-                  {heroPhotos.slice(1, 4).map((c) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={c.id} src={c.photo.src} alt={c.photo.alt} width={400} height={300} className="aspect-[4/3] w-full rounded-xl object-cover" />
-                  ))}
-                </div>
-                <p className="mt-3 text-xs text-white/55">Real rides from operator listings: {heroPhotos.map((c) => c.label.toLowerCase()).join(", ")}.</p>
-              </>
-            ) : (
-              <PlaceholderImage className="aspect-[4/3] w-full rounded-2xl" label="Carnival rides" />
-            )}
+          <div className="hidden lg:col-span-6 lg:block">
+            {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
+            <img src={HERO.src} alt={HERO.alt} width={960} height={640} className="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <div className="mt-4 grid grid-cols-3 gap-4">
+              {HERO_MORE.map((p) => (
+                // eslint-disable-next-line @next/next/no-img-element -- already the right size
+                <img key={p.src} src={p.src} alt={p.alt} width={960} height={640} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-white/60"><PhotoCredit photo={HERO} /></p>
           </div>
         </div>
       </section>
 
-      {/* 2. Browse by ride type */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20" aria-labelledby="categories-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="categories-heading" className="text-4xl">Browse carnival rides by type</h2>
-            <p className="mt-2 max-w-lg text-muted">Real rides from operator listings, nearest to you first. Pick a type to see what is available around your event.</p>
-          </div>
-          <Link href={paths.search()} className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent-strong">See all rides near you <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-        </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {classes.map((c, i) => (
-            <Link key={c.id} href={paths.search({ rideClass: c.id })} className={`group relative flex flex-col ${i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}`}>
-              {c.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={c.photo.src} alt={c.photo.alt} loading="lazy" width={800} height={500} className={`w-full rounded-xl object-cover ${i === 0 ? "aspect-[4/3] lg:aspect-auto lg:min-h-[360px] lg:flex-1" : "aspect-[16/10]"}`} />
-              ) : (
-                <PlaceholderImage className="aspect-[16/10] w-full rounded-xl" compact label={c.label} />
-              )}
-              <div className="mt-3 flex items-baseline justify-between gap-3">
-                <h3 className={i === 0 ? "text-3xl" : "text-xl"}>{c.label}</h3>
-                <span className="shrink-0 whitespace-nowrap text-xs text-muted">{fmt(c.count)} rides</span>
-              </div>
-              <ArrowUpRightIcon className="absolute right-3 top-3 h-8 w-8 rounded-full bg-surface p-2 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Booths />
+      <NamedRides rides={NAMED_RIDES} />
+      <Nearby cards={nearby} place={approx ? approx.label : "you"} />
+      <PricesAndGuides />
 
-      {/* 2b. Everything for a party that isn't a ride */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-10 lg:pb-20" aria-labelledby="party-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="party-heading" className="text-4xl">Party rentals</h2>
-            <p className="mt-2 max-w-lg text-muted">Bounce houses, water slides, games, tents and more from rental companies across the country.</p>
-          </div>
-          <Link href={paths.rentals()} className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent-strong">See all party rentals <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-        </div>
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-10 lg:pb-16" aria-labelledby="party-heading">
+        <Heading id="party-heading" title="Party rentals" more={{ href: paths.rentals(), label: "All party rentals" }}>Bounce houses, water slides, games, tents and more from rental companies across the country.</Heading>
         <TypeCards types={PARTY_TYPES.slice(0, 6).map((type) => ({ type, items: type.items }))} />
       </section>
 
-      {/* 3. Rides near the visitor */}
-      {nearbyCards.length > 0 && (
-        <section className="border-y border-line bg-surface" aria-labelledby="featured-heading">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 id="featured-heading" className="text-4xl">Carnival rides near {approx ? approx.label : "you"}</h2>
-                <p className="mt-2 max-w-lg text-muted">Nearest operators first, measured from their home base. Every card is a real ride an operator has listed.</p>
-              </div>
-              <Link href={paths.search()} className="btn-ghost">See all rides near you</Link>
-            </div>
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {nearbyCards.map((c) => <li key={c.id}><RideResult card={c} /></li>)}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* 4. How it works */}
       <section id="how-it-works" className="scroll-mt-16 bg-accent text-ink" aria-labelledby="how-heading">
         <div className="awning h-3" aria-hidden="true" />
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
-          <div className="grid gap-6 lg:grid-cols-12">
-            <h2 id="how-heading" className="text-4xl lg:col-span-5 lg:text-[52px] lg:leading-[1.02]">How {BRAND.name} works</h2>
-            <p className="text-[17px] leading-relaxed text-ink-soft lg:col-span-6 lg:col-start-7">
-              Independent carnival operators own, deliver and run the rides. We make their equipment easy to find and compare, then put you in direct contact with the companies that match your event.
-            </p>
-          </div>
-          <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((s, i) => (
-              <li key={s.title} className="flex flex-col rounded-2xl bg-surface p-6 shadow-[0_2px_0_0_#0B1B3F]">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pop font-display text-xl text-white">{i + 1}</span>
-                <h3 className="mt-5 font-sans text-lg font-bold leading-snug tracking-normal">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+          <h2 id="how-heading" className="text-[28px] leading-tight sm:text-4xl">How it works</h2>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex gap-4 md:block">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink font-display text-lg font-bold text-white" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="text-xl md:mt-3">{s.title}</h3>
+                  <p className="mt-1 text-[16px] leading-relaxed text-ink-soft">{s.body}</p>
+                </div>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* 5. Why finding carnival rides is hard, and the comparison */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20" aria-labelledby="trust-heading">
-        <div className="max-w-2xl">
-          <h2 id="trust-heading" className="text-4xl lg:text-[52px] lg:leading-[1.02]">Finding a carnival ride shouldn’t take a week of phone calls.</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted">
-            Most carnival companies are small, regional and busy on the road. Their websites are hard to find, their service areas are rarely written down, and the first one you reach may be booked on your date. We put their equipment in one place so you can see what exists near you before you pick up the phone.
-          </p>
-        </div>
-        <div className="mt-12 overflow-x-auto rounded-2xl border border-line bg-surface">
-          <table className="w-full min-w-[560px] text-left text-[15px]">
-            <caption className="sr-only">Finding a ride the traditional way compared with Carnival Ride Rental</caption>
-            <thead>
-              <tr className="border-b border-line">
-                <th scope="col" className="w-1/4 px-6 py-4"><span className="sr-only">Task</span></th>
-                <th scope="col" className="px-6 py-4 text-sm font-semibold text-muted">Traditional search</th>
-                <th scope="col" className="bg-ink px-6 py-4 text-sm font-semibold text-accent">{BRAND.name}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {COMPARISON.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row" className="px-6 py-4 font-semibold">{row.label}</th>
-                  <td className="px-6 py-4 text-muted"><span className="flex items-start gap-2"><XIcon className="mt-0.5 h-4 w-4 shrink-0 text-pop" aria-hidden="true" />{row.old}</span></td>
-                  <td className="bg-ink/[0.03] px-6 py-4 font-medium"><span className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-ok" aria-hidden="true" />{row.ours}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 6. Event types */}
-      <section className="border-y border-line bg-surface" aria-labelledby="events-heading">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 id="events-heading" className="text-4xl">Carnival rides for every kind of event</h2>
-              <p className="mt-2 max-w-xl text-muted">Which rides suit a school carnival, a company picnic or a church festival depends on your crowd’s ages and numbers. Each event guide explains what tends to work and what to ask.</p>
-            </div>
-            <Link href={paths.occasions()} className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent-strong">All event types <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-          </div>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {FOOTER_EVENTS.filter((e) => e.href !== paths.occasions()).map((e) => (
-              <li key={e.href}><Link href={e.href} className="flex min-h-14 items-center justify-between rounded-xl border border-line bg-canvas px-5 py-3 font-semibold hover:border-ink">{e.label} <ArrowRightIcon className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" /></Link></li>
-            ))}
+          <ul className="mt-8 flex flex-col gap-x-6 gap-y-2 font-semibold sm:flex-row sm:flex-wrap" data-testid="home-free">
+            {FREE_POINTS.map((x) => <li key={x} className="flex items-center gap-2"><CheckIcon className="h-5 w-5 shrink-0" aria-hidden="true" />{x}</li>)}
           </ul>
-        </div>
-      </section>
-
-      {/* 7. Popular locations */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10" aria-labelledby="places-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="places-heading" className="text-4xl">Carnival ride rentals by city</h2>
-            <p className="mt-2 max-w-xl text-muted">Each city page shows the rides from operators based within driving distance, by type, with the nearest first.</p>
-          </div>
-          <Link href={paths.directory()} className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent-strong">All locations <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-        </div>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {FOOTER_CITIES.map((c) => (
-            <li key={c.href}><Link href={c.href} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium hover:border-ink">{c.label}</Link></li>
-          ))}
-          <li><Link href={paths.directory()} className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 text-sm font-semibold text-white">Every state and city →</Link></li>
-        </ul>
-      </section>
-
-      {/* 8. Buyer education */}
-      <section className="bg-ink text-white" aria-labelledby="guide-heading">
-        <div className="awning h-3" aria-hidden="true" />
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="eyebrow text-accent">Before you rent</p>
-              <h2 id="guide-heading" className="mt-2 text-4xl text-white lg:text-[48px] lg:leading-[1.04]">What to know before you call a carnival company</h2>
-              <p className="mt-4 text-[17px] leading-relaxed text-white/75">Renting a ride is a logistics job: trucks, power, crew, insurance and weather. Our free guide walks through the questions operators will ask you, the questions you should ask them, and how to compare quotes.</p>
-              <Link href={GUIDE} className="btn-primary mt-6">Read the buyer guide <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-              <p className="mt-4 text-sm text-white/75">Comparing quotes from other rental companies? <Link href={paths.guide("ride-owner-vs-rental-broker")} className="font-semibold text-accent hover:underline">Ride owner vs. rental broker: what&rsquo;s the difference</Link></p>
-            </div>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {BEFORE_YOU_RENT.map((b) => (
-                <li key={b.title} className="rounded-2xl border border-white/15 bg-white/5 p-5">
-                  <h3 className="font-sans text-lg font-bold tracking-normal text-white">{b.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-white/70">{b.body}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href={paths.connect()} className="btn-dark">{CTA_LABEL}</Link>
+            <Link href={paths.accessPolicy()} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">More about the free directory</Link>
           </div>
         </div>
       </section>
 
-      {/* 9. What the free search gives */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20" aria-labelledby="access-heading">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <p className="eyebrow">Free directory</p>
-            <h2 id="access-heading" className="mt-2 text-4xl lg:text-[48px] lg:leading-[1.04]">Know who to call and what to ask.</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-muted">
-              Tell us the ride, your city and your date. We show you the carnival companies near you with that kind of ride and how to reach them, so you can compare quotes and book with them directly.
-            </p>
-            <p className="mt-4 text-sm text-muted">Nothing here is a booking: availability, price and the contract are agreed with the operator.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={paths.connect()} className="btn-primary">{CTA_LABEL} <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link href={paths.accessPolicy()} className="btn-ghost">How the free directory works</Link>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-line bg-surface p-7 lg:col-span-7">
-            <h3 className="text-2xl">What you get, free</h3>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="home-free">
-              {WHAT_YOU_GET.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[15px]"><CheckIcon className="mt-1 h-4 w-4 shrink-0 text-ok" aria-hidden="true" />{item}</li>
-              ))}
-            </ul>
-            <dl className="mt-6 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-2">
-              <div><dt className="font-semibold">Rental prices</dt><dd className="mt-1 text-muted">Set by each operator per event. A ride shows a figure only when its operator has approved one.</dd></div>
-              <div><dt className="font-semibold">Booking</dt><dd className="mt-1 text-muted">Only you and the operator can make one. We get you to the right conversation faster.</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Operator CTA */}
-      <section className="border-y border-line bg-surface" aria-labelledby="operators-heading">
-        <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-10">
-          <div>
-            <p className="eyebrow">For carnival companies</p>
-            <h2 id="operators-heading" className="mt-2 text-3xl">Own or operate carnival rides?</h2>
-            <p className="mt-2 max-w-xl text-muted">Claim your free listing, keep your equipment and service area accurate, and hear directly from customers looking for rides like yours. No commission, no payment processing, no middleman.</p>
-          </div>
-          <Link href={paths.operators()} className="btn-dark shrink-0">Claim or list your rides <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
-        </div>
-      </section>
-
-      {/* 11. FAQ */}
-      <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-10">
-        <FaqSection faq={FAQ} />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-16">
+        <section aria-labelledby="events-heading">
+          <h2 id="events-heading" className="text-[28px] leading-tight sm:text-4xl">Rides for your event</h2>
+          <Chips links={FOOTER_EVENTS} />
+        </section>
+        <section aria-labelledby="places-heading">
+          <h2 id="places-heading" className="text-[28px] leading-tight sm:text-4xl">Rides near your city</h2>
+          <Chips links={[...FOOTER_CITIES, { href: paths.directory(), label: "Every state and city" }]} />
+        </section>
       </div>
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="text-[28px] leading-tight sm:text-4xl">Questions people ask</h2>
+        <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-surface" data-testid="home-faq">
+          {FAQ.map((f) => (
+            <details key={f.q} className="group px-5">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">{f.q}<span className="text-2xl leading-none text-pop transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <p className="max-w-3xl pb-5 text-ink-soft">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
