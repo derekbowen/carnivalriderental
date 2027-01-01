@@ -59,6 +59,8 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   const { sitemapRoutes } = await import("../src/lib/seo/sitemap-routes");
   const { PARTY_TYPES, withFacts } = await import("../src/lib/party");
   const { inventoryRoutes } = await import("../src/lib/inventory");
+  const { LISTS } = await import("../src/lib/industry");
+  const publicPhones = LISTS.flatMap((l) => l.companies.flatMap((c) => c.phone ?? []));
   const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
   // robots.txt
   const robots = (await get("/robots.txt")).text;
@@ -101,7 +103,10 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
     const robotsMeta = metaRobots(r.text) ?? "";
     const header = r.headers.get("x-robots-tag") ?? "";
     const canon = canonicalOf(r.text);
-    const leaks = PRIVATE.filter((re) => re.test(r.text.replace(/"(photo|thumb|src|url)":"[^"]*"/g, "").replace(/src="[^"]*"/g, "")));
+    const text = r.text.replace(/"(photo|thumb|src|url)":"[^"]*"/g, "").replace(/src="[^"]*"/g, "");
+    // The industry lists show those businesses' own public numbers: only the numbers in our committed lists pass, and only there.
+    const shown = path.startsWith("/industry/") ? publicPhones.reduce((t, n) => t.replaceAll(n, ""), text) : text;
+    const leaks = PRIVATE.filter((re) => re.test(shown));
     const ld = [...r.text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n");
     const ok = r.status === 200 && /(^|,\s*)index/.test(robotsMeta) && !/noindex/.test(robotsMeta) && !/noindex/.test(header) && norm(canon ?? "") === norm(u) && leaks.length === 0 && !/"Offer"|"price"/.test(ld);
     return { path, ok, detail: `status ${r.status}, robots "${robotsMeta}", x-robots-tag "${header}", canonical ${canon}, leaks ${leaks.length}` };
