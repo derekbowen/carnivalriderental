@@ -152,6 +152,7 @@ describe("open indexing (founder 2026-10-27)", () => {
     const { operatorPageGate } = await import("@/lib/seo/publication");
     const { sitemapRoutes } = await import("@/lib/seo/sitemap-routes");
     const { stateBySlug, occasionById } = await import("@/lib/taxonomy");
+    const { seoMetadata } = await import("@/lib/seo/metadata");
     const empty = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
     expect(sitemapRoutes(empty).filter((r) => r.gate.indexable)).toEqual([]);
     production();
@@ -176,7 +177,11 @@ describe("open indexing (founder 2026-10-27)", () => {
     expect(inv.rideListingGate(inv.RIDES[0].id)).toEqual({ indexable: true, reasons: [] });
     expect(pseo.stateGate(stateBySlug("texas")!, empty)).toEqual({ indexable: true, reasons: [] });
     expect(pseo.stateGate(stateBySlug("alaska")!, empty).indexable).toBe(false); // no rides there
-    expect(pseo.occasionStateGate(occasionById("bar-mitzvahs")!, stateBySlug("texas")!, empty)).toEqual({ indexable: true, reasons: [] });
+    // The event's main page is open; its state versions are near copies of each other: up for visitors only.
+    expect(pseo.occasionGate(occasionById("bar-mitzvahs")!, empty)).toEqual({ indexable: true, reasons: [] });
+    const eg = pseo.occasionStateGate(occasionById("bar-mitzvahs")!, stateBySlug("texas")!, empty);
+    expect(eg).toEqual({ indexable: false, reasons: ["near-duplicate of the event's main page"] });
+    expect(seoMetadata({ path: "/texas/bar-mitzvahs", title: "t", description: "d", gate: eg })).toMatchObject({ robots: { index: false, follow: true }, alternates: { canonical: expect.stringMatching(/\/texas\/bar-mitzvahs$/) } });
     expect(operatorPageGate()).toEqual({ indexable: true, reasons: [] });
     expect(inv.directoryGate()).toEqual({ indexable: true, reasons: [] });
     for (const p of pseo.SITE_PAGES) expect(pseo.sitePageGate(p), p).toEqual({ indexable: true, reasons: [] });
@@ -194,7 +199,7 @@ describe("open indexing (founder 2026-10-27)", () => {
     expect(open.filter((p) => PRIVATE.test(p))).toEqual([]);
     // The only reasons left are supply floors, near copies (founder, 2027-01-01) and the managed catalog's own record checks.
     for (const r of routes.filter((x) => !x.gate.indexable)) {
-      for (const reason of r.gate.reasons) expect(reason, r.path).toMatch(/^near-duplicate of a city page we keep$|^only \d+|\(need \d+\)|parent .* not indexable|no indexable ride offerings|demo fixture|record status|description below|placeholder images|no verified|no sourced local|no verified coverage/);
+      for (const reason of r.gate.reasons) expect(reason, r.path).toMatch(/^near-duplicate of (a city page we keep|the event's main page)$|^only \d+|\(need \d+\)|parent .* not indexable|no indexable ride offerings|demo fixture|record status|description below|placeholder images|no verified|no sourced local|no verified coverage/);
     }
   }, 30_000);
 });
@@ -204,8 +209,19 @@ describe("near copies trimmed (founder 2027-01-01)", () => {
   const heads = JSON.parse(fs.readFileSync("reports/pseo-duplicates.json", "utf8")).groupHeadOf as Record<string, string>;
   const kept = new Set<string>(JSON.parse(fs.readFileSync("src/lib/inventory/index-eligible.json", "utf8")).paths);
 
+  it("no event-by-state page is listed, every event's main page is", async () => {
+    production();
+    const { pseoRoutes } = await import("@/lib/seo/pseo");
+    const { OCCASIONS } = await import("@/lib/taxonomy");
+    const routes = pseoRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
+    expect(routes.filter((r) => r.family === "occasion-state" && r.gate.indexable)).toEqual([]);
+    const open = new Set(routes.filter((r) => r.gate.indexable).map((r) => r.path));
+    for (const o of OCCASIONS) expect(open.has(`/events/${o.id}`), o.id).toBe(true);
+  }, 30_000);
+
   it("records the founder's yes", async () => {
-    const { TRIM_NEAR_COPIES, nearCopiesHeldBack } = await import("@/lib/inventory/pilot");
+    const { TRIM_EVENT_STATES, TRIM_NEAR_COPIES, nearCopiesHeldBack } = await import("@/lib/inventory/pilot");
+    expect(TRIM_EVENT_STATES.authorization).toMatch(/Trim event pages too/);
     expect(TRIM_NEAR_COPIES.authorization).toMatch(/Founder instruction, 2027-01-01/);
     expect(nearCopiesHeldBack()).toBe(true);
   });

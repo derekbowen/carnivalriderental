@@ -125,9 +125,9 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
     const noindex = /noindex/.test(robotsMeta) || /noindex/.test(header) || r.status === 404;
     check(`${path}: excluded (noindex or 404) and not in the sitemap`, noindex && !got.has(norm(`${CANONICAL}${path}`)), `status ${r.status}, robots "${robotsMeta}", x-robots-tag "${header}"`);
   }
-  // Near copies of a page we keep: up for visitors, noindex, links followed, not listed (TRIM_NEAR_COPIES).
-  const copies = inventoryRoutes().filter((r) => r.gate.reasons.some((x) => x.startsWith("near-duplicate"))).map((r) => r.path);
-  const some = copies.filter((_, i) => i % Math.ceil(copies.length / 12) === 0);
+  // Near copies of a page we keep: up for visitors, noindex, links followed, not listed (TRIM_NEAR_COPIES, TRIM_EVENT_STATES).
+  const copies = routes.filter((r) => r.gate.reasons.some((x) => x.startsWith("near-duplicate"))).map((r) => r.path);
+  const some = copies.filter((_, i) => i % Math.ceil(copies.length / 16) === 0);
   for (const path of some) {
     const r = await get(path);
     const robotsMeta = metaRobots(r.text) ?? "";

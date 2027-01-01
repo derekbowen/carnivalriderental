@@ -392,8 +392,9 @@ The retired catalog's live offerings still count when there are any.
 - A page is held back only if a page we keep shows at least 90% the same rides, compared directly (`scripts/pseo-duplicates.ts`). The chained groups used before hid towns behind a city up to 300 miles away with different rides.
 - Always kept: the pages of waves 1 and 2, which Google has known longest, and the city page of every city of 250,000 people or more.
 - The directory links exactly the ride + city pages that stay.
-- Sitemap: 42,873 pages before, about 24,000 after.
-- Rollback: set `TRIM_NEAR_COPIES.enabled` to false and redeploy.
+- Event + state pages (/texas/weddings) too, same day: "Trim event pages too" (`TRIM_EVENT_STATES`). All 2,965 are noindex, follow and up for visitors; the 75 main event pages (/events/weddings) stay. The same event in six states read 79% alike, as alike as a pair of near-copy cities.
+- Sitemap: 42,873 pages before, 24,067 after the cities, 21,102 after the events.
+- Rollback: set `TRIM_NEAR_COPIES.enabled` or `TRIM_EVENT_STATES.enabled` to false and redeploy.
 - Watch in Search Console: "Excluded by 'noindex' tag" goes up, which is meant; "Crawled, currently not indexed" and "Duplicate" should go down.
 
 ## 11. Search and AI answers (founder request 2026-12-31)

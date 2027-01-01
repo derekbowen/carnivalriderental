@@ -95,6 +95,15 @@ export const TRIM_NEAR_COPIES = {
   authorization:
     'Founder instruction, 2027-01-01 ("Trim the near copies"), to win Google back after the site was offline: take the near-copy city pages out of Google, keep them up for visitors.',
 } as const;
+/**
+ * The same for event + state pages (/texas/weddings, 2027-01-01): a state's page differs from the next state's by little
+ * more than its name, so each event's main page (/events/weddings) stands for all of them. Its own switch, same rollback.
+ */
+export const TRIM_EVENT_STATES = {
+  enabled: true,
+  authorization:
+    'Founder instruction, 2027-01-01 ("Trim event pages too"): take the event-by-state pages out of Google, keep them up for visitors; the main page of each event stays.',
+} as const;
 /** Near copies are held back while trimming is on, and whenever open indexing is off. */
 export const nearCopiesHeldBack = (): boolean => TRIM_NEAR_COPIES.enabled || !OPEN_INDEXING.enabled;
 

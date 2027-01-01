@@ -129,8 +129,8 @@ describe("live supply + gates", () => {
   it("occasion + state needs both parents and suggested supply near the state (what the page shows)", () => {
     indexingOn();
     const o = approved("weddings");
-    // Operator inventory near Texas: the managed catalog can be empty.
-    expect(occasionStateGate(o, TX, snap([]))).toEqual({ indexable: true, reasons: [] });
+    // Operator inventory near Texas: the managed catalog can be empty. Only the trim of near copies holds it back (founder, 2027-01-01).
+    expect(occasionStateGate(o, TX, snap([]))).toEqual({ indexable: false, reasons: ["near-duplicate of the event's main page"] });
     // Alaska: no inventory nearby, and offerings elsewhere or in other categories don't count.
     const AK = stateBySlug("alaska")!;
     const elsewhere = snap([...live(5, { requestableStates: ["az"] }), ...live(5, { categoryId: "thrill-rides", requestableStates: ["ak"] })]);

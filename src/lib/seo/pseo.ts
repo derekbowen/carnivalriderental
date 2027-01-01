@@ -7,7 +7,7 @@ import { OCCASIONS, US_STATES, type Occasion, type UsState } from "../taxonomy";
 import type { GateResult } from "./publication";
 import { paths } from "./routes";
 import { categoryInventoryCount, ridesNear, rideTypesInCategory, stateInventoryCount } from "../inventory";
-import { approvedForIndexing } from "../inventory/pilot";
+import { approvedForIndexing, TRIM_EVENT_STATES } from "../inventory/pilot";
 import { STATE_CENTERS } from "../taxonomy/state-centers";
 
 /**
@@ -90,13 +90,17 @@ function occasionStateInventoryCount(o: Occasion, state: UsState): number {
   return ridesNear(centre[0], centre[1]).filter((r) => r.rideType && types.has(r.rideType)).length;
 }
 
-/** Event + state (/{state}/{occasion}): both parents indexable + enough suggested supply near the state. */
+/**
+ * Event + state (/{state}/{occasion}): both parents indexable + enough suggested supply near the state. One that has all
+ * that is still a near copy of the same event in the next state, and is held back while those are trimmed (pilot.ts).
+ */
 export function occasionStateGate(o: Occasion, state: UsState, snap: CatalogSnapshot): GateResult {
   const reasons = environment();
   if (!occasionGate(o, snap).indexable) reasons.push("parent occasion page not indexable");
   if (!stateGate(state, snap).indexable) reasons.push("parent state page not indexable");
   const n = Math.max(countable(snap, { stateCode: state.code, categories: o.suggestedCategories }), occasionStateInventoryCount(o, state));
   if (n < PSEO_THRESHOLDS.occasionStateMinOfferings) reasons.push(`${n} live suggested offerings accept requests in ${state.abbr} (need ${PSEO_THRESHOLDS.occasionStateMinOfferings})`);
+  if (TRIM_EVENT_STATES.enabled && reasons.length === 0) reasons.push("near-duplicate of the event's main page");
   return result(reasons);
 }
 
