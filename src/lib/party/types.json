@@ -418,12 +418,12 @@
     "a": "Ask about total length, power circuits, number of attendants and access for delivery."
    }
   ],
-  "operators": 159,
-  "items": 1805,
+  "operators": 160,
+  "items": 1807,
   "states": {
    "al": 24,
    "az": 46,
-   "ca": 277,
+   "ca": 279,
    "co": 17,
    "ct": 16,
    "de": 13,
@@ -460,7 +460,7 @@
   "short": {
    "al": 18,
    "az": 43,
-   "ca": 133,
+   "ca": 135,
    "co": 12,
    "ct": 4,
    "fl": 27,
@@ -515,12 +515,12 @@
     "a": "Ask about prizes, space and whether it needs a table."
    }
   ],
-  "operators": 123,
-  "items": 1621,
+  "operators": 124,
+  "items": 1623,
   "states": {
    "al": 30,
    "az": 46,
-   "ca": 306,
+   "ca": 308,
    "co": 5,
    "ct": 20,
    "de": 16,
@@ -556,7 +556,7 @@
   "short": {
    "al": 7,
    "az": 46,
-   "ca": 179,
+   "ca": 181,
    "co": 5,
    "ct": 10,
    "de": 6,
@@ -612,12 +612,12 @@
     "a": "Ask if it can run wet, and about height limits, space and power."
    }
   ],
-  "operators": 150,
-  "items": 1154,
+  "operators": 151,
+  "items": 1155,
   "states": {
    "al": 33,
    "az": 25,
-   "ca": 142,
+   "ca": 143,
    "co": 1,
    "ct": 6,
    "de": 3,
@@ -655,7 +655,7 @@
   "short": {
    "al": 19,
    "az": 25,
-   "ca": 50,
+   "ca": 51,
    "co": 1,
    "ct": 5,
    "fl": 30,
@@ -708,12 +708,12 @@
     "a": "Ask how many can play at once, power needs and attendants."
    }
   ],
-  "operators": 144,
-  "items": 1006,
+  "operators": 145,
+  "items": 1007,
   "states": {
    "al": 6,
    "az": 26,
-   "ca": 160,
+   "ca": 161,
    "co": 10,
    "de": 4,
    "fl": 64,
@@ -750,7 +750,7 @@
   "short": {
    "al": 3,
    "az": 24,
-   "ca": 76,
+   "ca": 77,
    "co": 8,
    "de": 1,
    "fl": 30,
@@ -2572,6 +2572,83 @@
   }
  },
  {
+  "id": "booths-and-midway-equipment",
+  "category": "carnival-games",
+  "title": "Carnival Booths for Rent: Sizes, Power and What to Ask",
+  "description": "Compare carnival booths from operators across the country. See listed sizes, power needs and what to ask before you book for your event.",
+  "h1": "Carnival booths for rent",
+  "intro": "Carnival booths for rent: what to know before you book. Each one is a booth or tent that gives games, tickets or snacks a set place at the event. They are a good fit for school carnivals, church festivals and fundraisers. In the listings we reviewed, a typical setup space is about 16 x 10 ft. About 90% of the listings that give power needs ask for 1 outlet. Ask about size, setup and what comes inside.",
+  "faqs": [
+   {
+    "q": "Where do carnival booths work best?",
+    "a": "Carnival booths are a good fit for school carnivals, church festivals and fundraisers."
+   },
+   {
+    "q": "How much space do carnival booths need?",
+    "a": "A typical listed setup space is about 16 x 10 ft. Sizes vary, so check the listing for the one you want."
+   },
+   {
+    "q": "Do carnival booths need power?",
+    "a": "About 90% of the listings that give power needs ask for 1 outlet. Ask about distance to the outlet, and about a generator for a park."
+   },
+   {
+    "q": "What should I ask before booking?",
+    "a": "Ask about size, setup and what comes inside."
+   }
+  ],
+  "operators": 83,
+  "items": 180,
+  "states": {
+   "al": 2,
+   "az": 13,
+   "ca": 36,
+   "ct": 2,
+   "fl": 9,
+   "ga": 4,
+   "il": 9,
+   "ks": 2,
+   "ky": 1,
+   "ma": 10,
+   "md": 6,
+   "me": 1,
+   "mn": 2,
+   "mo": 2,
+   "nj": 9,
+   "nv": 1,
+   "ny": 11,
+   "oh": 9,
+   "or": 2,
+   "pa": 2,
+   "sc": 1,
+   "tx": 34,
+   "ut": 2,
+   "va": 1,
+   "wa": 9
+  },
+  "short": {
+   "al": 1,
+   "az": 13,
+   "ca": 22,
+   "fl": 6,
+   "ga": 1,
+   "il": 4,
+   "ks": 2,
+   "ma": 6,
+   "md": 4,
+   "mn": 1,
+   "mo": 1,
+   "nj": 9,
+   "nv": 1,
+   "ny": 10,
+   "oh": 7,
+   "or": 1,
+   "pa": 2,
+   "tx": 13,
+   "va": 1,
+   "wa": 4
+  }
+ },
+ {
   "id": "special-effects",
   "category": "event-equipment",
   "title": "Fog, Snow and Bubble Machines for Rent: What to Know",
@@ -2650,83 +2727,6 @@
    "tn": 2,
    "tx": 18,
    "va": 5,
-   "wa": 4
-  }
- },
- {
-  "id": "booths-and-midway-equipment",
-  "category": "carnival-games",
-  "title": "Carnival Booths for Rent: Sizes, Power and What to Ask",
-  "description": "Compare carnival booths from operators across the country. See listed sizes, power needs and what to ask before you book for your event.",
-  "h1": "Carnival booths for rent",
-  "intro": "Carnival booths for rent: what to know before you book. Each one is a booth or tent that gives games, tickets or snacks a set place at the event. They are a good fit for school carnivals, church festivals and fundraisers. In the listings we reviewed, a typical setup space is about 16 x 10 ft. About 90% of the listings that give power needs ask for 1 outlet. Ask about size, setup and what comes inside.",
-  "faqs": [
-   {
-    "q": "Where do carnival booths work best?",
-    "a": "Carnival booths are a good fit for school carnivals, church festivals and fundraisers."
-   },
-   {
-    "q": "How much space do carnival booths need?",
-    "a": "A typical listed setup space is about 16 x 10 ft. Sizes vary, so check the listing for the one you want."
-   },
-   {
-    "q": "Do carnival booths need power?",
-    "a": "About 90% of the listings that give power needs ask for 1 outlet. Ask about distance to the outlet, and about a generator for a park."
-   },
-   {
-    "q": "What should I ask before booking?",
-    "a": "Ask about size, setup and what comes inside."
-   }
-  ],
-  "operators": 82,
-  "items": 179,
-  "states": {
-   "al": 2,
-   "az": 13,
-   "ca": 35,
-   "ct": 2,
-   "fl": 9,
-   "ga": 4,
-   "il": 9,
-   "ks": 2,
-   "ky": 1,
-   "ma": 10,
-   "md": 6,
-   "me": 1,
-   "mn": 2,
-   "mo": 2,
-   "nj": 9,
-   "nv": 1,
-   "ny": 11,
-   "oh": 9,
-   "or": 2,
-   "pa": 2,
-   "sc": 1,
-   "tx": 34,
-   "ut": 2,
-   "va": 1,
-   "wa": 9
-  },
-  "short": {
-   "al": 1,
-   "az": 13,
-   "ca": 21,
-   "fl": 6,
-   "ga": 1,
-   "il": 4,
-   "ks": 2,
-   "ma": 6,
-   "md": 4,
-   "mn": 1,
-   "mo": 1,
-   "nj": 9,
-   "nv": 1,
-   "ny": 10,
-   "oh": 7,
-   "or": 1,
-   "pa": 2,
-   "tx": 13,
-   "va": 1,
    "wa": 4
   }
  },

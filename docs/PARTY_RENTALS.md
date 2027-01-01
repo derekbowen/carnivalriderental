@@ -1,14 +1,16 @@
 # Party rentals
 
-28,237 items that are not carnival rides (bounce houses, water slides, games, tents, photo booths, concession machines)
-from 224 rental companies in 38 states, imported from the founder's handoff of 2026-12-31:
+28,244 items that are not carnival rides (bounce houses, water slides, games, tents, photo booths, concession machines)
+from 225 rental companies in 38 states, imported from the founder's handoff of 2026-12-31:
 
 - 10,448 rows marked **Ready** in `carnival_inventory_handoff.xlsx`;
 - 17,789 more (`scripts/party-more.py`): the "Needs facts" rows, the "Hold" rows whose name clearly says what they are,
   and the two Party Works sheets (`imports/party-rentals/extra/*.csv`). The rows without facts were looked up on the
   operator's own product page.
+- 7 from an operator already in the ride directory, read from its own website on 2027-01-01 on the founder's word
+  (`imports/party-rentals/source/added.json`, private, same columns as the sheet: put later single companies there too).
 
-**Short** items (16,499, fewer than two facts) are listed and have a page, but the page is noindex and not in the sitemap, and they don't count towards
+**Short** items (16,506, fewer than two facts) are listed and have a page, but the page is noindex and not in the sitemap, and they don't count towards
 the floors that put a kind or state page in search engines. Still held: rows with a brand or character name, without a
 clear kind, packages, and companies the sheet says to check first.
 

@@ -1,8 +1,8 @@
 {
   "generatedFrom": "src/lib/inventory/rides.json",
-  "rides": 4512,
+  "rides": 4513,
   "matched": 2525,
-  "unmatched": 1987,
+  "unmatched": 1988,
   "ambiguous": 340,
   "byType": {
     "giant-slide": 191,

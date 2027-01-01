@@ -28,8 +28,10 @@ const digits = (p: string | null) => (p ?? "").replace(/\D/g, "").slice(-10);
 const host = (u: string | null) => (u ?? "").toLowerCase().replace(/^(https?:\/\/)?(www\.)?/, "").split("/")[0].trim();
 
 const more = fs.existsSync(`${SRC}/more.json`) ? read<{ items: SheetRow[]; companies: SheetRow[] }>(`${SRC}/more.json`) : { items: [], companies: [] };
-const companies = new Map([...read<SheetRow[]>(`${SRC}/companies.json`), ...more.companies].map((c) => [c.company_id!, c]));
-const rows = [...read<SheetRow[]>(`${SRC}/items.json`).filter((r) => r.publish_status === "Ready"), ...more.items];
+/** Companies added one at a time since (added.json, same columns as more.json): read from their own website on the founder's word. */
+const added = fs.existsSync(`${SRC}/added.json`) ? read<{ items: SheetRow[]; companies: SheetRow[] }>(`${SRC}/added.json`) : { items: [], companies: [] };
+const companies = new Map([...read<SheetRow[]>(`${SRC}/companies.json`), ...more.companies, ...added.companies].map((c) => [c.company_id!, c]));
+const rows = [...read<SheetRow[]>(`${SRC}/items.json`).filter((r) => r.publish_status === "Ready"), ...more.items, ...added.items];
 const sheetTypes = read<SheetRow[]>(`${SRC}/types.json`);
 /** Companies we already have, from the private table: { key: [phone digits, website host] }. */
 const existing = Object.entries(read<Record<string, [string, string]>>(`${SRC}/existing.json`));
