@@ -1,0 +1,2624 @@
+[
+ {
+  "name": "Action Rides",
+  "website": "https://actionrides.com/",
+  "page": "https://actionrides.com/contact-us/",
+  "place": "Toms River, NJ",
+  "us": true,
+  "phone": "732-364-3939",
+  "does": [
+   "Whirlwind",
+   "Portable carousels",
+   "Other portable mechanical rides",
+   "Commercial inflatables"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Aerophile",
+  "website": "https://www.aerophile.com/",
+  "page": null,
+  "place": "France",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Tethered balloons",
+   "Aerobar"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Airquee",
+  "website": "https://airquee.com/en-us",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Commercial bounce houses",
+   "Inflatable slides",
+   "Inflatable parks"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Allan Herschell Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Allan_Herschell_Company",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Carousels",
+   "Kiddie rides",
+   "Little Dipper type coasters"
+  ],
+  "group": "gone",
+  "note": "Taken over by Chance Rides."
+ },
+ {
+  "name": "Altitude Attractions",
+  "website": "https://www.altitudeattractions.com/",
+  "page": null,
+  "place": "Logan, UT",
+  "us": true,
+  "phone": "435-258-7901",
+  "does": [
+   "Soaring Eagle Zipline",
+   "Daring Drop",
+   "Saddle Sling"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Amusement Devices & Manufacturing (ADM Rides)",
+  "website": "https://admrides.com/",
+  "page": "https://admrides.com/contact-us",
+  "place": "Schaller, IA",
+  "us": true,
+  "phone": "712-275-4226",
+  "does": [
+   "Firestorm",
+   "Cyclone Swing",
+   "Fun houses",
+   "Kiddie rides",
+   "Aluminum slides"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Amusement Products",
+  "website": "https://amusementproducts.com/",
+  "page": null,
+  "place": "Chattanooga, TN",
+  "us": true,
+  "phone": "800-438-3558",
+  "does": [
+   "Go-karts",
+   "Bumper cars",
+   "Other family entertainment center equipment"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "A.R.M. (USA) Inc.",
+  "website": "https://www.armrides.com/",
+  "page": null,
+  "place": "Wintersville, OH",
+  "us": true,
+  "phone": "740-264-6599",
+  "does": [
+   "Drop towers",
+   "Air Hawk",
+   "Frenzy",
+   "Full Tilt",
+   "Mega Bounce"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Arrow Dynamics",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Arrow_Dynamics",
+  "place": "Clearfield, UT",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Log flumes"
+  ],
+  "group": "gone",
+  "note": "Taken over by S&S Worldwide."
+ },
+ {
+  "name": "Attractions Factory",
+  "website": "https://attractionsfactory.com/en/",
+  "page": "https://attractionsfactory.com/en/?v=288404204e3d",
+  "place": "Warsaw, Poland",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Horror houses",
+   "Dark rides",
+   "Fun house tricks",
+   "Animatronics"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "B.A. Schiff & Associates",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/B._A._Schiff_&_Associates",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Kiddie rides",
+   "Wild Mouse and kiddie coasters"
+  ],
+  "group": "gone",
+  "note": "Closed in 1969."
+ },
+ {
+  "name": "Battech Enterprises",
+  "website": "https://battechenterprises.com/",
+  "page": "https://battechenterprises.com/contact-us",
+  "place": "Salem, OR",
+  "us": true,
+  "phone": "503-362-2341",
+  "does": [
+   "Cliff Hanger",
+   "Zero Gravity",
+   "Downdraft"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Bertazzon",
+  "website": "https://www.bertazzon.com/",
+  "page": null,
+  "place": "Sernaglia Della Battaglia, Italy",
+  "us": false,
+  "phone": "+39 0438 966291",
+  "does": [
+   "Carousels",
+   "Dark rides",
+   "Track rides",
+   "Flat rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Beston Amusement Rides",
+  "website": "https://www.bestonrides.com/",
+  "page": null,
+  "place": "Jiaozuo, China",
+  "us": false,
+  "phone": "+86 18569983285",
+  "does": [
+   "Ferris wheels",
+   "Pendulum rides",
+   "Pirate ships",
+   "Drop towers",
+   "Swing rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Big Top Inflatables",
+  "website": "https://bigtopinflatables.com/",
+  "page": null,
+  "place": "San Antonio, TX",
+  "us": true,
+  "phone": "830-438-3100",
+  "does": [
+   "Commercial bounce houses",
+   "Inflatable slides",
+   "Inflatable water slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Bisch-Rocco",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Bisch_Rocco",
+  "place": "Chicago, IL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Flying Scooters"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "BIZ Karts",
+  "website": "https://bizkarts.com/",
+  "page": null,
+  "place": "London, United Kingdom",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Electric and petrol rental go-karts"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Bolliger & Mabillard",
+  "website": "https://www.bolliger-mabillard.com/",
+  "page": null,
+  "place": "Switzerland",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Bouncer Depot",
+  "website": "https://www.bouncerdepot.com/",
+  "page": null,
+  "place": "Pacoima, CA",
+  "us": true,
+  "phone": "877-577-7119",
+  "does": [
+   "Commercial bounce houses",
+   "Water slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Bouncing Angels",
+  "website": "https://bouncingangels.com/",
+  "page": null,
+  "place": "Rancho Cucamonga, CA",
+  "us": true,
+  "phone": "866-558-6737",
+  "does": [
+   "Commercial moon bounces",
+   "Inflatable water slides",
+   "Inflatable combos"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Bradley & Kaye",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Bradley_&_Kaye",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Kiddie flat rides",
+   "Kiddie coasters",
+   "Carousels"
+  ],
+  "group": "gone",
+  "note": "Taken over by Chance Rides."
+ },
+ {
+  "name": "Brogent Technologies",
+  "website": "https://www.brogent.com/en",
+  "page": null,
+  "place": "Taiwan",
+  "us": false,
+  "phone": "+886-7-537-2869",
+  "does": [
+   "Flying theaters"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Bumper Boats, Inc.",
+  "website": "https://kiddiebumperboats.com/",
+  "page": null,
+  "place": "Newport, RI",
+  "us": true,
+  "phone": "800-446-1052",
+  "does": [
+   "Kiddie Bumper Boats"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "C&Q Amusement",
+  "website": "https://www.cqamusement.com/",
+  "page": null,
+  "place": "Shenyang, China",
+  "us": false,
+  "phone": "+86-155-2407-4885",
+  "does": [
+   "Track rides",
+   "Car rides",
+   "Bumper rides",
+   "Haunted houses"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Carousel Works",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Carousel_Works,_Inc.",
+  "place": "Mansfield, OH",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Carved wooden carousels",
+   "Carousel restoration"
+  ],
+  "group": "gone",
+  "note": "Closed in 2021."
+ },
+ {
+  "name": "Carousels and Carvings",
+  "website": "https://carouselsandcarvings.com/",
+  "page": "https://carouselsandcarvings.com/about/the-company",
+  "place": "Marion, OH",
+  "us": true,
+  "phone": "740-389-5842",
+  "does": [
+   "Carousels"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Carousels USA",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Carousels_USA",
+  "place": "San Antonio, TX",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Carousels",
+   "Umbrella ride",
+   "Kiddie swing",
+   "Mini wheel"
+  ],
+  "group": "gone",
+  "note": "Closed in 2016."
+ },
+ {
+  "name": "CBK Technik",
+  "website": "https://www.cbktechnik.com/",
+  "page": null,
+  "place": "Poland",
+  "us": false,
+  "phone": "+370 687 340 38",
+  "does": [
+   "Trailer-based hydraulic bumper car tracks"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "CDSud Park",
+  "website": "https://cdsudpark.com/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": "+39 081 2508476",
+  "does": [
+   "Traditional and kiddie rides",
+   "Themed attractions"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Chance Rides",
+  "website": "https://chancerides.com/",
+  "page": null,
+  "place": "Wichita, KS",
+  "us": true,
+  "phone": "316-942-7411",
+  "does": [
+   "Carousels",
+   "Observation wheels",
+   "Family rides",
+   "Roller coasters",
+   "Portable rides",
+   "Trains and trams"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Crown Metal Products",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Crown_Metal_Products",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Miniature park trains"
+  ],
+  "group": "gone",
+  "note": "Closed in 1989."
+ },
+ {
+  "name": "Custom Coasters International",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Custom_Coasters_International",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Wooden roller coasters"
+  ],
+  "group": "gone",
+  "note": "Closed in 2002."
+ },
+ {
+  "name": "Cutting Edge Creations",
+  "website": "https://www.cuttingedgecreations.com/",
+  "page": null,
+  "place": "Mendota Heights, MN",
+  "us": true,
+  "phone": "800-811-7002",
+  "does": [
+   "Commercial inflatables",
+   "Water slides",
+   "Inflatable games"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "C.W. Parker Amusement Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/C.W._Parker",
+  "place": "Leavenworth, KS",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Carousels",
+   "Ferris wheels"
+  ],
+  "group": "gone",
+  "note": "Closed in 1955."
+ },
+ {
+  "name": "Dal Lunapark",
+  "website": "https://www.dallunapark.com/en",
+  "page": null,
+  "place": "Turkey",
+  "us": false,
+  "phone": "+90 262 646 52 13",
+  "does": [
+   "Roller coasters",
+   "Ferris wheels",
+   "Thrill, family and children's rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Dartron Industries",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Dartron_Industries",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Hurricane",
+   "Star Trooper",
+   "Cliff Hanger",
+   "Zero Gravity"
+  ],
+  "group": "gone",
+  "note": "Taken over by Battech Enterprises."
+ },
+ {
+  "name": "Deltrain",
+  "website": "https://deltrain.com/",
+  "page": null,
+  "place": "Sesimbra, Portugal",
+  "us": false,
+  "phone": "+351 212 680 459",
+  "does": [
+   "Tourist trains"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Dentzel Carousel Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Dentzel_Carousel_Company",
+  "place": "Philadelphia, PA",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Carousels"
+  ],
+  "group": "gone",
+  "note": "Closed in 1929."
+ },
+ {
+  "name": "Dinn Corporation",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Dinn_Corporation",
+  "place": "West Chester, OH",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Wooden roller coasters"
+  ],
+  "group": "gone",
+  "note": "Closed in 1991."
+ },
+ {
+  "name": "DOF Robotics",
+  "website": "https://www.dofrobotics.com/",
+  "page": null,
+  "place": "Turkey",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Flying theaters",
+   "Dark rides",
+   "Motion simulators",
+   "VR attractions"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Dotto Trains",
+  "website": "https://www.dottotrains.com/",
+  "page": "https://www.dottotrains.com/AboutUs",
+  "place": "Castelfranco Veneto, Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Tourist trains"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Dutch Wheels",
+  "website": "https://www.dutchwheels.com/en",
+  "page": null,
+  "place": "Netherlands",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Ferris wheels"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Dynamic Entertainment",
+  "website": "https://dynamic-grp.com/",
+  "page": null,
+  "place": null,
+  "us": true,
+  "phone": "407-240-3490",
+  "does": [
+   "Theme park ride systems",
+   "Turnkey attractions"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "E&F Miler Industries",
+  "website": "http://www.miler-ind.com/",
+  "page": null,
+  "place": null,
+  "us": true,
+  "phone": null,
+  "does": [
+   "Kiddie and family roller coasters"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "eInflatables",
+  "website": "https://www.einflatables.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "800-988-3396",
+  "does": [
+   "Commercial bounce houses",
+   "Water slides",
+   "Obstacle courses"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Eli Bridge Company",
+  "website": "https://www.elibridge.com/",
+  "page": "https://iaapa.org/partners/marketplace/eli-bridge-co",
+  "place": "Jacksonville, IL",
+  "us": true,
+  "phone": "217-245-7145",
+  "does": [
+   "Ferris wheels",
+   "Scrambler"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Emiliana Luna Park",
+  "website": "https://www.emilianalunapark.com/",
+  "page": null,
+  "place": "Spilamberto, Italy",
+  "us": false,
+  "phone": "+39 059 784017",
+  "does": [
+   "Mad House",
+   "Mini Disco Fly",
+   "Copernicus",
+   "Enterprise",
+   "Dancing Fly",
+   "Mini Flying Carpet"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Eurogames",
+  "website": "https://eurogames.it/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": "+39 0543 796665",
+  "does": [
+   "Battery mini cars",
+   "Bumper cars",
+   "Bumper boats",
+   "Kiddie rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Extreme Legacy",
+  "website": "https://extremelegacy.com/",
+  "page": null,
+  "place": "Orlando, FL",
+  "us": true,
+  "phone": "916-663-1560",
+  "does": [
+   "Family coasters",
+   "Tower rides",
+   "Climbing walls",
+   "Mobile attractions"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Eyecandy Inflatables",
+  "website": "https://www.eyecandyinflatables.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "888-335-5632",
+  "does": [
+   "Custom inflatables",
+   "Commercial inflatables"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Eyerly Aircraft Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Eyerly_Aircraft_Company",
+  "place": "Salem, OR",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Loop-O-Plane",
+   "Roll-O-Plane",
+   "Rock-O-Plane",
+   "Octopus",
+   "Spider"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "EZ Inflatables",
+  "website": "https://www.ezinflatables.com/",
+  "page": null,
+  "place": "Baldwin Park, CA",
+  "us": true,
+  "phone": "888-344-5867",
+  "does": [
+   "Commercial bounce houses",
+   "Inflatable slides",
+   "Inflatable games"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Fabbri Group",
+  "website": "https://www.fabbrigroup.com/",
+  "page": "https://www.fabbrigroup.com/contact-us/",
+  "place": "Calto, Italy",
+  "us": false,
+  "phone": "+39 0425 805452",
+  "does": [
+   "Major rides",
+   "Thrill rides",
+   "Ferris and giant wheels",
+   "Family rides",
+   "Kiddie rides",
+   "Water rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Fajume",
+  "website": "https://www.fajume.com/",
+  "page": "https://www.coastergallery.com/Manufacturer/Fajume.html",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Wacky Worm coaster"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Falcon's Attractions",
+  "website": "https://falconsattractions.com/",
+  "page": null,
+  "place": "Orlando, FL",
+  "us": true,
+  "phone": "407-909-9350",
+  "does": [
+   "Dark ride systems",
+   "Attraction engineering"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Falgas",
+  "website": "https://www.falgas.com/de/",
+  "page": null,
+  "place": "Spain",
+  "us": false,
+  "phone": "+34 972 454 483",
+  "does": [
+   "Kiddie rides",
+   "Battery vehicles"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Fantasy Rides Industry",
+  "website": "https://www.fantasyridesindustry.com/",
+  "page": null,
+  "place": "Villafranca Padovana, Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Dark rides",
+   "Walk-throughs",
+   "Flume rides",
+   "Fun house tricks",
+   "Simulators"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Felimana Luna Park",
+  "website": "https://felimana.com/",
+  "page": null,
+  "place": "Buenos Aires, Argentina",
+  "us": false,
+  "phone": "+54 11 4923-9251",
+  "does": [
+   "Handcrafted carousels",
+   "Kiddie rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "FlowRider",
+  "website": "https://www.flowrider.com/",
+  "page": null,
+  "place": "San Diego, CA",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Surf and wave machines"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Formula K",
+  "website": "https://www.formulak.com/",
+  "page": null,
+  "place": "Mattawan, MI",
+  "us": true,
+  "phone": "800-873-0291",
+  "does": [
+   "Go-karts",
+   "Kiddie karts"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Frank Hrubetz & Co.",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Frank_Hrubetz_&_Co.",
+  "place": "Salem, OR",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Paratrooper",
+   "Round-Up",
+   "Tip Top",
+   "Super Round-Up"
+  ],
+  "group": "gone",
+  "note": "Taken over by Dartron Industries (now Battech Enterprises)."
+ },
+ {
+  "name": "Frederiksen Industries",
+  "website": "https://funslideusa.com/",
+  "page": "https://coasterpedia.net/wiki/Frederiksen_Industries",
+  "place": "Tampa, FL",
+  "us": true,
+  "phone": "813-628-4545",
+  "does": [
+   "Giant fun slides"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Galaxy Multi Rides",
+  "website": "https://galaxymultirides.com/",
+  "page": null,
+  "place": "Port Charlotte, FL",
+  "us": true,
+  "phone": "941-697-0324",
+  "does": [
+   "Mechanical bulls",
+   "Multi-rides",
+   "Board rides",
+   "Soft play",
+   "Inflatable parks"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Garmendale Engineering",
+  "website": "https://garmendale.co.uk/",
+  "page": null,
+  "place": "United Kingdom",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Ride engineering and manufacture"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Gerstlauer Amusement Rides",
+  "website": "https://www.gerstlauer-rides.de/",
+  "page": null,
+  "place": "Germany",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Euro-Fighter",
+   "Family coasters",
+   "Amusement rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Giovanola",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Giovanola",
+  "place": "Monthey, Switzerland",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters"
+  ],
+  "group": "gone",
+  "note": "Closed in 2004."
+ },
+ {
+  "name": "GOPO Trains",
+  "website": "https://www.gopotrains.com/",
+  "page": null,
+  "place": "Belgium",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Trackless sightseeing trains"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Gosetto",
+  "website": "https://www.gosetto.com/",
+  "page": "https://iaapa.org/partners/marketplace/gosetto-srl",
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Dark rides",
+   "Fun houses"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "The Gravity Group",
+  "website": "https://thegravitygroup.com/",
+  "page": null,
+  "place": null,
+  "us": true,
+  "phone": "513-948-8400",
+  "does": [
+   "Wooden roller coasters",
+   "Timberliner trains"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Great Coasters International",
+  "website": "https://greatcoasters.com/",
+  "page": null,
+  "place": "Sunbury, PA",
+  "us": true,
+  "phone": "570-286-9330",
+  "does": [
+   "Wooden roller coasters",
+   "Coaster trains"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Grover Watkins",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Grover_Watkins",
+  "place": "Paducah, KY",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Amusement rides"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "Güven Amusement Rides",
+  "website": "https://www.guvenlunapark.com/",
+  "page": "https://www.guvenlunapark.com/about.html",
+  "place": "Turkey",
+  "us": false,
+  "phone": "+90 312 814 02 11",
+  "does": [
+   "Funfair rides",
+   "Kiddie rides",
+   "Family rides",
+   "Major rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Hampton Rides",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Hampton_Rides",
+  "place": "St. Louis, MO",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Kiddie roundabout rides",
+   "Tubs-O-Fun"
+  ],
+  "group": "gone",
+  "note": "Closed in 1993."
+ },
+ {
+  "name": "Hangzhou Junshi Railway Equipment",
+  "website": "https://www.trainscn.com/",
+  "page": null,
+  "place": "Hangzhou, China",
+  "us": false,
+  "phone": "+86 571 26287699",
+  "does": [
+   "Steam-style and rail sightseeing trains"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Happy Jump",
+  "website": "https://www.happyjump.com/",
+  "page": "https://iaapa.org/partners/marketplace/happy-jump-inc",
+  "place": "Chatsworth, CA",
+  "us": true,
+  "phone": "818-886-3991",
+  "does": [
+   "Commercial bounce houses",
+   "Inflatable slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "HEC Worldwide",
+  "website": "https://hec-worldwide.com/",
+  "page": "https://hec-worldwide.com/pages/about-us",
+  "place": "Orlando, FL",
+  "us": true,
+  "phone": "844-814-0432",
+  "does": [
+   "Commercial bounce houses",
+   "Obstacle courses",
+   "Slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Hopkins Rides",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Hopkins_Rides",
+  "place": "Palm City, FL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Log flumes",
+   "Water rides"
+  ],
+  "group": "gone",
+  "note": "Taken over by WhiteWater West."
+ },
+ {
+  "name": "Huss Park Attractions",
+  "website": "https://www.hussrides.com/en/",
+  "page": null,
+  "place": "Bremen, Germany",
+  "us": false,
+  "phone": "+49 421 499 00 0",
+  "does": [
+   "Top Spin",
+   "Thrill rides",
+   "Family rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "i2k Play",
+  "website": "https://i2kplay.com/",
+  "page": null,
+  "place": "N. Hollywood, CA",
+  "us": true,
+  "phone": "888-463-5848",
+  "does": [
+   "Commercial bounces and combos",
+   "Inflatable slides",
+   "Obstacle courses",
+   "Inflatable games"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "I.E. Park",
+  "website": "https://www.iepark.com/",
+  "page": "https://www.iepark.com/services/",
+  "place": "Reggio Emilia, Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Family rides",
+   "Children's rides",
+   "Flume rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Inflatable Depot",
+  "website": "https://inflatabledepot.com/",
+  "page": null,
+  "place": "Orlando, FL",
+  "us": true,
+  "phone": "407-857-0905",
+  "does": [
+   "Commercial inflatables"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Intamin",
+  "website": "https://www.intamin.com/",
+  "page": null,
+  "place": "Liechtenstein",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Water rides",
+   "Observation attractions",
+   "Giant wheels",
+   "Free fall towers"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "IntaRide",
+  "website": "https://intaridellc.com/",
+  "page": null,
+  "place": "Glen Burnie, MD",
+  "us": true,
+  "phone": "443-354-4570",
+  "does": [
+   "New rides",
+   "Ride rehabs and upgrades"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Interactive Rides",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Interactive_Rides",
+  "place": "Logan, UT",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Compact thrill rides"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "International Amusement Devices",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/International_Amusement_Devices",
+  "place": "Dayton, OH",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Coaster trains",
+   "Kiddie trains"
+  ],
+  "group": "gone",
+  "note": "Closed in 1989."
+ },
+ {
+  "name": "Interpark",
+  "website": "https://www.roller-coaster.it/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Portable roller coasters"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Jingo Jump",
+  "website": "https://jingojump.com/",
+  "page": "https://jingojump.com/about-us/",
+  "place": "California",
+  "us": true,
+  "phone": "818-507-1824",
+  "does": [
+   "Commercial bounce houses",
+   "Water slides",
+   "Combos"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Jinma Rides",
+  "website": "https://www.jinmarides.com/",
+  "page": null,
+  "place": "China",
+  "us": false,
+  "phone": "+86 760 2813 2780",
+  "does": [
+   "Roller coasters",
+   "Ferris wheels",
+   "Dark rides",
+   "Portable rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Jumpmatic",
+  "website": "https://www.jumpmatic.com/es/inicio.html",
+  "page": null,
+  "place": "Spain",
+  "us": false,
+  "phone": "+34 96 151 35 82",
+  "does": [
+   "Amusement rides",
+   "Ride spare parts"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "JumpOrange",
+  "website": "https://www.jumporange.com/",
+  "page": null,
+  "place": "Santa Fe Springs, CA",
+  "us": true,
+  "phone": "877-388-5867",
+  "does": [
+   "Commercial bounce houses",
+   "Inflatable slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Jungle Jumps",
+  "website": "https://www.junglejumps.com/",
+  "page": null,
+  "place": "Pacoima, CA",
+  "us": true,
+  "phone": "800-539-2516",
+  "does": [
+   "Commercial bounce houses",
+   "Water slides",
+   "Combos",
+   "Inflatable games"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Karussellbau Heinz",
+  "website": "https://www.karussell-heinz.com/en",
+  "page": null,
+  "place": "Germany",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Carousels",
+   "Mini Ferris wheels",
+   "Small amusement rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Kiddie Rides USA",
+  "website": "https://www.kiddieridesusa.com/",
+  "page": null,
+  "place": "Brighton, CO",
+  "us": true,
+  "phone": "303-399-7191",
+  "does": [
+   "Custom kiddie rides",
+   "Kiddie trains"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "KMG",
+  "website": "https://kmgrides.com/",
+  "page": null,
+  "place": "Netherlands",
+  "us": false,
+  "phone": "+31 545 29 45 45",
+  "does": [
+   "Pendulum rides",
+   "Thrill rides",
+   "Family rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Kolmax-Plus",
+  "website": "https://www.kolmax.cz/",
+  "page": null,
+  "place": "Czech Republic",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Fairground rides and carousels",
+   "Dodgem tracks"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Lamberink",
+  "website": "https://www.reuzenrad.nl/en/",
+  "page": "https://www.reuzenrad.nl/en/lamberink-ferris-wheels-at-the-issa-trade-show-2025-discover-our-spectacular-rides/",
+  "place": "Netherlands",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Ferris wheels"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Larson International",
+  "website": "https://larsonintl.com/",
+  "page": "https://coasterpedia.net/wiki/Larson_International",
+  "place": "Plainview, TX",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Tilt-A-Whirl",
+   "Fireball (Super Loop)",
+   "Flying Scooters",
+   "Drop towers"
+  ],
+  "group": "us",
+  "note": "Took over Sellner, the first maker of the Tilt-A-Whirl, in 2011. Joined with Rocky Mountain Construction in 2023."
+ },
+ {
+  "name": "Leisure Activities USA",
+  "website": "https://leisureactivitiesusa.com/",
+  "page": null,
+  "place": "St Petersburg, FL",
+  "us": true,
+  "phone": "727-203-4538",
+  "does": [
+   "Inflatable bounce houses",
+   "Water slides",
+   "Obstacle courses"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Lusse Bros.",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Lusse_Bros.",
+  "place": "Pennsylvania",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Bumper cars"
+  ],
+  "group": "gone",
+  "note": "Closed in 1994."
+ },
+ {
+  "name": "Mack Rides",
+  "website": "https://www.mack-rides.com/",
+  "page": null,
+  "place": "Waldkirch, Germany",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Water rides",
+   "Theme park rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Magic Jump",
+  "website": "https://www.magicjump.com/",
+  "page": null,
+  "place": "Sun Valley, CA",
+  "us": true,
+  "phone": "877-847-1313",
+  "does": [
+   "Commercial bounce houses",
+   "Water slides",
+   "Inflatable games"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Majestic Manufacturing",
+  "website": "https://www.majesticrides.com/",
+  "page": "https://iaapa.org/partners/marketplace/majestic-manufacturing-inc",
+  "place": "New Waterford, OH",
+  "us": true,
+  "phone": "330-457-2447",
+  "does": [
+   "Bumper cars",
+   "Spinning coasters",
+   "Flying Scooters",
+   "Charlie Chopper",
+   "Wiggle Wurm"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Majestic Trains",
+  "website": "https://majestictrains.com/",
+  "page": null,
+  "place": "Astatula, FL",
+  "us": true,
+  "phone": "352-552-6656",
+  "does": [
+   "Gas and electric trackless trains"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Martin & Vleminckx",
+  "website": "https://mvrides.com/en",
+  "page": "https://mvrides.com/en/products",
+  "place": "Canada",
+  "us": false,
+  "phone": "+1 514-733-0060",
+  "does": [
+   "Wooden coasters",
+   "Unicoaster",
+   "Polercoaster",
+   "SkyBlazer",
+   "Family rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Maurer Rides",
+  "website": "https://maurer-rides.de/en",
+  "page": null,
+  "place": "Germany",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Spike roller coasters",
+   "Dark rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Mechanical Bull Sales",
+  "website": "https://www.mechanicalbullsales.com/",
+  "page": null,
+  "place": "State College, PA",
+  "us": true,
+  "phone": "814-240-4384",
+  "does": [
+   "Mechanical bulls"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Memopark",
+  "website": "https://memopark.it/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Kiddie rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Metallbau Emmeln",
+  "website": "https://metallbau-emmeln.de/",
+  "page": null,
+  "place": "Haren, Germany",
+  "us": false,
+  "phone": "+49 5932 72550",
+  "does": [
+   "Leisure park installations (Freizeitanlagen)"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Miler Manufacturing",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Miler_Manufacturing",
+  "place": "Portland, OR",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Small portable steel roller coasters"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "Mondial Rides",
+  "website": "https://www.mondialrides.com/",
+  "page": null,
+  "place": "Netherlands",
+  "us": false,
+  "phone": "+31 513 610 170",
+  "does": [
+   "Observation wheels",
+   "Fairground rides",
+   "Park rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Moonwalk USA",
+  "website": "https://moonwalkusa.com/",
+  "page": "https://moonwalkusa.com/pages/about-us",
+  "place": "Livonia, MI",
+  "us": true,
+  "phone": "248-800-1000",
+  "does": [
+   "Commercial bounce houses",
+   "Slide combos",
+   "Obstacle courses"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Moser's Rides",
+  "website": "https://www.moserrides.com/",
+  "page": "https://coasterpedia.net/wiki/Moser's_Rides",
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Spring Ride drop towers",
+   "Thrill rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Oceaneering Entertainment Systems",
+  "website": null,
+  "page": "https://www.themeparkinsider.com/flume/202505/10884",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Motion-base rides"
+  ],
+  "group": "gone",
+  "note": "Taken over by Falcon's Beyond."
+ },
+ {
+  "name": "One Inflatable",
+  "website": "https://oneinflatable.com/",
+  "page": "https://oneinflatable.com/pages/about-us",
+  "place": "Ontario, CA",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Commercial bounce houses",
+   "Slides",
+   "Obstacle courses"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Original Jumping Pillows",
+  "website": "https://originaljumpingpillows.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "865-428-7526",
+  "does": [
+   "Jumping pillows",
+   "Slides",
+   "Splash pads"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Owen Trailers",
+  "website": "https://www.owentrailers.com/",
+  "page": null,
+  "place": "LaPorte, IN",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Fun houses",
+   "Mirror mazes",
+   "Dark rides"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Park Rides",
+  "website": "https://www.parkrides.com/",
+  "page": "https://www.parkrides.com/contacts/",
+  "place": "Bergantino, Italy",
+  "us": false,
+  "phone": "+39 0425 805490",
+  "does": [
+   "Merry-go-rounds",
+   "Children's rides",
+   "Family rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Philadelphia Toboggan Coasters",
+  "website": "https://www.philadelphiatoboggancoastersinc.com/",
+  "page": null,
+  "place": "Hatfield, PA",
+  "us": true,
+  "phone": "215-799-2155",
+  "does": [
+   "Wooden coaster cars",
+   "Crazy Daisy repair parts"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Pinfari",
+  "website": "https://pinfari.com/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Portable roller coasters (Zyklon, Big Apple)",
+   "Spare parts"
+  ],
+  "group": "gone",
+  "note": "Its site now sells parts for Pinfari and Interpark coasters."
+ },
+ {
+  "name": "Polin Waterparks",
+  "website": "https://www.polin.com.tr/",
+  "page": "https://www.polin.com.tr/company/about-us",
+  "place": "Turkey",
+  "us": false,
+  "phone": "+90 262 656 64 67",
+  "does": [
+   "Water slides",
+   "Water play structures"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Premier Rides",
+  "website": "https://premier-rides.com/",
+  "page": null,
+  "place": "Baltimore, MD",
+  "us": true,
+  "phone": "410-923-0414",
+  "does": [
+   "Amusement rides"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Preston & Barbieri",
+  "website": "https://www.prestonbarbieri.com/",
+  "page": null,
+  "place": "Reggio Emilia, Italy",
+  "us": false,
+  "phone": "+39 0522 925211",
+  "does": [
+   "Bumper cars",
+   "Roller coasters",
+   "Family rides",
+   "Thrill rides",
+   "Water rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Pretzel Amusement Ride Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Pretzel_Amusement_Ride_Company",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Dark rides"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "ProSlide Technology",
+  "website": "https://www.proslide.com/",
+  "page": "https://iaapa.org/partners/marketplace/proslide-technology-inc",
+  "place": "Ottawa, Canada",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Water slides",
+   "Water coasters"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "PWS Rides",
+  "website": "http://www.pwsridesltd.co.uk/",
+  "page": null,
+  "place": "United Kingdom",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Sizzler",
+   "Fairground rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "RCI Adventure Products",
+  "website": "https://rciadventure.com/",
+  "page": null,
+  "place": "Allegan, MI",
+  "us": true,
+  "phone": "877-203-0557",
+  "does": [
+   "Ropes courses",
+   "Zip rails"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Rebound Unlimited",
+  "website": "https://www.bungeesport.com/",
+  "page": null,
+  "place": "Utah",
+  "us": true,
+  "phone": "435-563-1650",
+  "does": [
+   "The Trampoline Thing bungee trampolines"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "RES Rides",
+  "website": "https://resrides.com/",
+  "page": null,
+  "place": "Switzerland",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Amusement rides",
+   "Oracle S (portable)"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Reverchon",
+  "website": "https://reverchon.eu/",
+  "page": null,
+  "place": "France",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Spinning coasters",
+   "Family coasters",
+   "Flume rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Ride & Show Engineering",
+  "website": "https://www.rideshow.com/",
+  "page": null,
+  "place": null,
+  "us": true,
+  "phone": null,
+  "does": [
+   "Entertainment attractions",
+   "Show action equipment",
+   "Transportation systems"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Ride Development Company",
+  "website": "https://www.bumpercar.com/",
+  "page": null,
+  "place": "Independence, OR",
+  "us": true,
+  "phone": "503-606-4438",
+  "does": [
+   "Bumper cars"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Rides and Fun",
+  "website": "https://www.ridesandfun.com/en/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Amusement rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Rocket Inflatables",
+  "website": "https://www.rocketinflatables.com/",
+  "page": null,
+  "place": "North Highlands, CA",
+  "us": true,
+  "phone": "916-905-5867",
+  "does": [
+   "Commercial bounce houses",
+   "Water slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Rocky Mountain Construction",
+  "website": "https://www.rockymtnconstruction.com/",
+  "page": "https://www.themeparkinsider.com/flume/202304/9493",
+  "place": "Hayden, ID",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Wooden coaster track"
+  ],
+  "group": "us",
+  "note": "Joined with Larson International in 2023."
+ },
+ {
+  "name": "Roller Coaster Corporation of America",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Roller_Coaster_Corporation_of_America",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Wooden roller coasters"
+  ],
+  "group": "gone",
+  "note": "Closed in 2005."
+ },
+ {
+  "name": "S&S Worldwide",
+  "website": "https://www.s-s.com/",
+  "page": null,
+  "place": "North Logan, UT",
+  "us": true,
+  "phone": "435-752-1987",
+  "does": [
+   "Roller coasters",
+   "Tower rides"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Safeco",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Safeco",
+  "place": "Zaragoza, Spain",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Jump & Smile rides"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "Sally Dark Rides",
+  "website": "https://www.sallydarkrides.com/",
+  "page": null,
+  "place": "Jacksonville, FL",
+  "us": true,
+  "phone": "904-355-7100",
+  "does": [
+   "Dark rides",
+   "Animatronics"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Sanoyas Rides",
+  "website": "https://www.sanoyasrides.com/en_top",
+  "page": null,
+  "place": "Japan",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Amusement rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Sartori Amusement Rides",
+  "website": "https://www.sartoriamusement.com/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Amusement rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "SBF/Visa Group",
+  "website": "https://www.sbfvisagroup.com/",
+  "page": null,
+  "place": "Casale di Scodosia, Italy",
+  "us": false,
+  "phone": "+39 0429 847098",
+  "does": [
+   "Family rides",
+   "Thrill rides",
+   "Kiddie rides",
+   "Towers"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Schwarzkopf",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Schwarzkopf",
+  "place": "Germany",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "SDC",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/SDC",
+  "place": "Italy",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Galaxi and other portable roller coasters"
+  ],
+  "group": "gone",
+  "note": "Closed in 1993."
+ },
+ {
+  "name": "Sellner Manufacturing",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Sellner_Manufacturing",
+  "place": "Faribault, MN",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Tilt-A-Whirl"
+  ],
+  "group": "gone",
+  "note": "Taken over by Larson International."
+ },
+ {
+  "name": "Shaller Karts",
+  "website": "https://shaller.com/",
+  "page": null,
+  "place": "Schulenburg, TX",
+  "us": true,
+  "phone": "979-743-3892",
+  "does": [
+   "Commercial go-karts"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Simtec Systems",
+  "website": "https://www.simtec.de/en/",
+  "page": null,
+  "place": "Braunschweig, Germany",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Motion rides",
+   "Flying theaters",
+   "Dark rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Simworx",
+  "website": "https://www.simworx.co.uk/",
+  "page": null,
+  "place": "United Kingdom",
+  "us": false,
+  "phone": "+44 1384 295 733",
+  "does": [
+   "4D cinemas",
+   "Dark rides",
+   "Simulators"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Skyline Attractions",
+  "website": "https://skylineattractions.com/",
+  "page": null,
+  "place": "Orlando, FL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Skywarp",
+   "Roller coaster design",
+   "Amusement rides"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "SkyView Attractions Group",
+  "website": "https://skyviewattractions.com/",
+  "page": null,
+  "place": "Barendrecht, Netherlands",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Giant wheels",
+   "Observation towers",
+   "Air Hunter"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Sodikart",
+  "website": "https://www.sodikart.com/fr-fr/",
+  "page": null,
+  "place": "France",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Rental karts"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Specialty Vehicles",
+  "website": "https://www.specialtyvehicles.com/",
+  "page": null,
+  "place": "Henderson, NV",
+  "us": true,
+  "phone": "800-784-8726",
+  "does": [
+   "Trams",
+   "Trolleys",
+   "People movers"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Spectrum Sports Int'l",
+  "website": "https://spectrumsports.com/",
+  "page": null,
+  "place": "Utah",
+  "us": true,
+  "phone": "888-563-0163",
+  "does": [
+   "Climbing walls",
+   "Bungee trampolines",
+   "Zip lines",
+   "Ropes courses"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "The Spider Jump (Solid Rock Productions)",
+  "website": "https://thespiderjump.com/",
+  "page": null,
+  "place": "Statham, GA",
+  "us": true,
+  "phone": "706-369-7272",
+  "does": [
+   "Bungee trampolines"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Spillman Engineering",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Spillman_Engineering",
+  "place": "North Tonawanda, NY",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Carousels"
+  ],
+  "group": "gone",
+  "note": "Taken over by Allan Herschell Company."
+ },
+ {
+  "name": "Splashtacular",
+  "website": "https://splashtacular.com/",
+  "page": null,
+  "place": "Paola, KS",
+  "us": true,
+  "phone": "800-844-5334",
+  "does": [
+   "Water slides",
+   "Water play structures"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Starpark",
+  "website": "https://www.starpark.com.tr/",
+  "page": null,
+  "place": "Turkey",
+  "us": false,
+  "phone": "+90 224 251 12 16",
+  "does": [
+   "Amusement park rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Sunkid",
+  "website": "https://www.sunkidworld.com/",
+  "page": null,
+  "place": "Austria",
+  "us": false,
+  "phone": "+43 5412 68131",
+  "does": [
+   "Family rides",
+   "Mountain coasters",
+   "Mountain carousel",
+   "Zauberteppich conveyor"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Supercar Leisure",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Supercar_Leisure",
+  "place": "Warwick, United Kingdom",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Dodgems"
+  ],
+  "group": "gone",
+  "note": "Closed in 1993."
+ },
+ {
+  "name": "Tago's Jump",
+  "website": "https://tagosjump.com/",
+  "page": null,
+  "place": "Whittier, CA",
+  "us": true,
+  "phone": "323-384-8280",
+  "does": [
+   "Bounce houses",
+   "Water slides",
+   "Combos"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Tailong International",
+  "website": "https://tailonginternational.com/",
+  "page": null,
+  "place": "Singapore",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Water slides",
+   "Wave pools",
+   "Aqua houses"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Technical Park",
+  "website": "https://www.technicalpark.com/",
+  "page": null,
+  "place": "Melara, Italy",
+  "us": false,
+  "phone": "+39 0425 89276",
+  "does": [
+   "Ferris wheels",
+   "Major rides",
+   "Ejection Seat",
+   "Flying Fury",
+   "Heavy Rotation"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Tekin Lunapark",
+  "website": "https://tekinlunapark.com/",
+  "page": null,
+  "place": "Turkey",
+  "us": false,
+  "phone": "+90 312 645 19 21",
+  "does": [
+   "Discovery",
+   "Kamikaze",
+   "Gondola wheels",
+   "Crazy Dance",
+   "Kiddie rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "TOGO",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/TOGO",
+  "place": "Japan",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "Traver Engineering Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Traver_Engineering_Company",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Roller coasters",
+   "Circle Swing",
+   "Tumble Bug"
+  ],
+  "group": "gone",
+  "note": "Closed in 1932."
+ },
+ {
+  "name": "Triotech",
+  "website": "https://www.trio-tech.com/",
+  "page": null,
+  "place": "Canada",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Interactive dark rides",
+   "Media-based rides",
+   "Simulators"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Ultimate Jumpers",
+  "website": "https://ultimatejumpers.com/",
+  "page": null,
+  "place": "Baldwin Park, CA",
+  "us": true,
+  "phone": "800-219-9211",
+  "does": [
+   "Commercial bounce houses",
+   "Inflatable slides",
+   "Water slides"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Universal Mobility",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/Universal_Mobility",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Monorails"
+  ],
+  "group": "gone",
+  "note": null
+ },
+ {
+  "name": "US Thrill Rides",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/US_Thrill_Rides",
+  "place": "Windermere, FL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Unicoaster",
+   "SkyBlazer",
+   "Polercoaster",
+   "Skyspire"
+  ],
+  "group": "gone",
+  "note": "Filed for bankruptcy in December 2022. Martin & Vleminckx now makes the Unicoaster and Polercoaster."
+ },
+ {
+  "name": "USA Mechanical Bulls",
+  "website": "https://www.usamechanicalbulls.com/",
+  "page": null,
+  "place": "South El Monte, CA",
+  "us": true,
+  "phone": "323-609-5444",
+  "does": [
+   "Mechanical bulls"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Vekoma Rides",
+  "website": "https://www.vekoma.com/",
+  "page": null,
+  "place": "Netherlands",
+  "us": false,
+  "phone": "+31 475 40 92 22",
+  "does": [
+   "Roller coasters",
+   "Boomerang",
+   "Mine train coasters",
+   "Suspended family coasters"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Vortex Aquatic Structures",
+  "website": "https://www.vortex-intl.com/",
+  "page": null,
+  "place": "Canada",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Splash pads",
+   "Water slides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Walltopia",
+  "website": "https://www.walltopia.com/",
+  "page": "https://iaapa.org/partners/marketplace/walltopia",
+  "place": "Sofia, Bulgaria",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Climbing walls",
+   "Ropes courses"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Waterwalkerz",
+  "website": "https://www.waterwalkerz.com/",
+  "page": null,
+  "place": "United Kingdom",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Water walking balls",
+   "Body zorbs"
+  ],
+  "group": "inflatables",
+  "note": null
+ },
+ {
+  "name": "Wattman",
+  "website": "https://wattmanworld.com/",
+  "page": null,
+  "place": "Netherlands",
+  "us": false,
+  "phone": "+31 36 524 7656",
+  "does": [
+   "Mini Express and Maxi Express trackless trains"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "W.F. Mangels Company",
+  "website": null,
+  "page": "https://coasterpedia.net/wiki/W.F._Mangels_Company",
+  "place": "Brooklyn, NY",
+  "us": true,
+  "phone": null,
+  "does": [
+   "The Whip",
+   "Carousels",
+   "Kiddie rides"
+  ],
+  "group": "gone",
+  "note": "Closed in 1971."
+ },
+ {
+  "name": "WhiteWater West",
+  "website": "https://www.whitewaterwest.com/",
+  "page": null,
+  "place": "Canada",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Water slides",
+   "Water rides",
+   "Surf attractions"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Wiegand",
+  "website": "https://www.wiegandslide.com/home.html",
+  "page": null,
+  "place": "Rasdorf, Germany",
+  "us": false,
+  "phone": "+49 6651 9800",
+  "does": [
+   "Alpine coasters",
+   "Slides",
+   "CoasterKart"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Wisdom Rides of America",
+  "website": "https://wisdomrides.com/",
+  "page": "https://wisdomrides.com/equipment/new/all/portable",
+  "place": "Merino, CO",
+  "us": true,
+  "phone": "970-522-7515",
+  "does": [
+   "Dragon Wagon",
+   "Sizzler",
+   "Tornado",
+   "Himalaya",
+   "Alien Abduction (Gravitron-Starship)",
+   "Kiddie and family coasters"
+  ],
+  "group": "us",
+  "note": null
+ },
+ {
+  "name": "Wood Design Amusement Rides",
+  "website": "https://wooddesign.nl/",
+  "page": null,
+  "place": "Netherlands",
+  "us": false,
+  "phone": "+31 73 657 05 05",
+  "does": [
+   "Carousels",
+   "Wave swings",
+   "Trailer-mounted wave swings",
+   "Ferris wheels",
+   "Balloon Tower"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Zamperla",
+  "website": "https://www.zamperla.com/",
+  "page": null,
+  "place": "Italy",
+  "us": false,
+  "phone": "+39 0444 998400",
+  "does": [
+   "Roller coasters",
+   "Family rides",
+   "Kiddie rides",
+   "Thrill rides",
+   "Water rides"
+  ],
+  "group": "world",
+  "note": null
+ },
+ {
+  "name": "Zierer",
+  "website": "https://www.zierer.com/",
+  "page": null,
+  "place": "Germany",
+  "us": false,
+  "phone": "+49 991 9106-0",
+  "does": [
+   "Family coasters",
+   "Wave swingers",
+   "Tower rides"
+  ],
+  "group": "world",
+  "note": null
+ }
+]

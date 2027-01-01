@@ -4,6 +4,7 @@ import { FacebookIcon, InstagramIcon, YoutubeIcon } from "lucide-react";
 import { appEnv, BRAND, publicIndexingEnabled, SOCIAL_LINKS } from "@/lib/config";
 import { CTA_LABEL } from "@/lib/access/free-copy";
 import { FOOTER_CITIES, FOOTER_EVENTS, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
+import { LISTS } from "@/lib/industry";
 import { SALE_SECTIONS } from "@/lib/sale/sections";
 import { paths } from "@/lib/seo/routes";
 
@@ -33,7 +34,7 @@ const NAV = [
   { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent" },
 ];
 
-/** Renting and buying are two separate sides of the site (founder, 2026-12-31): own tab, own menu, own pages. */
+/** Renting and buying are two separate sides of the site (founder, 2026-12-31): own tab, own menu, own pages. So is the industry directory (2027-01-01). */
 const SIDES: SiteSide[] = [
   { root: null, tab: { href: paths.home(), label: "Rent rides" }, links: NAV, cta: { href: paths.connect(), label: CTA_LABEL } },
   {
@@ -41,6 +42,12 @@ const SIDES: SiteSide[] = [
     tab: { href: paths.sale(), label: "Rides for sale" },
     links: [...["carnival-rides", "kiddie-rides", "games", "food-stands"].map((id) => SALE_SECTIONS.find((x) => x.id === id)!).map((x) => ({ href: paths.saleSection(x.id), label: x.menu })), { href: paths.sale(), label: "All sections" }, { href: paths.salePlaceAd(), label: "Place an ad" }],
     cta: { href: `${paths.sale()}#wanted`, label: "Tell us what you need" },
+  },
+  {
+    root: paths.industry(),
+    tab: { href: paths.industry(), label: "Industry" },
+    links: [{ href: paths.industryList("amusement-parks"), label: "Amusement parks" }, ...LISTS.map((l) => ({ href: paths.industryList(l.id), label: l.label }))],
+    cta: { href: paths.contact(), label: "Get listed" },
   },
 ];
 
@@ -160,6 +167,7 @@ export function SiteFooter() {
                 { href: paths.guide("carnival-ride-height-requirements"), label: "Ride height requirements" },
                 { href: "/#how-it-works", label: "How it works" },
                 { href: paths.operators(), label: "For ride operators" },
+                { href: paths.industry(), label: "Industry directory" },
                 { href: paths.directory(), label: "Site directory" },
                 { href: paths.accessPolicy(), label: "How our free directory works" },
                 ...COMPANY_LINKS,

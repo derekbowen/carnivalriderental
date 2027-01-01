@@ -1,0 +1,872 @@
+[
+ {
+  "name": "Adrenaline Amusements",
+  "website": "https://adrenalinearcade.com/",
+  "page": null,
+  "place": "Canada",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "American Carnival Mart",
+  "website": "https://www.funcarnival.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "800-991-6818",
+  "does": [
+   "Carnival supplies",
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Amusement Source International",
+  "website": "https://www.amusementsourceinternational.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "214-484-9701",
+  "does": [
+   "Arcade and crane machines",
+   "Plush and prizes"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Andamiro USA",
+  "website": "https://andamirousa.com/",
+  "page": null,
+  "place": "Irving, TX",
+  "us": true,
+  "phone": "972-445-9110",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "AVS Companies",
+  "website": "https://avscompanies.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "847-439-9400",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Bandai Namco Amusement America",
+  "website": "https://bandainamco-am.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Barron Games",
+  "website": "https://barrongames.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Bay Tek Entertainment",
+  "website": "https://www.baytekent.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Benchmark Games International",
+  "website": "https://benchmarkgames.com/",
+  "page": null,
+  "place": "Lake Worth Beach, FL",
+  "us": true,
+  "phone": "561-588-5200",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Betson Enterprises",
+  "website": "https://www.betson.com/",
+  "page": "https://iaapa.org/partners/marketplace/betson-enterprises",
+  "place": "Carlstadt, NJ",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Birmingham Vending Company",
+  "website": "https://bhmvending.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "205-324-7526",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "BMI Merchandise",
+  "website": "https://www.bmimerchandise.com/",
+  "page": null,
+  "place": "Lakewood, NJ",
+  "us": true,
+  "phone": "800-272-6375",
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Bob's Space Racers",
+  "website": "https://www.bobsspaceracers.com/",
+  "page": null,
+  "place": "Holly Hill, FL",
+  "us": true,
+  "phone": "386-677-0761",
+  "does": [
+   "Water-race and group games",
+   "Game booths and trailers",
+   "Arcade and crane machines",
+   "Carnival games"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Caravan Softoys",
+  "website": "https://www.caravansoftoys.com/",
+  "page": null,
+  "place": "St-Benoit-Labre, Canada",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Carnival Savers",
+  "website": "https://www.carnivalsavers.com/",
+  "page": null,
+  "place": "Bee Cave, TX",
+  "us": true,
+  "phone": "800-507-2985",
+  "does": [
+   "Carnival supplies",
+   "Plush and prizes",
+   "Carnival games"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Carnival Source",
+  "website": "https://www.carnivalsource.com/",
+  "page": null,
+  "place": "Murrieta, CA",
+  "us": true,
+  "phone": "402-957-2789",
+  "does": [
+   "Carnival supplies",
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Classic Toy Company",
+  "website": "https://classictoyco.com/",
+  "page": null,
+  "place": "Cleveland, OH",
+  "us": true,
+  "phone": "800-621-8097",
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Coastal Amusements",
+  "website": "https://www.coastalamusements.com/",
+  "page": "https://iaapa.org/partners/marketplace/coastal-amusements-inc",
+  "place": "Lakewood, NJ",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Ticket and prize games"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Elaut",
+  "website": "https://www.elaut.com/",
+  "page": null,
+  "place": "Belgium",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines",
+   "Game booths and trailers"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Elaut USA",
+  "website": "https://shopelautusa.com/",
+  "page": null,
+  "place": "Lake Worth Beach, FL",
+  "us": true,
+  "phone": "800-966-0575",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Fiesta Toy",
+  "website": "https://fiestatoy.com/",
+  "page": null,
+  "place": "Vernon, CA",
+  "us": true,
+  "phone": "323-581-9988",
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Fun Express",
+  "website": "https://www.funexpress.com/",
+  "page": "https://www.replaymag.com/fun-express-april-2019/",
+  "place": "Omaha, NE",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Bulk toys, novelties and prizes"
+  ],
+  "group": "prizes",
+  "note": "The wholesale side of Oriental Trading."
+ },
+ {
+  "name": "Fun Fun Toys",
+  "website": "https://funfuntoys.com/",
+  "page": null,
+  "place": "Houston, TX",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Fun Industries",
+  "website": "https://www.funindustries.com/",
+  "page": null,
+  "place": "East Moline, IL",
+  "us": true,
+  "phone": "800-747-1144",
+  "does": [
+   "Cash cubes",
+   "Plinko",
+   "Carnival games"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Galaxy Amusement Sales",
+  "website": "https://galaxyamusementsales.net/",
+  "page": null,
+  "place": "Brandon, FL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Ride parts, lighting and sound"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Gloworks",
+  "website": "https://gloworks.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "800-809-4569",
+  "does": [
+   "Plush and prizes",
+   "Carnival supplies"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Goffa International",
+  "website": "https://www.goffausa.com/",
+  "page": "https://iaapa.org/partners/marketplace/goffa-international-corp",
+  "place": null,
+  "us": true,
+  "phone": null,
+  "does": [
+   "Plush toys"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Gold Medal Products",
+  "website": "https://www.gmpopcorn.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Popcorn, cotton candy and concession machines"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Gumballs.com",
+  "website": "https://www.gumballs.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "803-486-2255",
+  "does": [
+   "Vending toys and candy"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Hi Striker Company",
+  "website": "https://www.histriker.com/",
+  "page": null,
+  "place": "Saint James, MO",
+  "us": true,
+  "phone": "573-265-1551",
+  "does": [
+   "High strikers",
+   "Dunk tanks"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Innovative Concepts in Entertainment (ICE)",
+  "website": "https://www.icegame.com/",
+  "page": null,
+  "place": "Clarence, NY",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Kole Imports",
+  "website": "https://www.koleimports.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "LAI Games",
+  "website": "https://www.laigames.com/",
+  "page": null,
+  "place": "The Colony, TX",
+  "us": true,
+  "phone": "800-524-2543",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Little Buddy Toys",
+  "website": "https://littlebuddytoys.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Moss Distributing",
+  "website": "https://www.mossdistributing.com/",
+  "page": null,
+  "place": "Des Moines, IA",
+  "us": true,
+  "phone": "515-266-6422",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Neofuns",
+  "website": "https://www.neofuns.com/",
+  "page": null,
+  "place": "China",
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Novelty Inc. Wholesale",
+  "website": "https://noveltyincwholesale.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Oriental Trading",
+  "website": "https://www.orientaltrading.com/",
+  "page": "https://en.wikipedia.org/wiki/Oriental_Trading_Company",
+  "place": "Omaha, NE",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Bulk toys, novelties and party supplies"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Party Direct",
+  "website": "https://partydirect.com/",
+  "page": null,
+  "place": "Peru, IN",
+  "us": true,
+  "phone": "800-548-7868",
+  "does": [
+   "Carnival supplies",
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Pixel Plush",
+  "website": "https://www.pixelplush.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "515-316-7361",
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Player One Amusement Group",
+  "website": "https://p1-ag.com/",
+  "page": null,
+  "place": "Toronto, Canada",
+  "us": false,
+  "phone": "844-946-7124",
+  "does": [
+   "Arcade and crane machines",
+   "Plush and prizes"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "PrimeTime Amusements",
+  "website": "https://primetimeamusements.com/",
+  "page": null,
+  "place": "Fort Lauderdale, FL",
+  "us": true,
+  "phone": "800-550-0090",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Raw Thrills",
+  "website": "https://rawthrills.com/",
+  "page": "https://en.wikipedia.org/wiki/Raw_Thrills",
+  "place": "Skokie, IL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Arcade video games"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Redbone Products",
+  "website": "https://redbonegames.com/",
+  "page": null,
+  "place": "Pacific, MO",
+  "us": true,
+  "phone": "636-257-2322",
+  "does": [
+   "Carnival games",
+   "Parts for games",
+   "Game booths and trailers"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Redemption Plus",
+  "website": "https://www.redemptionplus.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "888-564-7587",
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Rhode Island Novelty",
+  "website": "https://rinovelty.com/",
+  "page": null,
+  "place": "Fall River, MA",
+  "us": true,
+  "phone": "800-528-5599",
+  "does": [
+   "Plush and prizes",
+   "Carnival supplies"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "S&B Candy & Toy Co. / St. Louis Game Co.",
+  "website": "https://www.sandbsales.com/",
+  "page": null,
+  "place": "St. Louis, MO",
+  "us": true,
+  "phone": "800-773-0531",
+  "does": [
+   "Plush and prizes",
+   "Carnival games",
+   "Carnival supplies"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Schantz Manufacturing",
+  "website": "https://www.schantzmfg.craftsmenind.com/",
+  "page": "https://www.schantzmfg.craftsmenind.com/about-us",
+  "place": "Highland, IL",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Concession trailers"
+  ],
+  "group": "games",
+  "note": "Part of Craftsmen Industries."
+ },
+ {
+  "name": "Sega Amusements International",
+  "website": "https://segaarcade.com/",
+  "page": null,
+  "place": "United Kingdom",
+  "us": false,
+  "phone": "+44 208 391 8090",
+  "does": [
+   "Arcade and crane machines",
+   "Plush and prizes"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Shaffer Distributing",
+  "website": "https://www.shafferdistributing.com/",
+  "page": null,
+  "place": "Columbus, OH",
+  "us": true,
+  "phone": "800-282-0194",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Showmen Supplies",
+  "website": "https://showmensupplies.com/",
+  "page": null,
+  "place": "La Porte, IN",
+  "us": true,
+  "phone": "800-334-9630",
+  "does": [
+   "Ride parts and lighting"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Skee-Ball",
+  "website": "https://skeeball.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Skee-Ball alleys"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Smart Industries",
+  "website": "https://www.smartind.com/",
+  "page": null,
+  "place": "Des Moines, IA",
+  "us": true,
+  "phone": "515-265-9900",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Sureshot Redemption",
+  "website": "https://sureshot-redemption.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Team Play",
+  "website": "https://www.teamplayinc.com/",
+  "page": null,
+  "place": "Elk Grove Village, IL",
+  "us": true,
+  "phone": "847-952-7533",
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Toy Barn",
+  "website": "https://www.toybarn.com/",
+  "page": "https://www.toybarn.com/claw-machine-carnival-toys/",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Plush and prizes"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Twister Display",
+  "website": "https://twisterdisplay.com/",
+  "page": null,
+  "place": "East Liverpool, OH",
+  "us": true,
+  "phone": "330-386-1270",
+  "does": [
+   "Dunk tanks",
+   "High strikers",
+   "Carnival games"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Uni-Glide Trailer Company",
+  "website": "https://uniglidetrailers.com/",
+  "page": null,
+  "place": "Venice, FL",
+  "us": true,
+  "phone": "941-493-1993",
+  "does": [
+   "Concession trailers",
+   "Ticket boxes"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "UNIS Technology",
+  "website": "https://www.unistechnology.com/",
+  "page": "https://www.unistechnology.com/contact-us/",
+  "place": null,
+  "us": false,
+  "phone": null,
+  "does": [
+   "Arcade and crane machines"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "U.S. Toy Company",
+  "website": "https://www.ustoy.com/",
+  "page": "https://www.ustoy.com/about-us",
+  "place": "Grandview, MO",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Bulk toys, novelties and carnival supplies"
+  ],
+  "group": "prizes",
+  "note": null
+ },
+ {
+  "name": "Valley-Dynamo",
+  "website": "https://valley-dynamo.com/",
+  "page": null,
+  "place": "Richland Hills, TX",
+  "us": true,
+  "phone": "972-595-5300",
+  "does": [
+   "Air hockey, pool and foosball tables"
+  ],
+  "group": "arcade",
+  "note": null
+ },
+ {
+  "name": "Water Wars",
+  "website": "https://waterwars.com/",
+  "page": null,
+  "place": "Pequot Lakes, MN",
+  "us": true,
+  "phone": null,
+  "does": [
+   "Water balloon games"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Waymatic",
+  "website": "https://www.waymatic.com/",
+  "page": null,
+  "place": "South Fulton, TN",
+  "us": true,
+  "phone": "731-479-1741",
+  "does": [
+   "Concession trailers"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Wertz Werkz Manufacturing",
+  "website": "https://www.wertzwerkz.net/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "979-778-1400",
+  "does": [
+   "Carnival games"
+  ],
+  "group": "games",
+  "note": null
+ },
+ {
+  "name": "Windy City Novelties",
+  "website": "https://www.windycitynovelties.com/",
+  "page": null,
+  "place": null,
+  "us": false,
+  "phone": "800-442-9722",
+  "does": [
+   "Plush and prizes",
+   "Carnival supplies"
+  ],
+  "group": "prizes",
+  "note": null
+ }
+]

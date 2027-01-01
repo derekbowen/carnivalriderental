@@ -26,6 +26,20 @@ test("two sides that don't mix: tabs, menu, footer and lists", async ({ page }) 
   await expect(page.locator('main a[href^="/rides-for-sale/"]')).toHaveCount(0);
 });
 
+test("the industry directory is a third side: parks, insurers, ride makers, game suppliers", async ({ page }) => {
+  await page.goto("/rides-for-sale");
+  await page.getByTestId("side-tabs").getByRole("link", { name: "Industry" }).click();
+  await expect(page).toHaveURL(/\/industry$/);
+  await expect(page.getByTestId("side-tabs").getByRole("link", { name: "Industry" })).toHaveAttribute("aria-current", "true");
+  for (const name of ["Amusement parks", "Ride insurance", "Ride makers", "Game suppliers"]) await expect(page.getByRole("contentinfo").or(page.getByRole("banner")).getByRole("link", { name }).first()).toBeAttached();
+  await page.goto("/industry/amusement-parks/california");
+  await expect(page.getByTestId("parks").getByRole("listitem").filter({ hasText: "Santa Cruz Beach Boardwalk" }).getByRole("link")).toHaveAttribute("rel", /nofollow/);
+  await page.goto("/industry/ride-insurance");
+  expect(await page.getByTestId("companies").getByRole("listitem").count()).toBeGreaterThan(20);
+  await expect(page.locator('main a[href^="/s/"], main a[href^="/rides-for-sale"]')).toHaveCount(0);
+  for (const gone of ["/industry/nothing", "/industry/amusement-parks/nowhere"]) expect((await page.goto(gone))?.status()).toBe(404);
+});
+
 test("every ad has a page: price, date, what the thing is, what others ask, and a link to the seller's ad", async ({ page, request }) => {
   await page.goto("/rides-for-sale/carnival-rides");
   await expect(page.getByTestId("sale-card").filter({ hasText: FRYER.title })).toHaveCount(0);

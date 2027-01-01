@@ -18,11 +18,11 @@ const useSide = (sides: SiteSide[]) => {
   return sides.find((s) => s.root && (path === s.root || path.startsWith(`${s.root}/`))) ?? sides[0];
 };
 
-/** The two sides of the site, renting and buying, as tabs above the header. Each has its own menu and pages. */
+/** The sides of the site (renting, buying, the industry directory) as tabs above the header. Each has its own menu and pages. */
 export function SideTabs({ sides }: { sides: SiteSide[] }) {
   const here = useSide(sides);
   return (
-    <nav aria-label="Rent or buy" className="border-b border-line bg-canvas" data-testid="side-tabs">
+    <nav aria-label="Parts of the site" className="border-b border-line bg-canvas" data-testid="side-tabs">
       <ul className="mx-auto flex max-w-7xl gap-1 px-4 sm:px-6 lg:px-10">
         {sides.map((s) => (
           <li key={s.tab.href}>

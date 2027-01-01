@@ -19,6 +19,9 @@ The cost figures shown to renters are prices U.S. rental companies publish (`src
 
 **Paid Event Access is switched off, not removed:** `DIRECTORY_MODE=paid` brings back everything in the next section. Passes bought before this date keep their terms.
 
+**Industry directory (founder, 2027-01-01):** the site also lists amusement parks by state, companies that insure portable
+rides, ride manufacturers and game suppliers, free, as its own side of the site (`docs/INDUSTRY_DIRECTORY.md`).
+
 ## The paid model (founder decision 2026-10-06; off since 2026-12-31)
 
 **Carnival Ride Rental is a national carnival ride discovery and operator-access platform.**

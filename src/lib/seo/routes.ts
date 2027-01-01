@@ -17,6 +17,8 @@ import { siteUrl } from "../config";
  *   /directory, /directory/{state}          site directory (every location, ride type, listing)
  *   /connect, /connect/{eventRequest}       the free search for operator contacts (noindex, no-store)
  *   /pass/{pass}                            a customer's access pass (private, no-store, noindex)
+ *   /industry, /industry/{list}             industry directory: parks, ride insurance, ride makers, game suppliers
+ *   /industry/amusement-parks/{state}       parks in a state
  *   /rentals, /rentals/{type}               party rentals: every kind, one kind (src/lib/party)
  *   /rentals/{type}/{state}                 that kind from operators based in a state
  *   /rentals/{type}/{item}                  one item (addresses fixed by the founder's sheet)
@@ -90,6 +92,10 @@ export const paths = {
   connectMatches: (eventRequestId: string) => `/connect/${seg(eventRequestId)}`,
   pass: (passId: string) => `/pass/${seg(passId)}`,
   passRecover: () => "/pass/recover",
+  /** The industry directory: parks, insurers, ride makers, game suppliers (src/lib/industry). */
+  industry: () => "/industry",
+  industryList: (list: string) => `/industry/${seg(list)}`,
+  industryParks: (state: string) => `/industry/amusement-parks/${seg(state)}`,
   /** Rides for sale: a separate part of the site with its own sections (src/lib/sale). */
   sale: () => "/rides-for-sale",
   saleSection: (section: string) => `/rides-for-sale/${seg(section)}`,

@@ -1,0 +1,2557 @@
+[
+ {
+  "name": "H2Oasis",
+  "city": "Anchorage",
+  "state": "ak",
+  "kind": "water",
+  "website": "https://www.h2oasiswaterpark.com/"
+ },
+ {
+  "name": "Pioneer Park",
+  "city": "Fairbanks",
+  "state": "ak",
+  "kind": "amusement",
+  "website": "https://www.pioneerpark.us/462/Alaskaland"
+ },
+ {
+  "name": "Alabama Adventure & Splash Adventure",
+  "city": "Bessemer",
+  "state": "al",
+  "kind": "amusement",
+  "website": "https://alabamaadventure.com/"
+ },
+ {
+  "name": "The Track",
+  "city": "Gulf Shores",
+  "state": "al",
+  "kind": "amusement",
+  "website": "https://funatthetrack.com/"
+ },
+ {
+  "name": "Tropic Falls Theme Park",
+  "city": "Foley",
+  "state": "al",
+  "kind": "amusement",
+  "website": "https://visitowa.com/"
+ },
+ {
+  "name": "Waterville USA",
+  "city": "Gulf Shores",
+  "state": "al",
+  "kind": "amusement",
+  "website": "https://watervilleusa.com/"
+ },
+ {
+  "name": "Magic Springs",
+  "city": "Hot Springs",
+  "state": "ar",
+  "kind": "amusement",
+  "website": "https://magicsprings.com/"
+ },
+ {
+  "name": "Canyon Coaster Adventure Park",
+  "city": "Williams",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://canyoncoasteradventurepark.com/"
+ },
+ {
+  "name": "Castles N' Coasters",
+  "city": "Phoenix",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://www.castlesncoasters.com/"
+ },
+ {
+  "name": "Enchanted Island Amusement Park",
+  "city": "Phoenix",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://www.enchantedisland.com/"
+ },
+ {
+  "name": "Golfland Sunsplash",
+  "city": "Mesa",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://www.golfland.com/"
+ },
+ {
+  "name": "Hurricane Harbor Phoenix",
+  "city": "Phoenix",
+  "state": "az",
+  "kind": "water",
+  "website": "https://www.sixflags.com/phoenix"
+ },
+ {
+  "name": "Schnepf Farms",
+  "city": "Queen Creek",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://schnepffarms.com/"
+ },
+ {
+  "name": "Sunrise Park Resort",
+  "city": "Greer",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://sunrise.ski/"
+ },
+ {
+  "name": "Wildlife World",
+  "city": "Litchfield Park",
+  "state": "az",
+  "kind": "amusement",
+  "website": "https://wildlifeworld.com/"
+ },
+ {
+  "name": "Adventure City",
+  "city": "Anaheim",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.adventurecity.com/"
+ },
+ {
+  "name": "Alpine Slide at Magic Mountain",
+  "city": "Big Bear Lake",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://alpineslidebigbear.com/"
+ },
+ {
+  "name": "Belmont Park",
+  "city": "San Diego",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.belmontpark.com/"
+ },
+ {
+  "name": "Blackbeard's Family Entertainment Center",
+  "city": "Fresno",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://blackbeards.com/"
+ },
+ {
+  "name": "Boomers",
+  "city": "Livermore, Modesto, Irvine, Palm Springs, Santa Maria, Vista",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://boomersparks.com/"
+ },
+ {
+  "name": "California's Great America",
+  "city": "Santa Clara",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/cagreatamerica"
+ },
+ {
+  "name": "Castle Park",
+  "city": "Riverside",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://castlepark.com/"
+ },
+ {
+  "name": "Children's Fairyland",
+  "city": "Oakland",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://fairyland.org/"
+ },
+ {
+  "name": "Disney California Adventure",
+  "city": "Anaheim",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://disneyland.disney.go.com/destinations/disney-california-adventure/"
+ },
+ {
+  "name": "Disneyland",
+  "city": "Anaheim",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://disneyland.disney.go.com/"
+ },
+ {
+  "name": "DryTown Water Park",
+  "city": "Palmdale",
+  "state": "ca",
+  "kind": "water",
+  "website": "https://www.drytownwaterpark.com/"
+ },
+ {
+  "name": "Fairytale Town",
+  "city": "Sacramento",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.fairytaletown.org/"
+ },
+ {
+  "name": "Funderland Amusement Park",
+  "city": "Sacramento",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://funderlandpark.com/"
+ },
+ {
+  "name": "Gilroy Gardens Family Theme Park",
+  "city": "Gilroy",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.gilroygardens.org/"
+ },
+ {
+  "name": "Golf N' Stuff",
+  "city": "Norwalk and Ventura",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.golfnstuff.com/"
+ },
+ {
+  "name": "Golfland",
+  "city": "Castro Valley, Fairfield, Milpitas, Roseville, San Jose, Sunnyvale, Anaheim",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.golfland.com/"
+ },
+ {
+  "name": "Happy Hollow Park and Zoo",
+  "city": "San Jose",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://happyhollow.org/"
+ },
+ {
+  "name": "Heavenly Mountain Resort",
+  "city": "South Lake Tahoe",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.skiheavenly.com/"
+ },
+ {
+  "name": "Historic Hawes Farms",
+  "city": "Anderson",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.historichawesfarm.com/"
+ },
+ {
+  "name": "Hurricane Harbor Concord",
+  "city": "Concord",
+  "state": "ca",
+  "kind": "water",
+  "website": "https://www.sixflags.com/hurricaneharborconcord"
+ },
+ {
+  "name": "John's Incredible Pizza Company",
+  "city": "Fresno, Modesto, Roseville and Carson",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://johnspizza.com/"
+ },
+ {
+  "name": "Knott's Berry Farm",
+  "city": "Buena Park",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/knotts"
+ },
+ {
+  "name": "Legoland California",
+  "city": "Carlsbad",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.legoland.com/california/"
+ },
+ {
+  "name": "Live Oak Canyon Farm",
+  "city": "Redlands",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://liveoakcanyon.com/"
+ },
+ {
+  "name": "Mulligan Family Fun Center",
+  "city": "Murrieta",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://mulliganfun.com/"
+ },
+ {
+  "name": "Pacific Park",
+  "city": "Santa Monica",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://pacpark.com/"
+ },
+ {
+  "name": "Pixieland Amusement Park",
+  "city": "Concord",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.pixieland.com/"
+ },
+ {
+  "name": "Playland Fresno",
+  "city": "Fresno",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://playlandfresno.com/"
+ },
+ {
+  "name": "Raging Waters Los Angeles",
+  "city": "San Dimas",
+  "state": "ca",
+  "kind": "water",
+  "website": "https://ragingwaters.com/"
+ },
+ {
+  "name": "Santa Cruz Beach Boardwalk",
+  "city": "Santa Cruz",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://beachboardwalk.com/"
+ },
+ {
+  "name": "Scandia Family Fun Center",
+  "city": "Sacramento and Victorville",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.scandiafun.com/"
+ },
+ {
+  "name": "SeaWorld San Diego",
+  "city": "San Diego",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://seaworld.com/san-diego/"
+ },
+ {
+  "name": "Sesame Place San Diego",
+  "city": "Chula Vista",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://sesameplace.com/san-diego/"
+ },
+ {
+  "name": "Six Flags Discovery Kingdom",
+  "city": "Vallejo",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/discoverykingdom"
+ },
+ {
+  "name": "Six Flags Magic Mountain",
+  "city": "Valencia",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/magicmountain"
+ },
+ {
+  "name": "SkyPark at Santa's Village",
+  "city": "Skyforest",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://skyparksantasvillage.com/"
+ },
+ {
+  "name": "Sonoma TrainTown Railroad",
+  "city": "Sonoma",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.traintown.com/"
+ },
+ {
+  "name": "Storyland",
+  "city": "Fresno",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://storylandfresno.com/"
+ },
+ {
+  "name": "Universal Studios Hollywood",
+  "city": "Universal City",
+  "state": "ca",
+  "kind": "amusement",
+  "website": "https://www.universalstudioshollywood.com/web/en/us"
+ },
+ {
+  "name": "Wild Rivers",
+  "city": "Irvine",
+  "state": "ca",
+  "kind": "water",
+  "website": "https://wildrivers.com/"
+ },
+ {
+  "name": "Aspen Snowmass Ski Resort",
+  "city": "Snowmass Village",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.aspensnowmass.com/"
+ },
+ {
+  "name": "Breckenridge Ski Resort",
+  "city": "Breckenridge",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.breckenridge.com/"
+ },
+ {
+  "name": "City Park rides",
+  "city": "Pueblo",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.pueblo.us/"
+ },
+ {
+  "name": "Copper Mountain",
+  "city": "Frisco",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.coppercolorado.com/"
+ },
+ {
+  "name": "Elitch Gardens",
+  "city": "Denver",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://elitchgardens.com/"
+ },
+ {
+  "name": "Glenwood Caverns Adventure Park",
+  "city": "Glenwood Springs",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.glenwoodcaverns.com/"
+ },
+ {
+  "name": "Lakeside Amusement Park",
+  "city": "Lakeside",
+  "state": "co",
+  "kind": "amusement",
+  "website": null
+ },
+ {
+  "name": "Mustang Mountain Coaster",
+  "city": "Estes Park",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.mustangmountaincoaster.com/"
+ },
+ {
+  "name": "Purgatory Resort",
+  "city": "Durango",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.purgatory.ski/"
+ },
+ {
+  "name": "Santa's Workshop",
+  "city": "Cascade",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://northpolecolorado.com/"
+ },
+ {
+  "name": "Vail Adventure Ridge",
+  "city": "Vail",
+  "state": "co",
+  "kind": "amusement",
+  "website": "https://www.vail.com/"
+ },
+ {
+  "name": "Water World",
+  "city": "Federal Heights",
+  "state": "co",
+  "kind": "water",
+  "website": "https://www.waterworldcolorado.com/"
+ },
+ {
+  "name": "Lake Compounce",
+  "city": "Bristol",
+  "state": "ct",
+  "kind": "amusement",
+  "website": "https://www.lakecompounce.com/"
+ },
+ {
+  "name": "Ocean Beach Park",
+  "city": "New London",
+  "state": "ct",
+  "kind": "amusement",
+  "website": "https://www.ocean-beach-park.com/"
+ },
+ {
+  "name": "Quassy Amusement Park",
+  "city": "Middlebury",
+  "state": "ct",
+  "kind": "amusement",
+  "website": "https://www.quassy.com/"
+ },
+ {
+  "name": "Funland",
+  "city": "Rehoboth Beach",
+  "state": "de",
+  "kind": "amusement",
+  "website": "https://funlandrehoboth.com/"
+ },
+ {
+  "name": "Adventure Island",
+  "city": "Tampa",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://adventureisland.com/"
+ },
+ {
+  "name": "Aquatica Orlando",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://aquatica.com/orlando/"
+ },
+ {
+  "name": "Busch Gardens Tampa Bay",
+  "city": "Tampa",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://buschgardens.com/tampa/"
+ },
+ {
+  "name": "Daytona Lagoon",
+  "city": "Daytona Beach",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://daytonalagoon.com/"
+ },
+ {
+  "name": "Dezerland Park",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://dezerlandpark.com/"
+ },
+ {
+  "name": "Disney's Animal Kingdom",
+  "city": "Bay Lake",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://disneyworld.disney.go.com/destinations/animal-kingdom/"
+ },
+ {
+  "name": "Disney's Blizzard Beach",
+  "city": "Bay Lake",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://disneyworld.disney.go.com/destinations/blizzard-beach/"
+ },
+ {
+  "name": "Disney's Hollywood Studios",
+  "city": "Bay Lake",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://disneyworld.disney.go.com/destinations/hollywood-studios/"
+ },
+ {
+  "name": "Disney's Typhoon Lagoon",
+  "city": "Lake Buena Vista",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://disneyworld.disney.go.com/destinations/typhoon-lagoon/"
+ },
+ {
+  "name": "EPCOT",
+  "city": "Bay Lake",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://disneyworld.disney.go.com/destinations/epcot/"
+ },
+ {
+  "name": "Fun Spot America Kissimmee",
+  "city": "Kissimmee",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://fun-spot.com/kissimmee/"
+ },
+ {
+  "name": "Fun Spot America Orlando",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://fun-spot.com/orlando/"
+ },
+ {
+  "name": "ICON Park",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://iconparkorlando.com/"
+ },
+ {
+  "name": "Kirby Family Farm",
+  "city": "Williston",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.kirbyfarm.com/"
+ },
+ {
+  "name": "Legoland Florida",
+  "city": "Winter Haven",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.legoland.com/florida/"
+ },
+ {
+  "name": "Magic Kingdom",
+  "city": "Bay Lake",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://disneyworld.disney.go.com/destinations/magic-kingdom/"
+ },
+ {
+  "name": "Old Town",
+  "city": "Kissimmee",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.myoldtownusa.com/"
+ },
+ {
+  "name": "Peppa Pig Theme Park Florida",
+  "city": "Winter Haven",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.peppapigthemepark.com/florida/"
+ },
+ {
+  "name": "Race City PCB",
+  "city": "Panama City Beach",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://racecitypcb.com/"
+ },
+ {
+  "name": "Rapids Water Park",
+  "city": "Riviera Beach",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://rapidswaterpark.com/"
+ },
+ {
+  "name": "SeaWorld Orlando",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://seaworld.com/orlando/"
+ },
+ {
+  "name": "Swampy Jack's Wongo Adventure",
+  "city": "Panama City Beach",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://wongoadventure.com/"
+ },
+ {
+  "name": "The Track",
+  "city": "Destin",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://funatthetrack.com/"
+ },
+ {
+  "name": "Universal Epic Universe",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.universalorlando.com/"
+ },
+ {
+  "name": "Universal Islands of Adventure",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.universalorlando.com/"
+ },
+ {
+  "name": "Universal Studios Florida",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "amusement",
+  "website": "https://www.universalorlando.com/"
+ },
+ {
+  "name": "Universal Volcano Bay",
+  "city": "Orlando",
+  "state": "fl",
+  "kind": "water",
+  "website": "https://www.universalorlando.com/"
+ },
+ {
+  "name": "Georgia Mountain Coaster",
+  "city": "Helen",
+  "state": "ga",
+  "kind": "amusement",
+  "website": "https://georgiamountaincoaster.com/"
+ },
+ {
+  "name": "Lake Winnepesaukah (Lake Winnie)",
+  "city": "Rossville",
+  "state": "ga",
+  "kind": "amusement",
+  "website": "https://www.lakewinnie.com/"
+ },
+ {
+  "name": "Six Flags Over Georgia",
+  "city": "Austell",
+  "state": "ga",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/overgeorgia"
+ },
+ {
+  "name": "Six Flags White Water",
+  "city": "Marietta",
+  "state": "ga",
+  "kind": "water",
+  "website": "https://www.sixflags.com/whitewater"
+ },
+ {
+  "name": "Summer Waves",
+  "city": "Jekyll Island",
+  "state": "ga",
+  "kind": "water",
+  "website": "https://www.jekyllisland.com/activities/summer-waves-water-park/"
+ },
+ {
+  "name": "Wild Adventures",
+  "city": "Valdosta",
+  "state": "ga",
+  "kind": "amusement",
+  "website": "https://www.wildadventures.com/"
+ },
+ {
+  "name": "Wet'n'Wild Hawaii",
+  "city": "Kapolei",
+  "state": "hi",
+  "kind": "water",
+  "website": "https://wetnwildhawaii.com/"
+ },
+ {
+  "name": "Adventureland",
+  "city": "Altoona",
+  "state": "ia",
+  "kind": "amusement",
+  "website": "https://www.adventurelandpark.com/"
+ },
+ {
+  "name": "Arnolds Park",
+  "city": "Arnolds Park",
+  "state": "ia",
+  "kind": "amusement",
+  "website": "https://arnoldspark.com/"
+ },
+ {
+  "name": "Lost Island Theme Park",
+  "city": "Waterloo",
+  "state": "ia",
+  "kind": "amusement",
+  "website": "https://www.thelostisland.com/amusement-park/"
+ },
+ {
+  "name": "Lost Island Waterpark",
+  "city": "Waterloo",
+  "state": "ia",
+  "kind": "water",
+  "website": "https://www.thelostisland.com/waterpark/"
+ },
+ {
+  "name": "Malibu Jack's",
+  "city": "Bettendorf",
+  "state": "ia",
+  "kind": "amusement",
+  "website": "https://malibujacks.net/"
+ },
+ {
+  "name": "Modern Woodmen Park",
+  "city": "Davenport",
+  "state": "ia",
+  "kind": "amusement",
+  "website": "https://www.milb.com/quad-cities"
+ },
+ {
+  "name": "Bogus Basin",
+  "city": "Horseshoe Bend",
+  "state": "id",
+  "kind": "amusement",
+  "website": "https://bogusbasin.org/"
+ },
+ {
+  "name": "Silverwood Theme Park",
+  "city": "Athol",
+  "state": "id",
+  "kind": "amusement",
+  "website": "https://www.silverwoodthemepark.com/"
+ },
+ {
+  "name": "Yellowstone Bear World",
+  "city": "Rexburg",
+  "state": "id",
+  "kind": "amusement",
+  "website": "https://yellowstonebearworld.com/"
+ },
+ {
+  "name": "Aerie's Resort & Winery",
+  "city": "Grafton",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://www.aeriesresort.com/"
+ },
+ {
+  "name": "Bengtson's Pumpkin Farm",
+  "city": "Homer Glen",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://www.pumpkinfarm.com/"
+ },
+ {
+  "name": "Enchanted Castle",
+  "city": "Lombard",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://www.enchanted.com/"
+ },
+ {
+  "name": "Haunted Trails",
+  "city": "Burbank and Joliet",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://www.hauntedtrails.com/"
+ },
+ {
+  "name": "Hurricane Harbor Chicago",
+  "city": "Gurnee",
+  "state": "il",
+  "kind": "water",
+  "website": "https://www.sixflags.com/greatamerica/hurricane-harbor"
+ },
+ {
+  "name": "Hurricane Harbor Rockford",
+  "city": "Cherry Valley",
+  "state": "il",
+  "kind": "water",
+  "website": "https://www.sixflags.com/hurricaneharborrockford"
+ },
+ {
+  "name": "Knight's Action Park",
+  "city": "Springfield",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://www.knightsactionpark.com/"
+ },
+ {
+  "name": "Malibu Jack's",
+  "city": "Springfield",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://malibujacks.net/"
+ },
+ {
+  "name": "Safari Land",
+  "city": "Villa Park",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://safarilandfun.com/"
+ },
+ {
+  "name": "Santa's Village AZoosment Park",
+  "city": "East Dundee",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://santasvillagedundee.com/"
+ },
+ {
+  "name": "Scene75 Entertainment Center",
+  "city": "Romeoville",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://scene75.com/"
+ },
+ {
+  "name": "Six Flags Great America",
+  "city": "Gurnee",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/greatamerica"
+ },
+ {
+  "name": "Sonny Acres Farm",
+  "city": "West Chicago",
+  "state": "il",
+  "kind": "amusement",
+  "website": "https://sonnyacres.com/"
+ },
+ {
+  "name": "Fun Center at Paige's Crossing",
+  "city": "Columbia City",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://www.paigescrossing.com/"
+ },
+ {
+  "name": "Harvest Tyme Pumpkin Patch",
+  "city": "Lowell",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://www.harvesttymefun.com/"
+ },
+ {
+  "name": "Holiday World & Splashin' Safari",
+  "city": "Santa Claus",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://holidayworld.com/"
+ },
+ {
+  "name": "Indiana Beach",
+  "city": "Monticello",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://www.indianabeach.com/"
+ },
+ {
+  "name": "Lark Ranch",
+  "city": "Greenfield and Loogootee",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://larkranch.com/"
+ },
+ {
+  "name": "Malibu Jack's",
+  "city": "Lafayette",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://malibujacks.net/"
+ },
+ {
+  "name": "Zao Island",
+  "city": "Valparaiso",
+  "state": "in",
+  "kind": "amusement",
+  "website": "https://zaoisland.com/"
+ },
+ {
+  "name": "Kiddieland at Lincoln Park",
+  "city": "Pittsburg",
+  "state": "ks",
+  "kind": "amusement",
+  "website": "https://www.pittks.org/"
+ },
+ {
+  "name": "Beech Bend Park",
+  "city": "Bowling Green",
+  "state": "ky",
+  "kind": "amusement",
+  "website": "https://beechbend.com/"
+ },
+ {
+  "name": "Kentucky Kingdom",
+  "city": "Louisville",
+  "state": "ky",
+  "kind": "amusement",
+  "website": "https://www.kentuckykingdom.com/"
+ },
+ {
+  "name": "Kentucky Splash Waterpark",
+  "city": "Williamsburg",
+  "state": "ky",
+  "kind": "water",
+  "website": "https://www.williamsburgky.com/"
+ },
+ {
+  "name": "Malibu Jack's Indoor Theme Park",
+  "city": "Ashland, Lexington, and Louisville",
+  "state": "ky",
+  "kind": "amusement",
+  "website": "https://malibujacks.net/"
+ },
+ {
+  "name": "Blue Bayou and Dixie Landin'",
+  "city": "Baton Rouge",
+  "state": "la",
+  "kind": "amusement",
+  "website": "https://www.bluebayou.com/"
+ },
+ {
+  "name": "Carousel Gardens Amusement Park",
+  "city": "New Orleans",
+  "state": "la",
+  "kind": "amusement",
+  "website": "https://neworleanscitypark.org/"
+ },
+ {
+  "name": "Berkshire East",
+  "city": "Charlemont",
+  "state": "ma",
+  "kind": "amusement",
+  "website": "https://www.berkshireeast.com/"
+ },
+ {
+  "name": "Edaville Family Theme Park",
+  "city": "Carver",
+  "state": "ma",
+  "kind": "amusement",
+  "website": "https://www.edaville.com/"
+ },
+ {
+  "name": "Jiminy Peak Mountain Resort",
+  "city": "Hancock",
+  "state": "ma",
+  "kind": "amusement",
+  "website": "https://www.jiminypeak.com/"
+ },
+ {
+  "name": "Six Flags New England",
+  "city": "Agawam",
+  "state": "ma",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/newengland"
+ },
+ {
+  "name": "Water Wizz",
+  "city": "Wareham",
+  "state": "ma",
+  "kind": "water",
+  "website": "https://waterwizz.com/"
+ },
+ {
+  "name": "Adventure Park USA",
+  "city": "New Market",
+  "state": "md",
+  "kind": "amusement",
+  "website": "https://adventureparkusa.com/"
+ },
+ {
+  "name": "Jolly Roger Amusement Park",
+  "city": "Ocean City",
+  "state": "md",
+  "kind": "amusement",
+  "website": "https://jollyrogerpark.com/"
+ },
+ {
+  "name": "Jolly Roger at the Pier",
+  "city": "Ocean City",
+  "state": "md",
+  "kind": "amusement",
+  "website": "https://jollyrogerpark.com/"
+ },
+ {
+  "name": "Trimper's Rides",
+  "city": "Ocean City",
+  "state": "md",
+  "kind": "amusement",
+  "website": "https://trimperrides.com/"
+ },
+ {
+  "name": "Wisp Resort",
+  "city": "McHenry",
+  "state": "md",
+  "kind": "amusement",
+  "website": "https://www.wispresort.com/"
+ },
+ {
+  "name": "Aquaboggan Waterpark",
+  "city": "Saco",
+  "state": "me",
+  "kind": "water",
+  "website": "https://aquaboggan.com/"
+ },
+ {
+  "name": "Funtown Splashtown USA",
+  "city": "Saco",
+  "state": "me",
+  "kind": "amusement",
+  "website": "https://funtownsplashtownusa.com/"
+ },
+ {
+  "name": "Palace Playland",
+  "city": "Old Orchard Beach",
+  "state": "me",
+  "kind": "amusement",
+  "website": "https://www.palaceplayland.com/"
+ },
+ {
+  "name": "York's Wild Kingdom",
+  "city": "York Beach",
+  "state": "me",
+  "kind": "amusement",
+  "website": "https://yorkswildkingdom.com/"
+ },
+ {
+  "name": "Air Zoo",
+  "city": "Portage",
+  "state": "mi",
+  "kind": "amusement",
+  "website": "https://www.airzoo.org/"
+ },
+ {
+  "name": "Airway Fun Center",
+  "city": "Portage",
+  "state": "mi",
+  "kind": "amusement",
+  "website": "https://www.airwayfuncenter.com/"
+ },
+ {
+  "name": "CJ Barrymore's Family Entertainment Center",
+  "city": "Clinton Township",
+  "state": "mi",
+  "kind": "amusement",
+  "website": "https://cjbarrymores.com/"
+ },
+ {
+  "name": "Craig's Cruisers Family Fun Center",
+  "city": "Mears and Wyoming",
+  "state": "mi",
+  "kind": "amusement",
+  "website": "https://craigscruisers.com/"
+ },
+ {
+  "name": "Michigan's Adventure",
+  "city": "Muskegon",
+  "state": "mi",
+  "kind": "amusement",
+  "website": "https://miadventure.enchantedparks.com/"
+ },
+ {
+  "name": "Nelis' Dutch Village",
+  "city": "Holland",
+  "state": "mi",
+  "kind": "amusement",
+  "website": "https://www.dutchvillage.com/"
+ },
+ {
+  "name": "Bunker Beach",
+  "city": "Coon Rapids",
+  "state": "mn",
+  "kind": "water",
+  "website": "https://www.bunkerbeach.com/"
+ },
+ {
+  "name": "Como Town",
+  "city": "St. Paul",
+  "state": "mn",
+  "kind": "amusement",
+  "website": "https://comotown.com/"
+ },
+ {
+  "name": "Nickelodeon Universe at Mall of America",
+  "city": "Bloomington",
+  "state": "mn",
+  "kind": "amusement",
+  "website": "https://nickelodeonuniverse.com/"
+ },
+ {
+  "name": "Paul Bunyan Land",
+  "city": "Brainerd",
+  "state": "mn",
+  "kind": "amusement",
+  "website": "https://paulbunyanland.com/"
+ },
+ {
+  "name": "Spirit Mountain",
+  "city": "Duluth",
+  "state": "mn",
+  "kind": "amusement",
+  "website": "https://spiritmt.com/"
+ },
+ {
+  "name": "Valleyfair",
+  "city": "Shakopee",
+  "state": "mn",
+  "kind": "amusement",
+  "website": "https://valleyfair.enchantedparks.com/"
+ },
+ {
+  "name": "The Branson Coaster",
+  "city": "Branson",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://www.thebransoncoaster.com/"
+ },
+ {
+  "name": "Incredible Food & Fun (formerly Incredible Pizza)",
+  "city": "Springfield",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://incrediblefoodandfun.com/"
+ },
+ {
+  "name": "Mid America Adventure",
+  "city": "Eureka",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://midamericaadventure.enchantedparks.com/"
+ },
+ {
+  "name": "Miner Mike's Adventure Town",
+  "city": "Osage Beach",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://minermikes.com/"
+ },
+ {
+  "name": "Shepherd's Adventure Park",
+  "city": "Branson",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://theshepherdofthehills.com/"
+ },
+ {
+  "name": "Silver Dollar City",
+  "city": "Branson",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://www.silverdollarcity.com/"
+ },
+ {
+  "name": "The Track",
+  "city": "Branson",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://bransontracks.com/"
+ },
+ {
+  "name": "Worlds of Fun",
+  "city": "Kansas City",
+  "state": "mo",
+  "kind": "amusement",
+  "website": "https://worldsoffun.enchantedparks.com/"
+ },
+ {
+  "name": "Big Play Entertainment Center",
+  "city": "Biloxi",
+  "state": "ms",
+  "kind": "amusement",
+  "website": "https://bigplaybiloxi.com/"
+ },
+ {
+  "name": "Paradise Pier Fun Park",
+  "city": "Biloxi",
+  "state": "ms",
+  "kind": "amusement",
+  "website": "https://www.paradisepierbiloxi.com/"
+ },
+ {
+  "name": "Flathead Lake Alpine Coaster",
+  "city": "Lakeside",
+  "state": "mt",
+  "kind": "amusement",
+  "website": "https://www.flatheadlakealpinecoaster.com/"
+ },
+ {
+  "name": "Carowinds",
+  "city": "Charlotte",
+  "state": "nc",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/carowinds"
+ },
+ {
+  "name": "Frankie's",
+  "city": "Raleigh and Charlotte",
+  "state": "nc",
+  "kind": "amusement",
+  "website": "https://frankies.com/"
+ },
+ {
+  "name": "Santa's Land",
+  "city": "Cherokee",
+  "state": "nc",
+  "kind": "amusement",
+  "website": "https://santaslandnc.net/"
+ },
+ {
+  "name": "Tweetsie Railroad",
+  "city": "Boone",
+  "state": "nc",
+  "kind": "amusement",
+  "website": "https://tweetsie.com/"
+ },
+ {
+  "name": "Wet 'n Wild Emerald Pointe",
+  "city": "Greensboro",
+  "state": "nc",
+  "kind": "water",
+  "website": "https://emeraldpointe.com/"
+ },
+ {
+  "name": "Wilderness Run Alpine Coaster",
+  "city": "Banner Elk",
+  "state": "nc",
+  "kind": "amusement",
+  "website": "https://www.wildernessrunalpinecoaster.com/"
+ },
+ {
+  "name": "Super Slide Amusement Park",
+  "city": "Bismarck",
+  "state": "nd",
+  "kind": "amusement",
+  "website": null
+ },
+ {
+  "name": "Fun-Plex",
+  "city": "Omaha",
+  "state": "ne",
+  "kind": "amusement",
+  "website": "https://fun-plex.com/"
+ },
+ {
+  "name": "Attitash Mountain Resort",
+  "city": "Bartlett",
+  "state": "nh",
+  "kind": "amusement",
+  "website": "https://www.attitash.com/"
+ },
+ {
+  "name": "Canobie Lake Park",
+  "city": "Salem",
+  "state": "nh",
+  "kind": "amusement",
+  "website": "https://www.canobie.com/"
+ },
+ {
+  "name": "Cranmore Mountain Adventure Park",
+  "city": "North Conway",
+  "state": "nh",
+  "kind": "amusement",
+  "website": "https://cranmore.com/"
+ },
+ {
+  "name": "Gunstock Mountain Resort",
+  "city": "Gilford",
+  "state": "nh",
+  "kind": "amusement",
+  "website": "https://www.gunstock.com/"
+ },
+ {
+  "name": "Santa's Village",
+  "city": "Jefferson",
+  "state": "nh",
+  "kind": "amusement",
+  "website": "https://www.santasvillage.com/"
+ },
+ {
+  "name": "Story Land",
+  "city": "Glen",
+  "state": "nh",
+  "kind": "amusement",
+  "website": "https://www.storylandnh.com/"
+ },
+ {
+  "name": "Water Country",
+  "city": "Portsmouth",
+  "state": "nh",
+  "kind": "water",
+  "website": "https://www.watercountry.com/"
+ },
+ {
+  "name": "Whale's Tale Waterpark",
+  "city": "Lincoln",
+  "state": "nh",
+  "kind": "water",
+  "website": "https://whalestalewaterpark.net/"
+ },
+ {
+  "name": "Casino Pier",
+  "city": "Seaside Heights",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://casinopiernj.com/"
+ },
+ {
+  "name": "Clementon Park and Splash World",
+  "city": "Clementon",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://www.clementonpark.com/"
+ },
+ {
+  "name": "Diggerland USA",
+  "city": "West Berlin",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://diggerlandusa.com/"
+ },
+ {
+  "name": "Fantasy Island Amusement Park",
+  "city": "Beach Haven",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://fantasyislandlbi.com/"
+ },
+ {
+  "name": "Funplex",
+  "city": "Mount Laurel",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://thefunplex.com/"
+ },
+ {
+  "name": "Hurricane Harbor New Jersey",
+  "city": "Jackson",
+  "state": "nj",
+  "kind": "water",
+  "website": "https://www.sixflags.com/greatadventure/hurricane-harbor-nj"
+ },
+ {
+  "name": "iPlay America",
+  "city": "Freehold",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://www.iplayamerica.com/"
+ },
+ {
+  "name": "Jenkinson's Boardwalk",
+  "city": "Point Pleasant Beach",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://jenkinsons.com/"
+ },
+ {
+  "name": "Keansburg Amusement Park",
+  "city": "Keansburg",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://keansburgamusementpark.com/"
+ },
+ {
+  "name": "Land of Make Believe",
+  "city": "Hope",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://www.lomb.com/"
+ },
+ {
+  "name": "Morey's Piers",
+  "city": "Wildwood",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://www.moreyspiers.com/"
+ },
+ {
+  "name": "Mountain Creek Waterpark",
+  "city": "Vernon",
+  "state": "nj",
+  "kind": "water",
+  "website": "https://mountaincreek.com/"
+ },
+ {
+  "name": "Nickelodeon Universe at American Dream",
+  "city": "East Rutherford",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://nickelodeonuniverse.com/"
+ },
+ {
+  "name": "Playland's Castaway Cove",
+  "city": "Ocean City",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://oceancityfun.com/"
+ },
+ {
+  "name": "Six Flags Great Adventure",
+  "city": "Jackson",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/greatadventure"
+ },
+ {
+  "name": "Steel Pier",
+  "city": "Atlantic City",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://steelpier.com/"
+ },
+ {
+  "name": "Storybook Land",
+  "city": "Egg Harbor Township",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "https://storybookland.com/"
+ },
+ {
+  "name": "Wild West City",
+  "city": "Byram Township",
+  "state": "nj",
+  "kind": "amusement",
+  "website": "http://www.wildwestcity.com/"
+ },
+ {
+  "name": "Cliff's Amusement Park",
+  "city": "Albuquerque",
+  "state": "nm",
+  "kind": "amusement",
+  "website": "https://www.cliffsamusementpark.com/"
+ },
+ {
+  "name": "Ruidoso Winter Park",
+  "city": "Ruidoso",
+  "state": "nm",
+  "kind": "amusement",
+  "website": "https://ruidosowinterpark.com/"
+ },
+ {
+  "name": "Western Playland",
+  "city": "Sunland Park",
+  "state": "nm",
+  "kind": "amusement",
+  "website": "https://westernplayland.com/"
+ },
+ {
+  "name": "Adventuredome",
+  "city": "Las Vegas",
+  "state": "nv",
+  "kind": "amusement",
+  "website": "https://www.circuscircus.com/"
+ },
+ {
+  "name": "Buffalo Bill's",
+  "city": "Primm",
+  "state": "nv",
+  "kind": "amusement",
+  "website": "https://primmvalleyresorts.com/"
+ },
+ {
+  "name": "Las Vegas Mini Gran Prix",
+  "city": "Las Vegas",
+  "state": "nv",
+  "kind": "amusement",
+  "website": "https://www.lvmgp.com/"
+ },
+ {
+  "name": "New York-New York Hotel and Casino",
+  "city": "Las Vegas",
+  "state": "nv",
+  "kind": "amusement",
+  "website": "https://newyorknewyork.mgmresorts.com/"
+ },
+ {
+  "name": "The Strat",
+  "city": "Las Vegas",
+  "state": "nv",
+  "kind": "amusement",
+  "website": "https://thestrat.com/"
+ },
+ {
+  "name": "Wild Island",
+  "city": "Sparks",
+  "state": "nv",
+  "kind": "water",
+  "website": "https://wildisland.com/"
+ },
+ {
+  "name": "Adventureland",
+  "city": "Farmingdale",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://adventureland.us/"
+ },
+ {
+  "name": "Adventurer's Park",
+  "city": "Brooklyn",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://adventurerspark.com/"
+ },
+ {
+  "name": "Castle Fun Center",
+  "city": "Chester",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://thecastlefuncenter.com/"
+ },
+ {
+  "name": "Deno's Wonder Wheel Amusement Park",
+  "city": "Brooklyn (Coney Island)",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.denoswonderwheel.com/"
+ },
+ {
+  "name": "Enchanted Forest Water Safari",
+  "city": "Old Forge",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.watersafari.com/"
+ },
+ {
+  "name": "The Great Escape",
+  "city": "Lake George",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://greatescapeparks.enchantedparks.com/"
+ },
+ {
+  "name": "Greek Peak Mountain Resort",
+  "city": "Cortland",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.greekpeak.net/"
+ },
+ {
+  "name": "Holiday Valley",
+  "city": "Ellicottville",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.holidayvalley.com/"
+ },
+ {
+  "name": "Huck Finn's Playland",
+  "city": "Albany",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://hucksplayland.com/"
+ },
+ {
+  "name": "Kids 'N Action",
+  "city": "Brooklyn",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://kidsnaction.com/"
+ },
+ {
+  "name": "Lake George Expedition Park",
+  "city": "Lake George",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://lgepark.com/"
+ },
+ {
+  "name": "Legoland New York",
+  "city": "Goshen",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.legoland.com/new-york/"
+ },
+ {
+  "name": "Luna Park",
+  "city": "Brooklyn (Coney Island)",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://lunaparknyc.com/"
+ },
+ {
+  "name": "Midway State Park",
+  "city": "Maple Springs",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://parks.ny.gov/visit/state-parks/midway-state-park"
+ },
+ {
+  "name": "Mount Van Hoevenberg",
+  "city": "Lake Placid",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://mtvanhoevenberg.com/"
+ },
+ {
+  "name": "Niagara Amusement Park & Splash World",
+  "city": "Grand Island",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://niagaraamusementpark.com/"
+ },
+ {
+  "name": "Olcott Beach Carousel Park",
+  "city": "Olcott",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.olcottbeachcarouselpark.org/"
+ },
+ {
+  "name": "Roseland Waterpark",
+  "city": "Canandaigua",
+  "state": "ny",
+  "kind": "water",
+  "website": "https://roselandwaterpark.com/"
+ },
+ {
+  "name": "Rye Playland",
+  "city": "Rye",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://playlandpark.org/"
+ },
+ {
+  "name": "Santa's Workshop",
+  "city": "Wilmington",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.northpoleny.com/"
+ },
+ {
+  "name": "Seabreeze Amusement Park",
+  "city": "Rochester",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://seabreeze.com/"
+ },
+ {
+  "name": "Six Flags Darien Lake",
+  "city": "Darien",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/darienlake"
+ },
+ {
+  "name": "Splish Splash",
+  "city": "Calverton",
+  "state": "ny",
+  "kind": "water",
+  "website": "https://www.splishsplash.com/"
+ },
+ {
+  "name": "Sylvan Beach Amusement Park",
+  "city": "Sylvan Beach",
+  "state": "ny",
+  "kind": "amusement",
+  "website": "https://www.sylvanbeachamusementpark.com/"
+ },
+ {
+  "name": "Zoom Flume",
+  "city": "East Durham",
+  "state": "ny",
+  "kind": "water",
+  "website": "https://zoomflume.com/"
+ },
+ {
+  "name": "Adventure Cove at Columbus Zoo",
+  "city": "Powell",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://www.columbuszoo.org/"
+ },
+ {
+  "name": "Cedar Point",
+  "city": "Sandusky",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/cedarpoint"
+ },
+ {
+  "name": "Cedar Point Shores",
+  "city": "Sandusky",
+  "state": "oh",
+  "kind": "water",
+  "website": "https://www.sixflags.com/cedarpoint/cedar-point-shores"
+ },
+ {
+  "name": "Hall of Fame Village",
+  "city": "Canton",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://www.hofvillage.com/"
+ },
+ {
+  "name": "Kings Island",
+  "city": "Mason",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/kingsisland"
+ },
+ {
+  "name": "Memphis Kiddie Park",
+  "city": "Brooklyn",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://memphiskiddiepark.com/"
+ },
+ {
+  "name": "Scene75 Entertainment Center",
+  "city": "Dayton and Dublin",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://scene75.com/"
+ },
+ {
+  "name": "Stricker's Grove",
+  "city": "Ross",
+  "state": "oh",
+  "kind": "amusement",
+  "website": "https://strickersgrove.com/"
+ },
+ {
+  "name": "Tuscora Park",
+  "city": "New Philadelphia",
+  "state": "oh",
+  "kind": "amusement",
+  "website": null
+ },
+ {
+  "name": "Zoombezi Bay",
+  "city": "Powell",
+  "state": "oh",
+  "kind": "water",
+  "website": "https://www.zoombezibay.com/"
+ },
+ {
+  "name": "Frontier City",
+  "city": "Oklahoma City",
+  "state": "ok",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/frontiercity"
+ },
+ {
+  "name": "Hurricane Harbor Oklahoma City",
+  "city": "Oklahoma City",
+  "state": "ok",
+  "kind": "water",
+  "website": "https://www.sixflags.com/hurricaneharborokc"
+ },
+ {
+  "name": "Incredible Food & Fun (formerly Incredible Pizza)",
+  "city": "Warr Acres and Tulsa",
+  "state": "ok",
+  "kind": "amusement",
+  "website": "https://incrediblefoodandfun.com/"
+ },
+ {
+  "name": "Kiddie Park",
+  "city": "Bartlesville",
+  "state": "ok",
+  "kind": "amusement",
+  "website": "https://kiddiepark.net/"
+ },
+ {
+  "name": "OKANA Resort & Indoor Waterpark",
+  "city": "Oklahoma City",
+  "state": "ok",
+  "kind": "water",
+  "website": "https://www.okanaresort.com/"
+ },
+ {
+  "name": "Captain Kid Amusement Park",
+  "city": "Seaside",
+  "state": "or",
+  "kind": "amusement",
+  "website": "https://www.captainkidamusementpark.com/"
+ },
+ {
+  "name": "Enchanted Forest",
+  "city": "Turner",
+  "state": "or",
+  "kind": "amusement",
+  "website": "https://www.enchantedforest.com/"
+ },
+ {
+  "name": "Oaks Amusement Park",
+  "city": "Portland",
+  "state": "or",
+  "kind": "amusement",
+  "website": "https://www.oakspark.com/"
+ },
+ {
+  "name": "Bushkill Park",
+  "city": "Easton",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.bushkillparkandgrove.com/"
+ },
+ {
+  "name": "Camelback Mountain Resort",
+  "city": "Tannersville",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.camelbackresort.com/"
+ },
+ {
+  "name": "Carousel Village at Indian Walk",
+  "city": "Wrightstown",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.carouselvillage.com/"
+ },
+ {
+  "name": "DelGrosso's Amusement Park",
+  "city": "Tipton",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.mydelgrossopark.com/"
+ },
+ {
+  "name": "Dorney Park & Wildwater Kingdom",
+  "city": "Allentown",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/dorneypark"
+ },
+ {
+  "name": "Dutch Wonderland",
+  "city": "Lancaster",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.dutchwonderland.com/"
+ },
+ {
+  "name": "Fun Fore All Family Fun Park",
+  "city": "Cranberry Township",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://funforeall.com/"
+ },
+ {
+  "name": "Hersheypark",
+  "city": "Hershey",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.hersheypark.com/"
+ },
+ {
+  "name": "Idlewild and Soak Zone",
+  "city": "Ligonier",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.idlewild.com/"
+ },
+ {
+  "name": "Kennywood",
+  "city": "West Mifflin",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://www.kennywood.com/"
+ },
+ {
+  "name": "Knoebels Amusement Resort",
+  "city": "Elysburg",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://knoebels.com/"
+ },
+ {
+  "name": "Lakemont Park",
+  "city": "Altoona",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://lakemontparkfun.com/"
+ },
+ {
+  "name": "Sandcastle Waterpark",
+  "city": "West Homestead",
+  "state": "pa",
+  "kind": "water",
+  "website": "https://www.sandcastlewaterpark.com/"
+ },
+ {
+  "name": "Sesame Place Philadelphia",
+  "city": "Langhorne",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://sesameplace.com/philadelphia/"
+ },
+ {
+  "name": "Splash Lagoon",
+  "city": "Erie",
+  "state": "pa",
+  "kind": "water",
+  "website": "https://www.splashlagoon.com/"
+ },
+ {
+  "name": "Waldameer & Water World",
+  "city": "Erie",
+  "state": "pa",
+  "kind": "amusement",
+  "website": "https://waldameer.com/"
+ },
+ {
+  "name": "Atlantic Beach Park",
+  "city": "Westerly",
+  "state": "ri",
+  "kind": "amusement",
+  "website": "https://www.atlanticbeachpark.com/"
+ },
+ {
+  "name": "Family Kingdom Amusement Park",
+  "city": "Myrtle Beach",
+  "state": "sc",
+  "kind": "amusement",
+  "website": "https://www.familykingdomfun.com/"
+ },
+ {
+  "name": "The Funplex Myrtle Beach",
+  "city": "Myrtle Beach",
+  "state": "sc",
+  "kind": "amusement",
+  "website": "https://thefunplex.com/"
+ },
+ {
+  "name": "Myrtle Waves",
+  "city": "Myrtle Beach",
+  "state": "sc",
+  "kind": "water",
+  "website": "https://myrtlewaves.com/"
+ },
+ {
+  "name": "Pavilion Park",
+  "city": "Myrtle Beach",
+  "state": "sc",
+  "kind": "amusement",
+  "website": "https://www.broadwayatthebeach.com/"
+ },
+ {
+  "name": "Pedroland at South of the Border",
+  "city": "Dillon",
+  "state": "sc",
+  "kind": "amusement",
+  "website": "https://www.sobpedro.com/"
+ },
+ {
+  "name": "The Track",
+  "city": "Myrtle Beach",
+  "state": "sc",
+  "kind": "amusement",
+  "website": "https://funatthetrack.com/"
+ },
+ {
+  "name": "Rush Mountain Adventure Park",
+  "city": "Keystone",
+  "state": "sd",
+  "kind": "amusement",
+  "website": "https://www.rushmtn.com/"
+ },
+ {
+  "name": "Anakeesta",
+  "city": "Gatlinburg",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://anakeesta.com/"
+ },
+ {
+  "name": "Dig'n Zone",
+  "city": "Sevierville",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.dignzone.com/"
+ },
+ {
+  "name": "Dollywood",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.dollywood.com/"
+ },
+ {
+  "name": "Dollywood's Splash Country",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "water",
+  "website": "https://www.dollywood.com/waterpark"
+ },
+ {
+  "name": "Goats on the Roof of the Smokies",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://goatsontheroofofthesmokies.com/"
+ },
+ {
+  "name": "Incredible Food & Fun (formerly Incredible Pizza)",
+  "city": "Cordova",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://incrediblefoodandfun.com/"
+ },
+ {
+  "name": "The Island in Pigeon Forge",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://islandinpigeonforge.com/"
+ },
+ {
+  "name": "Jurassic Jungle Boat Ride",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.jurassicboatride.com/"
+ },
+ {
+  "name": "Lumberjack Feud Adventure Park",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://lumberjackfeud.com/"
+ },
+ {
+  "name": "Moonshine Mountain Coaster",
+  "city": "Gatlinburg",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.moonshinemountaincoaster.com/"
+ },
+ {
+  "name": "NASCAR Speedpark",
+  "city": "Sevierville",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.nascarspeedpark.com/"
+ },
+ {
+  "name": "Ober Mountain",
+  "city": "Gatlinburg",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.obergatlinburg.com/"
+ },
+ {
+  "name": "Pigeon Forge Racing Coaster",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://pigeonforgeracingcoaster.com/"
+ },
+ {
+  "name": "Rocky Top Mountain Coaster",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.rockytopcoaster.com/"
+ },
+ {
+  "name": "Rowdy Bear Mountain",
+  "city": "Gatlinburg",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.rowdybearmountain.com/"
+ },
+ {
+  "name": "Rowdy Bear Ridge Adventure Park",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.rowdybearmountain.com/"
+ },
+ {
+  "name": "SkyLand Ranch",
+  "city": "Sevierville",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.skylandranch.com/"
+ },
+ {
+  "name": "Smoky Mountain Alpine Coaster",
+  "city": "Pigeon Forge",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.smokymountainalpinecoaster.com/"
+ },
+ {
+  "name": "Wilderness at the Smokies",
+  "city": "Sevierville",
+  "state": "tn",
+  "kind": "amusement",
+  "website": "https://www.wildernessatthesmokies.com/"
+ },
+ {
+  "name": "Aquatica San Antonio",
+  "city": "San Antonio",
+  "state": "tx",
+  "kind": "water",
+  "website": "https://aquatica.com/san-antonio/"
+ },
+ {
+  "name": "Austin's Park N Pizza",
+  "city": "Pflugerville",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://austinspark.com/"
+ },
+ {
+  "name": "Big Rivers Waterpark & Adventures",
+  "city": "New Caney",
+  "state": "tx",
+  "kind": "water",
+  "website": "https://bigriverswaterpark.com/"
+ },
+ {
+  "name": "Camp Fimfo Texas Hill Country",
+  "city": "Canyon Lake",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://campfimfo.com/"
+ },
+ {
+  "name": "COTALAND",
+  "city": "Austin",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://circuitoftheamericas.com/"
+ },
+ {
+  "name": "Downtown Aquarium",
+  "city": "Houston",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.aquariumrestaurants.com/"
+ },
+ {
+  "name": "Galveston Island Historic Pleasure Pier",
+  "city": "Galveston",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.pleasurepier.com/"
+ },
+ {
+  "name": "Hurricane Harbor Arlington",
+  "city": "Arlington",
+  "state": "tx",
+  "kind": "water",
+  "website": "https://www.sixflags.com/hurricaneharbortexas"
+ },
+ {
+  "name": "Hurricane Harbor Splashtown",
+  "city": "Spring",
+  "state": "tx",
+  "kind": "water",
+  "website": "https://www.sixflags.com/splashtown"
+ },
+ {
+  "name": "In The Game Funtrackers",
+  "city": "Corpus Christi",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://inthegame.net/funtrackers/"
+ },
+ {
+  "name": "Incredible Food & Fun (formerly Incredible Pizza)",
+  "city": "San Antonio",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://incrediblefoodandfun.com/"
+ },
+ {
+  "name": "Kemah Boardwalk",
+  "city": "Kemah",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.kemahboardwalk.com/"
+ },
+ {
+  "name": "Kiddie Park Of San Antonio",
+  "city": "San Antonio",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.kiddiepark.com/"
+ },
+ {
+  "name": "Landa Park",
+  "city": "New Braunfels",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.newbraunfels.gov/"
+ },
+ {
+  "name": "Mainstay Farm",
+  "city": "Cleburne",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.mainstayfarm.com/"
+ },
+ {
+  "name": "Morgan's Wonderland",
+  "city": "San Antonio",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://morganswonderland.org/"
+ },
+ {
+  "name": "NRH2O Family Water Park",
+  "city": "North Richland Hills",
+  "state": "tx",
+  "kind": "water",
+  "website": "https://www.nrh2o.com/"
+ },
+ {
+  "name": "Outlaw Pass",
+  "city": "Victoria",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://outlawpass.com/"
+ },
+ {
+  "name": "P-6 Farms",
+  "city": "Montgomery",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.p-6farms.com/"
+ },
+ {
+  "name": "Peppa Pig Theme Park",
+  "city": "North Richland Hills",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.peppapigthemepark.com/"
+ },
+ {
+  "name": "Schlitterbahn New Braunfels",
+  "city": "New Braunfels",
+  "state": "tx",
+  "kind": "water",
+  "website": "https://www.sixflags.com/schlitterbahnnewbraunfels"
+ },
+ {
+  "name": "SeaWorld San Antonio",
+  "city": "San Antonio",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://seaworld.com/san-antonio/"
+ },
+ {
+  "name": "Six Flags Fiesta Texas",
+  "city": "San Antonio",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/fiestatexas"
+ },
+ {
+  "name": "Six Flags Over Texas",
+  "city": "Arlington",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/overtexas"
+ },
+ {
+  "name": "Tilt Studio",
+  "city": "Beaumont and Katy",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://tiltstudio.com/"
+ },
+ {
+  "name": "Tom Foolerys Adventure Park",
+  "city": "Round Rock",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.kalahariresorts.com/texas-round-rock/"
+ },
+ {
+  "name": "Traders Village",
+  "city": "Grand Prairie",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://tradersvillage.com/"
+ },
+ {
+  "name": "Universal Kids Resort",
+  "city": "Frisco",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.universalkidsresort.com/en/us"
+ },
+ {
+  "name": "Wonderland Park",
+  "city": "Amarillo",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.wonderlandpark.com/"
+ },
+ {
+  "name": "YesterLand Farm",
+  "city": "Canton",
+  "state": "tx",
+  "kind": "amusement",
+  "website": "https://www.yesterlandfarm.com/"
+ },
+ {
+  "name": "Cherry Hill",
+  "city": "Kaysville",
+  "state": "ut",
+  "kind": "water",
+  "website": "https://cherry-hill.com/"
+ },
+ {
+  "name": "Lagoon",
+  "city": "Farmington",
+  "state": "ut",
+  "kind": "amusement",
+  "website": "https://www.lagoonpark.com/"
+ },
+ {
+  "name": "Park City Mountain Resort",
+  "city": "Park City",
+  "state": "ut",
+  "kind": "amusement",
+  "website": "https://www.parkcitymountain.com/"
+ },
+ {
+  "name": "Ricochet Canyon",
+  "city": "West Jordan",
+  "state": "ut",
+  "kind": "amusement",
+  "website": "https://www.ricochetcanyon.com/"
+ },
+ {
+  "name": "Snowbird",
+  "city": "Sandy",
+  "state": "ut",
+  "kind": "amusement",
+  "website": "https://www.snowbird.com/"
+ },
+ {
+  "name": "Atlantic Fun Park",
+  "city": "Virginia Beach",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://atlanticfunpark.com/"
+ },
+ {
+  "name": "Busch Gardens Williamsburg",
+  "city": "Williamsburg",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://buschgardens.com/williamsburg/"
+ },
+ {
+  "name": "Fun Land of Fredericksburg",
+  "city": "Fredericksburg",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://funlandfredericksburg.com/"
+ },
+ {
+  "name": "Go-Karts Plus",
+  "city": "Williamsburg",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://www.gokartsplus.com/"
+ },
+ {
+  "name": "Kings Dominion",
+  "city": "Doswell",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://www.sixflags.com/kingsdominion"
+ },
+ {
+  "name": "Massanutten Family Fun Park",
+  "city": "Massanutten",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://www.massresort.com/"
+ },
+ {
+  "name": "Motor World",
+  "city": "Virginia Beach",
+  "state": "va",
+  "kind": "amusement",
+  "website": "https://vbmotorworld.com/"
+ },
+ {
+  "name": "SplashDown Waterpark",
+  "city": "Manassas",
+  "state": "va",
+  "kind": "water",
+  "website": "https://www.splashdownwaterpark.com/"
+ },
+ {
+  "name": "Water Country USA",
+  "city": "Williamsburg",
+  "state": "va",
+  "kind": "water",
+  "website": "https://watercountryusa.com/"
+ },
+ {
+  "name": "Killington Resort",
+  "city": "Killington",
+  "state": "vt",
+  "kind": "amusement",
+  "website": "https://killington.com/"
+ },
+ {
+  "name": "Okemo Mountain Resort",
+  "city": "Ludlow",
+  "state": "vt",
+  "kind": "amusement",
+  "website": "https://www.okemo.com/"
+ },
+ {
+  "name": "Leavenworth Adventure Park",
+  "city": "Leavenworth",
+  "state": "wa",
+  "kind": "amusement",
+  "website": "https://www.leavenworthadventurepark.com/"
+ },
+ {
+  "name": "Playtime Family Fun",
+  "city": "Washington",
+  "state": "wa",
+  "kind": "amusement",
+  "website": "https://www.playtimefamilyfun.com/"
+ },
+ {
+  "name": "Remlinger Farms",
+  "city": "Carnation",
+  "state": "wa",
+  "kind": "amusement",
+  "website": "https://remlingerfarms.com/"
+ },
+ {
+  "name": "Washington State Fair",
+  "city": "Puyallup",
+  "state": "wa",
+  "kind": "amusement",
+  "website": "https://www.thefair.com/"
+ },
+ {
+  "name": "Bay Beach Amusement Park",
+  "city": "Green Bay",
+  "state": "wi",
+  "kind": "amusement",
+  "website": "https://www.greenbaywi.gov/445/Bay-Beach-Amusement-Park"
+ },
+ {
+  "name": "Little Amerricka",
+  "city": "Marshall",
+  "state": "wi",
+  "kind": "amusement",
+  "website": "https://www.littleamerricka.com/"
+ },
+ {
+  "name": "Mt. Olympus Water & Theme Park",
+  "city": "Wisconsin Dells",
+  "state": "wi",
+  "kind": "amusement",
+  "website": "https://www.mtolympuspark.com/"
+ },
+ {
+  "name": "Noah's Ark Waterpark",
+  "city": "Wisconsin Dells",
+  "state": "wi",
+  "kind": "water",
+  "website": "https://www.noahsarkwaterpark.com/"
+ },
+ {
+  "name": "Tom Foolerys Adventure Park",
+  "city": "Wisconsin Dells",
+  "state": "wi",
+  "kind": "amusement",
+  "website": "https://www.kalahariresorts.com/wisconsin/"
+ },
+ {
+  "name": "Wisconsin Dells Mountain Coaster",
+  "city": "Wisconsin Dells",
+  "state": "wi",
+  "kind": "amusement",
+  "website": "https://www.wisconsindellsmountaincoaster.com/"
+ },
+ {
+  "name": "Camden Park",
+  "city": "Huntington",
+  "state": "wv",
+  "kind": "amusement",
+  "website": "http://www.camdenpark.com/"
+ },
+ {
+  "name": "Snow King Mountain",
+  "city": "Jackson Hole",
+  "state": "wy",
+  "kind": "amusement",
+  "website": "https://snowkingmountain.com/"
+ }
+]
