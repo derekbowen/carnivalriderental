@@ -6,9 +6,9 @@
  *   npm run seo:indexnow              # dry run: counts by family and the first URLs
  *   npm run seo:indexnow -- --submit  # POST the list to api.indexnow.org
  *
- * The list is exactly the production sitemap's pages (the for-sale ones are read from the live sitemap): the same gate objects, evaluated with indexing on,
- * and an empty managed catalog (retired; when it has live records the sitemap can only be larger, so this
- * never submits a page the sitemap leaves out). The key is the public file public/<key>.txt, which the
+ * The list is exactly the live sitemap: the pages our gates open, evaluated with indexing on and an empty managed catalog
+ * (retired), plus the for-sale ads and party rental items, which live in the site's own stores. It stops if the two differ,
+ * as they do for about ten minutes after a release. The key is the public file public/<key>.txt, which the
  * engines fetch to confirm the submission comes from this site. Run it after a deploy that opens pages.
  */
 import fs from "node:fs";
@@ -28,12 +28,19 @@ process.env.SITE_URL = SITE;
   const { canonicalUrl } = await import("../src/lib/seo/routes");
   const empty = { records: [], rejected: [], fetchedAt: new Date().toISOString(), source: "live-catalog" as const };
   const routes = sitemapRoutes(empty).filter((r) => r.gate.indexable);
-  // For-sale pages live in the site's database: take them from the live sitemap. Party rental items are left to the sitemap.
+  // For-sale ads and party rental items live in the site's database and key-value store: take them from the live sitemap.
   const live = await (await fetch(`${SITE}/sitemap.xml`, { signal: AbortSignal.timeout(60_000) })).text();
-  const sale = [...live.matchAll(/<loc>([^<]+\/rides-for-sale[^<]*)<\/loc>/g)].map((m) => m[1]);
-  const urls = [...new Set([...routes.map((r) => canonicalUrl(r.path)), ...sale])];
+  const listed = [...live.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const own = new Set(routes.map((r) => canonicalUrl(r.path)));
+  const sale = listed.filter((u) => u.startsWith(`${SITE}/rides-for-sale`));
+  const items = listed.filter((u) => u.startsWith(`${SITE}/rentals/`) && !own.has(u));
+  const all = new Set([...own, ...sale, ...items]);
+  const urls = [...all];
+  const inMap = new Set(listed);
+  const apart = [...urls.filter((u) => !inMap.has(u)), ...listed.filter((u) => !all.has(u))];
+  if (apart.length || items.length === 0 || sale.length === 0) throw new Error(`The live sitemap is not complete yet (${listed.length} pages, ${apart.length} differ). Try again in ten minutes. ${apart.slice(0, 3).join(" ")}`);
   const byFamily = routes.reduce<Record<string, number>>((a, r) => ((a[r.family] = (a[r.family] ?? 0) + 1), a), {});
-  console.log(`${urls.length} indexable URLs ${JSON.stringify({ ...byFamily, sale: sale.length })}`);
+  console.log(`${urls.length} indexable URLs ${JSON.stringify({ ...byFamily, sale: sale.length, items: items.length })}`);
   if (!urls.every((u) => u.startsWith(`${SITE}/`) || u === SITE)) throw new Error("Refusing: a URL is not on the production host");
   if (!process.argv.includes("--submit")) {
     console.log(urls.slice(0, 8).join("\n"));
