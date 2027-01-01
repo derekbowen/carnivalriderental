@@ -19,6 +19,7 @@ import { siteUrl } from "../config";
  *   /pass/{pass}                            a customer's access pass (private, no-store, noindex)
  *   /industry, /industry/{list}             industry directory: parks, ride insurance, ride makers, game suppliers
  *   /industry/amusement-parks/{state}       parks in a state
+ *   /industry/ride-insurance/{state}        who insures rides and inflatables in a state (/insurance/ca leads here)
  *   /rentals, /rentals/{type}               party rentals: every kind, one kind (src/lib/party)
  *   /rentals/{type}/{state}                 that kind from operators based in a state
  *   /rentals/{type}/{item}                  one item (addresses fixed by the founder's sheet)
@@ -96,6 +97,7 @@ export const paths = {
   industry: () => "/industry",
   industryList: (list: string) => `/industry/${seg(list)}`,
   industryParks: (state: string) => `/industry/amusement-parks/${seg(state)}`,
+  industryInsurance: (state: string) => `/industry/ride-insurance/${seg(state)}`,
   /** Rides for sale: a separate part of the site with its own sections (src/lib/sale). */
   sale: () => "/rides-for-sale",
   saleSection: (section: string) => `/rides-for-sale/${seg(section)}`,

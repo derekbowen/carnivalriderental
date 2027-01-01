@@ -8,6 +8,7 @@ menu), never mixed with renting or buying, and everything on it is free.
 |---|---|
 | `/industry/amusement-parks` and `/industry/amusement-parks/{state}` | `src/lib/industry/parks.json` |
 | `/industry/ride-insurance` | `src/lib/industry/insurers.json` |
+| `/industry/ride-insurance/{state}`, 50 pages (`/insurance/ca` and `/insurance/california` lead there) | the same list, and `src/lib/industry/ride-laws.json` |
 | `/industry/ride-manufacturers` | `src/lib/industry/makers.json` |
 | `/industry/game-suppliers` | `src/lib/industry/game-suppliers.json` |
 
@@ -37,6 +38,18 @@ Search engines and sitemap: `src/lib/industry/gate.ts` (a page needs three entri
   A few big names whose websites turn away automated visits (Eli Bridge, Larson, Majestic and others) are listed with
   facts from the IAAPA member directory, Coasterpedia, Wikipedia or the trade press, and link to that page. Old makers link
   to the page that tells their story (mostly Coasterpedia): "closed" is only as good as that page.
+
+## Insurance by state (founder, 2027-01-01)
+
+"Find all insurance companies, sort it by state." A state's page shows, in this order: what the state's own law asks for,
+the companies based there, the ones whose website names the state, and the ones that say they work nationwide. A company is
+never shown in a state on a guess: `states` is `"all"` only when its website says nationwide, a list of codes when it names
+them, and `null` when it doesn't say (then it is only on the state page of its own office and on the full list).
+
+`ride-laws.json` comes only from the law text or the state office's own page, with that link. `insurance` is `required`,
+`not-in-law` (the ride law was read and has no such duty) or `null` (not confirmed; the page says so and names the state
+office). An amount is shown only with `required`. Laws change: check all fifty every January, and change the date in
+`StateLaw` (`IndustryPages.tsx`) only after doing so. A page with nothing of its own state is noindex (`insuranceGate`).
 
 ## Keeping it right
 

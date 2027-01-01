@@ -9,11 +9,14 @@
   "does": [
    "Carnivals and traveling shows",
    "Parks and fun centers",
-   "Games and food stands",
+   "Food stands and games",
    "Events"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Alishahi Insurance",
@@ -28,7 +31,10 @@
    "Parks and fun centers"
   ],
   "group": "rides",
-  "note": "Says it works nationwide. Its page also lists which insurers write rides."
+  "note": "Its page also lists which insurers write rides.",
+  "states": "all",
+  "base": "ca",
+  "agentsOnly": false
  },
  {
   "name": "ALKEME Insurance Services",
@@ -39,12 +45,15 @@
   "phone": "855-925-5363",
   "does": [
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Parks and fun centers",
    "Water slides"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "ca",
+  "agentsOnly": false
  },
  {
   "name": "Boring Insurance Agency",
@@ -55,12 +64,15 @@
   "phone": "626-344-2158",
   "does": [
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Climbing walls",
    "Parks and fun centers"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Bounce House Insurance",
@@ -70,10 +82,13 @@
   "us": true,
   "phone": "877-793-0182",
   "does": [
-   "Inflatables"
+   "Bounce houses and inflatables"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "ca",
+  "agentsOnly": false
  },
  {
   "name": "Brown & Riding",
@@ -84,7 +99,7 @@
   "phone": null,
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Mechanical bulls",
    "Zip lines",
    "Go-karts",
@@ -92,7 +107,10 @@
    "Water slides"
   ],
   "group": "inflatables",
-  "note": "Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": true
  },
  {
   "name": "CG Insurance Group",
@@ -102,7 +120,7 @@
   "us": true,
   "phone": "410-504-6727",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Trackless trains",
    "Mechanical bulls",
    "Zip lines",
@@ -110,7 +128,10 @@
    "Parks and fun centers"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "md",
+  "agentsOnly": false
  },
  {
   "name": "Contractors Choice Agency",
@@ -121,10 +142,13 @@
   "phone": "844-967-5247",
   "does": [
    "Carnivals and traveling shows",
-   "Games and food stands"
+   "Food stands and games"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "az",
+  "agentsOnly": false
  },
  {
   "name": "Cory Washington & Co.",
@@ -136,12 +160,15 @@
   "does": [
    "Mechanical rides",
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Parks and fun centers",
    "Water slides"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "nv",
+  "agentsOnly": false
  },
  {
   "name": "Eventure Insurance",
@@ -152,11 +179,14 @@
   "phone": "503-409-3039",
   "does": [
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Events"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "or",
+  "agentsOnly": false
  },
  {
   "name": "Family Entertainment Center Insurance",
@@ -173,7 +203,10 @@
    "Parks and fun centers"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "First Commercial Insurance Agency",
@@ -184,7 +217,7 @@
   "phone": "386-775-1781",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Trackless trains",
    "Mechanical bulls",
    "Climbing walls",
@@ -192,7 +225,25 @@
    "Go-karts"
   ],
   "group": "rides",
-  "note": "Licensed in 14 states: AL, AR, AZ, CA, FL, GA, LA, MS, NC, NV, OK, SC, TN, TX."
+  "note": null,
+  "states": [
+   "al",
+   "ar",
+   "az",
+   "ca",
+   "fl",
+   "ga",
+   "la",
+   "ms",
+   "nc",
+   "nv",
+   "ok",
+   "sc",
+   "tn",
+   "tx"
+  ],
+  "base": "fl",
+  "agentsOnly": false
  },
  {
   "name": "First Underwriters Insurance Brokers",
@@ -206,7 +257,10 @@
    "Events"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "wa",
+  "agentsOnly": false
  },
  {
   "name": "Haas & Wilkerson Insurance",
@@ -218,11 +272,14 @@
   "does": [
    "Carnivals and traveling shows",
    "Parks and fun centers",
-   "Games and food stands",
+   "Food stands and games",
    "Events"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "ks",
+  "agentsOnly": false
  },
  {
   "name": "Ieuter Insurance Group",
@@ -232,12 +289,17 @@
   "us": true,
   "phone": "989-835-6701",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Go-karts",
    "Water slides"
   ],
   "group": "inflatables",
-  "note": "Works in Michigan."
+  "note": null,
+  "states": [
+   "mi"
+  ],
+  "base": "mi",
+  "agentsOnly": false
  },
  {
   "name": "Kaliff Insurance",
@@ -251,7 +313,10 @@
    "Events"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "tx",
+  "agentsOnly": false
  },
  {
   "name": "Kelly Insurance Group",
@@ -263,14 +328,17 @@
   "does": [
    "Mechanical rides",
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Mechanical bulls",
    "Climbing walls",
    "Zip lines",
-   "Games and food stands"
+   "Food stands and games"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "pa",
+  "agentsOnly": false
  },
  {
   "name": "Kevin Brown Insurance Agency",
@@ -281,11 +349,16 @@
   "phone": "732-944-1791",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Events"
   ],
   "group": "rides",
-  "note": "Works in New Jersey."
+  "note": null,
+  "states": [
+   "nj"
+  ],
+  "base": "nj",
+  "agentsOnly": false
  },
  {
   "name": "Kinro Insurance Services",
@@ -298,7 +371,10 @@
    "Mobile amusement operators"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "ca",
+  "agentsOnly": false
  },
  {
   "name": "Liberty United Insurance Services",
@@ -309,12 +385,15 @@
   "phone": "818-761-8888",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Climbing walls",
    "Parks and fun centers"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "ca",
+  "agentsOnly": false
  },
  {
   "name": "McGowan Allied Specialty Insurance",
@@ -327,11 +406,14 @@
    "Mechanical rides",
    "Carnivals and traveling shows",
    "Parks and fun centers",
-   "Games and food stands",
+   "Food stands and games",
    "Events"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "oh",
+  "agentsOnly": false
  },
  {
   "name": "Mesanko Insurance",
@@ -344,11 +426,16 @@
    "Mechanical rides",
    "Carnivals and traveling shows",
    "Parks and fun centers",
-   "Games and food stands",
+   "Food stands and games",
    "Water slides"
   ],
   "group": "rides",
-  "note": "Works in New Jersey."
+  "note": null,
+  "states": [
+   "nj"
+  ],
+  "base": "nj",
+  "agentsOnly": false
  },
  {
   "name": "Mithril1 Insurance Services LLC",
@@ -358,11 +445,16 @@
   "us": true,
   "phone": null,
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Water slides"
   ],
   "group": "inflatables",
-  "note": "Works in California."
+  "note": null,
+  "states": [
+   "ca"
+  ],
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Moon Insurance",
@@ -373,13 +465,18 @@
   "phone": "281-484-8320",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Trackless trains",
    "Mechanical bulls",
    "Zip lines"
   ],
   "group": "rides",
-  "note": "Works in Texas."
+  "note": null,
+  "states": [
+   "tx"
+  ],
+  "base": "tx",
+  "agentsOnly": false
  },
  {
   "name": "Morency & Associates",
@@ -389,10 +486,13 @@
   "us": true,
   "phone": "877-244-9090",
   "does": [
-   "Inflatables"
+   "Bounce houses and inflatables"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "tn",
+  "agentsOnly": false
  },
  {
   "name": "National Indemnity Company",
@@ -402,12 +502,18 @@
   "us": true,
   "phone": null,
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Parks and fun centers",
-   "Water slides"
+   "Water slides",
+   "Haunted houses",
+   "Paintball",
+   "Pumpkin patches"
   ],
   "group": "inflatables",
-  "note": "Says it works nationwide. Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": true
  },
  {
   "name": "OVD Insurance",
@@ -417,11 +523,14 @@
   "us": true,
   "phone": null,
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Mechanical bulls"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Paragon Insurance Holdings",
@@ -431,10 +540,15 @@
   "us": true,
   "phone": "800-285-4081",
   "does": [
-   "Inflatables"
+   "Bounce houses and inflatables",
+   "Dunk tanks",
+   "Tents and party equipment"
   ],
   "group": "inflatables",
-  "note": "Says it works nationwide. Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": "all",
+  "base": "ct",
+  "agentsOnly": true
  },
  {
   "name": "Party Rental Insurance Advisors",
@@ -445,13 +559,18 @@
   "phone": "877-792-9360",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Trackless trains",
    "Mechanical bulls",
-   "Parks and fun centers"
+   "Parks and fun centers",
+   "Water attractions",
+   "Obstacle courses"
   ],
   "group": "inflatables",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Prime Insurance Company",
@@ -463,15 +582,18 @@
   "does": [
    "Mechanical rides",
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Go-karts",
    "Parks and fun centers",
-   "Games and food stands",
+   "Food stands and games",
    "Events",
    "Water slides"
   ],
   "group": "rides",
-  "note": "Says it works nationwide. Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": "all",
+  "base": "ut",
+  "agentsOnly": true
  },
  {
   "name": "Pro Insurance Group, LLC",
@@ -481,12 +603,15 @@
   "us": true,
   "phone": "833-776-4671",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Mechanical bulls",
    "Parks and fun centers"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "il",
+  "agentsOnly": false
  },
  {
   "name": "Provident Financial Group",
@@ -498,13 +623,41 @@
   "does": [
    "Mechanical rides",
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Zip lines",
    "Parks and fun centers",
    "Water slides"
   ],
   "group": "rides",
-  "note": "Licensed in 25 states: AR, AZ, CA, CT, DC, DE, FL, GA, IN, KS, KY, MA, MD, MI, NC, NJ, NV, NY, OH, PA, SC, TX, VA, VT, WA."
+  "note": null,
+  "states": [
+   "ar",
+   "az",
+   "ca",
+   "ct",
+   "de",
+   "fl",
+   "ga",
+   "in",
+   "ks",
+   "ky",
+   "ma",
+   "md",
+   "mi",
+   "nc",
+   "nj",
+   "nv",
+   "ny",
+   "oh",
+   "pa",
+   "sc",
+   "tx",
+   "va",
+   "vt",
+   "wa"
+  ],
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Really Easy Insurance",
@@ -514,11 +667,14 @@
   "us": true,
   "phone": "330-235-1717",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Water slides"
   ],
   "group": "inflatables",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Risk Services of Louisiana",
@@ -528,11 +684,14 @@
   "us": true,
   "phone": "318-797-2422",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Mechanical bulls"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "River Valley Underwriters",
@@ -543,13 +702,17 @@
   "phone": "501-475-7887",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Dunk tanks",
    "Bumper cars",
-   "Miniature trains"
+   "Miniature trains",
+   "Carriage rides"
   ],
   "group": "inflatables",
-  "note": "Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": null,
+  "base": "ar",
+  "agentsOnly": true
  },
  {
   "name": "RLI",
@@ -563,11 +726,14 @@
    "Parks and fun centers",
    "Go-karts",
    "Zip lines",
-   "Games and food stands",
+   "Food stands and games",
    "Events"
   ],
   "group": "rides",
-  "note": "Says it works nationwide. Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": true
  },
  {
   "name": "SafePark USA",
@@ -580,11 +746,14 @@
    "Mechanical rides",
    "Carnivals and traveling shows",
    "Mechanical bulls",
-   "Games and food stands",
+   "Food stands and games",
    "Events"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "va",
+  "agentsOnly": false
  },
  {
   "name": "Selective MUSIC",
@@ -595,12 +764,15 @@
   "phone": "866-547-0868",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Go-karts",
-   "Games and food stands"
+   "Food stands and games"
   ],
   "group": "rides",
-  "note": "Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": null,
+  "base": "az",
+  "agentsOnly": true
  },
  {
   "name": "Sheaner Insurance",
@@ -611,11 +783,16 @@
   "phone": "214-823-3003",
   "does": [
    "Mechanical rides",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Go-karts"
   ],
   "group": "rides",
-  "note": "Works in Texas."
+  "note": null,
+  "states": [
+   "tx"
+  ],
+  "base": "tx",
+  "agentsOnly": false
  },
  {
   "name": "Societies Insurance",
@@ -626,10 +803,61 @@
   "phone": "800-616-3490",
   "does": [
    "Mechanical rides",
-   "Inflatables"
+   "Bounce houses and inflatables"
   ],
   "group": "rides",
-  "note": "Licensed in 47 states and Washington, D.C."
+  "note": null,
+  "states": [
+   "ak",
+   "al",
+   "ar",
+   "az",
+   "ca",
+   "co",
+   "ct",
+   "de",
+   "fl",
+   "ga",
+   "hi",
+   "ia",
+   "id",
+   "il",
+   "in",
+   "ks",
+   "ky",
+   "la",
+   "ma",
+   "md",
+   "me",
+   "mn",
+   "mo",
+   "ms",
+   "mt",
+   "nc",
+   "nd",
+   "ne",
+   "nh",
+   "nj",
+   "nm",
+   "nv",
+   "ny",
+   "oh",
+   "ok",
+   "or",
+   "pa",
+   "ri",
+   "sc",
+   "tn",
+   "tx",
+   "ut",
+   "vt",
+   "wa",
+   "wi",
+   "wv",
+   "wy"
+  ],
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Soma Insurance",
@@ -639,11 +867,14 @@
   "us": true,
   "phone": "302-306-3707",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Water slides"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Southwest Commercial Insurance",
@@ -653,11 +884,14 @@
   "us": true,
   "phone": "737-777-6420",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Parks and fun centers"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Specialty Insurance (Alliance Risk)",
@@ -669,12 +903,15 @@
   "does": [
    "Mechanical rides",
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Parks and fun centers",
-   "Games and food stands"
+   "Food stands and games"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "ny",
+  "agentsOnly": false
  },
  {
   "name": "Specialty Insurance, Ltd.",
@@ -686,12 +923,15 @@
   "does": [
    "Carnivals and traveling shows",
    "Parks and fun centers",
-   "Games and food stands",
+   "Food stands and games",
    "Events",
    "Water slides"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "Tenet Insurance Services",
@@ -701,10 +941,13 @@
   "us": true,
   "phone": null,
   "does": [
-   "Inflatables"
+   "Bounce houses and inflatables"
   ],
   "group": "inflatables",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "TIS Insurance Services",
@@ -721,7 +964,10 @@
    "Water slides"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "tn",
+  "agentsOnly": false
  },
  {
   "name": "United Coverage",
@@ -731,10 +977,15 @@
   "us": true,
   "phone": "516-667-6965",
   "does": [
-   "Inflatables"
+   "Bounce houses and inflatables"
   ],
   "group": "inflatables",
-  "note": "Works in New York."
+  "note": null,
+  "states": [
+   "ny"
+  ],
+  "base": null,
+  "agentsOnly": false
  },
  {
   "name": "West Bend Insurance Company",
@@ -744,12 +995,15 @@
   "us": true,
   "phone": "262-334-5571",
   "does": [
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Climbing walls",
-   "Games and food stands"
+   "Food stands and games"
   ],
   "group": "inflatables",
-  "note": "Sells through insurance agents, not to you directly: ask your agent for it."
+  "note": null,
+  "states": null,
+  "base": "wi",
+  "agentsOnly": true
  },
  {
   "name": "Wexford Insurance",
@@ -759,10 +1013,62 @@
   "us": true,
   "phone": "317-942-0549",
   "does": [
-   "Inflatables"
+   "Bounce houses and inflatables"
   ],
   "group": "inflatables",
-  "note": "Says it works in 48 states, not Alaska or Hawaii."
+  "note": null,
+  "states": [
+   "al",
+   "az",
+   "ar",
+   "ca",
+   "co",
+   "ct",
+   "de",
+   "fl",
+   "ga",
+   "id",
+   "il",
+   "in",
+   "ia",
+   "ks",
+   "ky",
+   "la",
+   "me",
+   "md",
+   "ma",
+   "mi",
+   "mn",
+   "ms",
+   "mo",
+   "mt",
+   "ne",
+   "nv",
+   "nh",
+   "nj",
+   "nm",
+   "ny",
+   "nc",
+   "nd",
+   "oh",
+   "ok",
+   "or",
+   "pa",
+   "ri",
+   "sc",
+   "sd",
+   "tn",
+   "tx",
+   "ut",
+   "vt",
+   "va",
+   "wa",
+   "wv",
+   "wi",
+   "wy"
+  ],
+  "base": "in",
+  "agentsOnly": false
  },
  {
   "name": "World Insurance Associates",
@@ -775,10 +1081,14 @@
    "Carnivals and traveling shows",
    "Mechanical bulls",
    "Climbing walls",
-   "Events"
+   "Events",
+   "Mobile amusements"
   ],
   "group": "rides",
-  "note": null
+  "note": null,
+  "states": null,
+  "base": "nj",
+  "agentsOnly": false
  },
  {
   "name": "XINSURANCE",
@@ -790,16 +1100,17 @@
   "does": [
    "Mechanical rides",
    "Carnivals and traveling shows",
-   "Inflatables",
+   "Bounce houses and inflatables",
    "Trackless trains",
    "Mechanical bulls",
    "Go-karts",
    "Parks and fun centers",
-   "Games and food stands",
-   "Events",
-   "Water slides"
+   "Food stands and games"
   ],
   "group": "rides",
-  "note": "Says it works nationwide."
+  "note": null,
+  "states": "all",
+  "base": "ut",
+  "agentsOnly": false
  }
 ]

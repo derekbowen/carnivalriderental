@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { US_STATES } from "./src/lib/taxonomy/states";
 
 /**
  * Security headers on every response (scan 2026-10-15, docs/SECURITY_SCAN_2026-10-15.md). Only the
@@ -32,6 +33,9 @@ const nextConfig: NextConfig = {
       { source: "/events/:occasion/:state", destination: "/:state/:occasion", permanent: true },
       // 2026-10-06: the inquiry/request flow became Event Access. Query strings (listing=…) are preserved.
       { source: "/request", destination: "/connect", permanent: true },
+      // 2027-01-01, founder: a short address per state to say out loud, /insurance/ca. The page itself has one address.
+      { source: "/insurance", destination: "/industry/ride-insurance", permanent: true },
+      ...US_STATES.flatMap((s) => [`/insurance/${s.code}`, `/insurance/${s.slug}`, `/industry/ride-insurance/${s.code}`].map((source) => ({ source, destination: `/industry/ride-insurance/${s.slug}`, permanent: true }))),
     ];
   },
 };

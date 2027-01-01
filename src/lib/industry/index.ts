@@ -9,6 +9,7 @@ import GAME_SUPPLIERS from "./game-suppliers.json";
 import INSURERS from "./insurers.json";
 import MAKERS from "./makers.json";
 import PARKS from "./parks.json";
+import RIDE_LAWS from "./ride-laws.json";
 
 export interface Park {
   name: string;
@@ -36,10 +37,46 @@ export interface Company {
   note: string | null;
 }
 
+/** An insurer, with where it says it works. */
+export interface Insurer extends Company {
+  /** "all": it says it works nationwide. Codes: the states it names. Null: it doesn't say, so it is never shown as working in a state. */
+  states: "all" | string[] | null;
+  /** The state it is based in, when it says so. */
+  base: string | null;
+  /** Sells through insurance agents only. */
+  agentsOnly: boolean;
+}
+/** What a state's own law says about rides and insurance, each with the official page it was read on. */
+export interface RideLaw {
+  state: string;
+  /** Null: we could not confirm it either way. */
+  insurance: "required" | "not-in-law" | null;
+  minimum: string | null;
+  inflatables: "yes" | "no" | null;
+  inflatablesNote: string | null;
+  permit: string | null;
+  agency: string | null;
+  agencyUrl: string | null;
+  cite: string | null;
+  source: string | null;
+}
+
 export const parks = PARKS as Park[];
 export const parksIn = (state: string) => parks.filter((p) => p.state === state);
 /** States with at least one park, by name. */
 export const parkStates = () => US_STATES.filter((s) => parks.some((p) => p.state === s.code));
+
+export const insurers = INSURERS as Insurer[];
+const named = (i: Insurer, code: string) => Array.isArray(i.states) && i.states.includes(code);
+/** Who can insure you in a state: based there, naming it, or working nationwide. Each company is in one of the three. */
+export const insurersIn = (code: string) => ({
+  based: insurers.filter((i) => i.base === code),
+  named: insurers.filter((i) => i.base !== code && named(i, code)),
+  nationwide: insurers.filter((i) => i.base !== code && i.states === "all"),
+});
+/** The 50 states: one insurance page each. */
+export const insuranceStates = () => US_STATES.filter((s) => s.code !== "dc");
+export const rideLaw = (code: string) => (RIDE_LAWS as RideLaw[]).find((l) => l.state === code);
 
 export interface CompanyList {
   id: "ride-insurance" | "ride-manufacturers" | "game-suppliers";
@@ -60,14 +97,17 @@ export const LISTS: CompanyList[] = [
   {
     id: "ride-insurance",
     label: "Ride insurance",
-    h1: "Who insures portable amusement rides",
-    title: "Portable Amusement Ride Insurance Companies",
-    description: "Insurance companies and agencies that say they cover carnival rides, traveling shows and inflatables. With phone numbers and a link to each one.",
-    intro: "Companies that say on their own website that they insure portable rides, traveling carnivals or inflatables. We don't sell insurance and don't get paid by anyone here, so call a few and compare.",
+    h1: "Who insures carnival rides, bounce houses and fairs",
+    title: "Carnival Ride & Bounce House Insurance Companies",
+    description: "Insurance companies and agencies that say they cover carnival rides, inflatables, party rentals, parks, food stands and fairs, by state. With a link to each one.",
+    intro: "Companies that say on their own website that they insure rides, inflatables, party rentals, parks, food stands or events. We don't sell insurance and don't get paid by anyone here, so call a few and compare.",
     photo: ["scrambler", "midway"],
     groups: [
       { id: "rides", name: "Carnival and portable rides", text: "They name carnivals, traveling or portable rides, or ride operators." },
-      { id: "inflatables", name: "Inflatables and party rentals only", text: "They name bounce houses, party rentals, mechanical bulls or trackless trains, but not carnivals." },
+      { id: "inflatables", name: "Bounce houses and party rentals", text: "They name inflatables, party rentals, mechanical bulls or trackless trains, but not carnivals." },
+      { id: "parks", name: "Amusement parks and fun centers", text: "They name parks, family entertainment centers, go-karts, zip lines or haunted houses." },
+      { id: "food", name: "Food stands and concession trailers", text: "They name food stands, trailers or vendors at fairs and festivals." },
+      { id: "events", name: "Fairs, festivals and one-day events", text: "They cover the event itself, or a vendor for the day." },
     ],
     ask: {
       title: "What to ask before you buy",
@@ -79,7 +119,7 @@ export const LISTS: CompanyList[] = [
         "Who is the insurance company behind the policy, and is it licensed in your state?",
       ],
     },
-    companies: INSURERS as Company[],
+    companies: insurers,
   },
   {
     id: "ride-manufacturers",

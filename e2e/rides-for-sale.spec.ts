@@ -37,7 +37,15 @@ test("the industry directory is a third side: parks, insurers, ride makers, game
   await page.goto("/industry/ride-insurance");
   expect(await page.getByTestId("companies").getByRole("listitem").count()).toBeGreaterThan(20);
   await expect(page.locator('main a[href^="/s/"], main a[href^="/rides-for-sale"]')).toHaveCount(0);
-  for (const gone of ["/industry/nothing", "/industry/amusement-parks/nowhere"]) expect((await page.goto(gone))?.status()).toBe(404);
+  // Insurance by state, and the short address people can say out loud.
+  await page.getByTestId("insurance-states").getByRole("link", { name: "California" }).click();
+  await expect(page).toHaveURL(/\/industry\/ride-insurance\/california$/);
+  await expect(page.getByTestId("ride-law")).toBeVisible();
+  for (const short of ["/insurance/ca", "/insurance/california", "/industry/ride-insurance/ca"]) {
+    await page.goto(short);
+    await expect(page).toHaveURL(/\/industry\/ride-insurance\/california$/);
+  }
+  for (const gone of ["/industry/nothing", "/industry/amusement-parks/nowhere", "/industry/ride-insurance/nowhere"]) expect((await page.goto(gone))?.status()).toBe(404);
 });
 
 test("every ad has a page: price, date, what the thing is, what others ask, and a link to the seller's ad", async ({ page, request }) => {
