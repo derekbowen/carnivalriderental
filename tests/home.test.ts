@@ -40,6 +40,14 @@ describe("home page", () => {
     for (const c of cards) expect(JSON.stringify(c)).not.toContain(operatorKey(c.id));
   });
 
+  it("one company never fills the row while others are a day's drive away (Council Bluffs showed eight rides from one, 226 miles off)", () => {
+    for (const at of [{ lat: 41.26, lng: -95.86 }, { lat: 40.76, lng: -111.89 }, { lat: 47.6, lng: -122.33 }, { lat: 46.88, lng: -96.79 }]) {
+      const keys = nearbyMix(at, 8).map((c) => operatorKey(c.id));
+      expect(keys).toHaveLength(8);
+      for (const k of keys) expect(keys.filter((x) => x === k).length, JSON.stringify(at)).toBeLessThanOrEqual(2);
+    }
+  });
+
   it("where one company is the only one around, its rides fill the row instead of rides an ocean away", () => {
     const cards = nearbyMix({ lat: 21.3, lng: -157.8 }, 8);
     expect(cards).toHaveLength(8);

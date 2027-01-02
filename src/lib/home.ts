@@ -67,6 +67,8 @@ export const SEARCH_CHOICES: { group: string; options: { value: string; label: s
 })();
 
 const NEAR_MILES = 250;
+/** Where fewer than four companies are near, a ride from a company a day's drive away beats a third from the same one. */
+const DRIVE_MILES = 750;
 /** Kinds people know by name go first when a company has several. */
 const KNOWN = ["ferris-wheel", "giant-ferris-wheel", "carousel", "wave-swinger", "family-coaster", "bumper-cars", "giant-slide", "fun-house", "zipper-style-ride", "spinning-teacups", "swinging-pirate-ship", "kiddie-train", "scrambler", "trackless-train"];
 const rank = (r: InventoryRide) => { const i = KNOWN.indexOf(r.rideType ?? ""); return i < 0 ? KNOWN.length : i; };
@@ -75,8 +77,9 @@ const SAME: Record<string, string> = { "giant-ferris-wheel": "ferris-wheel", "mi
 const kindOf = (r: InventoryRide) => (r.rideType ? SAME[r.rideType] ?? r.rideType : r.title.toLowerCase());
 
 /**
- * Rides near a point, mixed: one from each of the nearest companies first, every card another kind of ride. Only where
- * there are too few companies nearby does one get a second card, and only after that do we look further away.
+ * Rides near a point, mixed: one from each of the nearest companies first, then a second from each, every card another
+ * kind of ride. Too few companies nearby: look a day's drive further before one company fills the row. Where nobody
+ * else is within that (Hawaii), the near company fills it after all.
  */
 export function nearbyMix(origin: LatLng, n: number): OperatorCard[] {
   const all: NearRide[] = RIDES.filter((r) => r.photo && r.rideClass !== null)
@@ -87,18 +90,22 @@ export function nearbyMix(origin: LatLng, n: number): OperatorCard[] {
   for (const rides of byOperator.values()) rides.sort((a, b) => rank(a) - rank(b) || a.miles - b.miles || a.id.localeCompare(b.id));
   const picked: NearRide[] = [];
   const kinds = new Set<string>();
-  const round = (radius: number) => {
+  const cards = new Map<string, number>();
+  const round = (radius: number, perCompany = Infinity) => {
     let added = 0;
-    for (const rides of byOperator.values()) {
+    for (const [company, rides] of byOperator) {
       if (picked.length >= n) break;
+      if ((cards.get(company) ?? 0) >= perCompany) continue;
       const r = rides.find((x) => x.miles <= radius && !kinds.has(kindOf(x)));
       if (!r) continue;
       picked.push(r);
       kinds.add(kindOf(r));
+      cards.set(company, (cards.get(company) ?? 0) + 1);
       added++;
     }
     return added;
   };
+  for (const [radius, perCompany] of [[NEAR_MILES, 1], [NEAR_MILES, 2], [DRIVE_MILES, 1], [DRIVE_MILES, 2]]) round(radius, perCompany);
   while (picked.length < n && round(NEAR_MILES));
   while (picked.length < n && round(Infinity));
   return picked.sort((a, b) => a.miles - b.miles || a.id.localeCompare(b.id)).map(toCard);
