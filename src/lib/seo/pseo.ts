@@ -7,7 +7,7 @@ import { OCCASIONS, US_STATES, type Occasion, type UsState } from "../taxonomy";
 import type { GateResult } from "./publication";
 import { paths } from "./routes";
 import { categoryInventoryCount, ridesNear, rideTypesInCategory, stateInventoryCount } from "../inventory";
-import { approvedForIndexing, TRIM_EVENT_STATES } from "../inventory/pilot";
+import { approvedForIndexing, thinPagesHeldBack, TRIM_EVENT_STATES } from "../inventory/pilot";
 import { STATE_CENTERS } from "../taxonomy/state-centers";
 
 /**
@@ -64,7 +64,7 @@ export function stateGate(state: UsState, snap: CatalogSnapshot): GateResult {
   const reasons = environment();
   if (!approvedForIndexing(paths.state(state.slug))) reasons.push("state page not approved for indexing");
   const n = Math.max(countable(snap, { stateCode: state.code }), stateInventoryCount(state.code));
-  if (n < PSEO_THRESHOLDS.stateMinOfferings) reasons.push(`${n} live offerings accept requests in ${state.abbr} (need ${PSEO_THRESHOLDS.stateMinOfferings})`);
+  if (thinPagesHeldBack() && n < PSEO_THRESHOLDS.stateMinOfferings) reasons.push(`${n} live offerings accept requests in ${state.abbr} (need ${PSEO_THRESHOLDS.stateMinOfferings})`);
   return result(reasons);
 }
 
@@ -99,7 +99,7 @@ export function occasionStateGate(o: Occasion, state: UsState, snap: CatalogSnap
   if (!occasionGate(o, snap).indexable) reasons.push("parent occasion page not indexable");
   if (!stateGate(state, snap).indexable) reasons.push("parent state page not indexable");
   const n = Math.max(countable(snap, { stateCode: state.code, categories: o.suggestedCategories }), occasionStateInventoryCount(o, state));
-  if (n < PSEO_THRESHOLDS.occasionStateMinOfferings) reasons.push(`${n} live suggested offerings accept requests in ${state.abbr} (need ${PSEO_THRESHOLDS.occasionStateMinOfferings})`);
+  if (thinPagesHeldBack() && n < PSEO_THRESHOLDS.occasionStateMinOfferings) reasons.push(`${n} live suggested offerings accept requests in ${state.abbr} (need ${PSEO_THRESHOLDS.occasionStateMinOfferings})`);
   if (TRIM_EVENT_STATES.enabled && reasons.length === 0) reasons.push("near-duplicate of the event's main page");
   return result(reasons);
 }

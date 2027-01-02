@@ -15,7 +15,8 @@ menu), never mixed with renting or buying, and everything on it is free.
 | `/industry/game-suppliers` | `src/lib/industry/game-suppliers.json` |
 
 Wording, groups and questions to ask: `src/lib/industry/index.ts`. Pages: `src/components/industry/IndustryPages.tsx`.
-Search engines and sitemap: `src/lib/industry/gate.ts` (a page needs three entries).
+Search engines and sitemap: `src/lib/industry/gate.ts`. Every page is in both since 2027-01-02 (founder: "all the pages go for
+Google"); the floors below (three entries, something of its own) hold only while `TRIM_THIN_PAGES` in `pilot.ts` is on.
 
 ## Rules
 
@@ -51,7 +52,8 @@ them, and `null` when it doesn't say (then it is only on the state page of its o
 `ride-laws.json` comes only from the law text or the state office's own page, with that link. `insurance` is `required`,
 `not-in-law` (the ride law was read and has no such duty) or `null` (not confirmed; the page says so and names the state
 office). An amount is shown only with `required`. Laws change: check all fifty every January, and change the date in
-`StateLaw` (`IndustryPages.tsx`) only after doing so. A page with nothing of its own state is noindex (`insuranceGate`).
+`StateLaw` (`IndustryPages.tsx`) only after doing so. While thin pages are
+held back, a page with nothing of its own state is noindex (`insuranceGate`).
 
 ## A page per insurer (founder, 2027-01-01)
 
@@ -60,8 +62,8 @@ office). An amount is shown only with `required`. Laws change: check all fifty e
 limits and prices, how to buy, and what to ask. Every fact comes from its own website; what it doesn't say is left out, not
 guessed. An insurer is under "Carnival rides" only when it names carnivals or rides that travel; one that
 names rides inside parks is under "Parks and fun centers". "Jumpers only" and the like (`specialty`) are worked out from `covers`. No people's names, no emails, no reviews or
-ratings, nothing copied word for word. Many local agencies use the same ready-made website, so a page with
-nothing only that company says is noindex and out of the sitemap, but still listed (`insurerGate`). Entries whose page is such
+ratings, nothing copied word for word. Many local agencies use the same ready-made website, so while thin pages
+are held back, a page with nothing only that company says is noindex and out of the sitemap (`insurerGate`). Entries whose page is such
 ready-made text carry `readyMade`: one line each on a state's page, under the ones that wrote their own. A company's
 `slug` never changes once live. We don't sell or arrange insurance and nobody pays to be listed.
 

@@ -7,17 +7,17 @@
   },
   "renderable": {
     "cityPages": 1580,
-    "cityPagesWithSupply": 1512,
+    "cityPagesWithSupply": 1580,
     "cityPagesWithoutSupply": 68,
     "rideCityPages": 20463,
     "total": 22043
   },
   "meetSupplyThreshold": {
-    "city": 1467,
+    "city": 1580,
     "rideCity": 20463
   },
   "eligibleAfterNearDuplicateGate": {
-    "city": 1467,
+    "city": 1580,
     "rideCity": 20463
   },
   "indexableNow": 0,

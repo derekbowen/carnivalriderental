@@ -2,14 +2,15 @@
  * Site directory (/directory, /directory/{state}): a crawlable, human-readable index of every page
  * worth visiting. Built from the same data and gates as the pages it links to, so it can never link
  * a page that doesn't exist:
- *   - every city page with enough supply (thin and empty city pages are left out),
- *   - every ride type + city page that isn't a near copy of another (the others are one click away on
- *     the city page itself),
+ *   - every city page (while thin pages are held back, only those with enough supply),
+ *   - every ride type + city page that isn't a near copy of another: a state's whole list would be thousands of
+ *     links, and the others are one click away on the city page itself,
  *   - every ride listing from operators based in the state (/s/{id}),
  *   - national ride-type and event hubs.
  */
 import { CATEGORY_PAGES } from "../content/category-pages";
 import { CITIES, CLASS_LABELS, duplicateGateReason, inventoryCityPath, inventoryRideCityPath, PSEO_INVENTORY, RIDES, cityStats, type City } from "../inventory";
+import { thinPagesHeldBack } from "../inventory/pilot";
 import { rideTypeCopy } from "../inventory/ride-type-copy";
 import { OCCASIONS, US_STATES, type UsState } from "../taxonomy";
 import { paths } from "./routes";
@@ -20,11 +21,11 @@ export interface DirCity extends DirLink { eligible: boolean; rideTypes: DirLink
 const supplyCities = (code: string) =>
   CITIES.filter((c) => c.state === code)
     .map((c) => ({ c, stats: cityStats(c) }))
-    .filter((x) => x.stats.total >= PSEO_INVENTORY.cityMinRides)
+    .filter((x) => !thinPagesHeldBack() || x.stats.total >= PSEO_INVENTORY.cityMinRides)
     .sort((a, b) => a.c.name.localeCompare(b.c.name));
 
 export function directoryStates(): (DirLink & { state: UsState })[] {
-  return US_STATES.map((s) => ({ state: s, href: paths.directoryState(s.slug), label: s.name, count: supplyCities(s.code).length }));
+  return US_STATES.map((s) => ({ state: s, href: paths.directoryState(s.slug), label: s.name, count: supplyCities(s.code).filter((x) => x.stats.total > 0).length }));
 }
 
 export function directoryForState(st: UsState) {

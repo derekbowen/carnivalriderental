@@ -14,7 +14,7 @@ import rideTypesFile from "../taxonomy/ride-types.json";
 import contract from "../../../contract/operator-listing-contract.json";
 import citiesFile from "../geo/cities.json";
 import eligibleFile from "./index-eligible.json";
-import { approvedForIndexing, nearCopiesHeldBack, OPEN_INDEXING } from "./pilot";
+import { approvedForIndexing, nearCopiesHeldBack, OPEN_INDEXING, thinPagesHeldBack } from "./pilot";
 import operatorsFile from "./operators.json";
 import ridesFile from "./rides.json";
 import testToLiveFile from "./test-to-live.json";
@@ -316,29 +316,85 @@ function symmetricNeighbours(nodes: City[], k: number): Map<string, City[]> {
   return out;
 }
 
-let cityGraph: Map<string, City[]> | null = null;
+/** A page search engines may have, as against a near copy, which stays up for visitors only (pilot.ts). */
+export const isKeptPage = (path: string): boolean => !nearCopiesHeldBack() || !duplicateGateReason(path);
+
+/**
+ * Pages we keep link only to pages we keep: a link to a near copy tells a search engine to spend its visit
+ * on a page it may not list. Near copies link to their nearest cities of any kind; people reach them from the
+ * state's and the city's own page.
+ */
+function graphFor(nodes: () => City[], path: (c: City) => string): { kept: Map<string, City[]>; all: () => Map<string, City[]> } {
+  let all: Map<string, City[]> | null = null;
+  return { kept: symmetricNeighbours(nodes().filter((c) => isKeptPage(path(c))), NEAR_K), all: () => (all ??= symmetricNeighbours(nodes(), NEAR_K)) };
+}
+type Graph = ReturnType<typeof graphFor>;
+const linkedIn = (g: Graph, c: City) => (g.kept.get(cityKey(c)) ?? g.all().get(cityKey(c)) ?? []).map(withSlug);
+
+let cityGraph: Graph | null = null;
 /** Nearby city pages to link from a city page: its nearest 12 plus every city that links to it. */
 export function linkedNearbyCities(c: City): (City & { stateSlug: string })[] {
-  cityGraph ??= symmetricNeighbours(CITIES, NEAR_K);
-  return (cityGraph.get(cityKey(c)) ?? []).map(withSlug);
+  cityGraph ??= graphFor(() => CITIES, inventoryCityPath);
+  return linkedIn(cityGraph, c);
 }
 
-const rideGraphs = new Map<string, Map<string, City[]>>();
+const rideGraphs = new Map<string, Graph>();
 /** Other cities with a page for the same ride type, linked symmetrically (nearest 12 + reverse). */
 export function linkedRideCities(c: City, rideType: string): (City & { stateSlug: string })[] {
   let g = rideGraphs.get(rideType);
   if (!g) {
-    const nodes = CITIES.filter((x) => countNear(x, rideType) >= PSEO_INVENTORY.rideCityMinRides);
-    g = symmetricNeighbours(nodes, NEAR_K);
+    g = graphFor(() => rideCities(rideType), (x) => inventoryRideCityPath(x, rideType));
     rideGraphs.set(rideType, g);
   }
-  return (g.get(cityKey(c)) ?? []).map(withSlug);
+  return linkedIn(g, c);
 }
+const rideCityCache = new Map<string, City[]>();
+/** Every city with enough rides of one type near it for a page of its own. */
+function rideCities(rideType: string): City[] {
+  const hit = rideCityCache.get(rideType);
+  if (hit) return hit;
+  const out = CITIES.filter((x) => countNear(x, rideType) >= PSEO_INVENTORY.rideCityMinRides);
+  rideCityCache.set(rideType, out);
+  return out;
+}
+/** The ride type + city pages we keep that show this ride (its home is within their radius), nearest first. */
+export function rideCitiesShowing(r: { lat: number; lng: number; rideType: string | null }, n = 5): (City & { stateSlug: string })[] {
+  if (!r.rideType) return [];
+  return rideCities(r.rideType)
+    .filter((c) => isKeptPage(inventoryRideCityPath(c, r.rideType!)))
+    .map((c) => ({ c, miles: milesBetween(c, r) }))
+    .filter((x) => x.miles <= PSEO_INVENTORY.radiusMiles)
+    .sort((a, b) => a.miles - b.miles)
+    .slice(0, n)
+    .map((x) => withSlug(x.c));
+}
+
+let stateRings: Map<string, InventoryRide[]> | null = null;
+/**
+ * The next rides in the home state's list, going round at the end. Every ride is therefore linked from as many
+ * other ride pages as it links to, and none hangs on the state directory alone. Like rides stand together.
+ */
+export function moreInState(ride: InventoryRide, n = 8): InventoryRide[] {
+  if (!stateRings) {
+    stateRings = new Map();
+    for (const r of RIDES) if (r.homeState) stateRings.set(r.homeState, [...(stateRings.get(r.homeState) ?? []), r]);
+    const order = (r: InventoryRide) => `${r.rideClass ?? "~"}|${r.rideType ?? "~"}|${r.title}|${r.id}`;
+    for (const list of stateRings.values()) list.sort((a, b) => order(a).localeCompare(order(b)));
+  }
+  const ring = (ride.homeState && stateRings.get(ride.homeState)) || [];
+  const at = ring.findIndex((r) => r.id === ride.id);
+  return at < 0 ? [] : Array.from({ length: Math.min(n, ring.length - 1) }, (_, i) => ring[(at + 1 + i) % ring.length]);
+}
+
+/** The category page a ride belongs to: by its type, else by its class. Null when no category page fits. */
+const CLASS_CATEGORY: Record<string, string> = { kiddie: "kiddie-rides", major: "thrill-rides", family: "family-rides" };
+export const rideCategoryId = (r: { rideType: string | null; rideClass?: string | null }): string | null =>
+  (r.rideType && rideTypeById.get(r.rideType)?.categoryId) || (r.rideClass && CLASS_CATEGORY[r.rideClass]) || null;
 
 /**
  * Where a ride listing sits in the page hierarchy, for its breadcrumbs and back links: the nearest
- * city page in the operator's home state that is index-eligible (else any with supply), and that
- * city's ride-type page when one exists for the ride's type.
+ * city in the operator's home state whose page for the ride's type is one we keep and shows the ride, else the
+ * nearest city page we keep, else any with supply.
  */
 export function rideHome(r: { lat: number; lng: number; homeState: string | null; rideType: string | null }) {
   const st = r.homeState ? US_STATES.find((s) => s.code === r.homeState!.toLowerCase()) : undefined;
@@ -346,11 +402,11 @@ export function rideHome(r: { lat: number; lng: number; homeState: string | null
   const inState = CITIES.filter((c) => c.state === st.code && countNear(c) >= PSEO_INVENTORY.cityMinRides)
     .map((c) => ({ c, d: milesBetween(c, r) }))
     .sort((a, b) => a.d - b.d);
-  const pick = inState.find((x) => !duplicateGateReason(inventoryCityPath(x.c))) ?? inState[0];
+  const kept = inState.filter((x) => isKeptPage(inventoryCityPath(x.c)));
+  const ridePath = (c: City) => (r.rideType && isKeptPage(inventoryRideCityPath(c, r.rideType)) && countNear(c, r.rideType) >= PSEO_INVENTORY.rideCityMinRides ? inventoryRideCityPath(c, r.rideType) : null);
+  const pick = kept.find((x) => x.d <= PSEO_INVENTORY.radiusMiles && ridePath(x.c)) ?? kept[0] ?? inState[0];
   if (!pick) return { state: st, city: null, rideCityPath: null };
-  const city = withSlug(pick.c);
-  const hasRideCity = !!r.rideType && countNear(city, r.rideType) >= PSEO_INVENTORY.rideCityMinRides;
-  return { state: st, city, rideCityPath: hasRideCity ? inventoryRideCityPath(city, r.rideType!) : null };
+  return { state: st, city: withSlug(pick.c), rideCityPath: ridePath(pick.c) };
 }
 
 const gate = (reasons: string[]): GateResult => ({ indexable: reasons.length === 0, reasons });
@@ -375,16 +431,17 @@ export function duplicateGateReason(path: string): string | null {
 /**
  * Indexable only when ALL hold: public indexing on for the environment; the page is approved for
  * indexing (open indexing, or the template copy approved, or the exact path in an approved wave:
- * pilot.ts); the page meets its supply threshold; and, while near copies are
- * held back (pilot.ts), no page we keep shows nearly the same rides. Approval never bypasses the environment or supply gates.
+ * pilot.ts); while thin pages are held back (pilot.ts), the page meets its supply threshold; and, while near copies are
+ * held back, no page we keep shows nearly the same rides. A ride + city page under its threshold does not exist at all (404).
  */
 export function inventoryCityGate(c: City): GateResult {
   const reasons: string[] = [];
   if (!publicIndexingEnabled()) reasons.push("public indexing disabled in this environment");
   if (!PSEO_INVENTORY.copyApproved && !approvedForIndexing(inventoryCityPath(c))) reasons.push("city template copy not founder-approved");
   const total = countNear(c);
-  if (total < PSEO_INVENTORY.cityMinRides) reasons.push(`only ${total} rides within ${PSEO_INVENTORY.radiusMiles} mi`);
-  else if (nearCopiesHeldBack()) {
+  if (total < PSEO_INVENTORY.cityMinRides) {
+    if (thinPagesHeldBack()) reasons.push(`only ${total} rides within ${PSEO_INVENTORY.radiusMiles} mi`);
+  } else if (nearCopiesHeldBack()) {
     const dup = duplicateGateReason(inventoryCityPath(c));
     if (dup) reasons.push(dup);
   }
@@ -456,13 +513,13 @@ export function rideListingGate(id: string): GateResult {
 export const listingRoutes = (): { path: string; family: string; gate: GateResult }[] =>
   RIDES.map((r) => ({ path: paths.rideListing(r.id), family: "listing", gate: rideListingGate(r.id) }));
 
-/** Every inventory page that would exist (has supply), with its gate. For the sitemap and docs. */
+/** Every inventory page (while thin pages are held back, every one with supply), with its gate. For the sitemap and docs. */
 export function inventoryRoutes(): { path: string; family: string; gate: GateResult }[] {
   const out: { path: string; family: string; gate: GateResult }[] = [];
   for (const c of CITIES) {
     const st = US_STATES.find((s) => s.code === c.state)!;
     const near = ridesNear(c.lat, c.lng);
-    if (near.length === 0) continue;
+    if (near.length === 0 && thinPagesHeldBack()) continue;
     out.push({ path: `/${st.slug}/${c.slug}`, family: "city", gate: inventoryCityGate(c) });
     const counts = new Map<string, number>();
     for (const r of near) if (r.rideType) counts.set(r.rideType, (counts.get(r.rideType) ?? 0) + 1);

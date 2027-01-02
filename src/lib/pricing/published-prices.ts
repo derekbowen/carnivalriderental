@@ -1,10 +1,11 @@
 /**
  * What rides cost, for the qualifying questions on the search form (founder decision 2026-12-31: tell people what a
- * ride costs before they get a phone number).
+ * ride costs before they get a phone number), the home page and the cost guide.
  *
- * Every figure is a price a US rental company published on its own website, for one ride, seen on PRICES_CHECKED.
- * Nothing here is estimated, and none of it is ever shown as the price of a listing (public-price.ts): operators
- * quote per event. To change a range, change the prices it comes from.
+ * Two sources, both here: GUIDE_PRICES, the founder's own figures for what these rides really go for, and, for the
+ * kinds the founder gave none for, the prices US rental companies published on their own websites, seen on
+ * PRICES_CHECKED. Because of the first, public copy says "plan on": a guide, never "published prices" and never a
+ * quote. None of it is ever shown as the price of a listing (public-price.ts): operators quote per event.
  */
 import { PARTY_NAMES } from "../party/names";
 
@@ -64,15 +65,30 @@ export const PUBLISHED_PRICES: PublishedPrice[] = [
   p("big", "Round Up", 8500, "day", "Miami, FL", "https://theeventdepot.com/rentals/mechanical-rides/round-up"),
 ];
 
+/**
+ * Founder, 2027-01-02: "raise the prices on what those rides cost. Thresholds can go up to like 30,000. You're not going
+ * to get anything for $7,000. Like I would say 10 to 30,000. Carousels right, mid-size right. You need to raise the bottom
+ * price, and $6 or $7,000 to the top. [Kiddie] rides need to go up to like $5,000 or $6,000 with a minimum. Yeah, $1,100
+ * [...] That's good. Full size of thrill rides starting at $8,500."
+ * The mid-size bottom has no figure there: $2,500, where most of the published ones start.
+ */
+const GUIDE_PRICES: Partial<Record<CostGroupId, { lowUsd: number; highUsd: number | null }>> = {
+  kiddie: { lowUsd: 1100, highUsd: 6000 },
+  family: { lowUsd: 2500, highUsd: 7000 },
+  "ferris-wheel": { lowUsd: 10000, highUsd: 30000 },
+  big: { lowUsd: 8500, highUsd: null },
+};
+
 export interface CostRange {
   id: CostGroupId | "any";
   /** "a trackless train", for sentences. */
   noun: string;
   label: string;
   lowUsd: number;
-  highUsd: number;
-  /** How many companies' price lists the range comes from. */
-  companies: number;
+  /** Null: no upper end given. */
+  highUsd: number | null;
+  /** False: no figure for this kind (NO_PRICES). */
+  known: boolean;
 }
 
 const NAMES: Record<CostGroupId, { noun: string; label: string }> = {
@@ -85,23 +101,22 @@ const NAMES: Record<CostGroupId, { noun: string; label: string }> = {
   big: { noun: "a full-size thrill ride", label: "Full-size thrill rides" },
 };
 
-const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 const down = (n: number) => Math.floor(n / 50) * 50;
 const up = (n: number) => Math.ceil(n / 50) * 50;
 
-const rangeOf = (id: CostRange["id"], rows: PublishedPrice[], names: { noun: string; label: string }): CostRange => ({
-  id,
-  ...names,
-  lowUsd: down(Math.min(...rows.map((r) => r.usd))),
-  highUsd: up(Math.max(...rows.map((r) => r.usd))),
-  companies: new Set(rows.map((r) => host(r.url))).size,
-});
+const published = (id: CostGroupId) => {
+  const usd = PUBLISHED_PRICES.filter((x) => x.group === id).map((x) => x.usd);
+  return { lowUsd: down(Math.min(...usd)), highUsd: up(Math.max(...usd)) };
+};
 
 /** Cheapest group first. */
 export const COST_RANGES: CostRange[] = (Object.keys(NAMES) as CostGroupId[])
-  .map((id) => rangeOf(id, PUBLISHED_PRICES.filter((x) => x.group === id), NAMES[id]))
+  .map((id) => ({ id, ...NAMES[id], ...(GUIDE_PRICES[id] ?? published(id)), known: true }))
   .sort((a, b) => a.lowUsd - b.lowUsd);
-export const ANY_RIDE_COST: CostRange = rangeOf("any", PUBLISHED_PRICES, { noun: "one carnival ride", label: "Any carnival ride" });
+export const ANY_RIDE_COST: CostRange = {
+  id: "any", noun: "one carnival ride", label: "Any carnival ride", known: true,
+  lowUsd: Math.min(...COST_RANGES.map((r) => r.lowUsd)), highUsd: Math.max(...COST_RANGES.map((r) => r.highUsd ?? 0)),
+};
 
 const TYPE_GROUP: Record<string, CostGroupId> = {
   "trackless-train": "train",
@@ -109,7 +124,7 @@ const TYPE_GROUP: Record<string, CostGroupId> = {
   carousel: "carousel", "double-decker-carousel": "carousel",
   "wave-swinger": "big", "tower-swing-ride": "big", scrambler: "big", "tilt-ride": "big", "music-express": "big",
   "zipper-style-ride": "big", gravitron: "big", "drop-tower": "big", "pendulum-ride": "big", "ring-of-fire": "big",
-  kamikaze: "big", orbiter: "big", "round-up": "big", inverter: "big", "freak-out": "big", "tornado-ride": "big",
+  kamikaze: "big", orbiter: "big", "round-up": "big", inverter: "big", "freak-out": "big", "tornado-ride": "big", "sizzler-style-ride": "big",
 };
 /** Kinds in both lists: the carnival ride's own price group counts. */
 const RIDES_WITH_PARTY_NAME = new Set(["bumper-cars", "giant-slide", "chair-swing-ride", "spinning-teacups", "swinging-pirate-ship"]);
@@ -120,15 +135,18 @@ const PARTY_GROUP: Record<string, CostGroupId> = { "mechanical-bulls": "attracti
 /** Said in place of a range for a kind nobody has checked prices for yet. */
 export const NO_PRICES = "We haven’t checked prices for this yet. Every company sets its own, so ask each one what’s included.";
 
-/** The published prices that say something about this search. `companies` 0: we have none for this kind. Without a closer match, the range over every ride. */
+/** The range for this search. `known` false: we have none for this kind. Without a closer match, the range over every ride. */
 export function costFor(rideType: string | null, rideClass: string | null): CostRange {
   const party = rideType && !TYPE_GROUP[rideType] && !RIDES_WITH_PARTY_NAME.has(rideType) ? PARTY_NAMES[rideType] : undefined;
   if (rideType && party) {
     const known = COST_RANGES.find((r) => r.id === PARTY_GROUP[rideType]);
     const article = /^[aeiou]/i.test(party.one) ? "an" : "a";
-    return known ?? { id: "any", noun: `${article} ${party.one}`, label: party.label, lowUsd: 0, highUsd: 0, companies: 0 };
+    return known ?? { id: "any", noun: `${article} ${party.one}`, label: party.label, lowUsd: 0, highUsd: 0, known: false };
   }
-  const group: CostGroupId | null = rideType
+  // The children's version of a Scrambler or a paratrooper goes for what kiddie rides go for.
+  const group: CostGroupId | null = rideType && rideClass === "kiddie" && rideType !== "trackless-train"
+    ? "kiddie"
+    : rideType
     ? (TYPE_GROUP[rideType] ?? (KIDDIE.test(rideType) ? "kiddie" : "family"))
     : rideClass === "kiddie" || rideClass === "family"
       ? rideClass
@@ -139,5 +157,7 @@ export function costFor(rideType: string | null, rideClass: string | null): Cost
 }
 
 export const usdText = (n: number): string => `$${n.toLocaleString("en-US")}`;
-/** "$7,450 to $20,000", or "about $8,500" when every published price is the same. */
-export const costText = (r: Pick<CostRange, "lowUsd" | "highUsd">): string => (r.lowUsd === r.highUsd ? `about ${usdText(r.lowUsd)}` : `${usdText(r.lowUsd)} to ${usdText(r.highUsd)}`);
+/** "$10,000 to $30,000", or "$8,500 and up" without an upper end. */
+export const costText = (r: Pick<CostRange, "lowUsd" | "highUsd">): string => (r.highUsd === null ? `${usdText(r.lowUsd)} and up` : `${usdText(r.lowUsd)} to ${usdText(r.highUsd)}`);
+/** The same for a board with little room: "from $8,500". */
+export const costShort = (r: Pick<CostRange, "lowUsd" | "highUsd">): string => (r.highUsd === null ? `from ${usdText(r.lowUsd)}` : costText(r));

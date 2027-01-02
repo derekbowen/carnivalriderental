@@ -72,10 +72,9 @@ export function inPilot(path: string): boolean {
 
 /**
  * Open indexing (2026-10-27): every public page is approved for indexing, not only the waves above,
- * and near-duplicate city pages are no longer held back (since 2027-01-01 they are again: TRIM_NEAR_COPIES). It replaces copy approval, the allowlists
- * and the near-duplicate gate, nothing else: public indexing must still be on for the environment,
- * each page must still meet its supply floor (thin pages stay noindex), and private pages (connect,
- * pass, internal, API, search results, previews) stay noindex whatever this says.
+ * and near-duplicate city pages are no longer held back. It replaces copy approval, the allowlists
+ * and the near-duplicate gate; ALL_PAGES below lifts the supply floors too. Public indexing must still be on for the
+ * environment, and private pages (connect, pass, internal, API, search results, previews) stay noindex whatever this says.
  * Rollback: set `enabled` to false and redeploy; the waves above apply again.
  */
 export const OPEN_INDEXING = {
@@ -86,26 +85,44 @@ export const OPEN_INDEXING = {
 } as const;
 
 /**
- * Near copies trimmed (2027-01-01): a city or ride + city page that shows nearly the same rides as a page we keep stays
- * up for visitors but is noindex and out of the sitemap (index-eligible.json, scripts/pseo-duplicates.ts). It takes that
- * one point back from open indexing; everything else stays open. Rollback: set `enabled` to false and redeploy.
+ * Every public page goes to Google (2027-01-02): nothing public is held back any more, neither near copies nor thin
+ * pages. The three switches below say what was held back and can each be turned on again by itself; turning one on and
+ * releasing is the whole rollback. Not covered, because they are not pages for a search engine: private pages, search
+ * results and filtered lists, thank-you pages, photo credits and for-sale ads that have ended.
  */
-export const TRIM_NEAR_COPIES = {
-  enabled: true,
+export const ALL_PAGES = {
+  authorization:
+    'Founder instruction, 2027-01-02 ("make sure that all the pages go for Google. We\'re just gonna let it run, see what happens. Don\'t no index them."), which replaces the two trims of 2027-01-01.',
+} as const;
+
+/**
+ * Near copies trimmed (2027-01-01 to 2027-01-02, off): a city or ride + city page that shows nearly the same rides as a page we keep stays
+ * up for visitors but is noindex and out of the sitemap (index-eligible.json, scripts/pseo-duplicates.ts). It takes that
+ * one point back from open indexing; everything else stays open.
+ */
+export const TRIM_NEAR_COPIES: { enabled: boolean; authorization: string } = {
+  enabled: false,
   authorization:
     'Founder instruction, 2027-01-01 ("Trim the near copies"), to win Google back after the site was offline: take the near-copy city pages out of Google, keep them up for visitors.',
 } as const;
 /**
- * The same for event + state pages (/texas/weddings, 2027-01-01): a state's page differs from the next state's by little
- * more than its name, so each event's main page (/events/weddings) stands for all of them. Its own switch, same rollback.
+ * The same for event + state pages (/texas/weddings, same days, off): a state's page differs from the next state's by little
+ * more than its name, so each event's main page (/events/weddings) stands for all of them.
  */
-export const TRIM_EVENT_STATES = {
-  enabled: true,
+export const TRIM_EVENT_STATES: { enabled: boolean; authorization: string } = {
+  enabled: false,
   authorization:
     'Founder instruction, 2027-01-01 ("Trim event pages too"): take the event-by-state pages out of Google, keep them up for visitors; the main page of each event stays.',
 } as const;
+/**
+ * Supply floors (until 2027-01-02, off): a page with fewer entries than its family's floor, or a rental item with fewer
+ * than two facts, stayed up for visitors but was noindex. The floors themselves stay where each family keeps them.
+ */
+export const TRIM_THIN_PAGES: { enabled: boolean } = { enabled: false };
 /** Near copies are held back while trimming is on, and whenever open indexing is off. */
 export const nearCopiesHeldBack = (): boolean => TRIM_NEAR_COPIES.enabled || !OPEN_INDEXING.enabled;
+/** The same for pages under their supply floor. */
+export const thinPagesHeldBack = (): boolean => TRIM_THIN_PAGES.enabled || !OPEN_INDEXING.enabled;
 
 /** The approval part of every page gate: open indexing, or the exact path in an approved wave. */
 export function approvedForIndexing(path: string): boolean {

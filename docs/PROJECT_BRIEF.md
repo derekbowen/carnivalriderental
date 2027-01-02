@@ -15,7 +15,7 @@ The founder's reasoning: nobody has all of it in one place, so list everything w
 
 **Rides for sale is a separate side of the site** (`/rides-for-sale`: own tab, menu, footer, data and form; never mixed with rentals). A daily scan (`src/lib/sale/scan.ts`) reads the ads other websites list. We keep facts only (title, price, date, link), write our own explanation, and send the visitor to the ad. No seller contacts, descriptions or photos are copied.
 
-The cost figures shown to renters are prices U.S. rental companies publish (`src/lib/pricing/published-prices.ts`), not the founder's own rate card.
+The cost figures shown to renters (`src/lib/pricing/published-prices.ts`) are the founder's own ranges of 2027-01-02 for what each kind really goes for, and prices U.S. rental companies publish for the kinds the founder gave none for. They are a guide, never a quote, and stand at the top of ride and category pages with how many are listed.
 
 **Paid Event Access is switched off, not removed:** `DIRECTORY_MODE=paid` brings back everything in the next section. Passes bought before this date keep their terms.
 

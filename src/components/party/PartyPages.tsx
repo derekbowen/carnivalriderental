@@ -5,6 +5,8 @@ import { categoryPageById } from "@/lib/content/category-pages";
 import { partyLabel, PARTY_TYPES, partyType, statesOf, typesInCategory, typesInState, type PartyType } from "@/lib/party";
 import { PARTY_CATEGORIES, partyCategory, type PartyCategory } from "@/lib/party/categories";
 import { PhotoCredit } from "@/components/PhotoCredit";
+import { PriceFacts } from "@/components/PriceBoard";
+import { costFor, costText } from "@/lib/pricing/published-prices";
 import { PARTY_NAMES } from "@/lib/party/names";
 import type { PartyCard, PartyItem } from "@/lib/party/pack";
 import { PARTY_CAPTION, PARTY_TAG, partyPhoto, typePhoto } from "@/lib/party/photos";
@@ -75,6 +77,18 @@ function GetContacts({ href, what, className = "" }: { href: string; what: strin
       <p className="mt-2 max-w-xl text-white/80">Tell us about your event. If you&rsquo;re ready to rent, you get the name, phone and website of the companies near you that list {what}. It&rsquo;s free, and you book with them directly.</p>
       <Link href={href} className="btn-primary mt-5" data-testid="party-cta">Get the companies near me <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
     </section>
+  );
+}
+
+/** How many are out there, and what they go for when we have a price for the kind (published-prices.ts). */
+function OutThere({ type, where, state }: { type: PartyType; where?: string; state?: { code: string; name: string } }) {
+  const { many } = PARTY_NAMES[type.id];
+  const cost = costFor(type.id, null);
+  const here = state ? type.states[state.code] ?? 0 : 0;
+  return (
+    <PriceFacts className="mt-5" testId="party-count" title={cost.known ? `What ${many} rent for` : `How many ${many} are out there`}
+      facts={[...(cost.known ? [["Plan on", costText(cost)] as [string, string]] : []), ["Out there", fmt(type.items)], [`Companies${where ? ` ${where}` : ""}`, fmt(type.operators)], ...(state && here > 0 ? [[`In ${state.name}`, fmt(here)] as [string, string]] : [])]}
+      note={cost.known ? "A guide, not a quote. Each company prices your date, distance and hours." : "Each company sets its own price, so ask two or three what’s included."} />
   );
 }
 
@@ -154,7 +168,7 @@ export function PartyTypePage({ type, cards }: { type: PartyType; cards: PartyCa
         <div>
           <h1 className="text-4xl">{w.h1}</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">{w.intro}</p>
-          <p className="mt-3 text-sm text-muted" data-testid="party-count">{items(type.items)} from {fmt(type.operators)} rental compan{type.operators === 1 ? "y" : "ies"} in {states.length} state{states.length === 1 ? "" : "s"}.</p>
+          <OutThere type={type} where={`in ${states.length} state${states.length === 1 ? "" : "s"}`} />
           <Link href={paths.connect({ rideType: type.id })} className="btn-primary mt-5">Get the companies near me <ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <figure>
@@ -248,6 +262,7 @@ export function PartyItemPage({ item }: { item: PartyItem }) {
         <div>
           <h1 className="text-4xl">{item.h1}</h1>
           <p className="mt-4 text-lg text-ink-soft" data-testid="party-text">{item.text}</p>
+          <OutThere type={type} state={state} />
           <Link href={cta} className="btn-primary mt-5 lg:hidden">See who rents it</Link>
           {item.facts.length > 0 && (
             <section className="mt-8" aria-labelledby="facts">

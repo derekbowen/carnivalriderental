@@ -68,7 +68,7 @@ const FAQ: { test: RegExp; answer: () => string }[] = [
   },
   {
     test: /\b(how much|price|pricing|costs?|fee|free|pay|charge|catch|worth it|what is event access|what do i get)\b/,
-    answer: () => `${FREE_NOTE} Rental companies' published prices run from ${costText(ANY_RIDE_COST)} per ride for an event, and distance, hours, crew and power move them. If you're ready to rent, ${site(paths.connect())} gives you the operators near your event, so ask two or three for a quote.`,
+    answer: () => `${FREE_NOTE} Plan on ${costText(ANY_RIDE_COST)} for one ride, depending on the kind; distance, hours, crew and power move the price. If you're ready to rent, ${site(paths.connect())} gives you the operators near your event, so ask two or three for a quote.`,
   },
   {
     test: /\b(book|booking|reserve|reservation|availability|available on)\b/,

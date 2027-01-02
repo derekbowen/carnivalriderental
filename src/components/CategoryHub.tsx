@@ -12,13 +12,16 @@ import { cityBySlugs, countNear, PSEO_INVENTORY, rideTypesInCategory, type TypeS
 import { PSEO_PILOT } from "@/lib/inventory/pilot";
 import { CATEGORY_CONTEXT } from "@/lib/access/pricing";
 import { figuresFaq } from "@/lib/inventory/ride-figures";
+import { GUIDE_NOTE } from "@/lib/inventory/rent-guide";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
+import { costFor, costShort } from "@/lib/pricing/published-prices";
 import { FOOTER_CITIES } from "@/lib/seo/footer-links";
 import { paths } from "@/lib/seo/routes";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { stateByCode } from "@/lib/taxonomy";
 import { Breadcrumbs, FaqSection, JsonLd, LinkGrid, SupplyList, SupplySource } from "./pseo";
 import { CTA_BODY, HOW_IT_WORKS, RequestCta } from "./RequestCta";
+import { PriceBoard } from "./PriceBoard";
 import { PricingNotice } from "./PricingNotice";
 import { RideResult } from "./search/RideResult";
 
@@ -185,16 +188,17 @@ export function CategoryHub({
               <p className="mt-3 text-sm text-ink-soft" data-testid="inventory-line">
                 {fmt(listings)} {page.singular} listing{listings === 1 ? "" : "s"} from independent operators nationwide, {inventoryTypes.length > 1 ? `across ${inventoryTypes.length} ride types` : "one ride type"}. A selection is shown; search by location for the nearest, and each company counts once however many rides it lists.
               </p>
+              <div className="mt-5" data-testid="inventory-types">
+                <h3 className="text-xl">What they rent for, and how many are out there</h3>
+                <PriceBoard className="mt-3" rows={inventoryTypes.filter((t) => t.count > 0).sort((a, b) => b.count - a.count).map((t) => {
+                  const name = rideTypeCopy(t.type.id, t.type.name).many;
+                  return { id: t.type.id, href: paths.search({ rideType: t.type.id }), name: name.charAt(0).toUpperCase() + name.slice(1), count: `${fmt(t.count)} from ${fmt(t.operators)} compan${t.operators === 1 ? "y" : "ies"}`, price: costShort(costFor(t.type.id, null)) };
+                })} />
+                <p className="mt-2 text-sm text-muted">{GUIDE_NOTE}</p>
+              </div>
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="inventory-cards">
                 {inventory.map((c) => <li key={c.id}><RideResult card={c} /></li>)}
               </ul>
-              <nav aria-label={`Browse ${page.name.toLowerCase()} by ride type`} className="mt-5 flex flex-wrap gap-2" data-testid="inventory-types">
-                {inventoryTypes.filter((t) => t.count > 0).map((t) => (
-                  <Link key={t.type.id} href={paths.search({ rideType: t.type.id })} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-4 text-sm hover:border-ink">
-                    {rideTypeCopy(t.type.id, t.type.name).label} <span className="ml-1.5 text-muted">{fmt(t.count)} · {fmt(t.operators)} operator{t.operators === 1 ? "" : "s"}</span>
-                  </Link>
-                ))}
-              </nav>
             </>
           ) : (
             <div className="mt-6">

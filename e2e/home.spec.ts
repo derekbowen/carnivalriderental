@@ -17,9 +17,9 @@ test("home: three doors, rides by name, prices, rides near you, and every link w
   expect(bad).toEqual([]);
   // The questions open on a tap.
   const faq = page.getByTestId("home-faq");
-  await expect(faq.getByText(/companies publish run from/)).toBeHidden();
+  await expect(faq.getByText(/for one ride, depending on the kind/)).toBeHidden();
   await faq.getByText("How much does it cost to rent a carnival ride?").click();
-  await expect(faq.getByText(/companies publish run from/)).toBeVisible();
+  await expect(faq.getByText(/for one ride, depending on the kind/)).toBeVisible();
 });
 
 test("the search box finds a ride, a class of rides and a party rental", async ({ page }) => {

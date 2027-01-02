@@ -10,8 +10,9 @@ import { PARTY_CATEGORIES } from "@/lib/party/categories";
 import { PARTY_NAMES } from "@/lib/party/names";
 import { packItems, readRows, tooBig, type SheetRow } from "@/lib/party/pack";
 import OPERATORS from "@/lib/party/operators.json";
-import { itemGate, PARTY_FLOORS, partyRoutes } from "@/lib/party/routes";
-import { allItemIds, itemOperator, partyItem, stateCards, storeReady, typeCards } from "@/lib/party/store";
+import { TRIM_THIN_PAGES } from "@/lib/inventory/pilot";
+import { itemGate, PARTY_FLOORS, partyItemRoutes, partyRoutes, typeGate, typeStateGate } from "@/lib/party/routes";
+import { allItemIds, itemOperator, shortItemIds, partyItem, stateCards, storeReady, typeCards } from "@/lib/party/store";
 import { costFor, NO_PRICES } from "@/lib/pricing/published-prices";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { paths } from "@/lib/seo/routes";
@@ -32,7 +33,7 @@ const row = (over: SheetRow = {}): SheetRow => ({
   dimensions: "13 ft x 13 ft", power_requirements: null, ...over,
 });
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); TRIM_THIN_PAGES.enabled = false; });
 
 describe("the sheet's private columns", () => {
   it("never reach what is stored, whatever they hold", () => {
@@ -113,33 +114,39 @@ describe("kinds and pages", () => {
       expect(categoryPageById(c.id), c.id).toBeFalsy();
     }
   });
-  it("thin pages stay out of search engines, the rest are in the sitemap", () => {
+  it("every page is in the sitemap; thin ones leave it when they are held back", () => {
     vi.stubEnv("APP_ENV", "production");
     vi.stubEnv("PUBLIC_INDEXING", "true");
     const routes = partyRoutes();
     expect(new Set(routes.map((r) => r.path)).size).toBe(routes.length);
     const listed = new Set(sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" }).filter((r) => r.gate.indexable).map((r) => r.path));
-    for (const t of PARTY_TYPES) {
-      expect(listed.has(paths.rentalType(t.id)), t.id).toBe(withFacts(t) >= PARTY_FLOORS.type);
-      for (const s of statesOf(t)) expect(listed.has(paths.rental(`${t.id}/${s.slug}`)), `${t.id} ${s.slug}`).toBe(withFacts(t, s.code) >= PARTY_FLOORS.typeState);
-    }
+    for (const r of routes) expect(listed.has(r.path), r.path).toBe(true);
     expect(listed.has("/rentals")).toBe(true);
+    TRIM_THIN_PAGES.enabled = true;
+    for (const t of PARTY_TYPES) {
+      expect(typeGate(t).indexable, t.id).toBe(withFacts(t) >= PARTY_FLOORS.type);
+      for (const s of statesOf(t)) expect(typeStateGate(t, s).indexable, `${t.id} ${s.slug}`).toBe(withFacts(t, s.code) >= PARTY_FLOORS.typeState);
+    }
   });
-  it("an item with fewer than two facts has a page, but not in search engines", () => {
+  it("an item with fewer than two facts is in search engines like the rest, and kept apart so it can be held back", async () => {
     vi.stubEnv("APP_ENV", "production");
     vi.stubEnv("PUBLIC_INDEXING", "true");
     const items = readRows([row(), row({ page_url: "/rentals/bounce-houses/blue-castle-texas", product_name: "Blue Castle", power_requirements: "1 blower, 110 volts" })], () => "0123456789ab");
-    expect(Object.fromEntries(items.map((i) => [i.name, [i.short, itemGate(i).indexable]]))).toEqual({ "Red Castle": [true, false], "Blue Castle": [false, true] });
+    expect(Object.fromEntries(items.map((i) => [i.name, [i.short, itemGate(i).indexable]]))).toEqual({ "Red Castle": [true, true], "Blue Castle": [false, true] });
     const packed = new Map(packItems(items).map((e) => [e.key.replace(/^v\d+\//, ""), JSON.parse(e.value)]));
     expect(packed.get("ids")).toEqual(["bounce-houses/blue-castle-texas"]);
+    expect(packed.get("ids-short")).toEqual(["bounce-houses/red-castle-texas"]);
     expect(packed.get("list/bounce-houses/tx").map((c: { id: string }) => c.id)).toEqual(["bounce-houses/blue-castle-texas", "bounce-houses/red-castle-texas"]);
+    TRIM_THIN_PAGES.enabled = true;
+    expect(items.map((i) => [i.name, itemGate(i).indexable])).toEqual(expect.arrayContaining([["Red Castle", false], ["Blue Castle", true]]));
+    vi.unstubAllEnvs(); // the made-up items of local runs
+    expect((await partyItemRoutes()).length).toBe((await allItemIds()).length);
+    TRIM_THIN_PAGES.enabled = false;
+    expect((await partyItemRoutes()).length).toBe((await allItemIds()).length + (await shortItemIds()).length);
   });
-  it("counts add up, and the sitemap stays under the 50,000 addresses one file may hold", () => {
-    vi.stubEnv("APP_ENV", "production");
-    vi.stubEnv("PUBLIC_INDEXING", "true");
+  it("counts add up, and the items stay under the 50,000 addresses one sitemap file may hold", () => {
     for (const t of PARTY_TYPES) for (const [s, n] of Object.entries(t.short)) expect(n, `${t.id} ${s}`).toBeLessThanOrEqual(t.states[s]);
-    const pages = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" }).filter((r) => r.gate.indexable).length;
-    expect(pages + PARTY_TYPES.reduce((n, t) => n + withFacts(t), 0)).toBeLessThan(48_000);
+    expect(PARTY_TYPES.reduce((n, t) => n + t.items, 0)).toBeLessThan(45_000);
   });
   it("addresses are built from two plain words", () => {
     expect(paths.rental("bounce-houses/texas")).toBe("/rentals/bounce-houses/texas");
@@ -221,12 +228,12 @@ describe("who to call for a party rental", () => {
 describe("what it costs", () => {
   it("a kind nobody has checked says so instead of borrowing a carnival ride's price", () => {
     const cost = costFor("bounce-houses", null);
-    expect(cost).toMatchObject({ companies: 0, noun: "a bounce house" });
+    expect(cost).toMatchObject({ known: false, noun: "a bounce house" });
     expect(NO_PRICES).not.toMatch(/\d/);
     expect(whatToSettle("no_budget", cost).text).toMatch(/^Decide what you can spend on a bounce house/);
   });
   it("kinds that are also in the checked list use it, and rides keep their own", () => {
-    expect(costFor("mechanical-bulls", null).companies).toBeGreaterThan(0);
+    expect(costFor("mechanical-bulls", null).known).toBe(true);
     expect(costFor("ferris-wheel", null).id).toBe("ferris-wheel");
     expect(resolveCriteria({ rideType: "bounce-houses", rideClass: null }).rideType).toBe("bounce-houses");
     expect(isRentalType("bounce-houses") && isRentalType("ferris-wheel")).toBe(true);

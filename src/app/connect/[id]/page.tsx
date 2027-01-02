@@ -61,10 +61,10 @@ function NotReady({ event, crumbs }: { event: EventRequest; crumbs: { name: stri
       )}
       <div className="mt-6 rounded-2xl border border-line bg-accent-wash p-5 text-sm">
         <p className="font-semibold">What {cost.noun} costs</p>
-        {cost.companies ? (
+        {cost.known ? (
           <>
             <p className="mt-1 text-2xl font-extrabold">{costText(cost)}</p>
-            <p className="mt-1 text-ink-soft">What U.S. rental companies publish for one, before delivery and extras. Operators set their own prices.</p>
+            <p className="mt-1 text-ink-soft">What to plan on for one, before delivery and extras. Operators set their own prices.</p>
           </>
         ) : <p className="mt-1 text-ink-soft">{NO_PRICES}</p>}
       </div>

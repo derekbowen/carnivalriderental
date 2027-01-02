@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { allKinds } from "@/lib/explain";
 import { artFor, artOf } from "@/lib/sale/art";
-import { badges, goingRate, ratesByKind } from "@/lib/sale/market";
+import { badges, goingRate, othersLike, ratesByKind, sectionRate } from "@/lib/sale/market";
 import type { SaleListing } from "@/lib/sale/types";
 
 const NOW = Date.UTC(2027, 0, 10);
@@ -26,6 +26,18 @@ describe("the going rate", () => {
     expect(goingRate(joke, [...ads, joke])).toMatchObject({ prices: 6, below: null });
     expect(goingRate(ad("Moby Dick", 5000), ads)).toBeNull();
     expect(ratesByKind(ads, ads)).toEqual([expect.objectContaining({ id: "carousel", prices: 6 })]);
+  });
+  it("comes with how many others are out there, priced or not, and where most of them are", () => {
+    const ask = ad("Carousel", null, { section: "kiddie-rides" }), all = [...ads, ask];
+    expect(othersLike(ads[0], all)).toBe(6);
+    expect(othersLike(ad("Carousel", 1, { endedAt: "2027-01-01T00:00:00Z" }), all)).toBe(7);
+    expect(othersLike(ad("Moby Dick", 5000), all)).toBeNull();
+    expect(ratesByKind([ask], all)).toEqual([expect.objectContaining({ ads: 7, prices: 6, section: "kiddie-rides" })]);
+    expect(ratesByKind(all, all)[0].section).toBe("carnival-rides");
+  });
+  it("of a whole section needs enough prices too", () => {
+    expect(sectionRate(ads)).toMatchObject({ lowCents: 3_300_000, highCents: 5_800_000 });
+    expect(sectionRate(ads.slice(0, 5))).toBeNull();
   });
 });
 

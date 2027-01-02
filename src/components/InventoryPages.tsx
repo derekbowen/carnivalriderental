@@ -4,17 +4,22 @@ import { CTA_BODY, RequestCta } from "@/components/RequestCta";
 import { figuresFaq } from "@/lib/inventory/ride-figures";
 import { FREE_FAQ } from "@/lib/access/free-copy";
 import { RideResult } from "@/components/search/RideResult";
-import { cityStats, countNear, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
+import { cityStats, countNear, isKeptPage, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
+import { PriceFacts } from "@/components/PriceBoard";
+import { GUIDE_NOTE, rentGuide } from "@/lib/inventory/rent-guide";
+import { costText } from "@/lib/pricing/published-prices";
 import { countNoun, rideTypeCopy, titleCase } from "@/lib/inventory/ride-type-copy";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
+import { rideHub } from "@/lib/seo/ride-hub";
 import { pageGraph } from "@/lib/seo/structured-data";
 import type { Faq } from "@/lib/taxonomy";
 
 /**
  * Inventory-backed pSEO templates (city; ride type + city). Customer-facing intro first, inventory
  * facts on a separate secondary line, computed from the ride snapshot. Nothing identifies an
- * operator. Prices are the operator's (src/lib/pricing/public-price.ts), so no dollar figures
- * appear in copy, FAQs, metadata or structured data. The CTA is the free search (/connect).
+ * operator. Prices are the operator's (src/lib/pricing/public-price.ts): the ride + city page shows the
+ * guide range for the kind (rent-guide.ts), and no dollar figure appears in FAQs, metadata or structured
+ * data. The CTA is the free search (/connect).
  *
  * Structured data is limited to what the page visibly shows: CollectionPage, BreadcrumbList, the
  * site's rental Service (as on every page), FAQPage for the visible FAQ, and an ItemList naming the
@@ -152,12 +157,14 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
   const path = paths.rideCity(t.id, c.stateSlug, c.slug);
   const crumbs = [{ name: "Home", path: paths.home() }, { name: c.stateName, path: paths.state(c.stateSlug) }, { name: c.name, path: paths.city(c.stateSlug, c.slug) }, { name: `${copy.label} rentals`, path }];
   const { title, description } = rideCityCopy(c, t);
-  const otherTypes = cityStats(c).byType.filter((x) => x.type.id !== t.id && x.count >= PSEO_INVENTORY.rideCityMinRides);
+  // A page we keep links to pages we keep; the city's own page lists every type.
+  const otherTypes = cityStats(c).byType.filter((x) => x.type.id !== t.id && x.count >= PSEO_INVENTORY.rideCityMinRides && (!isKeptPage(path) || isKeptPage(paths.rideCity(x.type.id, c.stateSlug, c.slug))));
   // Symmetric: every page listed here lists this page back.
   const sameRideElsewhere = linkedRideCities(c, t.id);
   const lowerLabel = copy.label.charAt(0).toLowerCase() + copy.label.slice(1);
   const operators = operatorCount(matches);
   const figures = figuresFaq(t.id);
+  const guide = rentGuide({ rideType: t.id, rideClass: null });
   const intro = `${copy.hook} Explore ${/^[A-Z]/.test(copy.label) && !/^(Ferris|Scrambler|Zipper)/.test(copy.label) ? lowerLabel : copy.label} listings and connect with the ride operators who list them.`;
   const faq: Faq[] = [
     { q: `How many ${copy.many} can I browse near ${c.name}?`, a: `${countNoun(matches.length, copy)} from operators based within ${R} miles of ${c.name}, ${c.stateAbbr}. Availability on your date and delivery are confirmed with the operator directly.` },
@@ -172,16 +179,11 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-6 text-4xl">{copy.label} rentals for your {c.name}, {c.stateAbbr} event.</h1>
       <p className="mt-4 max-w-3xl text-lg text-ink-soft">{intro}</p>
+      {guide && <PriceFacts className="mt-5 max-w-3xl" testId="rent-guide" title={`What ${copy.many} rent for`} facts={[["Plan on", costText(guide.cost)], [`Within ${R} miles`, fmt(matches.length)], ["Companies that list them", fmt(operators)]]} note={GUIDE_NOTE} />}
       <p className="mt-3 text-sm text-muted" data-testid="inventory-line">
         Browse {countNoun(matches.length, copy)} from operators based within {R} miles of {c.name}.
       </p>
       <p className="mt-1 text-sm text-muted">{DISTANCE_NOTE}</p>
-      {operators >= 2 && (
-        <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-xl bg-accent-wash px-4 py-3 text-sm text-ink-soft" data-testid="multi-operator">
-          <strong className="shrink-0 text-ink">More than one option.</strong>
-          <span>{copy.label} rentals near {c.name} are listed by {operators} operators serving the area, so you have more companies to contact if one is booked or outside your budget.</span>
-        </p>
-      )}
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {matches.slice(0, 24).map((r) => <li key={r.id}><RideResult card={toCard(r)} /></li>)}
       </ul>
@@ -194,7 +196,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
 
       <LinkGrid title={`More ride types near ${c.name}`} links={otherTypes.map((x) => ({ href: paths.rideCity(x.type.id, c.stateSlug, c.slug), label: `${rideTypeCopy(x.type.id, x.type.name).label} rentals (${fmt(x.count)})` }))} />
       <LinkGrid title={`${copy.label} rentals in nearby cities`} links={sameRideElsewhere.map((x) => ({ href: paths.rideCity(t.id, x.stateSlug, x.slug), label: `${x.name}, ${x.state.toUpperCase()}` }))} />
-      <LinkGrid title="More" links={[{ href: paths.city(c.stateSlug, c.slug), label: `All carnival rides near ${c.name}` }, { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" }, { href: paths.guide("carnival-ride-space-requirements"), label: "How much space each ride needs" }, { href: paths.guide("carnival-ride-height-requirements"), label: "Rider height requirements" }, { href: paths.state(c.stateSlug), label: `Carnival rides in ${c.stateName}` }, { href: paths.directoryState(c.stateSlug), label: `All ${c.stateName} locations` }]} />
+      <LinkGrid title="More" links={[{ href: paths.city(c.stateSlug, c.slug), label: `All carnival rides near ${c.name}` }, rideHub({ rideType: t.id }), { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" }, { href: paths.guide("carnival-ride-space-requirements"), label: "How much space each ride needs" }, { href: paths.guide("carnival-ride-height-requirements"), label: "Rider height requirements" }, { href: paths.state(c.stateSlug), label: `Carnival rides in ${c.stateName}` }, { href: paths.directoryState(c.stateSlug), label: `All ${c.stateName} locations` }]} />
     </div>
   );
 }

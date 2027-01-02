@@ -4,10 +4,10 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { accessDb } from "@/lib/access/db";
-import { reasonsNotReady, cleanPhone, readAnswers, whatToSettle, type Answers } from "@/lib/access/qualify";
+import { BUDGET_CHOICES, budgetLabel, reasonsNotReady, cleanPhone, readAnswers, whatToSettle, type Answers } from "@/lib/access/qualify";
 import { accessRuntime } from "@/lib/access/runtime";
 import { showContacts, startEventRequest } from "@/lib/access/service";
-import { ANY_RIDE_COST, COST_RANGES, costFor, PUBLISHED_PRICES } from "@/lib/pricing/published-prices";
+import { ANY_RIDE_COST, COST_RANGES, costFor, costText, PUBLISHED_PRICES } from "@/lib/pricing/published-prices";
 import { POST as start } from "@/app/api/access/start/route";
 import { POST as contacts } from "@/app/api/access/contacts/route";
 import { POST as alternative } from "@/app/api/access/alternative/route";
@@ -112,7 +112,7 @@ describe("the rules", () => {
   it("judges the budget against the ride they want", () => {
     expect(but({ budget: "1000-2500" })).toEqual(["low_budget"]);
     expect(reasonsNotReady({ ...answers, budget: "1000-2500" }, { ...event, rideType: null, rideClass: "kiddie" })).toEqual([]);
-    expect(whatToSettle("low_budget", costFor("ferris-wheel", null)).text).toMatch(/\$7,450/);
+    expect(whatToSettle("low_budget", costFor("ferris-wheel", null)).text).toMatch(/\$10,000/);
   });
 
   it("takes US phone numbers as people write them", () => {
@@ -120,9 +120,20 @@ describe("the rules", () => {
     for (const p of ["555-0142", "1111111111", "0145550142", "call me"]) expect(cleanPhone(p), p).toBeNull();
   });
 
-  it("every price shown comes from a published price with a source", () => {
+  it("prices are the founder's figures of 2027-01-02, else published ones with a source, and are called a guide", () => {
     expect(PUBLISHED_PRICES.every((p) => p.url.startsWith("https://"))).toBe(true);
-    for (const r of [...COST_RANGES, ANY_RIDE_COST]) expect(r.lowUsd).toBeLessThanOrEqual(r.highUsd);
+    expect(Object.fromEntries(COST_RANGES.map((r) => [r.id, costText(r)]))).toEqual({
+      train: "$700 to $2,250", attraction: "$850 to $1,800", kiddie: "$1,100 to $6,000", family: "$2,500 to $7,000",
+      carousel: "$6,800 to $6,900", big: "$8,500 and up", "ferris-wheel": "$10,000 to $30,000",
+    });
+    expect(costText(ANY_RIDE_COST)).toBe("$700 to $30,000");
+  });
+
+  it("a budget saved under an older label still reads and still counts", () => {
+    expect(BUDGET_CHOICES.map((b) => b.id)).not.toContain("over-20000");
+    expect(budgetLabel("over-20000")).toBe("More than $20,000");
+    expect(but({ budget: "over-20000" })).toEqual([]);
+    expect(but({ budget: "20000-30000" })).toEqual([]);
   });
 });
 

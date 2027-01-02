@@ -6,14 +6,18 @@ import { rideExcerpt, rideOverview, ridePlanning } from "@/lib/catalog/ride-desc
 import { RideGallery } from "@/components/search/RideGallery";
 import { Breadcrumbs, JsonLd, LinkGrid } from "@/components/pseo";
 import { RideResult } from "@/components/search/RideResult";
-import { countNear, linkedNearbyCities, linkedRideCities, liveListingIdFor, operatorCount, PSEO_INVENTORY, RIDES, rideHome, rideListingGate, similarRides, toCard } from "@/lib/inventory";
+import { countNear, linkedNearbyCities, liveListingIdFor, moreInState, operatorCount, PSEO_INVENTORY, rideCitiesShowing, RIDES, rideHome, rideListingGate, similarRides, toCard } from "@/lib/inventory";
 import { rideDetail, rideListingTitle } from "@/lib/inventory/listings";
 import { explainRide } from "@/lib/explain";
 import { rideTypeCopy } from "@/lib/inventory/ride-type-copy";
+import { rideHub } from "@/lib/seo/ride-hub";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { BRAND } from "@/lib/config";
 import { stateByCode } from "@/lib/taxonomy";
+import { PriceFacts } from "@/components/PriceBoard";
+import { GUIDE_NOTE, rentGuide } from "@/lib/inventory/rent-guide";
 import { REQUEST_A_QUOTE } from "@/lib/pricing/public-price";
+import { costText } from "@/lib/pricing/published-prices";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 
 export const revalidate = 600;
@@ -61,17 +65,14 @@ function placement(id: string) {
   const crumbs = [{ name: "Home", path: paths.home() }, { name: home.state.name, path: paths.state(home.state.slug) }];
   if (home.city) crumbs.push({ name: home.city.name, path: paths.city(home.city.stateSlug, home.city.slug) });
   if (home.rideCityPath && copy) crumbs.push({ name: `${copy.label} rentals`, path: home.rideCityPath });
-  const links: { href: string; label: string }[] = [];
-  if (home.city && copy && snap.rideType) {
-    if (home.rideCityPath) links.push({ href: home.rideCityPath, label: `${copy.label} rentals near ${home.city.name}` });
-    for (const x of linkedRideCities(home.city, snap.rideType).slice(0, 4)) links.push({ href: paths.rideCity(snap.rideType, x.stateSlug, x.slug), label: `${copy.label} rentals near ${x.name}, ${x.state.toUpperCase()}` });
-  }
+  const links: { href: string; label: string }[] = [rideHub(snap)];
+  if (copy && snap.rideType) for (const x of rideCitiesShowing(snap)) links.push({ href: paths.rideCity(snap.rideType, x.stateSlug, x.slug), label: `${copy.label} rentals near ${x.name}, ${x.state.toUpperCase()}` });
   if (home.city) {
     links.push({ href: paths.city(home.city.stateSlug, home.city.slug), label: `Carnival rides near ${home.city.name}` });
     for (const x of linkedNearbyCities(home.city).filter((x) => countNear(x) >= PSEO_INVENTORY.cityMinRides).slice(0, 3)) links.push({ href: paths.city(x.stateSlug, x.slug), label: `Carnival rides near ${x.name}, ${x.state.toUpperCase()}` });
   }
   links.push({ href: paths.directoryState(home.state.slug), label: `All ride listings from operators based in ${home.state.name}` });
-  return { crumbs, links };
+  return { crumbs, links, state: home.state.name };
 }
 
 export default async function RideListingPage({ params }: { params: Promise<P> }) {
@@ -84,6 +85,9 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
   const typeLabel = snap?.rideType ? rideTypeCopy(snap.rideType, snap.rideType) : null;
   const explained = explainRide(snap ?? { title: ride.title, rideType: null, rideClass: null });
   const similar = snap ? similarRides(snap) : [];
+  const guide = snap ? rentGuide(snap) : null;
+  const shown = new Set(similar.slice(0, 4).map((r) => r.id));
+  const more = snap ? moreInState(snap).filter((r) => !shown.has(r.id)) : [];
   const otherOperators = operatorCount(similar);
   const crumbs = [...(place?.crumbs ?? [{ name: "Home", path: paths.home() }, { name: "Find a ride", path: paths.search() }]), { name: ride.title, path: paths.rideListing(id) }];
   return (
@@ -92,8 +96,7 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
       <Breadcrumbs items={crumbs} />
     <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_340px]">
       <div>
-        <RideGallery key={ride.id} photos={ride.photos} title={ride.title} />
-        <div className="mt-7 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {ride.rideClassLabel && <span className="rounded-full bg-accent-wash px-3 py-1 text-xs font-semibold text-accent-strong">{ride.rideClassLabel}</span>}
           <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-muted">Independent operator listing</span>
         </div>
@@ -101,6 +104,8 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
         {ride.homeState && (
           <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-soft"><MapPinIcon className="h-4 w-4" aria-hidden="true" /> Operator based in {ride.homeState}</p>
         )}
+        {guide && <PriceFacts className="mt-5" testId="rent-guide" title={`What ${guide.many} rent for`} facts={[["Plan on", costText(guide.cost)], ["Out there", guide.listed.toLocaleString("en-US")], ["Companies that list them", guide.companies.toLocaleString("en-US")]]} note={GUIDE_NOTE} />}
+        <div className="mt-6"><RideGallery key={ride.id} photos={ride.photos} title={ride.title} /></div>
         <section className="mt-7 rounded-2xl border border-line bg-surface p-6 sm:p-7" aria-labelledby="ride-description-heading">
           <p className="eyebrow">Ride overview</p>
           <h2 id="ride-description-heading" className="mt-2 text-2xl">About {ride.title}</h2>
@@ -178,7 +183,8 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
           </ul>
         </section>
       )}
-      {place && place.links.length > 0 && <LinkGrid title="Find more near this ride" links={place.links} />}
+      {place && <LinkGrid title={`More rides from ${place.state}`} links={more.map((r) => ({ href: paths.rideListing(r.id), label: r.title }))} />}
+      {place && <LinkGrid title="Find more near this ride" links={place.links} />}
     </div>
   );
 }

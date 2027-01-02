@@ -40,16 +40,17 @@ export default async function StateDirectoryPage({ params }: { params: Promise<P
 
       <section className="mt-10" aria-labelledby="dir-cities">
         <h2 id="dir-cities" className="text-2xl">Cities in {st.name}</h2>
-        {cities.length === 0 ? (
+        {!cities.some((c) => c.count) && (
           <p className="mt-3 text-sm text-ink-soft">We don&rsquo;t list operators near {st.name} cities yet. <Link href={paths.search()} className="text-accent-strong hover:underline">Search all rides</Link> or check back as the inventory grows.</p>
-        ) : (
+        )}
+        {cities.length > 0 && (
           <>
             <p className="mt-1 text-sm text-muted">Ride listings from operators based within {PSEO_INVENTORY.radiusMiles} miles of each city, with ride-type pages where there are enough listings.</p>
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {cities.map((c) => (
                 <li key={c.href} className="text-sm">
                   <Link href={c.href} className="font-semibold text-accent-strong hover:underline">Carnival rides near {c.label}</Link>
-                  <span className="ml-1 text-muted">({c.count?.toLocaleString("en-US")})</span>
+                  {!!c.count && <span className="ml-1 text-muted">({c.count.toLocaleString("en-US")})</span>}
                   {c.rideTypes.length > 0 && (
                     <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
                       {c.rideTypes.map((t) => <li key={t.href}><Link href={t.href} className="text-ink-soft hover:text-ink hover:underline">{t.label} ({t.count})</Link></li>)}

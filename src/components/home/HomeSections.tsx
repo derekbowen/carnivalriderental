@@ -4,7 +4,7 @@ import type { OperatorCard } from "@/lib/catalog/operator-search";
 import type { NamedRide } from "@/lib/home";
 import { footprintText, heightFigure, heightRange, spaceFigure } from "@/lib/inventory/ride-figures";
 import { photoNamed } from "@/lib/photos";
-import { ANY_RIDE_COST, COST_RANGES, costText, PRICES_CHECKED } from "@/lib/pricing/published-prices";
+import { COST_RANGES, costShort } from "@/lib/pricing/published-prices";
 import { paths } from "@/lib/seo/routes";
 
 /** The parts of the home page (founder, 2027-01-01, "Redo the home page"). Short on purpose: on a phone every section is a few thumb-lengths at most. */
@@ -116,9 +116,7 @@ export function Nearby({ cards, place }: { cards: OperatorCard[]; place: string 
   );
 }
 
-const checkedOn = new Date(`${PRICES_CHECKED}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-
-/** Published price ranges as a menu board, and the guides that answer the next questions. */
+/** What rides cost as a menu board, and the guides that answer the next questions. */
 export function PricesAndGuides() {
   const wheel = { space: spaceFigure("ferris-wheel"), height: heightFigure("ferris-wheel") };
   const guides = [
@@ -136,12 +134,12 @@ export function PricesAndGuides() {
             <div key={r.id} className="flex items-baseline gap-2 py-2">
               <dt className="text-[15px] leading-snug sm:text-[17px]">{r.label}</dt>
               <span className="min-w-4 flex-1 border-b-2 border-dotted border-white/25" aria-hidden="true" />
-              <dd className="whitespace-nowrap font-display text-[17px] font-bold text-accent sm:text-xl">{costText(r)}</dd>
+              <dd className="whitespace-nowrap font-display text-[17px] font-bold text-accent sm:text-xl">{costShort(r)}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-4 text-sm leading-relaxed text-white/75">
-          For one ride, for four hours or a day: what {ANY_RIDE_COST.companies} U.S. rental companies publish on their own websites, checked {checkedOn}. Your quote depends on the distance, hours, crew, power and insurance. Every company sets its own price.
+          What to plan on for one ride, for four hours or a day. It&rsquo;s a guide, not a quote: distance, hours, crew, power and insurance move the price, and every company sets its own.
         </p>
         <p className="mt-3 text-sm"><Link href={paths.guide("ferris-wheel-rental-cost")} className="font-semibold text-accent underline underline-offset-4">What a Ferris wheel costs, in detail</Link></p>
       </div>

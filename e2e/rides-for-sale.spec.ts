@@ -65,11 +65,19 @@ test("the industry directory is a third side: parks, insurers, ride makers, game
 test("every ad has a page: price, date, what the thing is, what others ask, and a link to the seller's ad", async ({ page, request }) => {
   await page.goto("/rides-for-sale/carnival-rides");
   await expect(page.getByTestId("sale-card").filter({ hasText: FRYER.title })).toHaveCount(0);
+  await expect(page.getByTestId("sale-rates")).toContainText(/Ferris wheels\s*6 out there\s*\$[\d,]+ to \$[\d,]+/);
+  expect((await page.getByTestId("sale-rates").boundingBox())!.y).toBeLessThan((await page.getByTestId("sale-list").boundingBox())!.y);
+  await expect(page.getByTestId("card-rate").first()).toContainText(/Going rate \$[\d,]+ to \$[\d,]+ from 5 others/);
   await page.getByTestId("sale-card").filter({ hasText: WHEEL.title }).click();
   await expect(page).toHaveURL(new RegExp(WHEEL_PATH));
   await expect(page.getByTestId("sale-title")).toHaveText(WHEEL.title);
   await expect(page.locator("main")).toContainText("$185,000");
   await expect(page.getByTestId("sale-facts")).toBeVisible();
+  // What the others ask and how many there are, before the facts; on the cards and at the top of the section too.
+  const value = page.getByTestId("sale-value");
+  await expect(value).toContainText(/Half ask between\s*\$[\d,]+ to \$[\d,]+\s*Others out there\s*5/);
+  await expect(value).toContainText("These are asking prices, not what they sold for");
+  expect((await value.boundingBox())!.y).toBeLessThan((await page.getByTestId("sale-facts").boundingBox())!.y);
   expect((await page.getByTestId("sale-explained").innerText()).length).toBeGreaterThan(300);
   // The ad opens through our counter; only its own address is ever a destination.
   const see = page.getByTestId("sale-see-photos").first();

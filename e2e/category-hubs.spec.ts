@@ -48,9 +48,15 @@ test("cards: real inventory first, test samples labelled, no demo fixtures, pric
   expect(await inventory.count()).toBeGreaterThanOrEqual(6);
   await expect(page.getByTestId("inventory-line")).toContainText(/\d+ Ferris wheel listings from independent operators nationwide/);
   await expect(page.getByTestId("inventory-types")).toContainText("Ferris wheel");
+  // How many are out there and what they rent for, above the listings, and the same on a ride's own page.
+  await expect(page.getByTestId("inventory-types")).toContainText(/\d+ from \d+ companies\s*\$10,000 to \$30,000/);
+  expect((await page.getByTestId("inventory-types").boundingBox())!.y).toBeLessThan((await page.getByTestId("inventory-cards").boundingBox())!.y);
   const rideHrefs = await inventory.getByRole("link").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   expect(rideHrefs.filter((h) => h.startsWith("/s/")).length).toBeGreaterThanOrEqual(6);
   expect((await request.get(rideHrefs.find((h) => h.startsWith("/s/"))!)).status()).toBe(200);
+  const ride = await (await request.get(rideHrefs.find((h) => h.startsWith("/s/"))!)).text();
+  expect(ride).toContain('data-testid="rent-guide"');
+  for (const ld of ride.match(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g)!) expect(ld).not.toMatch(/\$\d/);
   // Managed-catalog test sample, labelled.
   const live = page.getByTestId("supply-list").getByTestId("listing-card");
   await expect(live).toHaveCount(1);

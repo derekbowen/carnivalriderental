@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { CompanyListPage, IndustryHub, ParksPage, StateParksPage } from "@/components/industry/IndustryPages";
 import { InsuranceForPage, insurerMeta, InsurerPage, StateInsurancePage } from "@/components/industry/InsurancePages";
 import { insuranceStates, insurers, insurersFor, insurersIn, LISTS, parks, parkStates, rideLaw } from "@/lib/industry";
 import { COVERS } from "@/lib/industry/covers";
 import { industryRoutes } from "@/lib/industry/gate";
+import { TRIM_THIN_PAGES } from "@/lib/inventory/pilot";
 import { US_STATES } from "@/lib/taxonomy";
 
 /** The industry directory: only what each business publishes about itself, and nothing about the people in it. */
@@ -122,5 +123,14 @@ describe("industry directory", () => {
     expect(paths).toContain("/industry/ride-insurance");
     expect(paths).toContain("/industry/amusement-parks/california");
     expect(paths).toContain("/industry/ride-insurance/california");
+    vi.stubEnv("APP_ENV", "production");
+    vi.stubEnv("PUBLIC_INDEXING", "true");
+    expect(industryRoutes().filter((r) => !r.gate.indexable)).toEqual([]);
+    // Held back again with one switch: short lists and insurers that say nothing of their own.
+    TRIM_THIN_PAGES.enabled = true;
+    const held = industryRoutes().filter((r) => !r.gate.indexable).length;
+    TRIM_THIN_PAGES.enabled = false;
+    vi.unstubAllEnvs();
+    expect(held).toBeGreaterThan(100);
   });
 });

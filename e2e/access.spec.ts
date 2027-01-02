@@ -115,7 +115,7 @@ test("nobody nearby: similar rides first, labelled as similar, then a free searc
 
   // Far from everything: still saved, and we can look by hand.
   await page.goto("/connect?type=giant-ferris-wheel");
-  await sendForm(page, { city: "Anchorage", state: "AK", email: "anchorage@example.com", budget: "over-20000" });
+  await sendForm(page, { city: "Anchorage", state: "AK", email: "anchorage@example.com", budget: "over-30000" });
   await expect(page.getByTestId("match-heading")).toContainText("We didn’t find a");
   await expect(page.getByTestId("operator-match")).toHaveCount(0);
 });

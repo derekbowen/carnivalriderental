@@ -24,7 +24,7 @@ The matcher (`src/lib/inventory/match.ts`) maps titles to exactly the 50 canonic
 | City | `/{state}/{city}` (`paths.city`) | every Census city; an honest empty state when nothing is within the radius | ≥ 10 rides within 200 mi |
 | Ride type + city | `/{state}/{city}/{rideType}` (`paths.rideCity`) | only when ≥ 5 matching rides are within 200 mi; otherwise **404** | same |
 
-- **Thin pages:** pages below the supply gate get `noindex` and **no canonical**. Supply-sufficient pages keep a self-canonical while the approval and environment gates are closed.
+- **Thin pages** (only while `TRIM_THIN_PAGES` is on; off since 2027-01-02): pages below the supply gate get `noindex` and **no canonical**. Supply-sufficient pages keep a self-canonical while the approval and environment gates are closed.
 - **Sitemap:** includes only pages that pass every gate, and never query or filter URLs.
 - **Unknown values:** unknown state, city or ride-type slugs return 404.
 - **Demo content:** a demo content location with the same slug as a real city is ignored.
@@ -36,8 +36,9 @@ The matcher (`src/lib/inventory/match.ts`) maps titles to exactly the 50 canonic
 Every link between pSEO pages is **bidirectional**, and the structure is checked by a full crawl of a production build.
 
 - **City → ride type + city:** every ride-type page that exists for the city, uncapped. **Ride type + city → city:** breadcrumb plus "All carnival rides near X".
-- **Nearby cities** and **the same ride in nearby cities** are symmetric. Each page links its 12 nearest peers plus every peer that links to it (at most 30). See `linkedNearbyCities` and `linkedRideCities`.
-- **Listing detail (`/s/{id}`):** breadcrumbs Home › State › nearest index-eligible city › ride-type page › ride, plus links back to that ride-type page, the same ride in nearby cities, nearby city pages and the state directory.
+- **Nearby cities** and **the same ride in nearby cities** are symmetric among the pages we keep (since 2027-01-02): each links its 12 nearest kept peers plus every peer that links to it, and never a near copy. See `linkedNearbyCities` and `linkedRideCities`. People reach the near copies from the state's and the city's own page.
+- **Ride + city → its kind's page** (`src/lib/seo/ride-hub.ts`), which links back to its strongest ride + city pages.
+- **Listing detail (`/s/{id}`):** breadcrumbs Home › State › nearest index-eligible city › ride-type page (when kept) › ride, plus links to its kind's page, the nearest kept pages for the same ride, nearby city pages, the state directory and the next 8 rides of the same state (`moreInState`, a ring: each ride gets 8 links back).
 - **Site directory:** `/directory` and `/directory/{state}`, linked from the header ("Locations") and the footer. It lists every city page with supply, every ride-type page for index-eligible cities, and every ride listing from operators based in the state. It follows the same environment and approval gates as the inventory pages.
 - **Result (before → after):** pages with no inbound body link 5 → 0; city → own ride-type pages 15,577 → 15,931 of 15,931; reciprocated nearby links 71% → 100%; listings linked 2,324 → 3,714 of 3,714; indexable pages beyond 4 clicks from home 17 (8 unreachable) → 0.
 

@@ -52,6 +52,9 @@ test("ride type + city: high-inventory page renders matching rides only", async 
   await expect(page).toHaveTitle("Ferris Wheel Rentals Near Columbus, OH");
   await expect(page.getByText("Give your guests a new view of the celebration. Explore Ferris wheel listings and connect with the ride operators who list them.")).toBeVisible();
   await expect(page.getByTestId("inventory-line")).toHaveText(/^Browse \d+ Ferris wheels? from operators based within 200 miles of Columbus\.$/);
+  // What they rent for and how many are out there, before the first listing; never in the structured data (checked below).
+  await expect(page.getByTestId("rent-guide")).toContainText(/Plan on\s*\$10,000 to \$30,000/);
+  await expect(page.getByTestId("rent-guide")).toContainText(/A guide for this kind of ride, not a quote/);
   const titles = await page.locator('[data-testid="ride-result"] h2').allTextContents();
   expect(titles.length).toBeGreaterThanOrEqual(5);
   for (const t of titles) expect(t).toMatch(/wheel|ferris|eli/i);
@@ -66,23 +69,20 @@ test("carousel intro and singular/plural counts", async ({ page }) => {
   await expect(page.getByTestId("inventory-line")).toHaveText(/^Browse \d+ carousels? from operators based within 200 miles of Austin\.$/);
 });
 
-test("thin and invalid combinations: 404, never a thin indexable page", async ({ request, page }) => {
+test("invalid combinations: 404; a town without rides says so", async ({ request, page }) => {
   // Ride type with too little supply near the city → 404 (not rendered as a thin page).
   expect((await request.get("/texas/austin/go-karts")).status()).toBe(404);
   // Unknown ride type, unknown city, unknown state → 404.
   expect((await request.get("/texas/austin/not-a-ride")).status()).toBe(404);
   expect((await request.get("/texas/not-a-city")).status()).toBe(404);
   expect((await request.get("/not-a-state/austin")).status()).toBe(404);
-  // A real city with no operators nearby renders an honest empty state, noindex and no canonical.
+  // A real city with no operators nearby renders an honest empty state and sends people on to others.
   await page.goto("/alaska/anchorage");
   await expect(page.getByText(/don.t list operators based within \d+ miles of Anchorage/)).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/alaska\/anchorage$/);
   expect(await page.locator('[data-testid="ride-result"]').count()).toBe(0);
 });
 
-test("sitemap holds no inventory URL until the founder approves copy and indexing", async ({ request }) => {
-  const xml = await (await request.get("/sitemap.xml")).text();
-  expect(xml).not.toMatch(/\/ohio\/columbus/);
-  expect(xml).not.toMatch(/<loc>[^<]*\?/);
+test("sitemap holds no inventory URL where indexing is off", async ({ request }) => {
+  for (const f of ["cities", "city-rides", "rides"]) expect(await (await request.get(`/sitemap-${f}.xml`)).text()).not.toContain("<loc>");
 });

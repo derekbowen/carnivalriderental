@@ -44,4 +44,6 @@ export const itemOperator = async (id: string): Promise<{ key: string; name: str
 export const typeCards = cache(async (type: string): Promise<PartyCard[]> => (await read<PartyCard[]>(`type/${type}`)) ?? []);
 /** Every item of one kind from operators based in one state. */
 export const stateCards = cache(async (type: string, state: string): Promise<PartyCard[]> => (await read<PartyCard[]>(`list/${type}/${state}`)) ?? []);
+/** The items with enough facts, and the "short" ones (pack.ts): together every item page there is. */
 export const allItemIds = async (): Promise<string[]> => (await read<string[]>("ids")) ?? [];
+export const shortItemIds = async (): Promise<string[]> => (await read<string[]>("ids-short")) ?? [];

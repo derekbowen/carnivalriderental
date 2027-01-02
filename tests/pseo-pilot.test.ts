@@ -10,6 +10,7 @@ const mockWaves = (allowed: (p: string) => boolean) =>
     ...(await vi.importActual<typeof import("@/lib/inventory/pilot")>("@/lib/inventory/pilot")),
     OPEN_INDEXING: { enabled: false },
     nearCopiesHeldBack: () => true,
+    thinPagesHeldBack: () => true,
     inPilot: allowed,
     approvedForIndexing: allowed,
   }));
@@ -23,7 +24,8 @@ describe("indexing pilot allowlist", () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); vi.doUnmock("@/lib/inventory/pilot"); });
 
   it("is enabled for the recorded waves, and every listed path is a real page that meets its supply gate", async () => {
-    const { PSEO_PILOT, FIRST_COHORT_PATHS } = await import("@/lib/inventory/pilot");
+    const { PSEO_PILOT, FIRST_COHORT_PATHS, TRIM_THIN_PAGES } = await import("@/lib/inventory/pilot");
+    TRIM_THIN_PAGES.enabled = true; // so a page under its supply floor says so
     const { inventoryRoutes } = await import("@/lib/inventory");
     const wave2 = JSON.parse(fs.readFileSync("src/lib/inventory/indexing-wave-2.json", "utf8"));
     expect(PSEO_PILOT.enabled).toBe(true);
@@ -146,87 +148,127 @@ describe("open indexing (founder 2026-10-27)", () => {
     expect(OPEN_INDEXING.contentReview).toMatch(/NOT reviewed page by page by the founder/);
   });
 
-  it("opens every public page with supply but near copies, keeps thin pages noindex without a canonical, and nothing outside production", async () => {
+  it("opens every public page, near copies and thin ones too, and nothing outside production", async () => {
     const inv = await import("@/lib/inventory");
     const pseo = await import("@/lib/seo/pseo");
+    const { ALL_PAGES, nearCopiesHeldBack, thinPagesHeldBack, TRIM_EVENT_STATES } = await import("@/lib/inventory/pilot");
     const { operatorPageGate } = await import("@/lib/seo/publication");
     const { sitemapRoutes } = await import("@/lib/seo/sitemap-routes");
     const { stateBySlug, occasionById } = await import("@/lib/taxonomy");
     const { seoMetadata } = await import("@/lib/seo/metadata");
     const empty = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
+    const open = { indexable: true, reasons: [] };
+    expect(ALL_PAGES.authorization).toMatch(/Founder instruction, 2027-01-02 .*Don't no index them/);
+    expect([nearCopiesHeldBack(), thinPagesHeldBack(), TRIM_EVENT_STATES.enabled]).toEqual([false, false, false]);
     expect(sitemapRoutes(empty).filter((r) => r.gate.indexable)).toEqual([]);
     production();
-    // A big city keeps its own page, self-canonical.
-    const oakland = inv.cityBySlugs("california", "oakland")!;
-    const g = inv.inventoryCityGate(oakland);
-    expect(g).toEqual({ indexable: true, reasons: [] });
-    expect(inv.inventoryMetadata({ path: "/california/oakland", title: "t", description: "d", gate: g })).toMatchObject({ robots: { index: true, follow: true }, alternates: { canonical: expect.stringMatching(/\/california\/oakland$/) } });
-    // A near copy of a city page we keep: up for visitors, out of search engines, its links still followed.
-    const fg = inv.inventoryCityGate(inv.cityBySlugs("california", "fremont")!);
-    expect(fg).toEqual({ indexable: false, reasons: ["near-duplicate of a city page we keep"] });
-    expect(inv.inventoryMetadata({ path: "/california/fremont", title: "t", description: "d", gate: fg }).robots).toEqual({ index: false, follow: true });
-    // A city with too few rides nearby stays noindex with no canonical.
-    const thin = inv.cityBySlugs("colorado", "arvada")!;
-    const tg = inv.inventoryCityGate(thin);
-    expect(tg.indexable).toBe(false);
+    // A big city, a near copy of another city page, a town with few rides near it and one with none: each open and its own canonical.
+    for (const [state, city] of [["california", "oakland"], ["california", "fremont"], ["colorado", "arvada"], ["alaska", "anchorage"]]) {
+      const g = inv.inventoryCityGate(inv.cityBySlugs(state, city)!);
+      expect(g, city).toEqual(open);
+      expect(inv.inventoryMetadata({ path: `/${state}/${city}`, title: "t", description: "d", gate: g })).toMatchObject({ robots: { index: true, follow: true }, alternates: { canonical: expect.stringMatching(new RegExp(`/${state}/${city}$`)) } });
+    }
+    expect(inv.rideListingGate(inv.RIDES[0].id)).toEqual(open);
+    for (const s of ["texas", "alaska"]) expect(pseo.stateGate(stateBySlug(s)!, empty), s).toEqual(open);
+    expect(pseo.occasionGate(occasionById("bar-mitzvahs")!, empty)).toEqual(open);
+    for (const s of ["texas", "alaska"]) {
+      const eg = pseo.occasionStateGate(occasionById("bar-mitzvahs")!, stateBySlug(s)!, empty);
+      expect(eg, s).toEqual(open);
+      expect(seoMetadata({ path: `/${s}/bar-mitzvahs`, title: "t", description: "d", gate: eg })).toMatchObject({ robots: { index: true, follow: true }, alternates: { canonical: expect.stringMatching(new RegExp(`/${s}/bar-mitzvahs$`)) } });
+    }
+    expect(operatorPageGate()).toEqual(open);
+    expect(inv.directoryGate()).toEqual(open);
+    for (const p of pseo.SITE_PAGES) expect(pseo.sitePageGate(p), p).toEqual(open);
+  }, 30_000);
+
+  it("the sitemap holds every public page there is and never names a private page", async () => {
+    production();
+    const inv = await import("@/lib/inventory");
+    const { US_STATES, OCCASIONS } = await import("@/lib/taxonomy");
+    const { sitemapRoutes } = await import("@/lib/seo/sitemap-routes");
+    const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
+    expect(routes.filter((r) => !r.gate.indexable)).toEqual([]);
+    const open = new Set(routes.map((r) => r.path));
+    expect(open.size).toBe(routes.length);
+    for (const r of inv.RIDES) expect(open.has(`/s/${r.id}`), r.id).toBe(true);
+    for (const c of inv.CITIES) expect(open.has(inv.inventoryCityPath(c)), c.slug).toBe(true);
+    for (const s of US_STATES) for (const o of OCCASIONS) expect(open.has(`/${s.slug}/${o.id}`), `${s.slug} ${o.id}`).toBe(true);
+    expect([...open].filter((p) => PRIVATE.test(p))).toEqual([]);
+  }, 30_000);
+
+  it("one sitemap file per kind of page, each with its own address, none over the limit, all named in /sitemap.xml", async () => {
+    const files = await import("@/lib/seo/sitemap-files");
+    const { SITEMAP_PARTS, sitemapPart } = await import("@/lib/seo/sitemap-routes");
+    const snap = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
+    const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    expect(locs(await files.sitemapIndex().text())).toEqual([]);
+    expect(locs(await files.sitemapFile(sitemapPart("rides", snap)).text())).toEqual([]);
+    production();
+    const index = files.sitemapIndex();
+    expect(index.headers.get("content-type")).toMatch(/^application\/xml/);
+    const named = locs(await index.text());
+    const routes = (fs.readdirSync("src/app") as string[]).filter((f) => /^sitemap-.*\.xml$/.test(f));
+    expect(named.map((n) => n.slice(1)).sort()).toEqual(routes.sort());
+    for (const f of routes) expect(fs.readFileSync(`src/app/${f}/route.ts`, "utf8"), f).toMatch(/export const dynamic = "force-static";/);
+    for (const part of SITEMAP_PARTS) {
+      expect(fs.readFileSync(`src/app/sitemap-${part}.xml/route.ts`, "utf8")).toContain(`sitemapPart("${part}"`);
+      const list = locs(await files.sitemapFile(sitemapPart(part, snap)).text());
+      expect(list.length, part).toBe(sitemapPart(part, snap).length);
+      expect(list.length, part).toBeLessThan(45_000);
+    }
+    const one = { path: "/x", family: "x", gate: { indexable: true, reasons: [] } };
+    expect(() => files.sitemapFile(Array.from({ length: 50_001 }, (_, i) => ({ ...one, path: `/x${i}` })))).toThrow(/50000/);
+  }, 60_000);
+});
+
+describe("the trims (off since 2027-01-02): each still works when its switch is turned on again", () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); vi.doUnmock("@/lib/inventory/pilot"); });
+  const heads = JSON.parse(fs.readFileSync("reports/pseo-duplicates.json", "utf8")).groupHeadOf as Record<string, string>;
+  const kept = new Set<string>(JSON.parse(fs.readFileSync("src/lib/inventory/index-eligible.json", "utf8")).paths);
+  const empty = { records: [], rejected: [], fetchedAt: "", source: "live-catalog" as const };
+  const turnOn = async (...which: ("TRIM_NEAR_COPIES" | "TRIM_EVENT_STATES" | "TRIM_THIN_PAGES")[]) => {
+    const pilot = await import("@/lib/inventory/pilot");
+    for (const w of which) pilot[w].enabled = true;
+  };
+
+  it("event-by-state pages: none is listed, every event's main page is, links still followed", async () => {
+    await turnOn("TRIM_EVENT_STATES");
+    production();
+    const { pseoRoutes, occasionStateGate } = await import("@/lib/seo/pseo");
+    const { OCCASIONS, occasionById, stateBySlug } = await import("@/lib/taxonomy");
+    const { seoMetadata } = await import("@/lib/seo/metadata");
+    const routes = pseoRoutes(empty);
+    expect(routes.filter((r) => r.family === "occasion-state" && r.gate.indexable)).toEqual([]);
+    const open = new Set(routes.filter((r) => r.gate.indexable).map((r) => r.path));
+    for (const o of OCCASIONS) expect(open.has(`/events/${o.id}`), o.id).toBe(true);
+    const eg = occasionStateGate(occasionById("bar-mitzvahs")!, stateBySlug("texas")!, empty);
+    expect(eg).toEqual({ indexable: false, reasons: ["near-duplicate of the event's main page"] });
+    expect(seoMetadata({ path: "/texas/bar-mitzvahs", title: "t", description: "d", gate: eg })).toMatchObject({ robots: { index: false, follow: true }, alternates: { canonical: expect.stringMatching(/\/texas\/bar-mitzvahs$/) } });
+  }, 30_000);
+
+  it("thin pages: a town with too few rides is noindex without a canonical, a state without rides too", async () => {
+    await turnOn("TRIM_THIN_PAGES");
+    production();
+    const inv = await import("@/lib/inventory");
+    const pseo = await import("@/lib/seo/pseo");
+    const { stateBySlug } = await import("@/lib/taxonomy");
+    const tg = inv.inventoryCityGate(inv.cityBySlugs("colorado", "arvada")!);
     expect(tg.reasons.join()).toMatch(/^only \d+ rides/);
     const tm = inv.inventoryMetadata({ path: "/colorado/arvada", title: "t", description: "d", gate: tg });
     expect(tm.robots).toEqual({ index: false, follow: false });
     expect(tm.alternates).toBeUndefined();
-    // Ride listings, states, events by state, the operator page, directory and site pages.
-    expect(inv.rideListingGate(inv.RIDES[0].id)).toEqual({ indexable: true, reasons: [] });
-    expect(pseo.stateGate(stateBySlug("texas")!, empty)).toEqual({ indexable: true, reasons: [] });
-    expect(pseo.stateGate(stateBySlug("alaska")!, empty).indexable).toBe(false); // no rides there
-    // The event's main page is open; its state versions are near copies of each other: up for visitors only.
-    expect(pseo.occasionGate(occasionById("bar-mitzvahs")!, empty)).toEqual({ indexable: true, reasons: [] });
-    const eg = pseo.occasionStateGate(occasionById("bar-mitzvahs")!, stateBySlug("texas")!, empty);
-    expect(eg).toEqual({ indexable: false, reasons: ["near-duplicate of the event's main page"] });
-    expect(seoMetadata({ path: "/texas/bar-mitzvahs", title: "t", description: "d", gate: eg })).toMatchObject({ robots: { index: false, follow: true }, alternates: { canonical: expect.stringMatching(/\/texas\/bar-mitzvahs$/) } });
-    expect(operatorPageGate()).toEqual({ indexable: true, reasons: [] });
-    expect(inv.directoryGate()).toEqual({ indexable: true, reasons: [] });
-    for (const p of pseo.SITE_PAGES) expect(pseo.sitePageGate(p), p).toEqual({ indexable: true, reasons: [] });
+    expect(pseo.stateGate(stateBySlug("alaska")!, empty).indexable).toBe(false);
+    expect(inv.inventoryRoutes().some((r) => r.path === "/alaska/anchorage")).toBe(false);
   }, 30_000);
 
-  it("the sitemap list holds every listing, fits one sitemap file and never names a private page", async () => {
-    production();
-    const inv = await import("@/lib/inventory");
-    const { sitemapRoutes } = await import("@/lib/seo/sitemap-routes");
-    const routes = sitemapRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
-    const open = routes.filter((r) => r.gate.indexable).map((r) => r.path);
-    expect(new Set(open).size).toBe(open.length);
-    expect(open.length).toBeLessThanOrEqual(50_000); // the sitemap protocol limit per file
-    for (const r of inv.RIDES) expect(open.includes(`/s/${r.id}`), r.id).toBe(true);
-    expect(open.filter((p) => PRIVATE.test(p))).toEqual([]);
-    // The only reasons left are supply floors, near copies (founder, 2027-01-01) and the managed catalog's own record checks.
-    for (const r of routes.filter((x) => !x.gate.indexable)) {
-      for (const reason of r.gate.reasons) expect(reason, r.path).toMatch(/^near-duplicate of (a city page we keep|the event's main page)$|^only \d+|\(need \d+\)|parent .* not indexable|no indexable ride offerings|demo fixture|record status|description below|placeholder images|no verified|no sourced local|no verified coverage/);
-    }
-  }, 30_000);
-});
-
-describe("near copies trimmed (founder 2027-01-01)", () => {
-  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); vi.doUnmock("@/lib/inventory/pilot"); });
-  const heads = JSON.parse(fs.readFileSync("reports/pseo-duplicates.json", "utf8")).groupHeadOf as Record<string, string>;
-  const kept = new Set<string>(JSON.parse(fs.readFileSync("src/lib/inventory/index-eligible.json", "utf8")).paths);
-
-  it("no event-by-state page is listed, every event's main page is", async () => {
-    production();
-    const { pseoRoutes } = await import("@/lib/seo/pseo");
-    const { OCCASIONS } = await import("@/lib/taxonomy");
-    const routes = pseoRoutes({ records: [], rejected: [], fetchedAt: "", source: "live-catalog" });
-    expect(routes.filter((r) => r.family === "occasion-state" && r.gate.indexable)).toEqual([]);
-    const open = new Set(routes.filter((r) => r.gate.indexable).map((r) => r.path));
-    for (const o of OCCASIONS) expect(open.has(`/events/${o.id}`), o.id).toBe(true);
-  }, 30_000);
-
-  it("records the founder's yes", async () => {
-    const { TRIM_EVENT_STATES, TRIM_NEAR_COPIES, nearCopiesHeldBack } = await import("@/lib/inventory/pilot");
+  it("records the founder's words for each", async () => {
+    const { TRIM_EVENT_STATES, TRIM_NEAR_COPIES } = await import("@/lib/inventory/pilot");
     expect(TRIM_EVENT_STATES.authorization).toMatch(/Trim event pages too/);
     expect(TRIM_NEAR_COPIES.authorization).toMatch(/Founder instruction, 2027-01-01/);
-    expect(nearCopiesHeldBack()).toBe(true);
   });
 
-  it("holds a page back only when a page we keep really shows the same rides, and keeps big cities and the first waves", async () => {
+  it("near copies: holds a page back only when a page we keep really shows the same rides, and keeps big cities and the first waves", async () => {
+    await turnOn("TRIM_NEAR_COPIES");
     production();
     const inv = await import("@/lib/inventory");
     const { PSEO_PILOT } = await import("@/lib/inventory/pilot");

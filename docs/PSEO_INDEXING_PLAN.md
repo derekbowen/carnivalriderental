@@ -398,6 +398,14 @@ The retired catalog's live offerings still count when there are any.
 - Rollback: set `TRIM_NEAR_COPIES.enabled` or `TRIM_EVENT_STATES.enabled` to false and redeploy.
 - Watch in Search Console: "Excluded by 'noindex' tag" goes up, which is meant; "Crawled, currently not indexed" and "Duplicate" should go down.
 
+**All pages open (2027-01-02).** Founder: "make sure that all the pages go for Google. We're just gonna let it run, see what happens. Don't no index them."
+- Near copies and event + state pages are back in, and so are the thin pages the supply floors held back: towns and states with few or no rides nearby, short party rental items, thin kind and state pages, insurer pages. Switches: `TRIM_NEAR_COPIES`, `TRIM_EVENT_STATES` and the new `TRIM_THIN_PAGES`, all off.
+- Our own pages: 32,884, all indexable (8,603 before). With 28,244 rental items and about 750 for-sale ads the sitemap holds about 61,900 addresses (21,900 before).
+- That is more than one file may hold, so `/sitemap.xml` is now a list of files, one per family (`src/lib/seo/sitemap-files.ts`). Search Console needs only `/sitemap.xml`, as before.
+- Still out: private pages, search results and filters, thank-you pages, photo credits and ads that have ended.
+- Links: each ride and ride + city page now links up to its kind's page, and every ride gets at least 8 links (`docs/PSEO_INVENTORY.md`). The near-copy list still decides which pages get the most links.
+- The risk of §10 stands: Google may leave many look-alike pages out or trust the site less for having them. Look at Search Console's Pages report after two to four weeks. Rollback: set a switch to true and release.
+
 ## 11. Search and AI answers (founder request 2026-12-31)
 
 **Two data guides.** `/guides/carnival-ride-space-requirements` and `/guides/carnival-ride-height-requirements` answer questions people search for with figures nobody else publishes: totals over our own listings.
@@ -412,4 +420,4 @@ The retired catalog's live offerings still count when there are any.
 
 **Speed.** The fonts are our own files (`src/app/fonts`, SIL Open Font License) instead of a Google Fonts stylesheet that held back the first text. The header and footer logos are WebP at twice their shown size.
 
-**Not done, on purpose.** No `llms.txt` (no major engine says it reads one), no split sitemap and no `lastmod` (we don't track when a page's content changed). ChatGPT's search crawler is still blocked (`blocked-crawlers.ts`); opening it needs a founder decision.
+**Not done, on purpose.** No `llms.txt` (no major engine says it reads one), no `lastmod` (we don't track when a page's content changed). ChatGPT's search crawler is still blocked (`blocked-crawlers.ts`); opening it needs a founder decision.
