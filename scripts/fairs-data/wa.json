@@ -1,0 +1,866 @@
+{
+ "state": "wa",
+ "sources": [
+  {
+   "url": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf",
+   "what": "Washington State Fairs Association 2026 fair dates, towns and websites",
+   "count": 54
+  },
+  {
+   "url": "https://www.wastatefairs.com/p/wa-fairs/fair-contact-information",
+   "what": "index of the association fair date sheets",
+   "count": 54
+  },
+  {
+   "url": "https://agr.wa.gov/washington-agriculture/agricultural-fairs",
+   "what": "WSDA agricultural fairs page (points to the association list; no list of its own)",
+   "count": 0
+  }
+ ],
+ "notes": "2027 dates only where the fair's own site showed them; several sites refused or timed out. Junior livestock, poultry, dairy and horse shows and the 4-H fair inside the State Fair left out. Carnival festivals outside fairs not covered.",
+ "fairs": [
+  {
+   "name": "Whatcom County Youth Fair",
+   "kind": "regional",
+   "city": "Lynden",
+   "county": "Whatcom",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "http://www.whatcomcountyyouthfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Washington State Spring Fair",
+   "kind": "regional",
+   "city": "Puyallup",
+   "county": "Pierce",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-09",
+    "end": "2026-04-12"
+   },
+   "website": "http://www.thefair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Asotin County Fair and Rodeo",
+   "kind": "county",
+   "city": "Asotin",
+   "county": "Asotin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-23",
+    "end": "2026-04-26"
+   },
+   "website": "http://www.asotincountyfairandrodeo.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "St. John Community Fair",
+   "kind": "regional",
+   "city": "St. John",
+   "county": "Whitman",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-24",
+    "end": "2026-04-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Spring Youth Fair",
+   "kind": "regional",
+   "city": "Centralia",
+   "county": "Lewis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-01",
+    "end": "2026-05-03"
+   },
+   "website": "http://www.springyouthfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Kalama Community Fair",
+   "kind": "regional",
+   "city": "Kalama",
+   "county": "Cowlitz",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.kalamafair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Castle Rock Fair",
+   "kind": "regional",
+   "city": "Castle Rock",
+   "county": "Cowlitz",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.castlerockfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "King County Fair",
+   "kind": "county",
+   "city": "Enumclaw",
+   "county": "King",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.enumclawexpo.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "West Valley Community Fair",
+   "kind": "regional",
+   "city": "Yakima",
+   "county": "Yakima",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.westvalleyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Cowlitz County Fair",
+   "kind": "county",
+   "city": "Longview",
+   "county": "Cowlitz",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.cowlitzfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Whidbey Island Fair",
+   "kind": "county",
+   "city": "Langley",
+   "county": "Island",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.whidbeyislandfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Silvana Community Fair",
+   "kind": "regional",
+   "city": "Silvana",
+   "county": "Snohomish",
+   "venue": null,
+   "next": {
+    "start": "2027-07-31",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Grays Harbor County Fair",
+   "kind": "county",
+   "city": "Elma",
+   "county": "Grays Harbor",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Thurston County Fair",
+   "kind": "county",
+   "city": "Lacey",
+   "county": "Thurston",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.thurstoncountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Stanwood-Camano Community Fair",
+   "kind": "regional",
+   "city": "Stanwood",
+   "county": "Snohomish",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.stanwoodcamanofair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Yakima Valley Fair and Rodeo",
+   "kind": "county",
+   "city": "Grandview",
+   "county": "Yakima",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.yvfair-rodeo.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Skagit County Fair",
+   "kind": "county",
+   "city": "Mount Vernon",
+   "county": "Skagit",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.skagitcounty.net/fairgrounds",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Valley Community Fair",
+   "kind": "regional",
+   "city": "Valley",
+   "county": "Stevens",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Ridgefield",
+   "county": "Clark",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.clarkcofair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Southwest Washington Fair",
+   "kind": "regional",
+   "city": "Centralia",
+   "county": "Lewis",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.southwestwashingtonfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Skamania County Fair & Timber Carnival",
+   "kind": "county",
+   "city": "Stevenson",
+   "county": "Skamania",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.skamaniafair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Pierce County Fair",
+   "kind": "county",
+   "city": "Graham",
+   "county": "Pierce",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.piercecountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "San Juan County Fair",
+   "kind": "county",
+   "city": "Friday Harbor",
+   "county": "San Juan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.sjcfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Northwest Washington Fair",
+   "kind": "regional",
+   "city": "Lynden",
+   "county": "Whatcom",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.nwwafair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Port Townsend",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.jeffcofairgrounds.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Klickitat County Fair",
+   "kind": "county",
+   "city": "Goldendale",
+   "county": "Klickitat",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.klickitatcountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Hunters Community & 4-H Fair",
+   "kind": "regional",
+   "city": "Hunters",
+   "county": "Stevens",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.hunterscommunityfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": "Moses Lake",
+   "county": "Grant",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.gcfair.fun",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Pacific County Fair",
+   "kind": "county",
+   "city": "Menlo",
+   "county": "Pacific",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.pacificcountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Davenport",
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.lincolncountywa.com/Fair",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Clallam County Fair",
+   "kind": "county",
+   "city": "Port Angeles",
+   "county": "Clallam",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.clallamcountywa.gov/fairgrounds",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Wahkiakum County Fair",
+   "kind": "county",
+   "city": "Skamokawa",
+   "county": "Wahkiakum",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.wahkiakumfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Pend Oreille County Fair",
+   "kind": "county",
+   "city": "Cusick",
+   "county": "Pend Oreille",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-23"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.pocfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Benton Franklin Fair",
+   "kind": "regional",
+   "city": "Kennewick",
+   "county": "Benton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-28"
+   },
+   "website": "http://www.bentonfranklinfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Kitsap County Fair & Stampede",
+   "kind": "county",
+   "city": "Bremerton",
+   "county": "Kitsap",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.kitsapfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Northeast Washington Fair",
+   "kind": "regional",
+   "city": "Colville",
+   "county": "Stevens",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Evergreen State Fair",
+   "kind": "regional",
+   "city": "Monroe",
+   "county": "Snohomish",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-09-06"
+   },
+   "website": "http://www.evergreenfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Clayton Community Fair",
+   "kind": "regional",
+   "city": "Clayton",
+   "county": "Stevens",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.claytoncommunityfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Lacamas Community Fair",
+   "kind": "regional",
+   "city": "Roy",
+   "county": "Pierce",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.lacamasfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "North Central Washington Fair",
+   "kind": "regional",
+   "city": "Waterville",
+   "county": "Douglas",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "http://www.ncwfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Walla Walla Fair & Frontier Days",
+   "kind": "regional",
+   "city": "Walla Walla",
+   "county": "Walla Walla",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-06"
+   },
+   "website": "https://www.wallawallafairgrounds.com/",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Wheat Land Communities' Fair",
+   "kind": "regional",
+   "city": "Ritzville",
+   "county": "Adams",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-06"
+   },
+   "website": "http://www.wheatlandfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Kittitas County Fair",
+   "kind": "county",
+   "city": "Ellensburg",
+   "county": "Kittitas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.kittitasvalleyeventcenter.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Ferry County Fair",
+   "kind": "county",
+   "city": "Republic",
+   "county": "Ferry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-06"
+   },
+   "website": "https://www.ferrycountyfair.com/",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Washington State Fair",
+   "kind": "state",
+   "city": "Puyallup",
+   "county": "Pierce",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.thefair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Chelan County Fair",
+   "kind": "county",
+   "city": "Cashmere",
+   "county": "Chelan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Palouse Empire Fair",
+   "kind": "regional",
+   "city": "Colfax",
+   "county": "Whitman",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.PalouseEmpireFair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Columbia County Fair",
+   "kind": "county",
+   "city": "Dayton",
+   "county": "Columbia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Spokane County Interstate Fair",
+   "kind": "county",
+   "city": "Spokane Valley",
+   "county": "Spokane",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-20"
+   },
+   "website": "http://www.interstatefair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Othello Fair",
+   "kind": "regional",
+   "city": "Othello",
+   "county": "Adams",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.othellofair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Okanogan County Fair",
+   "kind": "county",
+   "city": "Okanogan",
+   "county": "Okanogan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.okanogancountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Garfield County Fair",
+   "kind": "county",
+   "city": "Pomeroy",
+   "county": "Garfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://co.garfield.wa.us/fairrodeo",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "SE Spokane County Fair",
+   "kind": "county",
+   "city": "Rockford",
+   "county": "Spokane",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.sespokanecountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  },
+  {
+   "name": "Central Washington State Fair",
+   "kind": "regional",
+   "city": "Yakima",
+   "county": "Yakima",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.statefairpark.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WSFA&f=WA_Fair_Dates_with_Contacts.pdf"
+  }
+ ]
+}

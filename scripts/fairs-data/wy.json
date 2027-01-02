@@ -1,0 +1,406 @@
+{
+ "state": "wy",
+ "sources": [
+  {
+   "url": "https://www.rmaf.net/events/",
+   "what": "Rocky Mountain Association of Fairs event pages",
+   "count": 13
+  },
+  {
+   "url": "https://wyoextension.org",
+   "what": "University of Wyoming Extension",
+   "count": 1
+  },
+  {
+   "url": "https://conversecountywy.gov",
+   "what": "county commission agenda",
+   "count": 1
+  },
+  {
+   "url": "https://wystatefair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://crookcofair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://www.laramiecountyevents.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://lincolncountyfair.info",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://sublettecountyfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://www.explorewy.com",
+   "what": "state tourism page",
+   "count": 1
+  },
+  {
+   "url": "https://cfdrodeo.com",
+   "what": "festival website",
+   "count": 1
+  }
+ ],
+ "notes": "Wyoming Association of Fairs site refused the visit. Carbon, Hot Springs and Weston county fairs are not listed (no usable source). Sublette's own site gives both Jul 28-31 2027 and a Jul 23-25 schedule.",
+ "fairs": [
+  {
+   "name": "Wyoming State Fair",
+   "kind": "state",
+   "city": "Douglas",
+   "county": "Converse",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "https://wystatefair.com",
+   "rides": true,
+   "source": "https://wystatefair.com"
+  },
+  {
+   "name": "Central Wyoming Fair",
+   "kind": "regional",
+   "city": "Casper",
+   "county": "Natrona",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "https://centralwyomingfair.com",
+   "rides": true,
+   "source": "https://www.rmaf.net/events/2027/central-wyoming-fair"
+  },
+  {
+   "name": "Albany County Fair",
+   "kind": "county",
+   "city": "Laramie",
+   "county": "Albany",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/albany-county-fair"
+  },
+  {
+   "name": "Big Horn County Fair",
+   "kind": "county",
+   "city": "Basin",
+   "county": "Big Horn",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-02"
+   },
+   "website": "https://bighornfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/big-horn-county-fair"
+  },
+  {
+   "name": "Campbell County Fair",
+   "kind": "county",
+   "city": "Gillette",
+   "county": "Campbell",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.campbellcountywy.gov/959/County-Fair",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/campbell-county-fair"
+  },
+  {
+   "name": "Converse County Fair",
+   "kind": "county",
+   "city": "Douglas",
+   "county": "Converse",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://conversecountywy.gov/AgendaCenter/ViewFile/Agenda/_10072026-969?packet=true"
+  },
+  {
+   "name": "Crook County Fair",
+   "kind": "county",
+   "city": "Sundance",
+   "county": "Crook",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://crookcofair.com",
+   "rides": null,
+   "source": "https://crookcofair.com"
+  },
+  {
+   "name": "Fremont County Fair",
+   "kind": "county",
+   "city": "Riverton",
+   "county": "Fremont",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://fremontcountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/fremont-county-fair"
+  },
+  {
+   "name": "Goshen County Fair",
+   "kind": "county",
+   "city": "Torrington",
+   "county": "Goshen",
+   "venue": null,
+   "next": {
+    "start": "2027-07-31",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://goshencountywy.gov",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/goshen-county-fair"
+  },
+  {
+   "name": "Johnson County Fair",
+   "kind": "county",
+   "city": "Buffalo",
+   "county": "Johnson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://johnsoncountyfairgrounds.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/johnson-county-fair"
+  },
+  {
+   "name": "Laramie County Fair",
+   "kind": "county",
+   "city": "Cheyenne",
+   "county": "Laramie",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.laramiecountyevents.com/fair/",
+   "rides": null,
+   "source": "https://www.laramiecountyevents.com/fair/"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Afton",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://lincolncountyfair.info",
+   "rides": null,
+   "source": "https://lincolncountyfair.info/events"
+  },
+  {
+   "name": "Niobrara County Fair",
+   "kind": "county",
+   "city": "Lusk",
+   "county": "Niobrara",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-08-01"
+   },
+   "website": "https://wyoextension.org/niobraracounty/niobrara-county-fair",
+   "rides": null,
+   "source": "https://wyoextension.org/niobraracounty/wp-content/uploads/2026/03/2026-Fair-Schedule-Poster-1.pdf"
+  },
+  {
+   "name": "Park County Fair",
+   "kind": "county",
+   "city": "Powell",
+   "county": "Park",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://parkcountyeventsandfair.com",
+   "rides": true,
+   "source": "https://www.rmaf.net/events/2027/park-county-fair"
+  },
+  {
+   "name": "Platte County Fair",
+   "kind": "county",
+   "city": "Wheatland",
+   "county": "Platte",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/platte-county-fair"
+  },
+  {
+   "name": "Sheridan County Fair",
+   "kind": "county",
+   "city": "Sheridan",
+   "county": "Sheridan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-03"
+   },
+   "website": "https://sheridancountyfairgrounds.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/sheridan-county-fair"
+  },
+  {
+   "name": "Sublette County Fair",
+   "kind": "county",
+   "city": "Big Piney",
+   "county": "Sublette",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": "https://sublettecountyfair.com",
+   "rides": null,
+   "source": "https://sublettecountyfair.com"
+  },
+  {
+   "name": "Sweetwater County Fair",
+   "kind": "county",
+   "city": "Rock Springs",
+   "county": "Sweetwater",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "https://sweetwaterevents.com",
+   "rides": true,
+   "source": "https://www.explorewy.com/events/signature-events/wyomings-big-show"
+  },
+  {
+   "name": "Teton County Fair",
+   "kind": "county",
+   "city": "Jackson",
+   "county": "Teton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://tetoncountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/teton-county-fair"
+  },
+  {
+   "name": "Uinta County Fair",
+   "kind": "county",
+   "city": "Evanston",
+   "county": "Uinta",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://uintacountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/uinta-county-fair"
+  },
+  {
+   "name": "Washakie County Fair",
+   "kind": "county",
+   "city": "Worland",
+   "county": "Washakie",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/washakie-county-fair"
+  },
+  {
+   "name": "Cheyenne Frontier Days",
+   "kind": "festival",
+   "city": "Cheyenne",
+   "county": "Laramie",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://cfdrodeo.com",
+   "rides": true,
+   "source": "https://cfdrodeo.com"
+  }
+ ]
+}

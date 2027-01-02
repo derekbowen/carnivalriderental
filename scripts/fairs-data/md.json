@@ -1,0 +1,425 @@
+{
+ "state": "md",
+ "sources": [
+  {
+   "url": "https://maafs.com/member-fairs",
+   "what": "Maryland Association of Agricultural Fairs and Shows member fairs (2026)",
+   "count": 20
+  },
+  {
+   "url": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html",
+   "what": "Lancaster Farming 2026 Maryland fair guide",
+   "count": 6
+  },
+  {
+   "url": "fair websites",
+   "what": "2027 dates and rides",
+   "count": 9
+  }
+ ],
+ "notes": "No official 2027 list (Agriculture Dept. 2027 schedule not yet posted). Draft horse, dairy field day, community shows and Sheep and Wool Festival left out; carnival festivals (fire company) not searched.",
+ "fairs": [
+  {
+   "name": "Allegany County Fair & Ag Expo",
+   "kind": "county",
+   "city": "Cumberland",
+   "county": "Allegany",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-20"
+   },
+   "website": "https://www.alleganycofair.org/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Anne Arundel County Fair",
+   "kind": "county",
+   "city": "Crownsville",
+   "county": "Anne Arundel",
+   "venue": "Anne Arundel County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.aacountyfair.org/",
+   "rides": null,
+   "source": "https://www.aacountyfair.org/"
+  },
+  {
+   "name": "Baltimore County 4-H Fair",
+   "kind": "county",
+   "city": "Timonium",
+   "county": "Baltimore",
+   "venue": "Maryland State Fairgrounds",
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "https://www.baltimorecounty4hfair.com/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Calvert County Fair",
+   "kind": "county",
+   "city": "Barstow",
+   "county": "Calvert",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-04"
+   },
+   "website": "https://www.calvertcountyfair.com/",
+   "rides": true,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Caroline/Dorchester County Fair",
+   "kind": "county",
+   "city": "Denton",
+   "county": "Caroline",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "http://carolinedorchestercountyfair.com/",
+   "rides": null,
+   "source": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html"
+  },
+  {
+   "name": "Carroll County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Westminster",
+   "county": "Carroll",
+   "venue": "Carroll County Agriculture Center",
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.carrollcountyfair.com/",
+   "rides": null,
+   "source": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html"
+  },
+  {
+   "name": "Cecil County Fair",
+   "kind": "county",
+   "city": "Elkton",
+   "county": "Cecil",
+   "venue": "Fair Hill Fairgrounds",
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.cecilcountyfair.org/",
+   "rides": true,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Charles County Fair",
+   "kind": "county",
+   "city": "La Plata",
+   "county": "Charles",
+   "venue": null,
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.charlescountyfair.com/",
+   "rides": true,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Damascus Community Fair",
+   "kind": "regional",
+   "city": "Damascus",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   "website": "http://damascusfair.org/",
+   "rides": null,
+   "source": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html"
+  },
+  {
+   "name": "Garrett County Agriculture Fair",
+   "kind": "county",
+   "city": "McHenry",
+   "county": "Garrett",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.garrettcountyfair.org/",
+   "rides": null,
+   "source": "https://www.garrettcountyfair.org/"
+  },
+  {
+   "name": "Harford County Farm Fair",
+   "kind": "county",
+   "city": "Bel Air",
+   "county": "Harford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.farmfair.org/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Hereford Jr. Farm Fair",
+   "kind": "regional",
+   "city": "Monkton",
+   "county": "Baltimore",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-04"
+   },
+   "website": "https://herefordjrfarmfair.org/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Howard County Fair",
+   "kind": "county",
+   "city": "West Friendship",
+   "county": "Howard",
+   "venue": "Howard County Fairgrounds",
+   "next": {
+    "start": "2027-08-07",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-15"
+   },
+   "website": "https://howardcountyfairmd.com/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Kent County Fair",
+   "kind": "county",
+   "city": "Chestertown",
+   "county": "Kent",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "https://kentcountyfair.org/",
+   "rides": null,
+   "source": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html"
+  },
+  {
+   "name": "Maryland State Fair",
+   "kind": "state",
+   "city": "Timonium",
+   "county": "Baltimore",
+   "venue": "Maryland State Fairgrounds",
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-09-13"
+   },
+   "website": "https://marylandstatefair.com/",
+   "rides": true,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Montgomery County Agricultural Fair",
+   "kind": "county",
+   "city": "Gaithersburg",
+   "county": "Montgomery",
+   "venue": "Montgomery County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.mcagfair.com/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Prince George's County Fair",
+   "kind": "county",
+   "city": "Upper Marlboro",
+   "county": "Prince George's",
+   "venue": "Show Place Arena",
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://www.countyfair.org/",
+   "rides": true,
+   "source": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html"
+  },
+  {
+   "name": "Queen Anne's County 4-H Fair",
+   "kind": "county",
+   "city": "Centreville",
+   "county": "Queen Anne's",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.qacfair.com/",
+   "rides": null,
+   "source": "https://www.qacfair.com/"
+  },
+  {
+   "name": "St. Mary's County Fair",
+   "kind": "county",
+   "city": "Leonardtown",
+   "county": "St. Mary's",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.smcfair.somd.com/",
+   "rides": null,
+   "source": "https://lancasterfarming.com/country-life/fairs-and-shows/maryland-county-fairs-and-shows-guide-2026-dates-and-official-websites/article_9874b61d-da10-59b4-be3f-ff2da5705f65.html"
+  },
+  {
+   "name": "Talbot County Fair",
+   "kind": "county",
+   "city": "Easton",
+   "county": "Talbot",
+   "venue": "Talbot Agricultural Center",
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.talbotcountyfair.org/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "The Great Frederick Fair",
+   "kind": "county",
+   "city": "Frederick",
+   "county": "Frederick",
+   "venue": "Frederick Fairgrounds",
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-26"
+   },
+   "website": "https://thegreatfrederickfair.com/",
+   "rides": true,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "The Great Pocomoke Fair",
+   "kind": "regional",
+   "city": "Pocomoke City",
+   "county": "Worcester",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.thegreatpocomokefair.org/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Washington County Ag Expo & Fair",
+   "kind": "county",
+   "city": "Boonsboro",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.agexpoandfair.org/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  },
+  {
+   "name": "Wicomico County Fair",
+   "kind": "county",
+   "city": "Salisbury",
+   "county": "Wicomico",
+   "venue": "WinterPlace Park",
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "https://wicomicofair.com/",
+   "rides": null,
+   "source": "https://wicomicofair.com/"
+  },
+  {
+   "name": "Worcester County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Snow Hill",
+   "county": "Worcester",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.worcestercountyfair.com/",
+   "rides": null,
+   "source": "https://maafs.com/member-fairs"
+  }
+ ]
+}

@@ -1,0 +1,1350 @@
+{
+ "state": "ca",
+ "sources": [
+  {
+   "url": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp",
+   "what": "CDFA Fairs & Expositions, fair dates and details (2027)",
+   "count": 75
+  },
+  {
+   "url": "https://cdn.saffire.com/files.ashx?t=fg&rid=WesternFairsAssociation&f=2026_California_Fair_Dates_ALL_FAIRS_Even_Non_Members.pdf",
+   "what": "2026 California fair dates sheet, Western Fairs Association / California Fairs Alliance",
+   "count": 72
+  }
+ ],
+ "notes": "Nevada County Fair 2027 dates garbled on the state page (left null); Humboldt, Desert Empire, San Joaquin, Southern California show only 2026 dates; Cow Palace and the Pomona school program left out as not fairs. Private community fairs and carnival festivals outside the state network are largely missing.",
+ "fairs": [
+  {
+   "name": "Alameda County Fair",
+   "kind": "county",
+   "city": "Pleasanton",
+   "county": "Alameda",
+   "venue": null,
+   "next": {
+    "start": "2027-06-18",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-06-19",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.alamedacountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Amador County Fair",
+   "kind": "county",
+   "city": "Plymouth",
+   "county": "Amador",
+   "venue": "Amador County Fairgrounds & Event Center",
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://amadorcountyfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Antelope Valley Fair",
+   "kind": "regional",
+   "city": "Lancaster",
+   "county": "Los Angeles",
+   "venue": "AV Fair & Event Center",
+   "next": {
+    "start": "2027-10-08",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-27"
+   },
+   "website": "https://avfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Big Fresno Fair",
+   "kind": "regional",
+   "city": "Fresno",
+   "county": "Fresno",
+   "venue": null,
+   "next": {
+    "start": "2027-10-06",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-07",
+    "end": "2026-10-18"
+   },
+   "website": "https://fresnofair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Butte County Fair",
+   "kind": "county",
+   "city": "Gridley",
+   "county": "Butte",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "https://buttecountyfair.org/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Calaveras County Fair",
+   "kind": "county",
+   "city": "Angels Camp",
+   "county": "Calaveras",
+   "venue": "Calaveras County Fairgrounds",
+   "next": {
+    "start": "2027-05-13",
+    "end": "2027-05-16"
+   },
+   "last": {
+    "start": "2026-05-14",
+    "end": "2026-05-17"
+   },
+   "website": "https://frogtown.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "California State Fair",
+   "kind": "state",
+   "city": "Sacramento",
+   "county": "Sacramento",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-08-02"
+   },
+   "website": "https://calexpostatefair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "California Mid-State Fair",
+   "kind": "regional",
+   "city": "Paso Robles",
+   "county": "San Luis Obispo",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-26"
+   },
+   "website": "https://midstatefair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "California Mid-Winter Fair & Fiesta",
+   "kind": "regional",
+   "city": "Imperial",
+   "county": "Imperial",
+   "venue": null,
+   "next": {
+    "start": "2027-03-05",
+    "end": "2027-03-14"
+   },
+   "last": {
+    "start": "2026-02-27",
+    "end": "2026-03-15"
+   },
+   "website": "https://ivfairgrounds.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Chowchilla-Madera County Fair",
+   "kind": "county",
+   "city": "Chowchilla",
+   "county": "Madera",
+   "venue": null,
+   "next": {
+    "start": "2027-05-06",
+    "end": "2027-05-09"
+   },
+   "last": {
+    "start": "2026-05-07",
+    "end": "2026-05-10"
+   },
+   "website": "http://www.chowchillafair.org/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Cloverdale Citrus Fair",
+   "kind": "regional",
+   "city": "Cloverdale",
+   "county": "Sonoma",
+   "venue": null,
+   "next": {
+    "start": "2027-02-12",
+    "end": "2027-02-15"
+   },
+   "last": {
+    "start": "2026-02-12",
+    "end": "2026-02-16"
+   },
+   "website": "https://cloverdalecitrusfair.org/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Colorado River Fair",
+   "kind": "regional",
+   "city": "Blythe",
+   "county": "Riverside",
+   "venue": null,
+   "next": {
+    "start": "2027-03-11",
+    "end": "2027-03-14"
+   },
+   "last": {
+    "start": "2026-03-12",
+    "end": "2026-03-15"
+   },
+   "website": "https://coloradoriverfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Colusa County Fair",
+   "kind": "county",
+   "city": "Colusa",
+   "county": "Colusa",
+   "venue": "Colusa County Fairgrounds",
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-13"
+   },
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-14"
+   },
+   "website": "https://colusafairgrounds.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Contra Costa County Fair",
+   "kind": "county",
+   "city": "Antioch",
+   "county": "Contra Costa",
+   "venue": "Contra Costa County Fairgrounds",
+   "next": {
+    "start": "2027-05-13",
+    "end": "2027-05-16"
+   },
+   "last": {
+    "start": "2026-05-14",
+    "end": "2026-05-17"
+   },
+   "website": "https://contracostafair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Del Norte County Fair",
+   "kind": "county",
+   "city": "Crescent City",
+   "county": "Del Norte",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://dnfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Desert Empire Fair",
+   "kind": "regional",
+   "city": "Ridgecrest",
+   "county": "Kern",
+   "venue": null,
+   "next": {
+    "start": "2027-10-22",
+    "end": "2027-10-24"
+   },
+   "last": {
+    "start": "2026-10-23",
+    "end": "2026-10-25"
+   },
+   "website": "https://www.desertempirefair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Dixon May Fair",
+   "kind": "regional",
+   "city": "Dixon",
+   "county": "Solano",
+   "venue": null,
+   "next": {
+    "start": "2027-05-06",
+    "end": "2027-05-09"
+   },
+   "last": {
+    "start": "2026-05-07",
+    "end": "2026-05-10"
+   },
+   "website": "https://dixonmayfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Santa Barbara Fair & Expo",
+   "kind": "regional",
+   "city": "Santa Barbara",
+   "county": "Santa Barbara",
+   "venue": "Earl Warren Showgrounds",
+   "next": {
+    "start": "2027-04-22",
+    "end": "2027-05-02"
+   },
+   "last": {
+    "start": "2026-04-23",
+    "end": "2026-05-05"
+   },
+   "website": "https://earlwarren.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Eastern Sierra Tri-County Fair",
+   "kind": "county",
+   "city": "Bishop",
+   "county": "Inyo",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-06"
+   },
+   "website": "https://tricountyfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "El Dorado County Fair",
+   "kind": "county",
+   "city": "Placerville",
+   "county": "El Dorado",
+   "venue": "El Dorado County Fair & Event Center",
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "https://eldoradocountyfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Glenn County Fair",
+   "kind": "county",
+   "city": "Orland",
+   "county": "Glenn",
+   "venue": null,
+   "next": {
+    "start": "2027-05-20",
+    "end": "2027-05-23"
+   },
+   "last": {
+    "start": "2026-05-14",
+    "end": "2026-05-17"
+   },
+   "website": "https://glenncountyfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Gold Country Fair",
+   "kind": "regional",
+   "city": "Auburn",
+   "county": "Placer",
+   "venue": "Gold Country Fairgrounds & Event Center",
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://goldcountryfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Humboldt County Fair",
+   "kind": "county",
+   "city": "Ferndale",
+   "county": "Humboldt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.humboldtcountyfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Inter-Mountain Fair of Shasta",
+   "kind": "regional",
+   "city": "McArthur",
+   "county": "Shasta",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.inter-mountainfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Kern County Fair",
+   "kind": "county",
+   "city": "Bakersfield",
+   "county": "Kern",
+   "venue": "Kern County Fair & Event Center",
+   "next": {
+    "start": "2027-09-22",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-10-04"
+   },
+   "website": "https://kerncountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Kings Fair",
+   "kind": "regional",
+   "city": "Hanford",
+   "county": "Kings",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "https://thekingsfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Lakeport",
+   "county": "Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-06"
+   },
+   "website": "http://www.lakecountyfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Lassen County Fair",
+   "kind": "county",
+   "city": "Susanville",
+   "county": "Lassen",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.lassencountyfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Lodi Grape Festival & Harvest Fair",
+   "kind": "regional",
+   "city": "Lodi",
+   "county": "San Joaquin",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.grapefestival.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Los Angeles County Fair",
+   "kind": "county",
+   "city": "Pomona",
+   "county": "Los Angeles",
+   "venue": null,
+   "next": {
+    "start": "2027-05-06",
+    "end": "2027-05-31"
+   },
+   "last": {
+    "start": "2026-05-07",
+    "end": "2026-05-31"
+   },
+   "website": "https://www.lacountyfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Madera District Fair",
+   "kind": "regional",
+   "city": "Madera",
+   "county": "Madera",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://maderafair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Marin County Fair & Exposition",
+   "kind": "county",
+   "city": "San Rafael",
+   "county": "Marin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-01",
+    "end": "2027-07-05"
+   },
+   "last": {
+    "start": "2026-07-01",
+    "end": "2026-07-05"
+   },
+   "website": "http://www.marinfair.org/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Mariposa County Fair & Homecoming",
+   "kind": "county",
+   "city": "Mariposa",
+   "county": "Mariposa",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.mariposafair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Mendocino County Fair & Apple Show",
+   "kind": "county",
+   "city": "Boonville",
+   "county": "Mendocino",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://mendocountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Merced County Fair",
+   "kind": "county",
+   "city": "Merced",
+   "county": "Merced",
+   "venue": null,
+   "next": {
+    "start": "2027-06-09",
+    "end": "2027-06-13"
+   },
+   "last": {
+    "start": "2026-06-10",
+    "end": "2026-06-14"
+   },
+   "website": "http://www.mercedcountyfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Merced County Spring Fair",
+   "kind": "county",
+   "city": "Los Banos",
+   "county": "Merced",
+   "venue": null,
+   "next": {
+    "start": "2027-04-28",
+    "end": "2027-05-02"
+   },
+   "last": {
+    "start": "2026-04-29",
+    "end": "2026-05-03"
+   },
+   "website": "http://www.co.merced.ca.us/springfair",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Modoc District Fair",
+   "kind": "regional",
+   "city": "Cedarville",
+   "county": "Modoc",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.modocfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Monterey County Fair",
+   "kind": "county",
+   "city": "Monterey",
+   "county": "Monterey",
+   "venue": "Monterey County Fair & Event Center",
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://montereycountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Mother Lode Fair",
+   "kind": "regional",
+   "city": "Sonora",
+   "county": "Tuolumne",
+   "venue": null,
+   "next": {
+    "start": "2027-07-01",
+    "end": "2027-07-04"
+   },
+   "last": {
+    "start": "2026-07-02",
+    "end": "2026-07-05"
+   },
+   "website": "http://www.motherlodefair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Napa Town and Country Fair",
+   "kind": "regional",
+   "city": "Napa",
+   "county": "Napa",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.napavalleyexpo.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "National Orange Show",
+   "kind": "regional",
+   "city": "San Bernardino",
+   "county": "San Bernardino",
+   "venue": "National Orange Show Event Center",
+   "next": {
+    "start": "2027-04-14",
+    "end": "2027-04-18"
+   },
+   "last": {
+    "start": "2026-04-15",
+    "end": "2026-04-19"
+   },
+   "website": "https://nosevents.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Nevada County Fair",
+   "kind": "county",
+   "city": "Grass Valley",
+   "county": "Nevada",
+   "venue": "Nevada County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://nevadacountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "OC Fair",
+   "kind": "county",
+   "city": "Costa Mesa",
+   "county": "Orange",
+   "venue": "OC Fair & Event Center",
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-08-16"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-08-16"
+   },
+   "website": "https://ocfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Placer County Fair",
+   "kind": "county",
+   "city": "Roseville",
+   "county": "Placer",
+   "venue": null,
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "https://atthegrounds.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Plumas-Sierra County Fair",
+   "kind": "county",
+   "city": "Quincy",
+   "county": "Plumas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://plumas-sierracountyfair.net",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Redwood Acres Fair",
+   "kind": "regional",
+   "city": "Eureka",
+   "county": "Humboldt",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "http://www.redwoodacres.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Redwood Empire Fair",
+   "kind": "regional",
+   "city": "Ukiah",
+   "county": "Mendocino",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.redwoodempirefair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Riverside Co. Fair & National Date Festival",
+   "kind": "regional",
+   "city": "Indio",
+   "county": "Riverside",
+   "venue": null,
+   "next": {
+    "start": "2027-02-11",
+    "end": "2027-02-28"
+   },
+   "last": {
+    "start": "2026-02-12",
+    "end": "2026-03-01"
+   },
+   "website": "https://datefest.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Sacramento County Fair",
+   "kind": "county",
+   "city": "Sacramento",
+   "county": "Sacramento",
+   "venue": null,
+   "next": {
+    "start": "2027-05-27",
+    "end": "2027-05-31"
+   },
+   "last": {
+    "start": "2026-05-21",
+    "end": "2026-05-25"
+   },
+   "website": "https://sacfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Salinas Valley Fair",
+   "kind": "regional",
+   "city": "King City",
+   "county": "Monterey",
+   "venue": null,
+   "next": {
+    "start": "2027-05-13",
+    "end": "2027-05-16"
+   },
+   "last": {
+    "start": "2026-05-14",
+    "end": "2026-05-17"
+   },
+   "website": "https://salinasvalleyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "San Benito County Fair",
+   "kind": "county",
+   "city": "Tres Pinos",
+   "county": "San Benito",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.sanbenitocountyfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "San Bernardino County Fair",
+   "kind": "county",
+   "city": "Victorville",
+   "county": "San Bernardino",
+   "venue": null,
+   "next": {
+    "start": "2027-05-29",
+    "end": "2027-06-06"
+   },
+   "last": {
+    "start": "2026-05-23",
+    "end": "2026-05-31"
+   },
+   "website": "http://www.sbcfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "San Diego County Fair",
+   "kind": "county",
+   "city": "Del Mar",
+   "county": "San Diego",
+   "venue": null,
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-07-05"
+   },
+   "last": {
+    "start": "2026-06-10",
+    "end": "2026-07-05"
+   },
+   "website": "http://www.sdfair.com/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "San Joaquin County Fair",
+   "kind": "county",
+   "city": "Stockton",
+   "county": "San Joaquin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-12-03",
+    "end": "2026-12-20"
+   },
+   "website": "http://www.sanjoaquinfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "San Mateo County Fair",
+   "kind": "county",
+   "city": "San Mateo",
+   "county": "San Mateo",
+   "venue": "San Mateo County Event Center",
+   "next": {
+    "start": "2027-06-04",
+    "end": "2027-06-13"
+   },
+   "last": {
+    "start": "2026-06-05",
+    "end": "2026-06-14"
+   },
+   "website": "https://smcec.co/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Santa Clara County Fair",
+   "kind": "county",
+   "city": "San Jose",
+   "county": "Santa Clara",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "https://thefair.org/",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Santa Cruz County Fair",
+   "kind": "county",
+   "city": "Watsonville",
+   "county": "Santa Cruz",
+   "venue": null,
+   "next": {
+    "start": "2027-09-15",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-20"
+   },
+   "website": "https://santacruzcountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Santa Barbara County Fair",
+   "kind": "county",
+   "city": "Santa Maria",
+   "county": "Santa Barbara",
+   "venue": "Santa Maria Fairpark",
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-03",
+    "end": "2026-07-12"
+   },
+   "website": "https://santamariafairpark.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Shasta District Fair",
+   "kind": "regional",
+   "city": "Anderson",
+   "county": "Shasta",
+   "venue": "Shasta District Fair & Event Center",
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-20"
+   },
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-21"
+   },
+   "website": "https://shastadistrictfairandeventcenter.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Silver Dollar Fair",
+   "kind": "regional",
+   "city": "Chico",
+   "county": "Butte",
+   "venue": null,
+   "next": {
+    "start": "2027-05-27",
+    "end": "2027-05-31"
+   },
+   "last": {
+    "start": "2026-05-21",
+    "end": "2026-05-25"
+   },
+   "website": "https://silverdollarfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Siskiyou Golden Fair",
+   "kind": "regional",
+   "city": "Yreka",
+   "county": "Siskiyou",
+   "venue": "Siskiyou Golden Fairgrounds",
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": "https://sisqfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Solano County Fair",
+   "kind": "county",
+   "city": "Vallejo",
+   "county": "Solano",
+   "venue": "Solano County Fairgrounds",
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-13"
+   },
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-14"
+   },
+   "website": "https://scfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Sonoma County Fair",
+   "kind": "county",
+   "city": "Santa Rosa",
+   "county": "Sonoma",
+   "venue": "Sonoma County Event Center at the Fairgrounds",
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.sonomacountyfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Sonoma-Marin Fair",
+   "kind": "regional",
+   "city": "Petaluma",
+   "county": "Sonoma",
+   "venue": "Sonoma-Marin Fairgrounds & Event Center",
+   "next": null,
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "https://sonoma-marinfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Southern California Fair",
+   "kind": "regional",
+   "city": "Perris",
+   "county": "Riverside",
+   "venue": "Southern California Fair & Event Center",
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-11"
+   },
+   "website": "https://socalfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Stanislaus County Fair",
+   "kind": "county",
+   "city": "Turlock",
+   "county": "Stanislaus",
+   "venue": "Stanislaus County Fairgrounds",
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-19"
+   },
+   "website": "https://stancofair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Tehama District Fair",
+   "kind": "regional",
+   "city": "Red Bluff",
+   "county": "Tehama",
+   "venue": "Tehama District Fairgrounds",
+   "next": {
+    "start": "2027-04-29",
+    "end": "2027-05-03"
+   },
+   "last": {
+    "start": "2026-04-30",
+    "end": "2026-05-03"
+   },
+   "website": "https://tehamadistrictfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Trinity County Fair",
+   "kind": "county",
+   "city": "Hayfork",
+   "county": "Trinity",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.trinitycountyfair.com/home.html",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Tulare County Fair",
+   "kind": "county",
+   "city": "Tulare",
+   "county": "Tulare",
+   "venue": null,
+   "next": {
+    "start": "2027-09-15",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-20"
+   },
+   "website": "http://www.tcfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Tulelake-Butte Valley Fair",
+   "kind": "regional",
+   "city": "Tulelake",
+   "county": "Siskiyou",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.tbvfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Ventura County Fair",
+   "kind": "county",
+   "city": "Ventura",
+   "county": "Ventura",
+   "venue": "Ventura County Fairgrounds & Event Center",
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-09"
+   },
+   "website": "https://venturacountyfair.org",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Yolo County Fair",
+   "kind": "county",
+   "city": "Woodland",
+   "county": "Yolo",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.yolocountyfair.net",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Yuba-Sutter Fair",
+   "kind": "regional",
+   "city": "Yuba City",
+   "county": "Sutter",
+   "venue": "Yuba-Sutter Fairgrounds Event Center",
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "https://ysfair.com",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  },
+  {
+   "name": "Porterville Fair",
+   "kind": "regional",
+   "city": "Porterville",
+   "county": "Tulare",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-13",
+    "end": "2026-05-17"
+   },
+   "website": "https://www.portervillefair.com/",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WesternFairsAssociation&f=2026_California_Fair_Dates_ALL_FAIRS_Even_Non_Members.pdf"
+  },
+  {
+   "name": "Calistoga Ag Fair",
+   "kind": "regional",
+   "city": "Calistoga",
+   "county": "Napa",
+   "venue": "Calistoga Fairgrounds",
+   "next": {
+    "start": "2027-05-29",
+    "end": "2027-05-31"
+   },
+   "last": {
+    "start": "2026-05-23",
+    "end": "2026-05-23"
+   },
+   "website": "https://www.calistogaca.gov/Fairgrounds/Community-Engagement/Calistoga-Ag-Fair",
+   "rides": null,
+   "source": "https://www.cdfa.ca.gov/FairsAndExpositions/Fair_Information/Fair_Dates_and_Information.asp"
+  }
+ ]
+}

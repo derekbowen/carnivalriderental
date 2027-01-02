@@ -1,0 +1,363 @@
+{
+ "state": "az",
+ "sources": [
+  {
+   "url": "https://arizonafairs.com/fairs",
+   "what": "Arizona Fairs Association fair list",
+   "count": 18
+  },
+  {
+   "url": "https://ostrichfestival.com",
+   "what": "festival site",
+   "count": 1
+  },
+  {
+   "url": "https://willcoxrexallendays.com",
+   "what": "festival site",
+   "count": 1
+  },
+  {
+   "url": "https://www.golakehavasu.com",
+   "what": "city tourism page",
+   "count": 1
+  },
+  {
+   "url": "https://tix.wwmfest.com",
+   "what": "festival ticket page",
+   "count": 1
+  }
+ ],
+ "notes": "Maricopa County Fair runs two weekends (April 2-4 and 8-11). azstatefair.com refused automated visits, so no 2027 State Fair date. Tribal fairs (Navajo Nation and others) and county-by-county rides not confirmed.",
+ "fairs": [
+  {
+   "name": "Apache County Fair",
+   "kind": "county",
+   "city": "St. Johns",
+   "county": "Apache",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-29"
+   },
+   "website": "https://apachecountyfair.org",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Arizona State Fair",
+   "kind": "state",
+   "city": "Phoenix",
+   "county": "Maricopa",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-11-01"
+   },
+   "website": "https://azstatefair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Cochise County Fair",
+   "kind": "county",
+   "city": "Douglas",
+   "county": "Cochise",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Coconino County Fair",
+   "kind": "county",
+   "city": "Flagstaff",
+   "county": "Coconino",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "https://coconinocountyfair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Gila County Fair",
+   "kind": "county",
+   "city": "Globe",
+   "county": "Gila",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-12"
+   },
+   "website": "https://gilacountyfair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Graham County Fair",
+   "kind": "county",
+   "city": "Safford",
+   "county": "Graham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-11"
+   },
+   "website": "https://graham.az.gov",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Greenlee County Fair",
+   "kind": "county",
+   "city": "Duncan",
+   "county": "Greenlee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Mohave County Fair",
+   "kind": "county",
+   "city": "Kingman",
+   "county": "Mohave",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://mcfafairgrounds.org",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Navajo County Fair",
+   "kind": "county",
+   "city": "Holbrook",
+   "county": "Navajo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": "https://navajocountyfair.net",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Northern Gila County Fair",
+   "kind": "regional",
+   "city": "Payson",
+   "county": "Gila",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-03"
+   },
+   "website": "https://ngcfair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Santa Cruz County Fair",
+   "kind": "county",
+   "city": "Sonoita",
+   "county": "Santa Cruz",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://sonoitafairgrounds.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Yavapai County Fair",
+   "kind": "county",
+   "city": "Chino Valley",
+   "county": "Yavapai",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://yavapaifair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "La Paz County Fair",
+   "kind": "county",
+   "city": "Parker",
+   "county": "La Paz",
+   "venue": null,
+   "next": {
+    "start": "2027-03-11",
+    "end": "2027-03-13"
+   },
+   "last": null,
+   "website": "https://lapazcountyfair.org",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Maricopa County Fair",
+   "kind": "county",
+   "city": "Phoenix",
+   "county": "Maricopa",
+   "venue": null,
+   "next": {
+    "start": "2027-04-02",
+    "end": "2027-04-11"
+   },
+   "last": null,
+   "website": "https://maricopacountyfair.org",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Pima County Fair",
+   "kind": "county",
+   "city": "Tucson",
+   "county": "Pima",
+   "venue": null,
+   "next": {
+    "start": "2027-04-15",
+    "end": "2027-04-25"
+   },
+   "last": null,
+   "website": "https://pimacountyfair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Pinal County Fair",
+   "kind": "county",
+   "city": "Casa Grande",
+   "county": "Pinal",
+   "venue": null,
+   "next": {
+    "start": "2027-03-17",
+    "end": "2027-03-21"
+   },
+   "last": null,
+   "website": "https://pinalfairgrounds.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Verde Valley Fair",
+   "kind": "regional",
+   "city": "Cottonwood",
+   "county": "Yavapai",
+   "venue": null,
+   "next": {
+    "start": "2027-04-28",
+    "end": "2027-05-02"
+   },
+   "last": null,
+   "website": "https://vvfair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Yuma County Fair",
+   "kind": "county",
+   "city": "Yuma",
+   "county": "Yuma",
+   "venue": null,
+   "next": {
+    "start": "2027-03-30",
+    "end": "2027-04-04"
+   },
+   "last": null,
+   "website": "https://yumafair.com",
+   "rides": null,
+   "source": "https://arizonafairs.com/fairs"
+  },
+  {
+   "name": "Chandler Chamber Ostrich Festival",
+   "kind": "festival",
+   "city": "Chandler",
+   "county": "Maricopa",
+   "venue": "Rawhide Western Town & Event Center",
+   "next": {
+    "start": "2027-03-12",
+    "end": "2027-03-21"
+   },
+   "last": null,
+   "website": "https://ostrichfestival.com",
+   "rides": true,
+   "source": "https://ostrichfestival.com"
+  },
+  {
+   "name": "Rex Allen Days",
+   "kind": "festival",
+   "city": "Willcox",
+   "county": "Cochise",
+   "venue": null,
+   "next": {
+    "start": "2027-09-30",
+    "end": "2027-10-03"
+   },
+   "last": null,
+   "website": "https://willcoxrexallendays.com",
+   "rides": true,
+   "source": "https://willcoxrexallendays.com"
+  },
+  {
+   "name": "Havasu Balloon Festival & Fair",
+   "kind": "festival",
+   "city": "Lake Havasu City",
+   "county": "Mohave",
+   "venue": "Lake Havasu State Park",
+   "next": {
+    "start": "2027-01-21",
+    "end": "2027-01-24"
+   },
+   "last": null,
+   "website": "https://www.golakehavasu.com/events/annual-event-calendar/balloon-festival/",
+   "rides": true,
+   "source": "https://www.golakehavasu.com/events/annual-event-calendar/balloon-festival/"
+  },
+  {
+   "name": "Wild West Music Fest",
+   "kind": "festival",
+   "city": "Maricopa",
+   "county": "Pinal",
+   "venue": "Copper Sky Regional Park",
+   "next": {
+    "start": "2027-04-02",
+    "end": "2027-04-04"
+   },
+   "last": null,
+   "website": "https://wwmfest.com",
+   "rides": true,
+   "source": "https://tix.wwmfest.com"
+  }
+ ]
+}

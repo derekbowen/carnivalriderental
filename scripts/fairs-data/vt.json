@@ -1,0 +1,193 @@
+{
+ "state": "vt",
+ "sources": [
+  {
+   "url": "https://www.vtnhfairs.org/copy-of-fairs",
+   "what": "Vermont & New Hampshire Fair Association 2026 fair list",
+   "count": 12
+  }
+ ],
+ "notes": "Few 2027 dates posted yet. Franklin County Field Days site shows summer 2026 canceled. Deerfield Valley and Guilford fairs have no published dates. Maple and dairy festivals not checked for a carnival.",
+ "fairs": [
+  {
+   "name": "The Bradford Fair",
+   "kind": "regional",
+   "city": "Bradford",
+   "county": "Orange",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.bradfordfair.org/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Lamoille County Field Days",
+   "kind": "county",
+   "city": "Johnson",
+   "county": "Lamoille",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-19"
+   },
+   "website": "https://lamoillefielddays.com/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Deerfield Valley Farmers' Day",
+   "kind": "regional",
+   "city": "Wilmington",
+   "county": "Windham",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "http://www.dvfair.com/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Franklin County Field Days",
+   "kind": "county",
+   "city": "St. Albans",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.franklincountyfielddays.org/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Addison County Fair & Field Days",
+   "kind": "county",
+   "city": "New Haven",
+   "county": "Addison",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.addisoncountyfielddays.com/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Vermont State Fair",
+   "kind": "state",
+   "city": "Rutland",
+   "county": "Rutland",
+   "venue": "Vermont State Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.vermontstatefair.org/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Caledonia County Fair",
+   "kind": "county",
+   "city": "Lyndonville",
+   "county": "Caledonia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": "https://caledoniacountyfair.com/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Bondville Fair",
+   "kind": "regional",
+   "city": "Bondville",
+   "county": "Bennington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-08-30"
+   },
+   "website": "https://bondvillefair.org/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Champlain Valley Fair",
+   "kind": "regional",
+   "city": "Essex Junction",
+   "county": "Chittenden",
+   "venue": "Champlain Valley Exposition",
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-06"
+   },
+   "website": "https://champlainvalleyfair.org/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Guilford Fair",
+   "kind": "regional",
+   "city": "Guilford",
+   "county": "Windham",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "http://www.guilfordfairvermont.com/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "Orleans County Fair",
+   "kind": "county",
+   "city": "Barton",
+   "county": "Orleans",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.orleanscountyfair.net/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  },
+  {
+   "name": "The Tunbridge Fair",
+   "kind": "regional",
+   "city": "Tunbridge",
+   "county": "Orange",
+   "venue": null,
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.tunbridgeworldsfair.com/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs"
+  }
+ ]
+}

@@ -1,0 +1,978 @@
+{
+ "state": "ar",
+ "sources": [
+  {
+   "url": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows",
+   "what": "Governor press release listing fair associations in the Fair Funding Program (names)",
+   "count": 58
+  },
+  {
+   "url": "https://www.arcofair.org/",
+   "what": "fair sites and local pages used for dates, one per fair (first shown). Names also checked against the Arkansas Fair Managers Association directory (https://www.arkansasfairmanagers.com/fair-directory)",
+   "count": 18
+  }
+ ],
+ "notes": "Names are complete from the official funding list, but most county fairs have no town or dates: agriculture.arkansas.gov refuses automated visits and no other official dated list was found.",
+ "fairs": [
+  {
+   "name": "Arkansas County Fair",
+   "kind": "county",
+   "city": "DeWitt",
+   "county": "Arkansas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "https://arcofair.org/",
+   "rides": true,
+   "source": "https://www.arcofair.org/"
+  },
+  {
+   "name": "Ashley County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Ashley",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Baxter County Fair",
+   "kind": "county",
+   "city": "Mountain Home",
+   "county": "Baxter",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://baxtercountyfair.org/",
+   "rides": true,
+   "source": "https://baxtercountyfair.org/"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Benton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Boone County Fair",
+   "kind": "county",
+   "city": "Harrison",
+   "county": "Boone",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Bradley County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Bradley",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Calhoun County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Calhoun",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Carroll",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Chicot County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Chicot",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Arkadelphia",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://arkadelphian.com/2026/09/11/stars-stripes-carnival-lights-clark-county-fair-sets-2026-dates"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Clay",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Cleburne County Fair",
+   "kind": "county",
+   "city": "Heber Springs",
+   "county": "Cleburne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.cleburnecountyar.com/county-fair",
+   "rides": null,
+   "source": "https://www.cleburnecountyar.com/county-fair"
+  },
+  {
+   "name": "Cleveland County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Cleveland",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Columbia County Fair",
+   "kind": "county",
+   "city": "Magnolia",
+   "county": "Columbia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-21",
+    "end": "2026-09-26"
+   },
+   "website": "https://columbiacountyarfair.com/",
+   "rides": null,
+   "source": "https://columbiacountyarfair.com/"
+  },
+  {
+   "name": "Conway County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Conway",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Crawford",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Dallas County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Dallas",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Drew County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Drew",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Faulkner County Fair",
+   "kind": "county",
+   "city": "Conway",
+   "county": "Faulkner",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.fcso.ar.gov/press-releases/faulkner-county-fair-parade-2026"
+  },
+  {
+   "name": "Fulton County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Fulton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Garland County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Garland",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Greene County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Greene",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Hempstead County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Hempstead",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Hot Spring County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Hot Spring",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Howard County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Howard",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Independence County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Independence",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Izard County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Izard",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Johnson County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Johnson",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Lafayette County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lafayette",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Lawrence County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Little River County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Little River",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Lonoke County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lonoke",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Miller County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Miller",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Mississippi County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Mississippi",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Nevada County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Nevada",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Newton County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Newton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Ouachita County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Ouachita",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Perry County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Pike",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Poinsett County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Poinsett",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Polk County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Polk",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Pope County Fair",
+   "kind": "county",
+   "city": "Russellville",
+   "county": "Pope",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "https://popecountyfair.com/",
+   "rides": true,
+   "source": "https://popecountyfair.com/"
+  },
+  {
+   "name": "Randolph County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Randolph",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Saline County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Saline",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Scott County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Scott",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Searcy County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Searcy",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Sevier County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sevier",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Sharp County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sharp",
+   "venue": null,
+   "next": {
+    "start": "2027-07-05",
+    "end": "2027-07-10"
+   },
+   "last": null,
+   "website": "https://www.sharpcountyfair.org/",
+   "rides": null,
+   "source": "https://www.sharpcountyfair.org/"
+  },
+  {
+   "name": "St. Francis County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "St. Francis",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Stone County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Stone",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Logan County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Logan",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Prairie County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Prairie",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": "El Dorado",
+   "county": "Union",
+   "venue": "Union County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://myunioncountyarfair.com/",
+   "rides": true,
+   "source": "https://myunioncountyarfair.com/schedule"
+  },
+  {
+   "name": "Van Buren County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Van Buren",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Fayetteville",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.mywashcofair.com/",
+   "rides": null,
+   "source": "https://www.mywashcofair.com/"
+  },
+  {
+   "name": "White County Fair",
+   "kind": "county",
+   "city": "Searcy",
+   "county": "White",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "https://whitecountyfairgrounds.org/",
+   "rides": true,
+   "source": "https://whitecountyfairgrounds.org/event/white-county-fair"
+  },
+  {
+   "name": "Yell County Free Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Yell",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "North Franklin County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "South Franklin County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "South Logan County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Logan",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "South Sebastian County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sebastian",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Three County Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Tri County Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Arkansas State Fair",
+   "kind": "state",
+   "city": "Little Rock",
+   "county": "Pulaski",
+   "venue": "Arkansas State Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-25"
+   },
+   "website": "https://arkansasstatefair.com/",
+   "rides": true,
+   "source": "https://arkansasstatefair.com/"
+  },
+  {
+   "name": "Arkansas-Oklahoma State Fair",
+   "kind": "regional",
+   "city": "Fort Smith",
+   "county": "Sebastian",
+   "venue": "Kay Rodgers Park",
+   "next": null,
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-03"
+   },
+   "website": "https://arkansasoklahomafair.com/",
+   "rides": null,
+   "source": "https://discoverfortsmith.com/event/ar-ok-state-fair/2219"
+  },
+  {
+   "name": "Four States Fair",
+   "kind": "regional",
+   "city": "Texarkana",
+   "county": "Miller",
+   "venue": null,
+   "next": {
+    "start": "2027-04-02",
+    "end": "2027-04-11"
+   },
+   "last": null,
+   "website": "https://www.fourstatesfair.com/",
+   "rides": null,
+   "source": "https://fourstatesfair.com/p/getinvolved/vendor-application"
+  },
+  {
+   "name": "Northeast Arkansas District Fair",
+   "kind": "regional",
+   "city": "Jonesboro",
+   "county": "Craighead",
+   "venue": "NEA District Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-10-03"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://jonesboroar.gov/calendar.aspx?day=26&month=9&view=list&year=2026"
+  },
+  {
+   "name": "Northwest Arkansas District Fair",
+   "kind": "regional",
+   "city": "Harrison",
+   "county": "Boone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-04",
+    "end": "2026-10-10"
+   },
+   "website": "https://northwestarkansasdistrictfair.com/",
+   "rides": null,
+   "source": "https://northwestarkansasdistrictfair.com/plan-your-visit"
+  },
+  {
+   "name": "Southwest Arkansas District Fair",
+   "kind": "regional",
+   "city": "Hope",
+   "county": "Hempstead",
+   "venue": "Hope Fair Park",
+   "next": null,
+   "last": {
+    "start": "2026-09-29",
+    "end": "2026-10-03"
+   },
+   "website": "http://www.southwestarkansasdistrictlivestockshow.com/",
+   "rides": null,
+   "source": "http://www.southwestarkansasdistrictlivestockshow.com/"
+  },
+  {
+   "name": "North Central Arkansas District Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  },
+  {
+   "name": "Southeast Arkansas District Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-1-4-million-in-funding-for-fairs-and-livestock-shows"
+  }
+ ]
+}

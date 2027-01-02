@@ -1,0 +1,1020 @@
+{
+ "state": "mo",
+ "sources": [
+  {
+   "url": "https://www.mofairs.org/",
+   "what": "Missouri Association of Fairs and Festivals event calendar (member fairs only)",
+   "count": 36
+  },
+  {
+   "url": "https://extension.missouri.edu/",
+   "what": "Fair sites, MU Extension, city and local pages found by search",
+   "count": 35
+  }
+ ],
+ "notes": "Incomplete: no statewide list exists (association member directory needs a login); many county and youth fairs are missing, 2027 dates are rarely published, carnival festivals are only a sample.",
+ "fairs": [
+  {
+   "name": "NEMO Fair",
+   "kind": "regional",
+   "city": "Kirksville",
+   "county": "Adair",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://nemofair.net/",
+   "rides": true,
+   "source": "https://nemofair.net/2026-nemo-fair"
+  },
+  {
+   "name": "Atchison County Fair",
+   "kind": "county",
+   "city": "Rock Port",
+   "county": "Atchison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "https://atchisoncountyfair.org/",
+   "rides": null,
+   "source": "https://farmerpublishing.com/2026/12/29/weigh-in-for-4-h-and-ffa-market-beef-cattle-jan-9"
+  },
+  {
+   "name": "Barry County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Barry",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://barrycountymofair.com/",
+   "rides": null,
+   "source": "https://barrycountymofair.com/fair-book-schedule"
+  },
+  {
+   "name": "Lamar Free Fair",
+   "kind": "regional",
+   "city": "Lamar",
+   "county": "Barton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.bartoncounty.com/fair",
+   "rides": true,
+   "source": "https://www.bartoncounty.com/fair"
+  },
+  {
+   "name": "Cole Camp Fair",
+   "kind": "regional",
+   "city": "Cole Camp",
+   "county": "Benton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/cole-camp-"
+  },
+  {
+   "name": "Boone County Fair",
+   "kind": "county",
+   "city": "Columbia",
+   "county": "Boone",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://theboonecountyfair.com/",
+   "rides": true,
+   "source": "https://theboonecountyfair.com/"
+  },
+  {
+   "name": "Mokane Worlds Fair",
+   "kind": "regional",
+   "city": "Mokane",
+   "county": "Callaway",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-06"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2019/mokane-worlds-fair"
+  },
+  {
+   "name": "Southeast Missouri District Fair",
+   "kind": "regional",
+   "city": "Cape Girardeau",
+   "county": "Cape Girardeau",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.semofair.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2014/southeast-missouri-district-fair2"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Carrollton",
+   "county": "Carroll",
+   "venue": "Carroll County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/"
+  },
+  {
+   "name": "Cass County Fair",
+   "kind": "county",
+   "city": "Pleasant Hill",
+   "county": "Cass",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-29"
+   },
+   "website": "https://www.casscountyfairmo.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/cass-county-fair"
+  },
+  {
+   "name": "Land of Lakes Youth Fair",
+   "kind": "regional",
+   "city": "El Dorado Springs",
+   "county": "Cedar",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-10"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/land-of-lakes-youth-fair"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Kahoka",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://www.clarkcountyfairkahoka.com/",
+   "rides": null,
+   "source": "https://www.clarkcountyfairkahoka.com/"
+  },
+  {
+   "name": "Clinton County Youth Fair",
+   "kind": "county",
+   "city": "Plattsburg",
+   "county": "Clinton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-19",
+    "end": "2026-06-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.missouri.edu/events/clinton-county-youth-fair"
+  },
+  {
+   "name": "Jefferson City Jaycees Cole County Fair",
+   "kind": "county",
+   "city": "Jefferson City",
+   "county": "Cole",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2016/jefferson-city-jaycees--cole-county-fair"
+  },
+  {
+   "name": "Cooper County Youth Fair",
+   "kind": "county",
+   "city": "Boonville",
+   "county": "Cooper",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/cooper-county-youth-fair2"
+  },
+  {
+   "name": "Otterville Street Fair",
+   "kind": "regional",
+   "city": "Otterville",
+   "county": "Cooper",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2022/otterville-street-fair"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Cuba",
+   "county": "Crawford",
+   "venue": "Hood Park",
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://crawfordcountyfair.info/",
+   "rides": null,
+   "source": "https://crawfordcountyfair.info/"
+  },
+  {
+   "name": "Dallas County Fair",
+   "kind": "county",
+   "city": "Buffalo",
+   "county": "Dallas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/"
+  },
+  {
+   "name": "Delta Fair",
+   "kind": "regional",
+   "city": "Kennett",
+   "county": "Dunklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-29",
+    "end": "2026-10-03"
+   },
+   "website": "https://deltafairfun.com/",
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/delta-fair2"
+  },
+  {
+   "name": "Washington Town & Country Fair",
+   "kind": "regional",
+   "city": "Washington",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://washmofair.com/",
+   "rides": true,
+   "source": "https://washmofair.com/"
+  },
+  {
+   "name": "Gasconade County Fair",
+   "kind": "county",
+   "city": "Owensville",
+   "county": "Gasconade",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://gasconadecountyfair.com/",
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/gasconade-county-fair2"
+  },
+  {
+   "name": "Ozark Empire Fair",
+   "kind": "regional",
+   "city": "Springfield",
+   "county": "Greene",
+   "venue": "Ozark Empire Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.ozarkempirefair.com/",
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/ozark-empire-fair"
+  },
+  {
+   "name": "North Central Missouri Fair",
+   "kind": "regional",
+   "city": "Trenton",
+   "county": "Grundy",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://visittrentonmo.com/festivals"
+  },
+  {
+   "name": "Northwest Missouri State Fair",
+   "kind": "regional",
+   "city": "Bethany",
+   "county": "Harrison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.nwmostatefair.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/northwest-missouri-state-fair"
+  },
+  {
+   "name": "Howard County Fair",
+   "kind": "county",
+   "city": "Fayette",
+   "county": "Howard",
+   "venue": null,
+   "next": {
+    "start": "2027-06-21",
+    "end": "2027-06-26"
+   },
+   "last": null,
+   "website": "https://hocomofair.com/",
+   "rides": null,
+   "source": "https://hocomofair.com/"
+  },
+  {
+   "name": "Heart of the Ozarks Fair",
+   "kind": "regional",
+   "city": "West Plains",
+   "county": "Howell",
+   "venue": null,
+   "next": {
+    "start": "2027-06-07",
+    "end": "2027-06-12"
+   },
+   "last": {
+    "start": "2026-06-01",
+    "end": "2026-06-06"
+   },
+   "website": "https://heartoftheozarksfair.net/",
+   "rides": null,
+   "source": "https://heartoftheozarksfair.net/"
+  },
+  {
+   "name": "Iron County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Iron",
+   "venue": "Iron County Lions Club Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://kfmo.com/news/iron-county-fair-continues-through-sunday-with-barrel-racing-car-show-and-carnival-fun"
+  },
+  {
+   "name": "SantaCaliGon Days",
+   "kind": "festival",
+   "city": "Independence",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://santacaligon.com/",
+   "rides": true,
+   "source": "https://santacaligon.com/"
+  },
+  {
+   "name": "Arnold Days",
+   "kind": "festival",
+   "city": "Arnold",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://arnoldmo.org/event/arnold-days-2026",
+   "rides": true,
+   "source": "https://arnoldmo.org/event/arnold-days-2026"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Hillsboro",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://jeffersoncountyfair.net/",
+   "rides": true,
+   "source": "https://jeffersoncountyfair.net/fair"
+  },
+  {
+   "name": "Johnson County Fair",
+   "kind": "county",
+   "city": "Warrensburg",
+   "county": "Johnson",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.johnsoncountyfairassociation.com/",
+   "rides": null,
+   "source": "https://www.johnsoncountyfairassociation.com/"
+  },
+  {
+   "name": "Laclede County Fair",
+   "kind": "county",
+   "city": "Lebanon",
+   "county": "Laclede",
+   "venue": null,
+   "next": {
+    "start": "2027-07-10",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "https://www.lacledecountyfair.org/",
+   "rides": null,
+   "source": "https://www.lacledecountyfair.org/"
+  },
+  {
+   "name": "Higginsville Country Fair",
+   "kind": "regional",
+   "city": "Higginsville",
+   "county": "Lafayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.higginsvillecountryfair.com/",
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/higginsville-country-fair"
+  },
+  {
+   "name": "Lawrence County Youth Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2018/lawrence-county-youth-fair"
+  },
+  {
+   "name": "Lewis County Agricultural Fair",
+   "kind": "county",
+   "city": "Lewistown",
+   "county": "Lewis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://lewiscountyfair.wixsite.com/lewiscountyfair",
+   "rides": null,
+   "source": "https://lewiscountyfair.wixsite.com/lewiscountyfair"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Troy",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.lincolncountyfair.net/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/lincoln-county-fair"
+  },
+  {
+   "name": "Livingston County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Chillicothe",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/livingston-county-fair"
+  },
+  {
+   "name": "Macon Town & Country Fair",
+   "kind": "regional",
+   "city": "Macon",
+   "county": "Macon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-05",
+    "end": "2026-07-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/macon-town--country-fair-"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Fredericktown",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.madisoncountyfairmo.com/",
+   "rides": null,
+   "source": "https://www.madisoncountyfairmo.com/"
+  },
+  {
+   "name": "Belle Community Fair",
+   "kind": "regional",
+   "city": "Belle",
+   "county": "Maries",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Palmyra",
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://marioncountymofair.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2021/marion-county-fair"
+  },
+  {
+   "name": "McDonald County Fair",
+   "kind": "county",
+   "city": "Anderson",
+   "county": "McDonald",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-18"
+   },
+   "website": "https://mcmofair.com/",
+   "rides": null,
+   "source": "https://mcmofair.com/"
+  },
+  {
+   "name": "Miller County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Miller",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": "https://millercountyfair.com/",
+   "rides": true,
+   "source": "https://millercountyfair.com/ticket-information"
+  },
+  {
+   "name": "Moniteau County Fair",
+   "kind": "county",
+   "city": "California",
+   "county": "Moniteau",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2016/moniteau-county-fair"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": "Montgomery City",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.montgomerycountyfair.org/",
+   "rides": true,
+   "source": "https://www.montgomerycountyfair.org/"
+  },
+  {
+   "name": "Stover Fair",
+   "kind": "regional",
+   "city": "Stover",
+   "county": "Morgan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.stovefair.org/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/stover-fair"
+  },
+  {
+   "name": "Nodaway County Fair",
+   "kind": "county",
+   "city": "Maryville",
+   "county": "Nodaway",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.nodcofair.org/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/nodaway-county-fair"
+  },
+  {
+   "name": "Osage County Fair",
+   "kind": "county",
+   "city": "Linn",
+   "county": "Osage",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/osage-county-fair2"
+  },
+  {
+   "name": "Missouri State Fair",
+   "kind": "state",
+   "city": "Sedalia",
+   "county": "Pettis",
+   "venue": "Missouri State Fairgrounds",
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-23"
+   },
+   "website": "https://mostatefair.com/",
+   "rides": true,
+   "source": "https://mostatefair.com/"
+  },
+  {
+   "name": "Phelps County Fair",
+   "kind": "county",
+   "city": "Rolla",
+   "county": "Phelps",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/phelps-county-fair2"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": "Bowling Green",
+   "county": "Pike",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://pikecountyfair.org/",
+   "rides": true,
+   "source": "https://pikecountyfair.org/"
+  },
+  {
+   "name": "Platte County Fair",
+   "kind": "county",
+   "city": "Platte City",
+   "county": "Platte",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.plattecountyfair.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/platte-county-fair"
+  },
+  {
+   "name": "Pulaski County Regional Fair",
+   "kind": "county",
+   "city": "St. Robert",
+   "county": "Pulaski",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.pulaskicountyregionalfair.com/",
+   "rides": true,
+   "source": "https://www.pulaskicountyregionalfair.com/"
+  },
+  {
+   "name": "Putnam County Fair",
+   "kind": "county",
+   "city": "Unionville",
+   "county": "Putnam",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": "https://putnamcountyfairunionvillemo.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/putnam-county-fair"
+  },
+  {
+   "name": "Randolph County Fair",
+   "kind": "county",
+   "city": "Moberly",
+   "county": "Randolph",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.randolphcountymofair.com/",
+   "rides": null,
+   "source": "https://www.randolphcountymofair.com/"
+  },
+  {
+   "name": "Ray County Fair",
+   "kind": "county",
+   "city": "Richmond",
+   "county": "Ray",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.missouri.edu/events/ray-county-fair"
+  },
+  {
+   "name": "Ripley County Fair",
+   "kind": "county",
+   "city": "Doniphan",
+   "county": "Ripley",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/"
+  },
+  {
+   "name": "Saline County Fair",
+   "kind": "county",
+   "city": "Marshall",
+   "county": "Saline",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.salinecountymofairgrounds.org/",
+   "rides": null,
+   "source": "https://salinecountymofairgrounds.org/"
+  },
+  {
+   "name": "Scotland County Fair",
+   "kind": "county",
+   "city": "Memphis",
+   "county": "Scotland",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/scotland-county-fair"
+  },
+  {
+   "name": "St. Charles County Fair",
+   "kind": "county",
+   "city": "Wentzville",
+   "county": "St. Charles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.stcharlescofair.org/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/st-charles-county-fair"
+  },
+  {
+   "name": "Wentzville Days",
+   "kind": "festival",
+   "city": "Wentzville",
+   "county": "St. Charles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-15",
+    "end": "2026-05-17"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://wentzvillemo.gov/parks-and-recreation/activities-and-events/special-events/wentzville-days"
+  },
+  {
+   "name": "St. Francois County Fair",
+   "kind": "county",
+   "city": "Farmington",
+   "county": "St. Francois",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": "https://sfcfairgrounds.org/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/st-francois-county-fair"
+  },
+  {
+   "name": "Ballwin Days",
+   "kind": "festival",
+   "city": "Ballwin",
+   "county": "St. Louis",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://ballwin.mo.us/165/Ballwin-Days",
+   "rides": true,
+   "source": "https://ballwin.mo.us/165/Ballwin-Days"
+  },
+  {
+   "name": "Ste. Genevieve County Fair",
+   "kind": "county",
+   "city": "Ste. Genevieve",
+   "county": "Ste. Genevieve",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.stegenevievecountyfair.com/",
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/ste-genevieve-county-fair2"
+  },
+  {
+   "name": "Stoddard County Fair",
+   "kind": "county",
+   "city": "Dexter",
+   "county": "Stoddard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.stoddardcountyfair.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/stoddard-county-fair"
+  },
+  {
+   "name": "Crane Broiler Festival",
+   "kind": "festival",
+   "city": "Crane",
+   "county": "Stone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://visittablerocklake.com/crane-broiler-festival"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Warrenton",
+   "county": "Warren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-27"
+   },
+   "website": "https://warrencountyfairgrounds.com/",
+   "rides": true,
+   "source": "https://warrencountyfairgrounds.com/"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Potosi",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.washingtoncountyfair-mo.com/",
+   "rides": true,
+   "source": "https://www.mofairs.org/events/2017/washington-county-fair"
+  },
+  {
+   "name": "Webster County Fair",
+   "kind": "county",
+   "city": "Marshfield",
+   "county": "Webster",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-30",
+    "end": "2026-07-04"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.mofairs.org/events/2017/webster-county-fair"
+  }
+ ]
+}

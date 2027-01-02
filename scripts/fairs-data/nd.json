@@ -1,0 +1,240 @@
+{
+ "state": "nd",
+ "sources": [
+  {
+   "url": "https://www.rmaf.net/events/",
+   "what": "Rocky Mountain Association of Fairs event pages",
+   "count": 4
+  },
+  {
+   "url": "https://ndsu.edu/",
+   "what": "NDSU county extension newsletter",
+   "count": 1
+  },
+  {
+   "url": "https://grandforksfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://wellscountyfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://piercecountyfairrugby.com",
+   "what": "fair website",
+   "count": 1
+  }
+ ],
+ "notes": "No usable state list; dates come from fair sites, RMAF and the Heartland association. Not covered (no current official source): Barnes, Benson, Cavalier, Emmons, LaMoure, Logan, McHenry, Nelson, Richland, Rolette, Steele, Towner, Traill and other county fairs.",
+ "fairs": [
+  {
+   "name": "North Dakota State Fair",
+   "kind": "state",
+   "city": "Minot",
+   "county": "Ward",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "https://ndstatefair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/north-dakota-state-fair"
+  },
+  {
+   "name": "Red River Valley Fair",
+   "kind": "regional",
+   "city": "West Fargo",
+   "county": "Cass",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-03",
+    "end": "2026-07-12"
+   },
+   "website": "https://redrivervalleyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/red-river-valley-fair2"
+  },
+  {
+   "name": "Greater Grand Forks Fair",
+   "kind": "regional",
+   "city": "Grand Forks",
+   "county": "Grand Forks",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-21"
+   },
+   "website": "https://grandforksfair.com",
+   "rides": true,
+   "source": "https://grandforksfair.com"
+  },
+  {
+   "name": "Stutsman County Fair",
+   "kind": "county",
+   "city": "Jamestown",
+   "county": "Stutsman",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://stutsmancountyfair.com",
+   "rides": null,
+   "source": "https://stutsmancountyfair.com"
+  },
+  {
+   "name": "Stark County Fair",
+   "kind": "county",
+   "city": "Dickinson",
+   "county": "Stark",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://roughriderdaysfair.com",
+   "rides": null,
+   "source": "https://roughriderdaysfair.com"
+  },
+  {
+   "name": "McKenzie County Fair",
+   "kind": "county",
+   "city": "Watford City",
+   "county": "McKenzie",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-20"
+   },
+   "website": "https://mckenziecountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/mckenzie-county-fair"
+  },
+  {
+   "name": "Dunn County Fair",
+   "kind": "county",
+   "city": "Killdeer",
+   "county": "Dunn",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/dunn-county-fair"
+  },
+  {
+   "name": "Wells County Fair",
+   "kind": "county",
+   "city": "Fessenden",
+   "county": "Wells",
+   "venue": null,
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "https://wellscountyfair.com",
+   "rides": null,
+   "source": "https://wellscountyfair.com"
+  },
+  {
+   "name": "Pierce County Fair",
+   "kind": "county",
+   "city": "Rugby",
+   "county": "Pierce",
+   "venue": null,
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "https://piercecountyfairrugby.com",
+   "rides": null,
+   "source": "https://piercecountyfairrugby.com"
+  },
+  {
+   "name": "Bowman County Fair",
+   "kind": "county",
+   "city": "Bowman",
+   "county": "Bowman",
+   "venue": null,
+   "next": null,
+   "last": [
+    "2026-08-06",
+    "2026-08-09"
+   ],
+   "website": "https://bowmancofair.com",
+   "rides": null,
+   "source": "https://bowmancofair.com"
+  },
+  {
+   "name": "Morton County Fair",
+   "kind": "county",
+   "city": "New Salem",
+   "county": "Morton",
+   "venue": null,
+   "next": null,
+   "last": [
+    "2026-07-29",
+    "2026-08-02"
+   ],
+   "website": "https://mortoncountyfair.com",
+   "rides": null,
+   "source": "https://mortoncountyfair.com"
+  },
+  {
+   "name": "Mercer County Fair",
+   "kind": "county",
+   "city": "Beulah",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": [
+    "2026-06-25",
+    "2026-06-28"
+   ],
+   "website": "https://mercercountyfair.com",
+   "rides": null,
+   "source": "https://mercercountyfair.com"
+  },
+  {
+   "name": "Renville County Fair",
+   "kind": "county",
+   "city": "Mohall",
+   "county": "Renville",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://ndsu.edu/agriculture/sites/default/files/2026-03/March%202026%20Newsletter1.pdf"
+  }
+ ]
+}

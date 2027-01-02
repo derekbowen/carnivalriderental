@@ -1,0 +1,1252 @@
+{
+ "state": "mi",
+ "sources": [
+  {
+   "url": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition",
+   "what": "MDARD fair inspection list (official fair names by county)",
+   "count": 23
+  },
+  {
+   "url": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf",
+   "what": "MDARD FY2025 county fair grant report (official names)",
+   "count": 24
+  },
+  {
+   "url": "https://michigan.gov/mdard/about/media/pressreleases/2026/05/07/mdard-announces-525000-of-grants-to-support-county-fairs-and-expositions",
+   "what": "MDARD 2026 grant release (Upper Peninsula State Fair)",
+   "count": 1
+  },
+  {
+   "url": "https://www.michigan.gov/mdard",
+   "what": "fairs' own websites, dates, towns and rides (per-fair URL in each source field)",
+   "count": 35
+  }
+ ],
+ "notes": "Michigan fair association site refuses automated visits, so it was not used. Fairs whose own sites refuse visits have no dates. Not included for lack of an official or own-site source: Benzie, Crawford, Keweenaw, Lake, Leelanau, Oscoda, Presque Isle, Roscommon, Ontonagon county fairs. Few festivals checked.",
+ "fairs": [
+  {
+   "name": "Alcona County Fair",
+   "kind": "county",
+   "city": "Lincoln",
+   "county": "Alcona",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://alconacountyfair.com",
+   "rides": true,
+   "source": "https://alconacountyfair.com"
+  },
+  {
+   "name": "Alger County Fair",
+   "kind": "county",
+   "city": "Chatham",
+   "county": "Alger",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.algercountyfair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Allegan County Fair",
+   "kind": "county",
+   "city": "Allegan",
+   "county": "Allegan",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": "https://allegancountyfair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Alpena County Fair",
+   "kind": "county",
+   "city": "Alpena",
+   "county": "Alpena",
+   "venue": null,
+   "next": {
+    "start": "2027-08-14",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.alpenafair.org",
+   "rides": true,
+   "source": "https://www.alpenafair.org"
+  },
+  {
+   "name": "Antrim County Fair",
+   "kind": "county",
+   "city": "Bellaire",
+   "county": "Antrim",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.antrimcountyfair.org",
+   "rides": null,
+   "source": "https://www.antrimcountyfair.org"
+  },
+  {
+   "name": "Arenac County Fair",
+   "kind": "county",
+   "city": "Standish",
+   "county": "Arenac",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.arenaccountyfair.com",
+   "rides": true,
+   "source": "https://www.arenaccountyfair.com"
+  },
+  {
+   "name": "Baraga County Fair",
+   "kind": "county",
+   "city": "Pelkie",
+   "county": "Baraga",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.baragacountyfair.org",
+   "rides": true,
+   "source": "https://www.baragacountyfair.org"
+  },
+  {
+   "name": "Barry County Fair",
+   "kind": "county",
+   "city": "Hastings",
+   "county": "Barry",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.barryexpocenter.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Bay County Fair and Youth Exposition",
+   "kind": "county",
+   "city": "Bay City",
+   "county": "Bay",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://baycountyfair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Berrien County Youth Fair",
+   "kind": "county",
+   "city": "Berrien Springs",
+   "county": "Berrien",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://bcyf.us",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Branch County Fair",
+   "kind": "county",
+   "city": "Coldwater",
+   "county": "Branch",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.branchfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Berlin Fair",
+   "kind": "regional",
+   "city": "Marne",
+   "county": "Ottawa",
+   "venue": null,
+   "next": {
+    "start": "2027-07-05",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "https://berlinfair.org",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Calhoun County Fair",
+   "kind": "county",
+   "city": "Marshall",
+   "county": "Calhoun",
+   "venue": null,
+   "next": {
+    "start": "2027-08-15",
+    "end": "2027-08-21"
+   },
+   "last": null,
+   "website": "https://calhouncountyfairgrounds.com/calhoun-county-fair/",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Cass County Fair",
+   "kind": "county",
+   "city": "Cassopolis",
+   "county": "Cass",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://mycasscountyfair.com",
+   "rides": true,
+   "source": "https://mycasscountyfair.com"
+  },
+  {
+   "name": "Emmet-Charlevoix County Fair",
+   "kind": "county",
+   "city": "Petoskey",
+   "county": "Emmet",
+   "venue": null,
+   "next": {
+    "start": "2027-08-22",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-30"
+   },
+   "website": "https://emmetchxfair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Cheboygan County Fair",
+   "kind": "county",
+   "city": "Cheboygan",
+   "county": "Cheboygan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.cheboyganfair.com",
+   "rides": true,
+   "source": "https://www.cheboyganfair.com"
+  },
+  {
+   "name": "Chippewa County Fair",
+   "kind": "county",
+   "city": "Kinross",
+   "county": "Chippewa",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-30",
+    "end": "2026-09-06"
+   },
+   "website": "https://www.chippewafair.com",
+   "rides": true,
+   "source": "https://www.chippewafair.com"
+  },
+  {
+   "name": "Clare County Fair",
+   "kind": "county",
+   "city": "Harrison",
+   "county": "Clare",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.clarecountyfair.org",
+   "rides": null,
+   "source": "https://www.clarecountyfair.org"
+  },
+  {
+   "name": "Dickinson County Fair",
+   "kind": "county",
+   "city": "Norway",
+   "county": "Dickinson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.dickinsoncountyfair.com",
+   "rides": true,
+   "source": "https://www.dickinsoncountyfair.com"
+  },
+  {
+   "name": "Eaton County Fair",
+   "kind": "county",
+   "city": "Charlotte",
+   "county": "Eaton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.eatoncountyfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Eastern Michigan State Fair",
+   "kind": "regional",
+   "city": "Imlay City",
+   "county": "Lapeer",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://www.emsf.org",
+   "rides": true,
+   "source": "https://www.emsf.org"
+  },
+  {
+   "name": "Genesee County Fair",
+   "kind": "county",
+   "city": "Mount Morris",
+   "county": "Genesee",
+   "venue": null,
+   "next": {
+    "start": "2027-06-21",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "https://gcf.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Gladwin County Fair",
+   "kind": "county",
+   "city": "Gladwin",
+   "county": "Gladwin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.gladwinfair.com",
+   "rides": null,
+   "source": "https://www.gladwinfair.com"
+  },
+  {
+   "name": "Gogebic County Fair",
+   "kind": "county",
+   "city": "Ironwood",
+   "county": "Gogebic",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://gogebiccountyfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Northwestern Michigan Fair",
+   "kind": "regional",
+   "city": "Traverse City",
+   "county": "Grand Traverse",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.northwesternmichiganfair.net",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Gratiot County Fair for Youth",
+   "kind": "county",
+   "city": "Alma",
+   "county": "Gratiot",
+   "venue": null,
+   "next": {
+    "start": "2027-07-10",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.gcffy.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Hillsdale County Fair",
+   "kind": "county",
+   "city": "Hillsdale",
+   "county": "Hillsdale",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.hillsdalecountyfair.org",
+   "rides": true,
+   "source": "https://www.hillsdalecountyfair.org"
+  },
+  {
+   "name": "Houghton County Fair",
+   "kind": "county",
+   "city": "Hancock",
+   "county": "Houghton",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": null,
+   "website": "https://houghtoncountyfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Hudsonville Community Fair",
+   "kind": "regional",
+   "city": "Hudsonville",
+   "county": "Ottawa",
+   "venue": null,
+   "next": {
+    "start": "2027-08-23",
+    "end": "2027-08-28"
+   },
+   "last": null,
+   "website": "https://hudsonville-fair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Huron Community Fair",
+   "kind": "county",
+   "city": "Caseville",
+   "county": "Huron",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://www.huroncommunityfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Ingham County Fair",
+   "kind": "county",
+   "city": "Mason",
+   "county": "Ingham",
+   "venue": null,
+   "next": [
+    "2027-08-02",
+    "2027-08-07"
+   ],
+   "last": null,
+   "website": "https://fair.ingham.org",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Ionia Free Fair",
+   "kind": "regional",
+   "city": "Ionia",
+   "county": "Ionia",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-25"
+   },
+   "website": "https://ioniafreefair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Iosco County Fair",
+   "kind": "county",
+   "city": "Hale",
+   "county": "Iosco",
+   "venue": null,
+   "next": [
+    "2027-07-26",
+    "2027-07-31"
+   ],
+   "last": null,
+   "website": "https://ioscocountyfair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Iron County Fair",
+   "kind": "county",
+   "city": "Iron River",
+   "county": "Iron",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "https://www.ironcountyfair.org",
+   "rides": true,
+   "source": "https://www.ironcountyfair.org"
+  },
+  {
+   "name": "Isabella County Youth and Farm Fair",
+   "kind": "county",
+   "city": "Mount Pleasant",
+   "county": "Isabella",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.isabellacountyfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Jackson",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.jacksoncountyfair.net",
+   "rides": true,
+   "source": "https://www.jacksoncountyfair.net"
+  },
+  {
+   "name": "Kalamazoo County Fair",
+   "kind": "county",
+   "city": "Kalamazoo",
+   "county": "Kalamazoo",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.kalcounty.gov/399/Kalamazoo-County-Fair",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Kalkaska County Fair",
+   "kind": "county",
+   "city": "Kalkaska",
+   "county": "Kalkaska",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.kalkaskacountyfair.org",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Kent County Youth Fair",
+   "kind": "county",
+   "city": "Lowell",
+   "county": "Kent",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://kcyf.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Lake Odessa Fair",
+   "kind": "regional",
+   "city": "Lake Odessa",
+   "county": "Ionia",
+   "venue": null,
+   "next": [
+    "2027-06-23",
+    "2027-06-27"
+   ],
+   "last": null,
+   "website": "https://www.lakeodessafair.org",
+   "rides": null,
+   "source": "https://www.lakeodessafair.org"
+  },
+  {
+   "name": "Lenawee County Fair",
+   "kind": "county",
+   "city": "Adrian",
+   "county": "Lenawee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://www.lenfair.com",
+   "rides": true,
+   "source": "https://www.lenfair.com"
+  },
+  {
+   "name": "Fowlerville Family Fair",
+   "kind": "county",
+   "city": "Fowlerville",
+   "county": "Livingston",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://www.fowlervillefamilyfair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Luce West Mackinac County Fair",
+   "kind": "county",
+   "city": "Newberry",
+   "county": "Luce",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.lucewestmackfair.com",
+   "rides": null,
+   "source": "https://www.lucewestmackfair.com"
+  },
+  {
+   "name": "Macomb County Fair (Armada Fair)",
+   "kind": "county",
+   "city": "Armada",
+   "county": "Macomb",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "https://www.armadafair.org",
+   "rides": true,
+   "source": "https://www.armadafair.org"
+  },
+  {
+   "name": "Manistee County Fair",
+   "kind": "county",
+   "city": "Onekama",
+   "county": "Manistee",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Marquette County Fair",
+   "kind": "county",
+   "city": "Gwinn",
+   "county": "Marquette",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.marquettecountyfair.org",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Western Michigan Fair",
+   "kind": "county",
+   "city": "Scottville",
+   "county": "Mason",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://masoncountyfairgrounds.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Mecosta County Free Fair",
+   "kind": "county",
+   "city": "Big Rapids",
+   "county": "Mecosta",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://mecostafreefair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Menominee County Fair",
+   "kind": "county",
+   "city": "Stephenson",
+   "county": "Menominee",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.menomineecountyfair.com",
+   "rides": null,
+   "source": "https://www.menomineecountyfair.com"
+  },
+  {
+   "name": "Michigan State Fair",
+   "kind": "state",
+   "city": "Novi",
+   "county": "Oakland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://www.michiganstatefairllc.com",
+   "rides": true,
+   "source": "https://www.michiganstatefairllc.com"
+  },
+  {
+   "name": "Midland County Fair",
+   "kind": "county",
+   "city": "Midland",
+   "county": "Midland",
+   "venue": null,
+   "next": {
+    "start": "2027-08-15",
+    "end": "2027-08-21"
+   },
+   "last": null,
+   "website": "https://www.midlandfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Missaukee Agricultural Youth Show",
+   "kind": "county",
+   "city": "Falmouth",
+   "county": "Missaukee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-30",
+    "end": "2027-08-06"
+   },
+   "last": null,
+   "website": "https://www.missaukeeagriculturalyouthshow.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Milan Fair",
+   "kind": "regional",
+   "city": "Milan",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://milanfair.com",
+   "rides": true,
+   "source": "https://milanfair.com"
+  },
+  {
+   "name": "Monroe County Fair",
+   "kind": "county",
+   "city": "Monroe",
+   "county": "Monroe",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://monroecountyfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Montcalm County 4-H Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Montcalm",
+   "venue": null,
+   "next": {
+    "start": "2027-06-19",
+    "end": "2027-06-26"
+   },
+   "last": null,
+   "website": "https://montcalmcountyfairgrounds.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Montmorency County 4-H Fair",
+   "kind": "county",
+   "city": "Atlanta",
+   "county": "Montmorency",
+   "venue": null,
+   "next": null,
+   "last": [
+    "2026-07-20",
+    "2026-07-25"
+   ],
+   "website": "https://www.mmcfair.org",
+   "rides": null,
+   "source": "https://www.mmcfair.org"
+  },
+  {
+   "name": "Muskegon County Fair",
+   "kind": "county",
+   "city": "Ravenna",
+   "county": "Muskegon",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.muskegonfairgrounds.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Newaygo County Agricultural Fair",
+   "kind": "county",
+   "city": "Fremont",
+   "county": "Newaygo",
+   "venue": null,
+   "next": {
+    "start": "2027-08-07",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://newaygocountyfair.org",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Oakland County Fair",
+   "kind": "county",
+   "city": "Davisburg",
+   "county": "Oakland",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://www.oakfair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Oceana County Fair",
+   "kind": "county",
+   "city": "Hart",
+   "county": "Oceana",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": "https://oceanacountyfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Ogemaw County Fair",
+   "kind": "county",
+   "city": "West Branch",
+   "county": "Ogemaw",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "https://ogemawcountyfair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Osceola County Fair",
+   "kind": "county",
+   "city": "Evart",
+   "county": "Osceola",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://osceolacountyfairgrounds.com",
+   "rides": null,
+   "source": "https://osceolacountyfairgrounds.com"
+  },
+  {
+   "name": "Otsego County Fair",
+   "kind": "county",
+   "city": "Gaylord",
+   "county": "Otsego",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "https://otsegocountyfair.com",
+   "rides": true,
+   "source": "https://otsegocountyfair.com"
+  },
+  {
+   "name": "Ottawa County Fair",
+   "kind": "county",
+   "city": "Holland",
+   "county": "Ottawa",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.ottawacountyfair.com",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Saginaw County Fair",
+   "kind": "county",
+   "city": "Chesaning",
+   "county": "Saginaw",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.saginawcountyfair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Saline Community Fair",
+   "kind": "regional",
+   "city": "Saline",
+   "county": "Washtenaw",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-06"
+   },
+   "website": "https://www.salinefair.org",
+   "rides": true,
+   "source": "https://www.salinefair.org"
+  },
+  {
+   "name": "Chelsea Community Fair",
+   "kind": "regional",
+   "city": "Chelsea",
+   "county": "Washtenaw",
+   "venue": null,
+   "next": {
+    "start": "2027-08-24",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.chelseafair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Manchester Community Fair",
+   "kind": "regional",
+   "city": "Manchester",
+   "county": "Washtenaw",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://manchesterfair.org",
+   "rides": null,
+   "source": "https://manchesterfair.org"
+  },
+  {
+   "name": "Schoolcraft County Fair",
+   "kind": "county",
+   "city": "Manistique",
+   "county": "Schoolcraft",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.schoolcraftfairgrounds.com",
+   "rides": null,
+   "source": "https://www.schoolcraftfairgrounds.com"
+  },
+  {
+   "name": "Shiawassee County Fair",
+   "kind": "county",
+   "city": "Corunna",
+   "county": "Shiawassee",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.shiawasseefair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "St. Clair County 4-H and Youth Fair",
+   "kind": "county",
+   "city": "Goodells",
+   "county": "St. Clair",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.stclaircounty4hfair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "St. Joseph County Grange Fair",
+   "kind": "county",
+   "city": "Centreville",
+   "county": "St. Joseph",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-20",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.sjcgfair.com",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Sanilac County Fair",
+   "kind": "county",
+   "city": "Sandusky",
+   "county": "Sanilac",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://sanilacfair.org",
+   "rides": null,
+   "source": "https://sanilacfair.org"
+  },
+  {
+   "name": "Croswell Fair",
+   "kind": "regional",
+   "city": "Croswell",
+   "county": "Sanilac",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.croswellfair.org",
+   "rides": null,
+   "source": "https://www.croswellfair.org"
+  },
+  {
+   "name": "Marion Fair",
+   "kind": "regional",
+   "city": "Marion",
+   "county": "Osceola",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-14",
+    "end": "2026-06-20"
+   },
+   "website": "https://marionfair.com",
+   "rides": null,
+   "source": "https://marionfair.com"
+  },
+  {
+   "name": "Tuscola County Fair",
+   "kind": "county",
+   "city": "Caro",
+   "county": "Tuscola",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://tuscolacountyfair.org",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Upper Peninsula State Fair",
+   "kind": "state",
+   "city": "Escanaba",
+   "county": "Delta",
+   "venue": null,
+   "next": [
+    "2027-08-16",
+    "2027-08-22"
+   ],
+   "last": null,
+   "website": "https://www.upstatefair.net",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/about/media/pressreleases/2026/05/07/mdard-announces-525000-of-grants-to-support-county-fairs-and-expositions"
+  },
+  {
+   "name": "Van Buren Youth Fair",
+   "kind": "county",
+   "city": "Hartford",
+   "county": "Van Buren",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://www.vanburenyouthfair.com",
+   "rides": true,
+   "source": "https://www.vanburenyouthfair.com"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Belleville",
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://waynecountyfairgrounds.net/wayne-county-fair",
+   "rides": null,
+   "source": "https://michigan.gov/mdard/-/media/Project/Websites/mdard/documents/boilerplate-reports/fy2025/Section-805-County-Fairs-Shows-Exposition-Grants-Letter.pdf"
+  },
+  {
+   "name": "Northern District Fair",
+   "kind": "regional",
+   "city": "Cadillac",
+   "county": "Wexford",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.northerndistrictfair.org",
+   "rides": true,
+   "source": "https://michigan.gov/mdard/licensing/food/countyfairs/fair-inspections-transition"
+  },
+  {
+   "name": "Stalwart Fair",
+   "kind": "regional",
+   "city": "Stalwart",
+   "county": "Chippewa",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.thestalwartfair.com",
+   "rides": null,
+   "source": "https://www.thestalwartfair.com"
+  },
+  {
+   "name": "Tulip Time Festival",
+   "kind": "festival",
+   "city": "Holland",
+   "county": "Ottawa",
+   "venue": null,
+   "next": {
+    "start": "2027-04-30",
+    "end": "2027-05-09"
+   },
+   "last": null,
+   "website": "https://www.tuliptime.com",
+   "rides": true,
+   "source": "https://www.tuliptime.com"
+  },
+  {
+   "name": "Romeo Peach Festival",
+   "kind": "festival",
+   "city": "Romeo",
+   "county": "Macomb",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.romeopeachfestival.com",
+   "rides": true,
+   "source": "https://www.romeopeachfestival.com"
+  }
+ ]
+}

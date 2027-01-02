@@ -1,0 +1,883 @@
+{
+ "state": "ny",
+ "sources": [
+  {
+   "url": "https://www.nyfairs.org/find-that-fair",
+   "what": "NY State Association of Agricultural Fairs 2026 fair schedule",
+   "count": 51
+  }
+ ],
+ "notes": "No 2027 statewide list yet; 2027 dates come from fair sites. Left out Goshen Historic Track and Genesee Valley Breeders (not fairs). Some fair sites could not be read. Festivals with a carnival are a small sample.",
+ "fairs": [
+  {
+   "name": "Afton Fair",
+   "kind": "regional",
+   "city": "Afton",
+   "county": "Chenango",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.theaftonfair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Allegany County Fair",
+   "kind": "county",
+   "city": "Angelica",
+   "county": "Allegany",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.alleganycountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Altamont Fair",
+   "kind": "regional",
+   "city": "Altamont",
+   "county": "Albany",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-23"
+   },
+   "website": "https://altamontfair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Boonville-Oneida County Fair",
+   "kind": "county",
+   "city": "Boonville",
+   "county": "Oneida",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.boonvillefair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Broome County Fair",
+   "kind": "county",
+   "city": "Whitney Point",
+   "county": "Broome",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.broomecountyfairny.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Caledonia Fair",
+   "kind": "regional",
+   "city": "Caledonia",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://livingstoncountyfair.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Cattaraugus County Fair",
+   "kind": "county",
+   "city": "Little Valley",
+   "county": "Cattaraugus",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.cattarauguscofair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Chautauqua County Fair",
+   "kind": "county",
+   "city": "Dunkirk",
+   "county": "Chautauqua",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.chautauquacountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Chemung County Fair",
+   "kind": "county",
+   "city": "Horseheads",
+   "county": "Chemung",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.chemungcountyny.gov/1072/Chemung-County-Fair",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Chenango County Fair",
+   "kind": "county",
+   "city": "Norwich",
+   "county": "Chenango",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.chenangofair.com/",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Clinton County Fair",
+   "kind": "county",
+   "city": "Morrisonville",
+   "county": "Clinton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.clintoncountyfair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Columbia County Fair",
+   "kind": "county",
+   "city": "Chatham",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.columbiafair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Cortland County Junior Fair",
+   "kind": "county",
+   "city": "Cortland",
+   "county": "Cortland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.cortlandfair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Delaware County Fair",
+   "kind": "county",
+   "city": "Walton",
+   "county": "Delaware",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.delawarecountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Dutchess County Fair",
+   "kind": "county",
+   "city": "Rhinebeck",
+   "county": "Dutchess",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-30"
+   },
+   "website": "https://www.dutchessfair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Erie County Fair",
+   "kind": "county",
+   "city": "Hamburg",
+   "county": "Erie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-23"
+   },
+   "website": "https://www.ecfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Essex County Fair",
+   "kind": "county",
+   "city": "Westport",
+   "county": "Essex",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.essexcountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Fonda Fair",
+   "kind": "regional",
+   "city": "Fonda",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.thefondafair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Malone",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-08-07",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.frcofair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Genesee County Fair",
+   "kind": "county",
+   "city": "Batavia",
+   "county": "Genesee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.gcfair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Gouverneur & St. Lawrence County Fair",
+   "kind": "county",
+   "city": "Gouverneur",
+   "county": "St. Lawrence",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.gouverneurfair.net",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Grahamsville Little World's Fair",
+   "kind": "regional",
+   "city": "Grahamsville",
+   "county": "Sullivan",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.grahamsvillefair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Greene County Youth Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Greene",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.thegreenecountyyouthfair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Hemlock Fair",
+   "kind": "regional",
+   "city": "Hemlock",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.hemlockfair.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Herkimer County Fair",
+   "kind": "county",
+   "city": "Frankfort",
+   "county": "Herkimer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-23"
+   },
+   "website": "https://www.herkimercountyfair.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Watertown",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "https://www.jeffcofair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Lewis County Fair",
+   "kind": "county",
+   "city": "Lowville",
+   "county": "Lewis",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.lewiscountyfair.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Long Island Fair",
+   "kind": "regional",
+   "city": "Old Bethpage",
+   "county": "Nassau",
+   "venue": null,
+   "next": {
+    "start": "2027-09-24",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-09-27"
+   },
+   "website": "https://www.lifair.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Brookfield",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.madisoncountyfairny.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "New York State Fair",
+   "kind": "state",
+   "city": "Syracuse",
+   "county": "Onondaga",
+   "venue": null,
+   "next": {
+    "start": "2027-08-25",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-09-07"
+   },
+   "website": "https://nysfair.ny.gov",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Niagara County Youth Fair",
+   "kind": "county",
+   "city": "Lockport",
+   "county": "Niagara",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.cceniagaracounty.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Ontario County Fair",
+   "kind": "county",
+   "city": "Canandaigua",
+   "county": "Ontario",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.ontariocountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Orange County Fair",
+   "kind": "county",
+   "city": "Middletown",
+   "county": "Orange",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.orangecountyfair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Orleans County 4-H Fair",
+   "kind": "county",
+   "city": "Albion",
+   "county": "Orleans",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.orleans4-hfair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Oswego County Fair",
+   "kind": "county",
+   "city": "Sandy Creek",
+   "county": "Oswego",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-01",
+    "end": "2026-07-05"
+   },
+   "website": "https://www.oswegocountyfair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Otsego County Fair",
+   "kind": "county",
+   "city": "Morris",
+   "county": "Otsego",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.otsegocountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Saratoga County Fair",
+   "kind": "county",
+   "city": "Ballston Spa",
+   "county": "Saratoga",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.saratogacountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Schaghticoke Fair",
+   "kind": "regional",
+   "city": "Schaghticoke",
+   "county": "Rensselaer",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.schaghticokefair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Seneca County Fair",
+   "kind": "county",
+   "city": "Waterloo",
+   "county": "Seneca",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.senecacountyfairny.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Steuben County Fair",
+   "kind": "county",
+   "city": "Bath",
+   "county": "Steuben",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-23"
+   },
+   "website": "https://www.steubencountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "The Country Fair Otisville",
+   "kind": "regional",
+   "city": "Otisville",
+   "county": "Orange",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-26"
+   },
+   "website": "https://cceorangecounty.org/the-country-fair",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Tioga County Fair",
+   "kind": "county",
+   "city": "Owego",
+   "county": "Tioga",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.tiogacofair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Trumansburg Fair",
+   "kind": "regional",
+   "city": "Trumansburg",
+   "county": "Tompkins",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-30"
+   },
+   "website": "https://www.trumansburgfair.info",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Ulster County Fair",
+   "kind": "county",
+   "city": "New Paltz",
+   "county": "Ulster",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.ulstercountyfair.com",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Warrensburg",
+   "county": "Warren",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.warren.cce.cornell.edu/",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Greenwich",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-08-23",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-30"
+   },
+   "website": "https://www.washingtoncountyfair.com",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Palmyra",
+   "county": "Wayne",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.waynecountyfair.org",
+   "rides": null,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Wyoming County Fair",
+   "kind": "county",
+   "city": "Pike",
+   "county": "Wyoming",
+   "venue": null,
+   "next": {
+    "start": "2027-08-14",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.wyomingcountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Yates County Fair",
+   "kind": "county",
+   "city": "Penn Yan",
+   "county": "Yates",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.yatescountyfair.org",
+   "rides": true,
+   "source": "https://www.nyfairs.org/find-that-fair"
+  },
+  {
+   "name": "Schoharie County Sunshine Fair",
+   "kind": "county",
+   "city": "Cobleskill",
+   "county": "Schoharie",
+   "venue": "Cobleskill Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.sunshinefair.org/",
+   "rides": true,
+   "source": "https://wskg.org/community-calendar/event/schoharie-county-sunshine-fair-28-07-2026-06-02-25"
+  },
+  {
+   "name": "Long Island Fun Fest",
+   "kind": "festival",
+   "city": null,
+   "county": "Suffolk",
+   "venue": "Suffolk County Community College",
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "https://longislandfunfest.com/",
+   "rides": true,
+   "source": "https://longislandfunfest.com/"
+  },
+  {
+   "name": "Mattituck Lions Club Strawberry Festival",
+   "kind": "festival",
+   "city": "Mattituck",
+   "county": "Suffolk",
+   "venue": "Strawberry Fields",
+   "next": null,
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-21"
+   },
+   "website": "https://www.mattituckstrawberryfestival.com/",
+   "rides": true,
+   "source": "https://www.mattituckstrawberryfestival.com/"
+  },
+  {
+   "name": "Homer Firemen's Field Days",
+   "kind": "festival",
+   "city": "Homer",
+   "county": "Cortland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-13"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://experiencecortland.com/blog/homer-firemens-field-days-2"
+  },
+  {
+   "name": "Margaretville Field Days",
+   "kind": "festival",
+   "city": "Margaretville",
+   "county": "Delaware",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.yahoo.com/news/articles/margaretville-field-days-kick-off-035900542.html"
+  }
+ ]
+}

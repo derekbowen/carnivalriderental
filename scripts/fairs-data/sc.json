@@ -1,0 +1,210 @@
+{
+ "state": "sc",
+ "sources": [
+  {
+   "url": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc",
+   "what": "South Carolina Association of Fairs 2026 directory",
+   "count": 12
+  },
+  {
+   "url": "https://www.scfairs.org/",
+   "what": "Association member event pages; 2027 dates from the fairs own sites",
+   "count": 12
+  }
+ ],
+ "notes": "Only the 12 association members; small non-member county and community fairs and festivals with a carnival may be missing. Rides are from the carnival listed in the directory.",
+ "fairs": [
+  {
+   "name": "Coastal Carolina Fair",
+   "kind": "regional",
+   "city": "Ladson",
+   "county": null,
+   "venue": "Exchange Park",
+   "next": null,
+   "last": {
+    "start": "2026-10-29",
+    "end": "2026-11-08"
+   },
+   "website": "https://coastalcarolinafair.org/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Eastern Carolina Agricultural Fair",
+   "kind": "regional",
+   "city": "Florence",
+   "county": "Florence",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-22",
+    "end": "2026-11-01"
+   },
+   "website": "https://www.ecafair.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Fair at Heritage Park",
+   "kind": "regional",
+   "city": "Simpsonville",
+   "county": null,
+   "venue": "Heritage Park",
+   "next": null,
+   "last": {
+    "start": "2026-05-15",
+    "end": "2026-05-24"
+   },
+   "website": "https://fairatheritagepark.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Greenwood County Fair",
+   "kind": "county",
+   "city": "Greenwood",
+   "county": "Greenwood",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Orangeburg County Fair",
+   "kind": "county",
+   "city": "Orangeburg",
+   "county": "Orangeburg",
+   "venue": "Orangeburg County Fairgrounds",
+   "next": {
+    "start": "2027-10-05",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-11"
+   },
+   "website": "https://www.orangeburgfair.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Piedmont Interstate Fair",
+   "kind": "regional",
+   "city": "Spartanburg",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-18"
+   },
+   "website": "https://piedmontinterstatefair.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "South Carolina Foothills Heritage Fair",
+   "kind": "regional",
+   "city": "Westminster",
+   "county": "Oconee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://farmoconee.org/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "South Carolina State Fair",
+   "kind": "state",
+   "city": "Columbia",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-14",
+    "end": "2027-10-24"
+   },
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-25"
+   },
+   "website": "https://www.scstatefair.org/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Sumter American Legion Fair",
+   "kind": "regional",
+   "city": "Sumter",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.sumterfair.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "The Great Anderson County Fair",
+   "kind": "county",
+   "city": "Anderson",
+   "county": "Anderson",
+   "venue": "Anderson Sports & Entertainment Complex",
+   "next": {
+    "start": "2027-04-29",
+    "end": "2027-05-09"
+   },
+   "last": {
+    "start": "2026-04-30",
+    "end": "2026-05-10"
+   },
+   "website": "https://www.thegreatandersoncountyfair.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Union County Agricultural Fair",
+   "kind": "county",
+   "city": "Union",
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-20",
+    "end": "2026-10-24"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  },
+  {
+   "name": "Western Carolina State Fair",
+   "kind": "regional",
+   "city": "Aiken",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-15",
+    "end": "2027-10-24"
+   },
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-25"
+   },
+   "website": "https://letsrideaiken.com/",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/5c066e29/files/uploaded/2026+SCAF+Directory.doc"
+  }
+ ]
+}

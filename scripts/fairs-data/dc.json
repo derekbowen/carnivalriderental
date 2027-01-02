@@ -1,0 +1,25 @@
+{
+ "state": "dc",
+ "sources": [
+  {
+   "url": "https://www.dcstatefair.org/",
+   "what": "Fair own site",
+   "count": 1
+  }
+ ],
+ "notes": "The only DC fair found; no 2027 date or full 2026 date read, no carnival rides confirmed.",
+ "fairs": [
+  {
+   "name": "DC State Fair",
+   "kind": "state",
+   "city": "Washington",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.dcstatefair.org/",
+   "rides": null,
+   "source": "https://www.dcstatefair.org/"
+  }
+ ]
+}

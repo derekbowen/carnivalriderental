@@ -1,0 +1,1349 @@
+{
+ "state": "ky",
+ "sources": [
+  {
+   "url": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529",
+   "what": "Kentucky Association of Fairs and Horse Shows 2026 directory (names, 2026 dates, towns)",
+   "count": 84
+  },
+  {
+   "url": "https://kafs.net/OrganizationsByIndustry.aspx?iid=2&sppid=218",
+   "what": "Association member list (fair websites)",
+   "count": 52
+  },
+  {
+   "url": "https://kystatefair.org/",
+   "what": "Fairs' own websites with 2027 dates",
+   "count": 4
+  }
+ ],
+ "notes": "No 2027 association list yet. Where a fair lists several dates, the main run is kept. Ewing/Fleming County held no fair in 2026 (left out); horse-show-only entries left out. Town festivals with carnivals were not searched.",
+ "fairs": [
+  {
+   "name": "Adair County Fair",
+   "kind": "county",
+   "city": "Columbia",
+   "county": "Adair",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-29"
+   },
+   "website": "https://www.adairfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Alexandria Fair & Horse Show",
+   "kind": "regional",
+   "city": "Alexandria",
+   "county": "Campbell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://alexanderfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Allen County Fair",
+   "kind": "county",
+   "city": "Scottsville",
+   "county": "Allen",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-24",
+    "end": "2026-05-30"
+   },
+   "website": "https://allencojaycees.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Augusta Riverfest Fair",
+   "kind": "regional",
+   "city": "Augusta",
+   "county": "Bracken",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Ballard County Fair",
+   "kind": "county",
+   "city": "La Center",
+   "county": "Ballard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.ballardcofair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Barren County Fair",
+   "kind": "county",
+   "city": "Glasgow",
+   "county": "Barren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Boone County 4-H & Utopia Fair",
+   "kind": "county",
+   "city": "Burlington",
+   "county": "Boone",
+   "venue": null,
+   "next": {
+    "start": "2027-06-28",
+    "end": "2027-07-03"
+   },
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.boonecountyfair.org",
+   "rides": null,
+   "source": "https://www.boonecountyfair.org"
+  },
+  {
+   "name": "Bourbon County Fair & Horse Show",
+   "kind": "county",
+   "city": "Paris",
+   "county": "Bourbon",
+   "venue": "Bourbon County Park",
+   "next": null,
+   "last": {
+    "start": "2026-06-22",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Boyd County Fair",
+   "kind": "county",
+   "city": "Ashland",
+   "county": "Boyd",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.boydcountyfair.net",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Boyle County Fair",
+   "kind": "county",
+   "city": "Danville",
+   "county": "Boyle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-06",
+    "end": "2026-06-13"
+   },
+   "website": "https://boylefair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Breckinridge County Fair",
+   "kind": "county",
+   "city": "Hardinsburg",
+   "county": "Breckinridge",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://breckinridgecountyfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Bullitt County Fair",
+   "kind": "county",
+   "city": "Shepherdsville",
+   "county": "Bullitt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": "https://thebullittcountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Green River Catfish Festival & Fair",
+   "kind": "county",
+   "city": "Morgantown",
+   "county": "Butler",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-02",
+    "end": "2026-07-04"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Carrollton",
+   "county": "Carroll",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-29",
+    "end": "2026-06-06"
+   },
+   "website": "https://carrollcountyfairkentucky.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Carter County Fair",
+   "kind": "county",
+   "city": "Grayson",
+   "county": "Carter",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "https://cartercountyfair.org",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Casey County Apple Festival",
+   "kind": "festival",
+   "city": "Liberty",
+   "county": "Casey",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-26"
+   },
+   "website": "https://caseycountyapplefestival.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Casey County Fair",
+   "kind": "county",
+   "city": "Liberty",
+   "county": "Casey",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "https://caseycountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Clark County Fair & Horse Show",
+   "kind": "county",
+   "city": "Winchester",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.clarkcountykyfair.org",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Clinton County Fair",
+   "kind": "county",
+   "city": "Albany",
+   "county": "Clinton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-13",
+    "end": "2026-06-20"
+   },
+   "website": "https://clintoncofair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Crittenden County Lions Fair",
+   "kind": "county",
+   "city": "Marion",
+   "county": "Crittenden",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Cumberland County Fair",
+   "kind": "county",
+   "city": "Burkesville",
+   "county": "Cumberland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Daviess County Lions Fair",
+   "kind": "county",
+   "city": "Philpot",
+   "county": "Daviess",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "https://daviesscountyfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Edmonson County Lions Club Fair",
+   "kind": "county",
+   "city": "Brownsville",
+   "county": "Edmonson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Estill County Agricultural Fair",
+   "kind": "county",
+   "city": "Irvine",
+   "county": "Estill",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-26",
+    "end": "2026-05-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Franklin County Fair & Horse Show",
+   "kind": "county",
+   "city": "Frankfort",
+   "county": "Franklin",
+   "venue": "Lakeview Park",
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://franklincofairky.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Gallatin County Fair",
+   "kind": "county",
+   "city": "Glencoe",
+   "county": "Gallatin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-06",
+    "end": "2026-06-13"
+   },
+   "website": "https://gasllatincofair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Garrard County Fair",
+   "kind": "county",
+   "city": "Lancaster",
+   "county": "Garrard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://garradcountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Georgetown Kiwanis Scott County Fair",
+   "kind": "county",
+   "city": "Georgetown",
+   "county": "Scott",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Germantown Fair",
+   "kind": "regional",
+   "city": "Germantown",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.germantownfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Grant County Fair & Horse Show",
+   "kind": "county",
+   "city": "Williamstown",
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Grayson County Fair",
+   "kind": "county",
+   "city": "Leitchfield",
+   "county": "Grayson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "https://graysoncountyfair.net",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Green County Fair & Horse Show",
+   "kind": "county",
+   "city": "Greensburg",
+   "county": "Green",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-05",
+    "end": "2026-06-13"
+   },
+   "website": "https://greencountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Greenup County Fair",
+   "kind": "county",
+   "city": "Greenup",
+   "county": "Greenup",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-05"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Hancock County Fair",
+   "kind": "county",
+   "city": "Hawesville",
+   "county": "Hancock",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Hardin County Fair",
+   "kind": "county",
+   "city": "Glendale",
+   "county": "Hardin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.hardincofair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Harrison County Fair",
+   "kind": "county",
+   "city": "Cynthiana",
+   "county": "Harrison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Hart County Fair",
+   "kind": "county",
+   "city": "Munfordville",
+   "county": "Hart",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-29",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.hartcountyfairky.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Henderson County Fair and Ag Days",
+   "kind": "county",
+   "city": "Henderson",
+   "county": "Henderson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://hendersonkycountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "Eminence",
+   "county": "Henry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Hopkins County Fair",
+   "kind": "county",
+   "city": "Madisonville",
+   "county": "Hopkins",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://hopkinscountyfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Jessamine County Fair",
+   "kind": "county",
+   "city": "Nicholasville",
+   "county": "Jessamine",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "https://jessaminefair.org",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Kenton County Fair",
+   "kind": "county",
+   "city": "Independence",
+   "county": "Kenton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Larue County Fair",
+   "kind": "county",
+   "city": "Hodgenville",
+   "county": "Larue",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Laurel County Fair & Southeast Kentucky Fair",
+   "kind": "county",
+   "city": "London",
+   "county": "Laurel",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Lawrence County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Lawrenceburg Fair & Horse Show",
+   "kind": "county",
+   "city": "Lawrenceburg",
+   "county": "Anderson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.lawrenceburgfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Lexington Lions Bluegrass Fair",
+   "kind": "regional",
+   "city": "Lexington",
+   "county": "Fayette",
+   "venue": "Masterson Station Park",
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-04",
+    "end": "2026-06-14"
+   },
+   "website": "https://thebluegrassfair.com",
+   "rides": null,
+   "source": "https://thebluegrassfair.com"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Stanford",
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-30",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.lincolnfair.net",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Little World's Fair",
+   "kind": "regional",
+   "city": "Brodhead",
+   "county": "Rockcastle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.brodheadfire.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Livingston County Fair",
+   "kind": "county",
+   "city": "Smithland",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Logan County Fair",
+   "kind": "county",
+   "city": "Russellville",
+   "county": "Logan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-07-03"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Madison County Fair & Horse Show",
+   "kind": "county",
+   "city": "Richmond",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://themadisoncountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Lebanon",
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Marshall County A&I Fair",
+   "kind": "county",
+   "city": "Benton",
+   "county": "Marshall",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-02",
+    "end": "2026-04-06"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "McCracken County Fair",
+   "kind": "county",
+   "city": "Paducah",
+   "county": "McCracken",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.mccrackencountyfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "McLean County Agricultural Fair",
+   "kind": "county",
+   "city": "Calhoun",
+   "county": "McLean",
+   "venue": "Myer Creek Park",
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Meade County Fair",
+   "kind": "county",
+   "city": "Brandenburg",
+   "county": "Meade",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.mccfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Mercer County Fair & Horse Show",
+   "kind": "county",
+   "city": "Harrodsburg",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.mercerfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Metcalfe County Fair",
+   "kind": "county",
+   "city": "Edmonton",
+   "county": "Metcalfe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Monroe County Fair",
+   "kind": "county",
+   "city": "Tompkinsville",
+   "county": "Monroe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Morgan County Agricultural Fair",
+   "kind": "county",
+   "city": "West Liberty",
+   "county": "Morgan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.morgancountyagriculturalfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Muhlenberg County Fair",
+   "kind": "county",
+   "city": "Powderly",
+   "county": "Muhlenberg",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-09",
+    "end": "2026-06-14"
+   },
+   "website": "https://www.muhlenbergcountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Murray-Calloway County Fair",
+   "kind": "county",
+   "city": "Murray",
+   "county": "Calloway",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Nelson County Fair",
+   "kind": "county",
+   "city": "Bardstown",
+   "county": "Nelson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.nelsoncofair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Nicholas County Youth Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Nicholas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-13",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Ohio County Fair",
+   "kind": "county",
+   "city": "Hartford",
+   "county": "Ohio",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Oldham County Fair",
+   "kind": "county",
+   "city": "La Grange",
+   "county": "Oldham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://oldhamcountyfairgrounds.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Owen County 4-H Fair & Horse Show",
+   "kind": "county",
+   "city": "Owenton",
+   "county": "Owen",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://owencountyfairboard.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Pendleton County Youth Fair",
+   "kind": "county",
+   "city": "Falmouth",
+   "county": "Pendleton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-21",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.pcyouthfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Perry County Fair",
+   "kind": "county",
+   "city": "Hazard",
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Powell County Lions Fair",
+   "kind": "county",
+   "city": "Stanton",
+   "county": "Powell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Pulaski County Fair",
+   "kind": "county",
+   "city": "Somerset",
+   "county": "Pulaski",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.pulaskicountyfairky.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Purchase District Fair",
+   "kind": "regional",
+   "city": "Mayfield",
+   "county": "Graves",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-19",
+    "end": "2026-05-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Robertson County Farm Bureau Agricultural Fair",
+   "kind": "county",
+   "city": "Mount Olivet",
+   "county": "Robertson",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Russell County Jaycee Fair",
+   "kind": "county",
+   "city": "Russell Springs",
+   "county": "Russell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-29",
+    "end": "2026-06-06"
+   },
+   "website": "https://russellcountyjaycees.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Shelby County Fair & Horse Show",
+   "kind": "county",
+   "city": "Shelbyville",
+   "county": "Shelby",
+   "venue": null,
+   "next": {
+    "start": "2027-06-07",
+    "end": "2027-06-12"
+   },
+   "last": {
+    "start": "2026-06-08",
+    "end": "2026-06-13"
+   },
+   "website": "https://www.shelbycofair.com",
+   "rides": true,
+   "source": "https://www.shelbycofair.com"
+  },
+  {
+   "name": "Southern Kentucky Fair",
+   "kind": "regional",
+   "city": "Bowling Green",
+   "county": "Warren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.sokyfair.org",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Spencer County Fair",
+   "kind": "county",
+   "city": "Taylorsville",
+   "county": "Spencer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.spencercountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Taylor County Fair",
+   "kind": "county",
+   "city": "Campbellsville",
+   "county": "Taylor",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-01",
+    "end": "2026-06-06"
+   },
+   "website": "https://taylorcountyfair.org",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Tollesboro Lions Fair",
+   "kind": "regional",
+   "city": "Tollesboro",
+   "county": "Lewis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Trimble County Fair",
+   "kind": "county",
+   "city": "Milton",
+   "county": "Trimble",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.trimblecountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.ucfairexpo.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Wayne County Fair & Horse Show",
+   "kind": "county",
+   "city": "Monticello",
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-07-04"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Western Kentucky State Fair",
+   "kind": "regional",
+   "city": "Hopkinsville",
+   "county": "Christian",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.westernkystatefair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Whitley County Fair",
+   "kind": "county",
+   "city": "Williamsburg",
+   "county": "Whitley",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Woodford County Fair",
+   "kind": "county",
+   "city": "Versailles",
+   "county": "Woodford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-30"
+   },
+   "website": "https://www.woodfordcountyfairky.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=KAFS&f=2026_MD_Book_Blue_new.pdf&cb=e2557529"
+  },
+  {
+   "name": "Kentucky State Fair",
+   "kind": "state",
+   "city": "Louisville",
+   "county": "Jefferson",
+   "venue": "Kentucky Exposition Center",
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-30"
+   },
+   "website": "https://kystatefair.org",
+   "rides": null,
+   "source": "https://kystatefair.org"
+  }
+ ]
+}

@@ -1,0 +1,902 @@
+{
+ "state": "va",
+ "sources": [
+  {
+   "url": "https://vafairs.us/fair-dates",
+   "what": "Virginia Association of Fairs 2026 member fair dates and websites",
+   "count": 59
+  },
+  {
+   "url": "https://www.virginia.org/countyfairs",
+   "what": "Virginia Tourism county fair page (names the association list lacks)",
+   "count": 3
+  },
+  {
+   "url": "https://www.cvfc3.com/content/dates/",
+   "what": "Chincoteague fire company 2027 carnival dates (several weekends in July)",
+   "count": 1
+  }
+ ],
+ "notes": "2027 dates only where a fair's or tourism site showed them. Association festivals with no confirmed carnival left out (Duffield Daze, Chautauqua, Field Day of the Past, Harvest Moon, Chilhowie Apple, Blue Highway, Wise Fall Fling). Other firemen's carnivals not covered.",
+ "fairs": [
+  {
+   "name": "Shenandoah Apple Blossom Festival",
+   "kind": "festival",
+   "city": "Winchester",
+   "county": "Winchester city",
+   "venue": null,
+   "next": {
+    "start": "2027-04-23",
+    "end": "2027-05-02"
+   },
+   "last": {
+    "start": "2026-04-24",
+    "end": "2026-05-03"
+   },
+   "website": "https://thebloom.com/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Strasburg Mayfest",
+   "kind": "festival",
+   "city": "Strasburg",
+   "county": "Shenandoah",
+   "venue": null,
+   "next": {
+    "start": "2027-05-07",
+    "end": "2027-05-08"
+   },
+   "last": {
+    "start": "2026-05-07",
+    "end": "2026-05-08"
+   },
+   "website": "https://strasburgmayfest.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Powhatan County Fair",
+   "kind": "county",
+   "city": "Powhatan",
+   "county": "Powhatan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-15",
+    "end": "2026-05-17"
+   },
+   "website": "https://powhatanfair.org/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Lee County Fair",
+   "kind": "county",
+   "city": "Pennington Gap",
+   "county": "Lee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-20",
+    "end": "2026-05-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Caroline County Fair",
+   "kind": "county",
+   "city": "Ruther Glen",
+   "county": "Caroline",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-20"
+   },
+   "website": "https://carolinefair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Orange County Fair",
+   "kind": "county",
+   "city": "Thornhill",
+   "county": "Orange",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-27"
+   },
+   "website": "https://orangecountyfairva.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Salem Fair",
+   "kind": "regional",
+   "city": "Salem",
+   "county": "Salem city",
+   "venue": null,
+   "next": {
+    "start": "2027-06-30",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-01",
+    "end": "2026-07-12"
+   },
+   "website": "https://salemfair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Richmond County Fair",
+   "kind": "county",
+   "city": "Warsaw",
+   "county": "Richmond",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://richmondcountyfair.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Fauquier County Fair",
+   "kind": "county",
+   "city": "Warrenton",
+   "county": "Fauquier",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "https://fauquierfair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Madison",
+   "county": "Madison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "https://madisoncountyfairva.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Augusta County Fair",
+   "kind": "county",
+   "city": "Fishersville",
+   "county": "Augusta",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://augustacountyfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Loudoun County Fair",
+   "kind": "county",
+   "city": "Leesburg",
+   "county": "Loudoun",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://loudouncountyfair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Fredericksburg Agricultural Fair",
+   "kind": "regional",
+   "city": "Fredericksburg",
+   "county": "Fredericksburg city",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.fredericksburgfair.org/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Frederick County Fair",
+   "kind": "county",
+   "city": "Clear Brook",
+   "county": "Frederick",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://frederickcountyfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Front Royal",
+   "county": "Warren",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://warrencountyfair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Fairfax County 4-H Fair & Carnival",
+   "kind": "county",
+   "city": "Herndon",
+   "county": "Fairfax",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.fairfaxcounty4h.com/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Louisa County Fair",
+   "kind": "county",
+   "city": "Louisa",
+   "county": "Louisa",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-01"
+   },
+   "website": "https://louisacountyfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Bergton Community Fair",
+   "kind": "regional",
+   "city": "Bergton",
+   "county": "Rockingham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://bergtonfair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Franklin-Southampton County Fair",
+   "kind": "county",
+   "city": "Courtland",
+   "county": "Southampton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://franklinsouthamptoncountyfair.org",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Tazewell County Fair",
+   "kind": "county",
+   "city": "Tazewell",
+   "county": "Tazewell",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://tazewellcountyfair.com/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Grayson County Agricultural Fair",
+   "kind": "county",
+   "city": "Elk Creek",
+   "county": "Grayson",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.graysoncountyvafair.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Prince William County Fair",
+   "kind": "county",
+   "city": "Manassas",
+   "county": "Prince William",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-15"
+   },
+   "website": "https://pwcfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Clarke County Ruritan Fair",
+   "kind": "county",
+   "city": "Berryville",
+   "county": "Clarke",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "https://clarkecountyfair.org",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Rockingham County Fair",
+   "kind": "county",
+   "city": "Harrisonburg",
+   "county": "Rockingham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "https://rockinghamcountyfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Arlington County Fair",
+   "kind": "county",
+   "city": "Arlington",
+   "county": "Arlington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://arlingtoncountyfair.us/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Franklin County Agricultural Fair",
+   "kind": "county",
+   "city": "Rocky Mount",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://fcagfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Amelia County Fair",
+   "kind": "county",
+   "city": "Amelia Court House",
+   "county": "Amelia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.ameliacountyfair.com/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Fluvanna County Fair",
+   "kind": "county",
+   "city": "Palmyra",
+   "county": "Fluvanna",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-15"
+   },
+   "website": "https://fluvannafair.org/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Bedford County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Bedford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "https://www.bedfordvafair.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Page Valley Ag & Industrial Fair",
+   "kind": "regional",
+   "city": "Luray",
+   "county": "Page",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.pagevalleyfair.org/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Carroll County Agricultural Fair",
+   "kind": "county",
+   "city": "Hillsville",
+   "county": "Carroll",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": "https://carrollcountyvafair.org/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Chesterfield County Fair",
+   "kind": "county",
+   "city": "Chesterfield",
+   "county": "Chesterfield",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-09-04"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": "https://chesterfieldcountyfair.org",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Shenandoah County Fair",
+   "kind": "county",
+   "city": "Woodstock",
+   "county": "Shenandoah",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": "https://shencofair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Highland County Fair",
+   "kind": "county",
+   "city": "Monterey",
+   "county": "Highland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-05"
+   },
+   "website": "https://highlandcountyfairva.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Russell County Fair & Horse Show",
+   "kind": "county",
+   "city": "Castlewood",
+   "county": "Russell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-05",
+    "end": "2026-09-12"
+   },
+   "website": "https://russellcountyfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Patrick County Agricultural Fair",
+   "kind": "county",
+   "city": "Stuart",
+   "county": "Patrick",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.patrickcountyfair.com/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Amherst County Fair",
+   "kind": "county",
+   "city": "Amherst",
+   "county": "Amherst",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Rockbridge Regional Fair & Expo",
+   "kind": "regional",
+   "city": "Lexington",
+   "county": "Rockbridge",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.rockbridgefairandexpo.org/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Floyd County Fair",
+   "kind": "county",
+   "city": "Floyd",
+   "county": "Floyd",
+   "venue": null,
+   "next": {
+    "start": "2027-09-11",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.floydcountyfair.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Abingdon",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "https://washcofair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Dickenson County Fair",
+   "kind": "county",
+   "city": "Haysi",
+   "county": "Dickenson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Isle of Wight County Fair",
+   "kind": "county",
+   "city": "Windsor",
+   "county": "Isle of Wight",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://thefairiscoming.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Bath County Fair",
+   "kind": "county",
+   "city": "Millboro",
+   "county": "Bath",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-19",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Five County Fair",
+   "kind": "county",
+   "city": "Farmville",
+   "county": "Prince Edward",
+   "venue": null,
+   "next": {
+    "start": "2027-09-21",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://fivecountyfair.com",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "Ridgeway",
+   "county": "Henry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-26"
+   },
+   "website": "https://henrycountyvafair.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "State Fair of Virginia",
+   "kind": "state",
+   "city": "Doswell",
+   "county": "Caroline",
+   "venue": null,
+   "next": {
+    "start": "2027-09-24",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-04"
+   },
+   "website": "https://statefairva.org",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "South Central Fair",
+   "kind": "regional",
+   "city": "Chase City",
+   "county": "Mecklenburg",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": "https://www.southcentralfairchasecity.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Spotsylvania County Fair",
+   "kind": "county",
+   "city": "Spotsylvania",
+   "county": "Spotsylvania",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Suffolk Peanut Fest",
+   "kind": "festival",
+   "city": "Suffolk",
+   "county": "Suffolk city",
+   "venue": null,
+   "next": {
+    "start": "2027-10-07",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-11"
+   },
+   "website": "https://suffolkpeanutfest.com",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "King George Fall Festival",
+   "kind": "festival",
+   "city": "King George",
+   "county": "King George",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-10",
+    "end": "2026-10-10"
+   },
+   "website": "https://kgfallfestival.com/",
+   "rides": true,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Stafford County Fair",
+   "kind": "county",
+   "city": "Fredericksburg",
+   "county": "Stafford",
+   "venue": null,
+   "next": {
+    "start": "2027-10-14",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-18"
+   },
+   "website": "https://staffordfair.com/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Dinwiddie County Fair",
+   "kind": "county",
+   "city": "Petersburg",
+   "county": "Dinwiddie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-18"
+   },
+   "website": "https://www.dinwiddieva.us/",
+   "rides": null,
+   "source": "https://vafairs.us/fair-dates"
+  },
+  {
+   "name": "Chincoteague Volunteer Fire Company Carnival",
+   "kind": "festival",
+   "city": "Chincoteague",
+   "county": "Accomack",
+   "venue": null,
+   "next": {
+    "start": "2027-07-01",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://www.cvfc3.com/",
+   "rides": true,
+   "source": "https://www.cvfc3.com/content/dates/"
+  },
+  {
+   "name": "New Kent County Fair",
+   "kind": "county",
+   "city": "New Kent",
+   "county": "New Kent",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.virginia.org/countyfairs"
+  },
+  {
+   "name": "Goochland County Fair",
+   "kind": "county",
+   "city": "Goochland",
+   "county": "Goochland",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.virginia.org/countyfairs"
+  },
+  {
+   "name": "Albemarle County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Albemarle",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.virginia.org/countyfairs"
+  }
+ ]
+}

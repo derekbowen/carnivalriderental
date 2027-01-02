@@ -44,6 +44,8 @@ def verdict(r: dict) -> "str | None":
         title, text = r.get("title", ""), r.get("text", "")
         if TAKEN.search(title) or len(TAKEN.findall(text)) > 2 or len(FOREIGN.findall(title)) > 3:
             return "taken over"
+        if re.search(r"(account|website|site) (is |has been )?suspended", title + " " + text[:600], re.I):
+            return "gone"
         if len(text) < 2500 and TAKEN.search(text):
             return "for sale"
     return None

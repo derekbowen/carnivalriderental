@@ -1,0 +1,1761 @@
+{
+ "state": "ia",
+ "sources": [
+  {
+   "url": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf",
+   "what": "Association of Iowa Fairs 2027 fair dates",
+   "count": 106
+  },
+  {
+   "url": "https://iowafairs.com/member-fairs/",
+   "what": "Association member pages: websites, carnival, 2026 dates where still shown",
+   "count": 106
+  }
+ ],
+ "notes": "2026 dates only where the member page still shows them; Facebook-only sites left null; rides null where no carnival is named or only inflatables/games. Carnival festivals are a partial set (6).",
+ "fairs": [
+  {
+   "name": "Adair County Fair",
+   "kind": "county",
+   "city": "Greenfield",
+   "county": "Adair",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.adaircountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Adams County 4-H & Youth Fair",
+   "kind": "county",
+   "city": "Corning",
+   "county": "Adams",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-13"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Allamakee County Fair",
+   "kind": "county",
+   "city": "Waukon",
+   "county": "Allamakee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.allamakeecountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Big Four Fair",
+   "kind": "regional",
+   "city": "Postville",
+   "county": "Allamakee",
+   "venue": null,
+   "next": {
+    "start": "2027-06-18",
+    "end": "2027-06-20"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Appanoose County Fair",
+   "kind": "county",
+   "city": "Centerville",
+   "county": "Appanoose",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "http://appanoosecountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Audubon County Fair",
+   "kind": "county",
+   "city": "Audubon",
+   "county": "Audubon",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "https://auduboncountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": "Vinton",
+   "county": "Benton",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Black Hawk County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Waterloo",
+   "county": "Black Hawk",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-22"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "National Cattle Congress Fair",
+   "kind": "regional",
+   "city": "Waterloo",
+   "county": "Black Hawk",
+   "venue": null,
+   "next": {
+    "start": "2027-09-23",
+    "end": "2027-09-26"
+   },
+   "last": null,
+   "website": "http://www.nationalcattlecongress.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Boone County Fair",
+   "kind": "county",
+   "city": "Boone",
+   "county": "Boone",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.boonecountyfairia.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Bremer County Fair",
+   "kind": "county",
+   "city": "Waverly",
+   "county": "Bremer",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "http://www.bremercountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Buchanan County Fair",
+   "kind": "county",
+   "city": "Independence",
+   "county": "Buchanan",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.buchanancountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Buena Vista County Fair",
+   "kind": "county",
+   "city": "Alta",
+   "county": "Buena Vista",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.bvcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Butler County Fair",
+   "kind": "county",
+   "city": "Allison",
+   "county": "Butler",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "http://www.butlercountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Calhoun County Expo",
+   "kind": "county",
+   "city": "Rockwell City",
+   "county": "Calhoun",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.calhouncountyexpo.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Coon Rapids",
+   "county": "Carroll",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-13"
+   },
+   "website": "https://iowaccfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Cass County Fair",
+   "kind": "county",
+   "city": "Atlantic",
+   "county": "Cass",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-27"
+   },
+   "last": null,
+   "website": "https://www.extension.iastate.edu/cass",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Cedar County Fair",
+   "kind": "county",
+   "city": "Tipton",
+   "county": "Cedar",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.thecedarcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Clear Lake 4th of July",
+   "kind": "festival",
+   "city": "Clear Lake",
+   "county": "Cerro Gordo",
+   "venue": null,
+   "next": {
+    "start": "2027-06-30",
+    "end": "2027-07-05"
+   },
+   "last": null,
+   "website": "https://clearlakeiowa.com/events/4th-of-july",
+   "rides": true,
+   "source": "https://clearlakeiowa.com/events/4th-of-july"
+  },
+  {
+   "name": "North Iowa Band Festival",
+   "kind": "festival",
+   "city": "Mason City",
+   "county": "Cerro Gordo",
+   "venue": null,
+   "next": {
+    "start": "2027-05-27",
+    "end": "2027-05-31"
+   },
+   "last": null,
+   "website": "https://masoncityia.com/",
+   "rides": true,
+   "source": "https://masoncityia.com/north-iowa-band-festival-welcomes-midwest-rides-as-new-carnival-provider"
+  },
+  {
+   "name": "North Iowa Fair",
+   "kind": "regional",
+   "city": "Mason City",
+   "county": "Cerro Gordo",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.northiowafair.fun/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Cherokee County Fair",
+   "kind": "county",
+   "city": "Cherokee",
+   "county": "Cherokee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "https://cherokeecountyfair.net/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Marcus Community Fair",
+   "kind": "regional",
+   "city": "Marcus",
+   "county": "Cherokee",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.marcuscommunityfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Big 4 Fair",
+   "kind": "regional",
+   "city": "Nashua",
+   "county": "Chickasaw",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "http://www.big4fair.net/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Clarke County 4-H Fair",
+   "kind": "county",
+   "city": "Osceola",
+   "county": "Clarke",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://clarkefairevents.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Spencer",
+   "county": "Clay",
+   "venue": null,
+   "next": {
+    "start": "2027-09-11",
+    "end": "2027-09-19"
+   },
+   "last": null,
+   "website": "http://www.claycountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Clayton County Fair",
+   "kind": "county",
+   "city": "National",
+   "county": "Clayton",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://claytoncountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Clinton County Fair & Club Show",
+   "kind": "county",
+   "city": "DeWitt",
+   "county": "Clinton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://clintoncountyiowafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Denison",
+   "county": "Crawford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Dallas County Fair",
+   "kind": "county",
+   "city": "Adel",
+   "county": "Dallas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-10"
+   },
+   "last": null,
+   "website": "http://www.dallascountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Davis County Fair",
+   "kind": "county",
+   "city": "Bloomfield",
+   "county": "Davis",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.daviscountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Decatur County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Leon",
+   "county": "Decatur",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-19"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Delaware County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Manchester",
+   "county": "Delaware",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.delawarecofair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Burlington River Days",
+   "kind": "festival",
+   "city": "Burlington",
+   "county": "Des Moines",
+   "venue": null,
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-12"
+   },
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-13"
+   },
+   "website": "https://burlingtonriverdays.com/",
+   "rides": true,
+   "source": "https://burlingtonriverdays.com/"
+  },
+  {
+   "name": "Des Moines County Fair",
+   "kind": "county",
+   "city": "Burlington",
+   "county": "Des Moines",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "http://www.desmoinescountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Dickinson County 4-H/FFA Fair",
+   "kind": "county",
+   "city": "Spirit Lake",
+   "county": "Dickinson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-20"
+   },
+   "last": null,
+   "website": "https://www.dickinsoncountyfairgrounds.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Dubuque County Fair",
+   "kind": "county",
+   "city": "Dubuque",
+   "county": "Dubuque",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "http://www.dbqfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Emmet County Agricultural Show",
+   "kind": "county",
+   "city": "Estherville",
+   "county": "Emmet",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.theemmetcountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "West Union",
+   "county": "Fayette",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "http://www.fayettecoiafair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Floyd County Fair",
+   "kind": "county",
+   "city": "Charles City",
+   "county": "Floyd",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.floydcountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Hampton",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.franklincountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Fremont County Fair",
+   "kind": "county",
+   "city": "Sidney",
+   "county": "Fremont",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-19"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Greene County Fair",
+   "kind": "county",
+   "city": "Jefferson",
+   "county": "Greene",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-19"
+   },
+   "last": null,
+   "website": "http://www.greenecountyiowafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Grundy County Fair",
+   "kind": "county",
+   "city": "Grundy Center",
+   "county": "Grundy",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "http://www.grundycountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Guthrie County Fair",
+   "kind": "county",
+   "city": "Guthrie Center",
+   "county": "Guthrie",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Hamilton County Fair",
+   "kind": "county",
+   "city": "Webster City",
+   "county": "Hamilton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.hamcoexpo.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Hancock County District Fair",
+   "kind": "county",
+   "city": "Britt",
+   "county": "Hancock",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-02"
+   },
+   "last": null,
+   "website": "http://www.hancockcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Hardin County Fair",
+   "kind": "county",
+   "city": "Eldora",
+   "county": "Hardin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.hardincountyfair.net/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Harrison County Fair",
+   "kind": "county",
+   "city": "Missouri Valley",
+   "county": "Harrison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.harrisoncofair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "Mount Pleasant",
+   "county": "Henry",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-19"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-20"
+   },
+   "website": "http://www.henrycountyiowafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Mighty Howard County Fair",
+   "kind": "county",
+   "city": "Cresco",
+   "county": "Howard",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "https://mhcfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Humboldt County Fair",
+   "kind": "county",
+   "city": "Humboldt",
+   "county": "Humboldt",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-26"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-27"
+   },
+   "website": "http://www.humboldtcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Ida County Fair",
+   "kind": "county",
+   "city": "Ida Grove",
+   "county": "Ida",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Iowa County Fair",
+   "kind": "county",
+   "city": "Marengo",
+   "county": "Iowa",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.theiowacountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Maquoketa",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "http://www.jacksoncountyiowafair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Jasper County Fair",
+   "kind": "county",
+   "city": "Colfax",
+   "county": "Jasper",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-22"
+   },
+   "last": null,
+   "website": "http://www.jaspercofair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Greater Jefferson County Fair",
+   "kind": "county",
+   "city": "Fairfield",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-06-21",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-22",
+    "end": "2026-06-29"
+   },
+   "website": "http://jeffersoncountyfairia.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Johnson County 4-H/FFA Fair",
+   "kind": "county",
+   "city": "Iowa City",
+   "county": "Johnson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-07-27"
+   },
+   "last": null,
+   "website": "http://www.thejohnsoncountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Great Jones County Fair",
+   "kind": "county",
+   "city": "Monticello",
+   "county": "Jones",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.greatjonescountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Wyoming Community Fair",
+   "kind": "regional",
+   "city": "Wyoming",
+   "county": "Jones",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.wyomingiafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Keokuk County Exposition",
+   "kind": "county",
+   "city": "Sigourney",
+   "county": "Keokuk",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "http://www.expokeokukco.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Keokuk County Fair",
+   "kind": "county",
+   "city": "What Cheer",
+   "county": "Keokuk",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.keokukcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Kossuth County Fair",
+   "kind": "county",
+   "city": "Algona",
+   "county": "Kossuth",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.kossuthcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Lee County Fair",
+   "kind": "county",
+   "city": "Donnellson",
+   "county": "Lee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.leecountyfairiowa.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Linn County Fair",
+   "kind": "county",
+   "city": "Central City",
+   "county": "Linn",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "http://www.thelinncountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Louisa County Fair",
+   "kind": "county",
+   "city": "Columbus Junction",
+   "county": "Louisa",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.louisacountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Lucas County Fair",
+   "kind": "county",
+   "city": "Chariton",
+   "county": "Lucas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-27"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-28"
+   },
+   "website": "http://www.lucascountyfairia.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Lyon County Fair",
+   "kind": "county",
+   "city": "Rock Rapids",
+   "county": "Lyon",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-22"
+   },
+   "last": null,
+   "website": "http://www.lyoncofair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Madison County Livestock Fair",
+   "kind": "county",
+   "city": "Winterset",
+   "county": "Madison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.madisoncountyfair.net/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Southern Iowa Fair",
+   "kind": "regional",
+   "city": "Oskaloosa",
+   "county": "Mahaska",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "http://www.southerniowafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Knoxville",
+   "county": "Marion",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-15"
+   },
+   "last": null,
+   "website": "https://marioncofair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Central Iowa Fair",
+   "kind": "regional",
+   "city": "Marshalltown",
+   "county": "Marshall",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-10"
+   },
+   "last": null,
+   "website": "http://www.centraliowafairgrounds.net/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Mills County Fair",
+   "kind": "county",
+   "city": "Malvern",
+   "county": "Mills",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-13"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Mitchell County Fair",
+   "kind": "county",
+   "city": "Osage",
+   "county": "Mitchell",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "http://www.mitchellcountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Monona County Fair",
+   "kind": "county",
+   "city": "Onawa",
+   "county": "Monona",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.mononacountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Monroe County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Albia",
+   "county": "Monroe",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-02"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-03"
+   },
+   "website": "https://monroecountyiafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": "Red Oak",
+   "county": "Montgomery",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.montgomerycountyiafair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Muscatine County Fair",
+   "kind": "county",
+   "city": "West Liberty",
+   "county": "Muscatine",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.muscatinecountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "O'Brien County Fair",
+   "kind": "county",
+   "city": "Primghar",
+   "county": "O'Brien",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-29"
+   },
+   "last": null,
+   "website": "http://www.obriencountyfairiowa.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Osceola County Fair",
+   "kind": "county",
+   "city": "Sibley",
+   "county": "Osceola",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Page County Fair",
+   "kind": "county",
+   "city": "Clarinda",
+   "county": "Page",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Palo Alto County 4-H Fair",
+   "kind": "county",
+   "city": "Emmetsburg",
+   "county": "Palo Alto",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://www.paloaltocountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Le Mars Ice Cream Days",
+   "kind": "festival",
+   "city": "Le Mars",
+   "county": "Plymouth",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-19"
+   },
+   "last": null,
+   "website": "https://www.icecreamdays.com/",
+   "rides": true,
+   "source": "https://www.icecreamdays.com/"
+  },
+  {
+   "name": "Plymouth County Fair",
+   "kind": "county",
+   "city": "Le Mars",
+   "county": "Plymouth",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "http://www.plymouthcountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Pocahontas County Fair",
+   "kind": "county",
+   "city": "Pocahontas",
+   "county": "Pocahontas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-19"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Ankeny SummerFest",
+   "kind": "festival",
+   "city": "Ankeny",
+   "county": "Polk",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-12"
+   },
+   "website": "https://ankenysummerfest.com/",
+   "rides": true,
+   "source": "https://ankenysummerfest.com/"
+  },
+  {
+   "name": "Beaverdale Fall Festival",
+   "kind": "festival",
+   "city": "Des Moines",
+   "county": "Polk",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-19"
+   },
+   "website": "https://fallfestival.org/",
+   "rides": true,
+   "source": "https://fallfestival.org/festivities"
+  },
+  {
+   "name": "Iowa State Fair",
+   "kind": "state",
+   "city": "Des Moines",
+   "county": "Polk",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "http://www.iowastatefair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Polk County 4-H & FFA Fair",
+   "kind": "county",
+   "city": "Des Moines",
+   "county": "Polk",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-23"
+   },
+   "last": null,
+   "website": "http://www.polkcountyfairiowa.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Pottawattamie County Fair",
+   "kind": "county",
+   "city": "Avoca",
+   "county": "Pottawattamie",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-19"
+   },
+   "last": null,
+   "website": "http://www.pottawattamiecountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Westfair",
+   "kind": "county",
+   "city": "Council Bluffs",
+   "county": "Pottawattamie",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-02"
+   },
+   "last": null,
+   "website": "http://www.westfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Poweshiek County Fair",
+   "kind": "county",
+   "city": "Grinnell",
+   "county": "Poweshiek",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.poweshiekcountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Ringgold County Fair",
+   "kind": "county",
+   "city": "Mount Ayr",
+   "county": "Ringgold",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.ringgoldcountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Sac County Fair",
+   "kind": "county",
+   "city": "Sac City",
+   "county": "Sac",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.saccountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Mississippi Valley Fair",
+   "kind": "regional",
+   "city": "Davenport",
+   "county": "Scott",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "http://www.mvfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Shelby County Fair",
+   "kind": "county",
+   "city": "Harlan",
+   "county": "Shelby",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "https://shelbycountyiowafair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Sioux County Youth Fair",
+   "kind": "county",
+   "city": "Sioux Center",
+   "county": "Sioux",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-16"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-17"
+   },
+   "website": "http://www.siouxcountyfair.org/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Story County 4-H Fair",
+   "kind": "county",
+   "city": "Nevada",
+   "county": "Story",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "https://sc-fair.weebly.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Tama County Fair",
+   "kind": "county",
+   "city": "Gladbrook",
+   "county": "Tama",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://tamacountyfair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Taylor County Fair",
+   "kind": "county",
+   "city": "Bedford",
+   "county": "Taylor",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://www.taylorcountyiafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": "Afton",
+   "county": "Union",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-21"
+   },
+   "last": null,
+   "website": "http://www.unioncountyfairgrounds.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Van Buren County Fair",
+   "kind": "county",
+   "city": "Keosauqua",
+   "county": "Van Buren",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-19"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-20"
+   },
+   "website": "http://vanburencountyfairia.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Wapello County Regional Fair",
+   "kind": "regional",
+   "city": "Eldon",
+   "county": "Wapello",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-21"
+   },
+   "website": "http://www.wapellocountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Indianola",
+   "county": "Warren",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-02"
+   },
+   "last": null,
+   "website": "http://www.warrencofair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Washington",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-23"
+   },
+   "last": null,
+   "website": "http://www.washingtoncountyfairia.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Corydon",
+   "county": "Wayne",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-02"
+   },
+   "last": null,
+   "website": "http://www.waynecofair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Webster County Fair",
+   "kind": "county",
+   "city": "Fort Dodge",
+   "county": "Webster",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://wcfairgrounds.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Winnebago County Fair",
+   "kind": "county",
+   "city": "Thompson",
+   "county": "Winnebago",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.winnebagocoiowafair.com/",
+   "rides": null,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Winneshiek County Fair",
+   "kind": "county",
+   "city": "Decorah",
+   "county": "Winneshiek",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "http://www.winneshiekcountyfair.org/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Woodbury County Fair",
+   "kind": "county",
+   "city": "Moville",
+   "county": "Woodbury",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Worth County Fair",
+   "kind": "county",
+   "city": "Northwood",
+   "county": "Worth",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-20"
+   },
+   "last": null,
+   "website": "http://www.worthcountyfair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  },
+  {
+   "name": "Wright County District Junior Fair",
+   "kind": "county",
+   "city": "Eagle Grove",
+   "county": "Wright",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.wrightcofair.com/",
+   "rides": true,
+   "source": "https://iowafairs.com/wp-content/uploads/2026/10/2027-Fair-Dates-sorted-by-County.pdf"
+  }
+ ]
+}

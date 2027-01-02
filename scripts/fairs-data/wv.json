@@ -1,0 +1,657 @@
+{
+ "state": "wv",
+ "sources": [
+  {
+   "url": "https://wvfairsandfestivals.org/member-info/event-dates/",
+   "what": "West Virginia Association of Fairs & Festivals 2026 member event dates",
+   "count": 38
+  },
+  {
+   "url": "https://wvexecutive.com/fairs-festivals-state-event-guide",
+   "what": "West Virginia Executive event guide, used only for names of fairs the association lacks",
+   "count": 3
+  }
+ ],
+ "notes": "2027 dates only from the fairs' own sites (many sites down or refusing); the magazine guide's projected dates not used. Festivals included only where a source shows a carnival; others with one are likely missed.",
+ "fairs": [
+  {
+   "name": "Mineral County Fair",
+   "kind": "county",
+   "city": "Fort Ashby",
+   "county": "Mineral",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-20"
+   },
+   "website": "http://mineralcountyfair.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "WV Interstate Fair & Exposition",
+   "kind": "regional",
+   "city": "Mineral Wells",
+   "county": "Wood",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-20"
+   },
+   "website": "http://wvinterstatefair.org",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Little Levels Heritage Fair",
+   "kind": "regional",
+   "city": "Hillsboro",
+   "county": "Pocahontas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-06-28"
+   },
+   "website": "http://littlelevelsheritagefair.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Battelle District Fair",
+   "kind": "regional",
+   "city": "Wadestown",
+   "county": "Monongalia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Putnam County Fair",
+   "kind": "county",
+   "city": "Eleanor",
+   "county": "Putnam",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-18"
+   },
+   "website": "http://putnamcountyfairwv.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Paw Paw District Fair",
+   "kind": "regional",
+   "city": "Rivesville",
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "http://pawpawdistrictfair.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Marshall County Fair",
+   "kind": "county",
+   "city": "Moundsville",
+   "county": "Marshall",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": "http://marshallcountyfair.net",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Hampshire County Fair",
+   "kind": "county",
+   "city": "Augusta",
+   "county": "Hampshire",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Jackson County Jr. Fair",
+   "kind": "county",
+   "city": "Cottageville",
+   "county": "Jackson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Cabell County Fair",
+   "kind": "county",
+   "city": "Milton",
+   "county": "Cabell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": "http://cabellcountyfair.net",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Nicholas County Fair",
+   "kind": "county",
+   "city": "Summersville",
+   "county": "Nicholas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": "https://nicholascountyfairwv.com/",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Tri-County Fair",
+   "kind": "county",
+   "city": "Petersburg",
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "http://tri-countyfair.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Tyler County Fair",
+   "kind": "county",
+   "city": "Middlebourne",
+   "county": "Tyler",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "http://tylercountyfair.org",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Braxton County Fair",
+   "kind": "county",
+   "city": "Flatwoods",
+   "county": "Braxton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-07-31"
+   },
+   "website": "http://braxtoncountyfairwv.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Ritchie County Fair & Expo",
+   "kind": "county",
+   "city": "Harrisville",
+   "county": "Ritchie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-07-31"
+   },
+   "website": "http://ritchiecountyfair.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Mercer County Fair",
+   "kind": "county",
+   "city": "Athens",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-01"
+   },
+   "website": "http://mercercountyfairwv.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Berkeley County Youth Fair",
+   "kind": "county",
+   "city": "Martinsburg",
+   "county": "Berkeley",
+   "venue": null,
+   "next": {
+    "start": "2027-07-31",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "http://berkeleycountyyouthfair.org",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Mannington District Fair",
+   "kind": "regional",
+   "city": "Mannington",
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "http://manningtondistrictfair.org",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Wirt County Fair",
+   "kind": "county",
+   "city": "Elizabeth",
+   "county": "Wirt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "http://wirtcountyfair.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Mason County Fair",
+   "kind": "county",
+   "city": "Point Pleasant",
+   "county": "Mason",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "http://masoncountyfairwv.org",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Wayne",
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-14"
+   },
+   "website": "http://waynecountyfair-wv.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Doddridge County Fair",
+   "kind": "county",
+   "city": "West Union",
+   "county": "Doddridge",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "http://doddridgecountyfair.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Clay District Fair",
+   "kind": "regional",
+   "city": "Fairview",
+   "county": "Monongalia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Randolph County Fair",
+   "kind": "county",
+   "city": "Elkins",
+   "county": "Randolph",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "https://randolphcountyfair.com/",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "State Fair of West Virginia",
+   "kind": "state",
+   "city": "Lewisburg",
+   "county": "Greenbrier",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-22"
+   },
+   "website": "http://statefairofwv.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Valley District Fair",
+   "kind": "regional",
+   "city": "Reedsville",
+   "county": "Preston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://reedsvilleVFD.com",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Tucker County Fair",
+   "kind": "county",
+   "city": "Parsons",
+   "county": "Tucker",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Kearneysville",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "https://jeffersoncountyfairwv.org",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Barbour County Fair",
+   "kind": "county",
+   "city": "Philippi",
+   "county": "Barbour",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-29"
+   },
+   "website": "https://thebarbourcountyfair.com/",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Webster County Fair",
+   "kind": "county",
+   "city": "Cowen",
+   "county": "Webster",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-05"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Monongalia County Fair",
+   "kind": "county",
+   "city": "Morgantown",
+   "county": "Monongalia",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-13"
+   },
+   "website": "http://moncountyfair.org",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Ohio County Country Fair",
+   "kind": "county",
+   "city": "Wheeling",
+   "county": "Ohio",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": "https://ohiocountycountryfair.org",
+   "rides": null,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "WV Strawberry Festival",
+   "kind": "festival",
+   "city": "Buckhannon",
+   "county": "Upshur",
+   "venue": null,
+   "next": {
+    "start": "2027-05-08",
+    "end": "2027-05-16"
+   },
+   "last": {
+    "start": "2026-05-09",
+    "end": "2026-05-17"
+   },
+   "website": "http://wvstrawberryfestival.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "WV Three Rivers Festival",
+   "kind": "festival",
+   "city": "Fairmont",
+   "county": "Marion",
+   "venue": null,
+   "next": {
+    "start": "2027-05-26",
+    "end": "2027-05-28"
+   },
+   "last": {
+    "start": "2026-05-21",
+    "end": "2026-05-23"
+   },
+   "website": "http://wvthreeriversfestival.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Mountain State Forest Festival",
+   "kind": "festival",
+   "city": "Elkins",
+   "county": "Randolph",
+   "venue": null,
+   "next": {
+    "start": "2027-10-02",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-09-26",
+    "end": "2026-10-04"
+   },
+   "website": "http://forestfestival.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Preston County Buckwheat Festival",
+   "kind": "festival",
+   "city": "Kingwood",
+   "county": "Preston",
+   "venue": null,
+   "next": {
+    "start": "2027-09-30",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "https://buckwheatfestival.com/",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "WV Black Walnut Festival",
+   "kind": "festival",
+   "city": "Spencer",
+   "county": "Roane",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-11"
+   },
+   "website": "http://wvbwf.com",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Town & Country Days",
+   "kind": "festival",
+   "city": "New Martinsville",
+   "county": "Wetzel",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "http://townandcountrydays.org",
+   "rides": true,
+   "source": "https://wvfairsandfestivals.org/member-info/event-dates/"
+  },
+  {
+   "name": "Brooke County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Brooke",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://brookecountyfair.com/",
+   "rides": null,
+   "source": "https://wvexecutive.com/fairs-festivals-state-event-guide"
+  },
+  {
+   "name": "Pleasants County Agricultural Youth Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Pleasants",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://wvexecutive.com/fairs-festivals-state-event-guide"
+  },
+  {
+   "name": "Helvetia Community Fair",
+   "kind": "regional",
+   "city": "Helvetia",
+   "county": "Randolph",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://helvetiawv.com/",
+   "rides": null,
+   "source": "https://wvexecutive.com/fairs-festivals-state-event-guide"
+  }
+ ]
+}

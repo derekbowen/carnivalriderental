@@ -1,0 +1,473 @@
+{
+ "state": "ut",
+ "sources": [
+  {
+   "url": "https://extension.usu.edu/utah4h/events/county-fairs",
+   "what": "Utah State University Extension \"2026 County Fair Schedule\"",
+   "count": 22
+  },
+  {
+   "url": "https://www.rmaf.net",
+   "what": "Rocky Mountain Association of Fairs event pages",
+   "count": 3
+  },
+  {
+   "url": "https://tcheritagedays.com",
+   "what": "fair site",
+   "count": 1
+  },
+  {
+   "url": "https://washcofair.net",
+   "what": "fair site",
+   "count": 1
+  },
+  {
+   "url": "https://www.morgancountyfair.org",
+   "what": "fair site",
+   "count": 1
+  },
+  {
+   "url": "https://www.strawberrydays.org",
+   "what": "festival site",
+   "count": 1
+  }
+ ],
+ "notes": "Salt Lake County has no county fair (4-H event only). Davis and Wasatch dates were TBD. Only one carnival town festival (Strawberry Days) confirmed from its own site; other Utah city celebrations with carnivals are missing.",
+ "fairs": [
+  {
+   "name": "Beaver County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Beaver",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-22"
+   },
+   "website": "https://beavercountyfair.com",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Box Elder County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Box Elder",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-29"
+   },
+   "website": "https://boxeldercountyut.gov",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Cache County Fair & Rodeo",
+   "kind": "county",
+   "city": "Logan",
+   "county": "Cache",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.cachecounty.gov/fair/",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Carbon County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Carbon",
+   "venue": null,
+   "next": {
+    "start": "2027-06-03",
+    "end": "2027-06-05"
+   },
+   "last": {
+    "start": "2026-06-04",
+    "end": "2026-06-06"
+   },
+   "website": "https://carbonutahfair.com",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Davis County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Davis",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Duchesne County Fair",
+   "kind": "county",
+   "city": "Duchesne",
+   "county": "Duchesne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://duchesnecountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/duchesne-county-fair"
+  },
+  {
+   "name": "Emery County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Emery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Garfield County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Garfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Grand County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Grand",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-02",
+    "end": "2026-07-04"
+   },
+   "website": "https://grandcountyutah.net",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Iron County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Iron",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://ironcountyfair.net",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Juab County Fair",
+   "kind": "county",
+   "city": "Nephi",
+   "county": "Juab",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://juabcountyfair.com",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Kane County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Kane",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://visitsouthernutah.com",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Millard County Fair",
+   "kind": "county",
+   "city": "Delta",
+   "county": "Millard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-22"
+   },
+   "website": "https://visitmillardcounty.com",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "Morgan",
+   "county": "Morgan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.morgancountyfair.org",
+   "rides": null,
+   "source": "https://www.morgancountyfair.org"
+  },
+  {
+   "name": "Piute County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Piute",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://butchcassidydays.com",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Rich County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Rich",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "San Juan County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "San Juan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Sanpete County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sanpete",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-29"
+   },
+   "website": "https://sanpetecountyfair.net",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Sevier County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sevier",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://sevier.utah.gov",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Summit County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Summit",
+   "venue": null,
+   "next": {
+    "start": "2027-08-07",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-09"
+   },
+   "website": "https://summitcountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/summit-county-fair"
+  },
+  {
+   "name": "Tooele County Heritage Days",
+   "kind": "county",
+   "city": "Grantsville",
+   "county": "Tooele",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-01"
+   },
+   "website": "https://tcheritagedays.com",
+   "rides": null,
+   "source": "https://tcheritagedays.com"
+  },
+  {
+   "name": "Uintah County Fair",
+   "kind": "county",
+   "city": "Vernal",
+   "county": "Uintah",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.westernpark.org/uintahcountyfair",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Utah County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Utah",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": "https://utahcountyfair.org",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Wasatch County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Wasatch",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Hurricane",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-10",
+    "end": "2026-04-18"
+   },
+   "website": "https://washcofair.net",
+   "rides": null,
+   "source": "https://washcofair.net"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Weber County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Weber",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.webercountyfair.org",
+   "rides": null,
+   "source": "https://extension.usu.edu/utah4h/events/county-fairs"
+  },
+  {
+   "name": "Utah State Fair",
+   "kind": "state",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.utahstatefair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/utah-state-fair"
+  },
+  {
+   "name": "Strawberry Days",
+   "kind": "festival",
+   "city": "Pleasant Grove",
+   "county": "Utah",
+   "venue": null,
+   "next": {
+    "start": "2027-06-12",
+    "end": "2027-06-20"
+   },
+   "last": null,
+   "website": "https://www.strawberrydays.org",
+   "rides": true,
+   "source": "https://www.strawberrydays.org"
+  }
+ ]
+}

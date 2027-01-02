@@ -1,0 +1,788 @@
+{
+ "state": "fl",
+ "sources": [
+  {
+   "url": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates",
+   "what": "Florida Federation of Fairs fair dates page (fall 2026 and 2027)",
+   "count": 42
+  },
+  {
+   "url": "https://www.floridafairs.org/events/filters/iso=1",
+   "what": "Florida Federation event pages",
+   "count": 4
+  },
+  {
+   "url": "https://www.soflostrawberryfestival.com/",
+   "what": "Festival page (carnival)",
+   "count": 1
+  },
+  {
+   "url": "https://evergladesseafoodfestival.org/",
+   "what": "Festival page (carnival)",
+   "count": 1
+  },
+  {
+   "url": "https://chascofiesta.com/",
+   "what": "Festival page (carnival)",
+   "count": 1
+  },
+  {
+   "url": "https://spacecoastdaily.com/2026/12/36th-annual-fellsmere-frog-leg-festival-set-for-january-21-24-with-famous-food-carnival-rides-and-free-family-fun/",
+   "what": "Festival page (carnival)",
+   "count": 1
+  }
+ ],
+ "notes": "The FDACS fair list was not used (its robots.txt disallows automated visits). Lee County fair has no dates on the list. Youth fairs, panhandle counties and non-member fairs may be missing.",
+ "fairs": [
+  {
+   "name": "Alachua County Fair",
+   "kind": "county",
+   "city": "Newberry",
+   "county": "Alachua",
+   "venue": null,
+   "next": {
+    "start": "2027-03-04",
+    "end": "2027-03-09"
+   },
+   "last": null,
+   "website": "https://www.acyfls.com",
+   "rides": null,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Baker County Fair",
+   "kind": "county",
+   "city": "Macclenny",
+   "county": "Baker",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-20",
+    "end": "2026-10-25"
+   },
+   "website": "https://www.bakercountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Bradford County Fair",
+   "kind": "county",
+   "city": "Starke",
+   "county": "Bradford",
+   "venue": null,
+   "next": {
+    "start": "2027-02-23",
+    "end": "2027-02-28"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.floridafairs.org/events/2027/bradford-county-fair"
+  },
+  {
+   "name": "Central Florida Fair",
+   "kind": "regional",
+   "city": "Orlando",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-03-04",
+    "end": "2027-03-14"
+   },
+   "last": null,
+   "website": "https://www.centralfloridafair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Central Panhandle Fair",
+   "kind": "regional",
+   "city": "Panama City",
+   "county": "Bay",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": "https://www.baycountyfair.org",
+   "rides": true,
+   "source": "https://mypanhandle.com/news/central-panhandle-fair-returns-to-the-bay-county-fairgrounds-this-week"
+  },
+  {
+   "name": "Charlotte County Fair",
+   "kind": "county",
+   "city": "Port Charlotte",
+   "county": "Charlotte",
+   "venue": null,
+   "next": {
+    "start": "2027-02-05",
+    "end": "2027-02-14"
+   },
+   "last": null,
+   "website": "https://www.thecharlottecountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Chasco Fiesta",
+   "kind": "festival",
+   "city": "New Port Richey",
+   "county": null,
+   "venue": "Sims Park",
+   "next": {
+    "start": "2027-04-09",
+    "end": "2027-04-17"
+   },
+   "last": null,
+   "website": "https://chascofiesta.com/",
+   "rides": true,
+   "source": "https://chascofiesta.com/"
+  },
+  {
+   "name": "Citrus County Fair",
+   "kind": "county",
+   "city": "Inverness",
+   "county": "Citrus",
+   "venue": null,
+   "next": {
+    "start": "2027-03-22",
+    "end": "2027-03-29"
+   },
+   "last": null,
+   "website": "https://www.citruscountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Green Cove Springs",
+   "county": "Clay",
+   "venue": null,
+   "next": {
+    "start": "2027-04-01",
+    "end": "2027-04-11"
+   },
+   "last": null,
+   "website": "https://www.claycountyfair.org",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Collier County Fair",
+   "kind": "county",
+   "city": "Naples",
+   "county": "Collier",
+   "venue": null,
+   "next": {
+    "start": "2027-03-18",
+    "end": "2027-03-28"
+   },
+   "last": {
+    "start": "2026-03-19",
+    "end": "2026-03-29"
+   },
+   "website": "https://www.collierfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "DeSoto County Fair",
+   "kind": "county",
+   "city": "Arcadia",
+   "county": "DeSoto",
+   "venue": null,
+   "next": {
+    "start": "2027-01-29",
+    "end": "2027-02-06"
+   },
+   "last": null,
+   "website": "https://www.desotocountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Everglades Seafood Festival",
+   "kind": "festival",
+   "city": "Everglades City",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-02-19",
+    "end": "2027-02-21"
+   },
+   "last": null,
+   "website": "https://evergladesseafoodfestival.org/",
+   "rides": true,
+   "source": "https://evergladesseafoodfestival.org/"
+  },
+  {
+   "name": "Fellsmere Frog Leg Festival",
+   "kind": "festival",
+   "city": "Fellsmere",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-01-21",
+    "end": "2027-01-24"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://spacecoastdaily.com/2026/12/36th-annual-fellsmere-frog-leg-festival-set-for-january-21-24-with-famous-food-carnival-rides-and-free-family-fun/"
+  },
+  {
+   "name": "Flagler County Fair & Youth Show",
+   "kind": "county",
+   "city": "Bunnell",
+   "county": "Flagler",
+   "venue": null,
+   "next": {
+    "start": "2027-04-12",
+    "end": "2027-04-16"
+   },
+   "last": null,
+   "website": "https://www.flaglerfair.com",
+   "rides": null,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Florida Gateway Fair",
+   "kind": "regional",
+   "city": "Lake City",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-30",
+    "end": "2026-11-08"
+   },
+   "website": "https://www.floridagatewayfairgrounds.org",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Florida State Fair",
+   "kind": "state",
+   "city": "Tampa",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-02-04",
+    "end": "2027-02-15"
+   },
+   "last": null,
+   "website": "https://www.floridastatefair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Florida Strawberry Festival",
+   "kind": "festival",
+   "city": "Plant City",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-03-04",
+    "end": "2027-03-14"
+   },
+   "last": null,
+   "website": "https://www.flstrawberryfestival.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Greater Hillsborough County Fair",
+   "kind": "county",
+   "city": "Dover",
+   "county": "Hillsborough",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-05",
+    "end": "2026-11-15"
+   },
+   "website": "https://www.hillsboroughcountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Greater Jacksonville Agricultural Fair",
+   "kind": "regional",
+   "city": "Jacksonville",
+   "county": "Duval",
+   "venue": null,
+   "next": {
+    "start": "2027-11-04",
+    "end": "2027-11-14"
+   },
+   "last": {
+    "start": "2026-11-05",
+    "end": "2026-11-15"
+   },
+   "website": "https://www.jacksonvillefair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Hardee County Fair",
+   "kind": "county",
+   "city": "Wauchula",
+   "county": "Hardee",
+   "venue": null,
+   "next": {
+    "start": "2027-02-13",
+    "end": "2027-02-20"
+   },
+   "last": null,
+   "website": "https://www.hardeecountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Hendry County Fair",
+   "kind": "county",
+   "city": "Clewiston",
+   "county": "Hendry",
+   "venue": null,
+   "next": {
+    "start": "2027-02-05",
+    "end": "2027-02-14"
+   },
+   "last": null,
+   "website": "https://www.hendrycountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Hernando County Fair",
+   "kind": "county",
+   "city": "Brooksville",
+   "county": "Hernando",
+   "venue": null,
+   "next": {
+    "start": "2027-04-23",
+    "end": "2027-05-01"
+   },
+   "last": null,
+   "website": "https://www.hernandofairgrounds.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Highlands County Fair",
+   "kind": "county",
+   "city": "Sebring",
+   "county": "Highlands",
+   "venue": null,
+   "next": {
+    "start": "2027-02-05",
+    "end": "2027-02-13"
+   },
+   "last": null,
+   "website": "https://www.hcfair.net",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Indian River County Firefighters Fair",
+   "kind": "county",
+   "city": "Vero Beach",
+   "county": "Indian River",
+   "venue": null,
+   "next": {
+    "start": "2027-03-12",
+    "end": "2027-03-21"
+   },
+   "last": null,
+   "website": "https://www.firefightersfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Eustis",
+   "county": "Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-04-09",
+    "end": "2027-04-18"
+   },
+   "last": null,
+   "website": "https://www.lakecofair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Manatee County Fair",
+   "kind": "county",
+   "city": "Palmetto",
+   "county": "Manatee",
+   "venue": null,
+   "next": {
+    "start": "2027-01-14",
+    "end": "2027-01-24"
+   },
+   "last": null,
+   "website": "https://www.manateecountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Martin County Fair",
+   "kind": "county",
+   "city": "Stuart",
+   "county": "Martin",
+   "venue": null,
+   "next": {
+    "start": "2027-02-12",
+    "end": "2027-02-21"
+   },
+   "last": null,
+   "website": "https://www.martincountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Miami-Dade County Fair & Exposition",
+   "kind": "county",
+   "city": "Miami",
+   "county": "Miami-Dade",
+   "venue": null,
+   "next": {
+    "start": "2027-03-18",
+    "end": "2027-04-11"
+   },
+   "last": null,
+   "website": "https://www.fairexpo.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/events/2027/miami-dade-county-fair--exposition"
+  },
+  {
+   "name": "North Florida Fair",
+   "kind": "regional",
+   "city": "Tallahassee",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-05",
+    "end": "2026-11-15"
+   },
+   "website": "https://www.northfloridafair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Northeast Florida Fair",
+   "kind": "regional",
+   "city": "Callahan",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-14",
+    "end": "2027-10-24"
+   },
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-18"
+   },
+   "website": "https://www.neflfair.org",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Northwest Florida Fair",
+   "kind": "regional",
+   "city": "Fort Walton Beach",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-29",
+    "end": "2026-10-03"
+   },
+   "website": "https://www.nwffair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Okeechobee County Fair",
+   "kind": "county",
+   "city": "Okeechobee",
+   "county": "Okeechobee",
+   "venue": null,
+   "next": {
+    "start": "2027-03-12",
+    "end": "2027-03-20"
+   },
+   "last": null,
+   "website": "https://www.okeechobeecountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Osceola County Fair",
+   "kind": "county",
+   "city": "Kissimmee",
+   "county": "Osceola",
+   "venue": null,
+   "next": {
+    "start": "2027-02-12",
+    "end": "2027-02-21"
+   },
+   "last": null,
+   "website": "https://www.osceolacountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Pasco County Fair",
+   "kind": "county",
+   "city": "Dade City",
+   "county": "Pasco",
+   "venue": null,
+   "next": {
+    "start": "2027-02-15",
+    "end": "2027-02-21"
+   },
+   "last": null,
+   "website": "https://www.pascocountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Pensacola Interstate Fair",
+   "kind": "regional",
+   "city": "Pensacola",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-21",
+    "end": "2027-10-31"
+   },
+   "last": {
+    "start": "2026-10-22",
+    "end": "2026-11-01"
+   },
+   "website": "https://www.pensacolafair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Putnam County Fair",
+   "kind": "county",
+   "city": "East Palatka",
+   "county": "Putnam",
+   "venue": null,
+   "next": {
+    "start": "2027-03-19",
+    "end": "2027-03-27"
+   },
+   "last": null,
+   "website": "https://www.putnamfairandexpo.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Santa Rosa County Fair",
+   "kind": "county",
+   "city": "Milton",
+   "county": "Santa Rosa",
+   "venue": null,
+   "next": {
+    "start": "2027-04-09",
+    "end": "2027-04-10"
+   },
+   "last": null,
+   "website": "https://www.srcfair.com",
+   "rides": null,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Sarasota County Agricultural Fair",
+   "kind": "county",
+   "city": "Sarasota",
+   "county": "Sarasota",
+   "venue": null,
+   "next": {
+    "start": "2027-03-19",
+    "end": "2027-03-28"
+   },
+   "last": null,
+   "website": "https://www.sarasotafair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Seminole County Fair",
+   "kind": "county",
+   "city": "Sanford",
+   "county": "Seminole",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-03-27",
+    "end": "2026-04-05"
+   },
+   "website": "https://seminolecountyfair.com/",
+   "rides": true,
+   "source": "https://seminolecountyfair.com/"
+  },
+  {
+   "name": "SoFlo Strawberry Festival",
+   "kind": "festival",
+   "city": "Boca Raton",
+   "county": null,
+   "venue": "South County Regional Park",
+   "next": {
+    "start": "2027-01-15",
+    "end": "2027-01-18"
+   },
+   "last": null,
+   "website": "https://www.soflostrawberryfestival.com/",
+   "rides": true,
+   "source": "https://www.soflostrawberryfestival.com/"
+  },
+  {
+   "name": "South Florida Fair",
+   "kind": "regional",
+   "city": "West Palm Beach",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-01-15",
+    "end": "2027-01-31"
+   },
+   "last": null,
+   "website": "https://www.southfloridafair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Southeastern Youth Fair",
+   "kind": "regional",
+   "city": "Ocala",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-02-18",
+    "end": "2027-02-27"
+   },
+   "last": null,
+   "website": "https://www.seyfair.com",
+   "rides": null,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Southwest Florida & Lee County Fair",
+   "kind": "county",
+   "city": "North Fort Myers",
+   "county": "Lee",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.swflcfair.com",
+   "rides": null,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Space Coast State Fair",
+   "kind": "regional",
+   "city": "Melbourne",
+   "county": "Brevard",
+   "venue": "Space Coast Daily Park",
+   "next": {
+    "start": "2027-10-28",
+    "end": "2027-11-14"
+   },
+   "last": {
+    "start": "2026-10-29",
+    "end": "2026-11-15"
+   },
+   "website": "https://spacecoaststatefair.com/",
+   "rides": true,
+   "source": "https://spacecoaststatefair.com/"
+  },
+  {
+   "name": "St. Lucie County Fair",
+   "kind": "county",
+   "city": "Fort Pierce",
+   "county": "St. Lucie",
+   "venue": null,
+   "next": {
+    "start": "2027-02-26",
+    "end": "2027-03-07"
+   },
+   "last": null,
+   "website": "https://www.stluciecountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Sumter County Fair",
+   "kind": "county",
+   "city": "Bushnell",
+   "county": "Sumter",
+   "venue": null,
+   "next": {
+    "start": "2027-03-05",
+    "end": "2027-03-14"
+   },
+   "last": null,
+   "website": "https://www.sumterfair.net",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Suwannee County Fair",
+   "kind": "county",
+   "city": "Live Oak",
+   "county": "Suwannee",
+   "venue": null,
+   "next": {
+    "start": "2027-03-19",
+    "end": "2027-03-27"
+   },
+   "last": null,
+   "website": "https://www.suwanneecountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Volusia County Fair",
+   "kind": "county",
+   "city": "DeLand",
+   "county": "Volusia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-05",
+    "end": "2026-11-15"
+   },
+   "website": "https://www.volusiacountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  },
+  {
+   "name": "Walton County Fair",
+   "kind": "county",
+   "city": "DeFuniak Springs",
+   "county": "Walton",
+   "venue": null,
+   "next": {
+    "start": "2027-10-11",
+    "end": "2027-10-16"
+   },
+   "last": {
+    "start": "2026-10-12",
+    "end": "2026-10-17"
+   },
+   "website": "https://www.waltoncountyfair.com",
+   "rides": true,
+   "source": "https://www.floridafairs.org/p/find-your-florida-fair/florida-fair-dates"
+  }
+ ]
+}

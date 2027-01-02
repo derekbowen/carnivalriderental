@@ -1,0 +1,591 @@
+{
+ "state": "or",
+ "sources": [
+  {
+   "url": "https://oregonfairs.org/events",
+   "what": "Oregon Fairs Association events, 2027 county and state fairs",
+   "count": 37
+  },
+  {
+   "url": "https://oregonfairs.org/Fair-Dates",
+   "what": "Oregon Fairs Association fair dates and fair websites, 2027",
+   "count": 37
+  }
+ ],
+ "notes": "No 2026 dates (the association's pages carry 2027 only). Malheur's address on the list is wrong; town from the fair's own site. Community fairs and festivals outside the county list mostly not covered.",
+ "fairs": [
+  {
+   "name": "Multnomah County Fair",
+   "kind": "county",
+   "city": "Portland",
+   "county": "Multnomah",
+   "venue": null,
+   "next": {
+    "start": "2027-05-29",
+    "end": "2027-05-31"
+   },
+   "last": null,
+   "website": "https://multcofair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Newport",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-07-01",
+    "end": "2027-07-03"
+   },
+   "last": {
+    "start": "2026-07-02",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.thelincolncountyfair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Salem",
+   "county": "Marion",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "https://marioncountyfair.fun/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Central Point",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://theexpo.com/fair/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Linn County Fair",
+   "kind": "county",
+   "city": "Albany",
+   "county": "Linn",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.linncountyfair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Columbia County Fair",
+   "kind": "county",
+   "city": "St. Helens",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Madras",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://www.jeffersoncountyor.gov/fairgrounds/page/jefferson-county-fair-rodeo",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Hood River County Fair",
+   "kind": "county",
+   "city": "Hood River",
+   "county": "Hood River",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://www.hoodriverfairgrounds.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Lane County Fair",
+   "kind": "county",
+   "city": "Eugene",
+   "county": "Lane",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "https://www.atthefair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Hillsboro",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://www.bigfairfun.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Coos County Fair",
+   "kind": "county",
+   "city": "Myrtle Point",
+   "county": "Coos",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://www.cooscountyfair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Clatsop County Fair",
+   "kind": "county",
+   "city": "Astoria",
+   "county": "Clatsop",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-07-31"
+   },
+   "last": null,
+   "website": "https://clatsopcofair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Deschutes County Fair",
+   "kind": "county",
+   "city": "Redmond",
+   "county": "Deschutes",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://expo.deschutes.org/p/fair",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Curry County Fair",
+   "kind": "county",
+   "city": "Gold Beach",
+   "county": "Curry",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://eventcenteronthebeach.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Malheur County Fair",
+   "kind": "county",
+   "city": "Ontario",
+   "county": "Malheur",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "https://fair.malheurco.org/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": "Corvallis",
+   "county": "Benton",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://www.bentoncountyfair.net/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Crook County Fair",
+   "kind": "county",
+   "city": "Prineville",
+   "county": "Crook",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://www.crookcountyfairgrounds.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": "La Grande",
+   "county": "Union",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://unioncountyfair.org/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Wheeler County Fair",
+   "kind": "county",
+   "city": "Fossil",
+   "county": "Wheeler",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://www.wheelercountyoregon.com/fair-board",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Yamhill County Fair",
+   "kind": "county",
+   "city": "McMinnville",
+   "county": "Yamhill",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://yamhillcountyfairs.com/fair-and-rodeo/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Josephine County Fair",
+   "kind": "county",
+   "city": "Grants Pass",
+   "county": "Josephine",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://www.josephinecountyfairgrounds.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Klamath County Fair",
+   "kind": "county",
+   "city": "Klamath Falls",
+   "county": "Klamath",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://klamathcofair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Baker County Fair",
+   "kind": "county",
+   "city": "Baker City",
+   "county": "Baker",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://bakerfair.com/fair/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Wallowa County Fair",
+   "kind": "county",
+   "city": "Enterprise",
+   "county": "Wallowa",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.co.wallowa.or.us/wallowa-county-event-center-fairgrounds",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Douglas County Fair",
+   "kind": "county",
+   "city": "Roseburg",
+   "county": "Douglas",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.douglasfairgrounds.com/p/fair",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": "John Day",
+   "county": "Grant",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://grantcountyoregon.net/231/Fair",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Polk County Fair",
+   "kind": "county",
+   "city": "Rickreall",
+   "county": "Polk",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.polkcountyor.gov/219/Fairgrounds-Event-Center",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Tillamook County Fair",
+   "kind": "county",
+   "city": "Tillamook",
+   "county": "Tillamook",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": null,
+   "website": "https://www.tillamookfair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Umatilla County Fair",
+   "kind": "county",
+   "city": "Hermiston",
+   "county": "Umatilla",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.umatillacountyfair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Morrow County Fair",
+   "kind": "county",
+   "city": "Heppner",
+   "county": "Morrow",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Wasco County Fair",
+   "kind": "county",
+   "city": "Tygh Valley",
+   "county": "Wasco",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "https://www.wascocountyor.gov/visitors/fair_fairgrounds_and_hunt_park/index.php",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Clackamas County Fair",
+   "kind": "county",
+   "city": "Canby",
+   "county": "Clackamas",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-21"
+   },
+   "last": null,
+   "website": "https://clackamascountyfair.com/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Sherman County Fair",
+   "kind": "county",
+   "city": "Moro",
+   "county": "Sherman",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-23"
+   },
+   "last": null,
+   "website": "http://shermancountyor.gov/291/Sherman-County-Fairgrounds",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Oregon State Fair",
+   "kind": "state",
+   "city": "Salem",
+   "county": "Marion",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-07"
+   },
+   "website": "https://oregonexpo.org/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Gilliam County Fair",
+   "kind": "county",
+   "city": "Condon",
+   "county": "Gilliam",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-04"
+   },
+   "last": null,
+   "website": "https://www.gilliamcountyor.gov/government/offices/fairgrounds/gilliam_county_fair.php",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Lakeview",
+   "county": "Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://www.lakecountyroundup.org/fair",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  },
+  {
+   "name": "Harney County Fair",
+   "kind": "county",
+   "city": "Burns",
+   "county": "Harney",
+   "venue": null,
+   "next": {
+    "start": "2027-09-07",
+    "end": "2027-09-11"
+   },
+   "last": null,
+   "website": "https://harneycountyor.gov/harney-county-fair-rodeo-race-meet/",
+   "rides": null,
+   "source": "https://oregonfairs.org/events"
+  }
+ ]
+}

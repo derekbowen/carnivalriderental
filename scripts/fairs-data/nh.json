@@ -1,0 +1,191 @@
+{
+ "state": "nh",
+ "sources": [
+  {
+   "url": "https://www.vtnhfairs.org/copy-of-fairs-1",
+   "what": "Vermont & New Hampshire Fair Association 2026 fair list",
+   "count": 9
+  },
+  {
+   "url": "https://www.nhmagazine.com/nhfairs/",
+   "what": "New Hampshire Magazine 2026 agricultural fair dates and towns",
+   "count": 9
+  },
+  {
+   "url": "https://www.deerfieldfair.com/",
+   "what": "Fair site (2027 dates)",
+   "count": 1
+  }
+ ],
+ "notes": "No official 2027 list; Stratham Summerfest not listed (not called a fair) and NH Agriculture Dept. refused access. Granite State Fair 2026 ran two long weekends inside the dates shown.",
+ "fairs": [
+  {
+   "name": "North Haverhill Fair",
+   "kind": "regional",
+   "city": "North Haverhill",
+   "county": "Grafton",
+   "venue": "North Haverhill Fairgrounds",
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.nohaverhillfair.com/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Cheshire Fair",
+   "kind": "county",
+   "city": "Swanzey",
+   "county": "Cheshire",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.cheshirefair.org/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Belknap County 4-H Fair",
+   "kind": "county",
+   "city": "Belmont",
+   "county": "Belknap",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.bcfairnh.org/",
+   "rides": null,
+   "source": "https://www.nhmagazine.com/nhfairs/"
+  },
+  {
+   "name": "Cornish Fair",
+   "kind": "regional",
+   "city": "Cornish",
+   "county": "Sullivan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "https://www.cornishfair.org/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Lancaster Fair",
+   "kind": "regional",
+   "city": "Lancaster",
+   "county": "Coos",
+   "venue": "Lancaster Fairgrounds",
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.lancasterfair.com/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Hopkinton State Fair",
+   "kind": "state",
+   "city": "Contoocook",
+   "county": "Merrimack",
+   "venue": "State Fairgrounds",
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.hsfair.org/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Hillsborough County Agricultural Fair",
+   "kind": "county",
+   "city": "New Boston",
+   "county": "Hillsborough",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   "website": "https://www.hcafair.org/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Granite State Fair",
+   "kind": "regional",
+   "city": "Rochester",
+   "county": "Strafford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-27"
+   },
+   "website": "https://www.granitestatefair.com/",
+   "rides": null,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "Deerfield Fair",
+   "kind": "regional",
+   "city": "Deerfield",
+   "county": "Rockingham",
+   "venue": "Deerfield Fairgrounds",
+   "next": {
+    "start": "2027-09-30",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-04"
+   },
+   "website": "https://www.deerfieldfair.com/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  },
+  {
+   "name": "The Sandwich Fair",
+   "kind": "regional",
+   "city": "Center Sandwich",
+   "county": "Carroll",
+   "venue": "Sandwich Fairgrounds",
+   "next": {
+    "start": "2027-10-09",
+    "end": "2027-10-11"
+   },
+   "last": {
+    "start": "2026-10-10",
+    "end": "2026-10-12"
+   },
+   "website": "https://www.thesandwichfair.com/",
+   "rides": true,
+   "source": "https://www.vtnhfairs.org/copy-of-fairs-1"
+  }
+ ]
+}

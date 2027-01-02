@@ -1,0 +1,179 @@
+{
+ "state": "nv",
+ "sources": [
+  {
+   "url": "https://agri.nv.gov",
+   "what": "Nevada Department of Agriculture events page",
+   "count": 5
+  },
+  {
+   "url": "https://www.rmaf.net/",
+   "what": "Rocky Mountain Association of Fairs",
+   "count": 1
+  },
+  {
+   "url": "https://elynews.com",
+   "what": "local newspaper",
+   "count": 1
+  },
+  {
+   "url": "https://statefair.nv.gov",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://elkocountyfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://visitcarsonvalley.org",
+   "what": "county tourism event page",
+   "count": 1
+  }
+ ],
+ "notes": "The state page gives only typical weeks for Eureka, Lyon, Fallon, Tri-County and Lincoln, so no dates. Other carnival festivals not searched in depth.",
+ "fairs": [
+  {
+   "name": "Nevada State Fair",
+   "kind": "state",
+   "city": "Reno",
+   "county": "Washoe",
+   "venue": null,
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-12"
+   },
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-13"
+   },
+   "website": "https://statefair.nv.gov",
+   "rides": null,
+   "source": "https://statefair.nv.gov"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Logandale",
+   "county": "Clark",
+   "venue": null,
+   "next": {
+    "start": "2027-04-07",
+    "end": "2027-04-11"
+   },
+   "last": null,
+   "website": "https://ccfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/clark-county-fair2"
+  },
+  {
+   "name": "Elko County Fair",
+   "kind": "county",
+   "city": "Elko",
+   "county": "Elko",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-07"
+   },
+   "website": "https://elkocountyfair.com",
+   "rides": true,
+   "source": "https://elkocountyfair.com"
+  },
+  {
+   "name": "White Pine County Fair",
+   "kind": "county",
+   "city": "Ely",
+   "county": "White Pine",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://elynews.com/2026/08/07/show-your-american-pride-county-wide-at-the-white-pine-county-fair"
+  },
+  {
+   "name": "Eureka County Fair",
+   "kind": "county",
+   "city": "Eureka",
+   "county": "Eureka",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agri.nv.gov/Plant/SCG/Events"
+  },
+  {
+   "name": "Lyon County Fair",
+   "kind": "county",
+   "city": "Yerington",
+   "county": "Lyon",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agri.nv.gov/Plant/SCG/Events"
+  },
+  {
+   "name": "Fallon Cantaloupe Festival and County Fair",
+   "kind": "festival",
+   "city": "Fallon",
+   "county": "Churchill",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agri.nv.gov/Plant/SCG/Events"
+  },
+  {
+   "name": "Tri-County Fair",
+   "kind": "regional",
+   "city": "Winnemucca",
+   "county": "Humboldt",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agri.nv.gov/Plant/SCG/Events"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Panaca",
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agri.nv.gov/Plant/SCG/Events"
+  },
+  {
+   "name": "Carson Valley Days",
+   "kind": "festival",
+   "city": "Gardnerville",
+   "county": "Douglas",
+   "venue": null,
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-13"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://visitcarsonvalley.org/events/117th-annual-carson-valley-days"
+  }
+ ]
+}

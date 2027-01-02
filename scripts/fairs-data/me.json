@@ -1,0 +1,412 @@
+{
+ "state": "me",
+ "sources": [
+  {
+   "url": "https://www.mainefairs.net/maine-fairs",
+   "what": "Maine Association of Agricultural Fairs 2027 fair list",
+   "count": 25
+  }
+ ],
+ "notes": "2026 dates only where the fair site still shows them. The Maine Dept. of Agriculture pages refused automated access.",
+ "fairs": [
+  {
+   "name": "Springfield Fair",
+   "kind": "regional",
+   "city": "Springfield",
+   "county": "Penobscot",
+   "venue": null,
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-13"
+   },
+   "last": null,
+   "website": "https://www.thespringfieldfair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Pittston Fair",
+   "kind": "regional",
+   "city": "Pittston",
+   "county": "Kennebec",
+   "venue": null,
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "https://www.pittstonfair.com/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Monmouth Fair",
+   "kind": "regional",
+   "city": "Monmouth",
+   "county": "Kennebec",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-26"
+   },
+   "last": null,
+   "website": "https://monmouthfair.com/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Ossipee Valley Fair",
+   "kind": "regional",
+   "city": "Hiram",
+   "county": "Oxford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.ossipeevalleyfair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Houlton Fair",
+   "kind": "regional",
+   "city": "Houlton",
+   "county": "Aroostook",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "https://houltonfair.org/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Waterford World's Fair",
+   "kind": "regional",
+   "city": "North Waterford",
+   "county": "Oxford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-19"
+   },
+   "website": "https://www.waterfordworldsfair.org/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Bangor State Fair",
+   "kind": "state",
+   "city": "Bangor",
+   "county": "Penobscot",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-07"
+   },
+   "last": null,
+   "website": "https://www.bangorstatefair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Northern Maine Fair",
+   "kind": "regional",
+   "city": "Presque Isle",
+   "county": "Aroostook",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://northernmainefair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Union Fair",
+   "kind": "regional",
+   "city": "Union",
+   "county": "Knox",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://www.unionfair.org/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Topsham Fair",
+   "kind": "regional",
+   "city": "Topsham",
+   "county": "Sagadahoc",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.topshamfair.org/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Skowhegan State Fair",
+   "kind": "state",
+   "city": "Skowhegan",
+   "county": "Somerset",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-22"
+   },
+   "website": "http://skowheganstatefair.com/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Acton Fair",
+   "kind": "regional",
+   "city": "Acton",
+   "county": "York",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": null,
+   "website": "http://www.actonfair.net/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Piscataquis Valley Fair",
+   "kind": "regional",
+   "city": "Dover-Foxcroft",
+   "county": "Piscataquis",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": null,
+   "website": "https://www.piscataquisvalleyfair.com/index.html",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Pembroke",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-08-28",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-29",
+    "end": "2026-08-30"
+   },
+   "website": "https://washingtoncountymainefair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Windsor Fair",
+   "kind": "regional",
+   "city": "Windsor",
+   "county": "Kennebec",
+   "venue": null,
+   "next": {
+    "start": "2027-08-28",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://windsorfair.com/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Blue Hill Fair",
+   "kind": "regional",
+   "city": "Blue Hill",
+   "county": "Hancock",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://www.bluehillfair.com/index.php",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Harmony Free Fair",
+   "kind": "regional",
+   "city": "Harmony",
+   "county": "Somerset",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://harmonyfreefair.weebly.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Clinton Lions Agricultural Fair",
+   "kind": "regional",
+   "city": "Clinton",
+   "county": "Kennebec",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Litchfield Fair",
+   "kind": "regional",
+   "city": "Litchfield",
+   "county": "Kennebec",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-12"
+   },
+   "last": null,
+   "website": "https://www.litchfieldfair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Oxford County Fair",
+   "kind": "county",
+   "city": "Oxford",
+   "county": "Oxford",
+   "venue": null,
+   "next": {
+    "start": "2027-09-15",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.oxfordcountyfair.com/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "New Portland Lions Fair",
+   "kind": "regional",
+   "city": "New Portland",
+   "county": "Somerset",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.newportlandlionsfair.com/index.html",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Farmington Fair",
+   "kind": "regional",
+   "city": "Farmington",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-09-19",
+    "end": "2027-09-25"
+   },
+   "last": null,
+   "website": "https://www.farmingtonfair.org/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Common Ground Country Fair",
+   "kind": "regional",
+   "city": "Unity",
+   "county": "Waldo",
+   "venue": null,
+   "next": {
+    "start": "2027-09-24",
+    "end": "2027-09-26"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Cumberland Fair",
+   "kind": "regional",
+   "city": "Cumberland",
+   "county": "Cumberland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-26",
+    "end": "2027-10-02"
+   },
+   "last": null,
+   "website": "https://cumberlandfair.com/",
+   "rides": null,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  },
+  {
+   "name": "Fryeburg Fair",
+   "kind": "regional",
+   "city": "Fryeburg",
+   "county": "Oxford",
+   "venue": null,
+   "next": {
+    "start": "2027-10-03",
+    "end": "2027-10-10"
+   },
+   "last": null,
+   "website": "https://www.fryeburgfair.org/",
+   "rides": true,
+   "source": "https://www.mainefairs.net/maine-fairs"
+  }
+ ]
+}

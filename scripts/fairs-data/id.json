@@ -1,0 +1,544 @@
+{
+ "state": "id",
+ "sources": [
+  {
+   "url": "https://www.rmaf.net/",
+   "what": "Rocky Mountain Association of Fairs event and member pages",
+   "count": 19
+  },
+  {
+   "url": "https://www.idahostatejournal.com",
+   "what": "local newspaper column listing 2026 fair dates",
+   "count": 5
+  },
+  {
+   "url": "https://www.idahohighcountry.org",
+   "what": "regional tourism page",
+   "count": 1
+  },
+  {
+   "url": "https://idahofair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://benewahcountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://www.blainecountyid.gov",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://boundarycountyid.org",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://cariboucountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://cassiacountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://idahocountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://lewiscountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://owyheecounty.net",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://www.co.washington.id.us",
+   "what": "fair or county website",
+   "count": 1
+  }
+ ],
+ "notes": "Visit Idaho refused the visit and the Idaho fairs list was not obtained. Adams, Boise (see Gem), Camas, Clark, Clearwater, Custer, Gooding, Kootenai (see North Idaho State Fair), Power and Shoshone county fairs not confirmed. Teton Valley 2026 dates conflict between two sources.",
+ "fairs": [
+  {
+   "name": "Western Idaho Fair",
+   "kind": "regional",
+   "city": "Boise",
+   "county": "Ada",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-30"
+   },
+   "website": "https://idahofair.com",
+   "rides": null,
+   "source": "https://idahofair.com"
+  },
+  {
+   "name": "Eastern Idaho State Fair",
+   "kind": "state",
+   "city": "Blackfoot",
+   "county": "Bingham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-12"
+   },
+   "website": "https://funatthefair.com",
+   "rides": null,
+   "source": "https://www.idahostatejournal.com/townnews/psychology/opinion-4-h-can-help-kids-prepare-for-the-future/article_b0cabe01-5e6f-56fa-864d-598f090507fe.html"
+  },
+  {
+   "name": "North Idaho State Fair",
+   "kind": "regional",
+   "city": "Coeur d'Alene",
+   "county": "Kootenai",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://nisfair.fun",
+   "rides": null,
+   "source": "https://www.rmaf.net/business/north-idaho-state-fair"
+  },
+  {
+   "name": "Twin Falls County Fair",
+   "kind": "county",
+   "city": "Filer",
+   "county": "Twin Falls",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://tfcfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/twin-falls-county-fair"
+  },
+  {
+   "name": "Bannock County Fair",
+   "kind": "county",
+   "city": "Downey",
+   "county": "Bannock",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.idahohighcountry.org"
+  },
+  {
+   "name": "Bear Lake County Fair",
+   "kind": "county",
+   "city": "Montpelier",
+   "county": "Bear Lake",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/bear-lake-county-fair"
+  },
+  {
+   "name": "Benewah County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Benewah",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://benewahcountyfair.com",
+   "rides": null,
+   "source": "https://benewahcountyfair.com"
+  },
+  {
+   "name": "Blaine County Fair",
+   "kind": "county",
+   "city": "Carey",
+   "county": "Blaine",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.blainecountyid.gov/1013/County-Fair",
+   "rides": null,
+   "source": "https://www.blainecountyid.gov/1013/County-Fair"
+  },
+  {
+   "name": "Bonner County Fair",
+   "kind": "county",
+   "city": "Sandpoint",
+   "county": "Bonner",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": "https://bonnercountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/bonner-county-fair"
+  },
+  {
+   "name": "Bonneville County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Bonneville",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-05"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.idahostatejournal.com/townnews/psychology/opinion-4-h-can-help-kids-prepare-for-the-future/article_b0cabe01-5e6f-56fa-864d-598f090507fe.html"
+  },
+  {
+   "name": "Butte County Fair",
+   "kind": "county",
+   "city": "Arco",
+   "county": "Butte",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.idahostatejournal.com/townnews/psychology/opinion-4-h-can-help-kids-prepare-for-the-future/article_b0cabe01-5e6f-56fa-864d-598f090507fe.html"
+  },
+  {
+   "name": "Canyon County Fair",
+   "kind": "county",
+   "city": "Caldwell",
+   "county": "Canyon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://canyoncountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/canyon-county-fair"
+  },
+  {
+   "name": "Caribou County Fair",
+   "kind": "county",
+   "city": "Grace",
+   "county": "Caribou",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": "https://cariboucountyfair.com",
+   "rides": null,
+   "source": "https://cariboucountyfair.com"
+  },
+  {
+   "name": "Cassia County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Cassia",
+   "venue": null,
+   "next": {
+    "start": "2027-08-14",
+    "end": "2027-08-21"
+   },
+   "last": null,
+   "website": "https://cassiacountyfair.com",
+   "rides": null,
+   "source": "https://cassiacountyfair.com"
+  },
+  {
+   "name": "Elmore County Fair",
+   "kind": "county",
+   "city": "Glenns Ferry",
+   "county": "Elmore",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://elmorecountyfairgrounds.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/elmore-county-fair"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Preston",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/franklin-county-fair"
+  },
+  {
+   "name": "Fremont County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Fremont",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-07"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.idahostatejournal.com/townnews/psychology/opinion-4-h-can-help-kids-prepare-for-the-future/article_b0cabe01-5e6f-56fa-864d-598f090507fe.html"
+  },
+  {
+   "name": "Gem/Boise County Fair",
+   "kind": "county",
+   "city": "Emmett",
+   "county": "Gem",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.gemcounty.org/fairgrounds",
+   "rides": null,
+   "source": "https://www.rmaf.net/business/gemboise-county-fair--rodeo"
+  },
+  {
+   "name": "Idaho County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Idaho",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://idahocountyfair.com",
+   "rides": null,
+   "source": "https://idahocountyfair.com"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-14"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.idahostatejournal.com/townnews/psychology/opinion-4-h-can-help-kids-prepare-for-the-future/article_b0cabe01-5e6f-56fa-864d-598f090507fe.html"
+  },
+  {
+   "name": "Jerome County Fair",
+   "kind": "county",
+   "city": "Jerome",
+   "county": "Jerome",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://jeromecountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/business/jerome-county-fair--rodeo"
+  },
+  {
+   "name": "Latah County Fair",
+   "kind": "county",
+   "city": "Moscow",
+   "county": "Latah",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://latahcountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/latah-county-fair"
+  },
+  {
+   "name": "Lemhi County Fair",
+   "kind": "county",
+   "city": "Salmon",
+   "county": "Lemhi",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/lemhi-county-fair"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Shoshone",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/lincoln-county-fair--rodeo"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Rexburg",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://myfairgrounds.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/madison-county-fair"
+  },
+  {
+   "name": "Minidoka County Fair",
+   "kind": "county",
+   "city": "Rupert",
+   "county": "Minidoka",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://minidokacountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/business/minidoka-county-fair--rodeo"
+  },
+  {
+   "name": "Nez Perce County Fair",
+   "kind": "county",
+   "city": "Lewiston",
+   "county": "Nez Perce",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "https://npcfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/nez-perce-county-fair"
+  },
+  {
+   "name": "Oneida County Fair",
+   "kind": "county",
+   "city": "Malad",
+   "county": "Oneida",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/business/oneida-county-fair"
+  },
+  {
+   "name": "Owyhee County Fair",
+   "kind": "county",
+   "city": "Homedale",
+   "county": "Owyhee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://owyheecounty.net/fair-board/",
+   "rides": null,
+   "source": "https://owyheecounty.net/fair-board/"
+  },
+  {
+   "name": "Payette County Fair",
+   "kind": "county",
+   "city": "New Plymouth",
+   "county": "Payette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://payettecountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/payette-county-fair"
+  },
+  {
+   "name": "Teton Valley Fair",
+   "kind": "county",
+   "city": "Driggs",
+   "county": "Teton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": "https://tetoncountyfairgrounds.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/teton-valley-fair"
+  },
+  {
+   "name": "Valley County Fair",
+   "kind": "county",
+   "city": "Cascade",
+   "county": "Valley",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/business/valley-county-fair"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.co.washington.id.us/208/Fair-Board"
+  }
+ ]
+}

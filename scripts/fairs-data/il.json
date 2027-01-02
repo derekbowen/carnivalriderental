@@ -1,0 +1,1689 @@
+{
+ "state": "il",
+ "sources": [
+  {
+   "url": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf",
+   "what": "Illinois Department of Agriculture 2026 county and state fair dates",
+   "count": 107
+  },
+  {
+   "url": "https://statefair.illinois.gov",
+   "what": "Fairs' own websites, 2027 dates and carnivals",
+   "count": 21
+  }
+ ],
+ "notes": "No official 2027 list yet and the fairs association site could not be reached; 2027 dates only from fair sites that print them. Some sites refuse visits or are down.",
+ "fairs": [
+  {
+   "name": "Clark County Fair Martinsville",
+   "kind": "regional",
+   "city": "Martinsville",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-23",
+    "end": "2026-05-31"
+   },
+   "website": "https://martinsvilleagfair.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Greene County Agricultural Fair",
+   "kind": "county",
+   "city": "Carrollton",
+   "county": "Greene",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-26",
+    "end": "2026-05-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Macon County Fair",
+   "kind": "county",
+   "city": "Decatur",
+   "county": "Macon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-31",
+    "end": "2026-06-07"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": "Pleasant Hill",
+   "county": "Pike",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-02",
+    "end": "2026-06-06"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Macoupin County Fair",
+   "kind": "county",
+   "city": "Carlinville",
+   "county": "Macoupin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-02",
+    "end": "2026-06-07"
+   },
+   "website": "https://macoupincountyfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "McLeansboro Fair",
+   "kind": "regional",
+   "city": "McLeansboro",
+   "county": "Hamilton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-04",
+    "end": "2026-06-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Sangamon County Fair",
+   "kind": "county",
+   "city": "New Berlin",
+   "county": "Sangamon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-10",
+    "end": "2026-06-14"
+   },
+   "website": "https://sangcofair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Ford County Fair of Melvin",
+   "kind": "county",
+   "city": "Melvin",
+   "county": "Ford",
+   "venue": null,
+   "next": {
+    "start": "2027-06-13",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-13",
+    "end": "2026-06-19"
+   },
+   "website": "https://fordcountyfair.org",
+   "rides": true,
+   "source": "https://fordcountyfair.org"
+  },
+  {
+   "name": "Perry County Fair",
+   "kind": "county",
+   "city": "Pinckneyville",
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-13",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "Cambridge",
+   "county": "Henry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-21"
+   },
+   "website": "https://henrycountyfairil.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Jasper County Fair",
+   "kind": "county",
+   "city": "Newton",
+   "county": "Jasper",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-21",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Cass County Fair",
+   "kind": "county",
+   "city": "Virginia",
+   "county": "Cass",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": "Butler",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Vermilion County Fair",
+   "kind": "county",
+   "city": "Danville",
+   "county": "Vermilion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": "https://vermilioncountyfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Moultrie-Sullivan Junior Fair",
+   "kind": "regional",
+   "city": "Sullivan",
+   "county": "Moultrie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-06-27"
+   },
+   "website": "https://moultriesullivanfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Randolph County Fair",
+   "kind": "county",
+   "city": "Sparta",
+   "county": "Randolph",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "DeWitt County 4-H Fair",
+   "kind": "county",
+   "city": "Clinton",
+   "county": "DeWitt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-27",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Schuyler County Fair",
+   "kind": "county",
+   "city": "Rushville",
+   "county": "Schuyler",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-28",
+    "end": "2026-07-04"
+   },
+   "website": "https://schuylercountyfair.org",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Fisher Community Fair and Horse Show",
+   "kind": "regional",
+   "city": "Fisher",
+   "county": "Champaign",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-05",
+    "end": "2026-07-11"
+   },
+   "website": "https://fisherfair.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Wayne County Agricultural Fair",
+   "kind": "county",
+   "city": "Fairfield",
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-05",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Western Illinois Fair",
+   "kind": "regional",
+   "city": "Griggsville",
+   "county": "Pike",
+   "venue": null,
+   "next": {
+    "start": "2027-06-16",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-21"
+   },
+   "website": "https://westernillinoisfair.com",
+   "rides": true,
+   "source": "https://westernillinoisfair.com"
+  },
+  {
+   "name": "Piatt County Junior Fair",
+   "kind": "county",
+   "city": "Cerro Gordo",
+   "county": "Piatt",
+   "venue": null,
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "https://piattcountyfair.blogspot.com",
+   "rides": true,
+   "source": "https://piattcountyfair.blogspot.com"
+  },
+  {
+   "name": "Mercer County Fair",
+   "kind": "county",
+   "city": "Aledo",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://mercercountyfair.org",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "Jacksonville",
+   "county": "Morgan",
+   "venue": null,
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-12"
+   },
+   "website": "https://themorgancountyfair.com",
+   "rides": true,
+   "source": "https://themorgancountyfair.com"
+  },
+  {
+   "name": "Grundy County Fair",
+   "kind": "county",
+   "city": "Morris",
+   "county": "Grundy",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "https://grundycountyfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "LaSalle County Junior Fair",
+   "kind": "county",
+   "city": "Ottawa",
+   "county": "LaSalle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "Brownstown",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-14"
+   },
+   "website": "https://fayettecountyfairillinois.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Ina",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Warren County Agricultural Fair",
+   "kind": "county",
+   "city": "Roseville",
+   "county": "Warren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://ilwcf.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Massac County Youth Fair",
+   "kind": "county",
+   "city": "Metropolis",
+   "county": "Massac",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "McDonough County 4-H Fair",
+   "kind": "county",
+   "city": "Macomb",
+   "county": "McDonough",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-14"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Lawrence County Junior Fair",
+   "kind": "county",
+   "city": "Sumner",
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-16"
+   },
+   "website": "https://lawrencecountyfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Wabash County Youth Exhibition",
+   "kind": "county",
+   "city": "Mount Carmel",
+   "county": "Wabash",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Knox County Fair",
+   "kind": "county",
+   "city": "Knoxville",
+   "county": "Knox",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "https://knoxfair.com",
+   "rides": true,
+   "source": "https://knoxfair.com"
+  },
+  {
+   "name": "Washington County Fair Nashville",
+   "kind": "county",
+   "city": "Nashville",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Marshall-Putnam Fair",
+   "kind": "county",
+   "city": "Henry",
+   "county": "Marshall",
+   "venue": null,
+   "next": {
+    "start": "2027-07-11",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-19"
+   },
+   "website": "https://marshallputnamfair.org",
+   "rides": null,
+   "source": "https://marshallputnamfair.org"
+  },
+  {
+   "name": "Heart of Illinois Fair",
+   "kind": "regional",
+   "city": "Peoria",
+   "county": "Peoria",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://hoifarhome.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Rock Island County Fair",
+   "kind": "county",
+   "city": "East Moline",
+   "county": "Rock Island",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://rockislandfair.org",
+   "rides": true,
+   "source": "https://rockislandfair.org"
+  },
+  {
+   "name": "Iroquois County Fair",
+   "kind": "county",
+   "city": "Crescent City",
+   "county": "Iroquois",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "https://iroquoiscofair.com",
+   "rides": true,
+   "source": "https://iroquoiscofair.com"
+  },
+  {
+   "name": "Menard County Fair",
+   "kind": "county",
+   "city": "Petersburg",
+   "county": "Menard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "https://menardcountyfair.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Livingston County Agricultural Fair",
+   "kind": "county",
+   "city": "Pontiac",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Kane County Fair",
+   "kind": "county",
+   "city": "St. Charles",
+   "county": "Kane",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://kanecountyfair.com",
+   "rides": true,
+   "source": "https://kanecountyfair.com"
+  },
+  {
+   "name": "Elizabeth Community Fair",
+   "kind": "regional",
+   "city": "Elizabeth",
+   "county": "Jo Daviess",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Richland County Fair",
+   "kind": "county",
+   "city": "Olney",
+   "county": "Richland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Shelby County 4-H and Junior Fair",
+   "kind": "county",
+   "city": "Shelbyville",
+   "county": "Shelby",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Oblong",
+   "county": "Crawford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://crawfordfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Hancock County Fair",
+   "kind": "county",
+   "city": "Augusta",
+   "county": "Hancock",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://hancockfair.weebly.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Georgetown Agricultural Fair",
+   "kind": "regional",
+   "city": "Georgetown",
+   "county": "Vermilion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://georgetownfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Clinton County Fair",
+   "kind": "county",
+   "city": "Carlyle",
+   "county": "Clinton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": "https://clintoncofair.org",
+   "rides": true,
+   "source": "https://clintoncofair.org"
+  },
+  {
+   "name": "Jersey County Fair",
+   "kind": "county",
+   "city": "Jerseyville",
+   "county": "Jersey",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-19"
+   },
+   "website": "https://jerseycountyfair.com",
+   "rides": true,
+   "source": "https://jerseycountyfair.com"
+  },
+  {
+   "name": "Saline County Fair",
+   "kind": "county",
+   "city": "Harrisburg",
+   "county": "Saline",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": "https://salinecountyfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Monroe County Fair",
+   "kind": "county",
+   "city": "Waterloo",
+   "county": "Monroe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-26"
+   },
+   "website": "https://monroecounty-fair.org",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Mason County 4-H and Junior Fair",
+   "kind": "county",
+   "city": "Havana",
+   "county": "Mason",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Farmer City Fair",
+   "kind": "regional",
+   "city": "Farmer City",
+   "county": "DeWitt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Fulton County Fair",
+   "kind": "county",
+   "city": "Lewistown",
+   "county": "Fulton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Christian County Fair",
+   "kind": "county",
+   "city": "Taylorville",
+   "county": "Christian",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://christiancountyfair.com",
+   "rides": true,
+   "source": "https://christiancountyfair.com"
+  },
+  {
+   "name": "Stephenson County Fair",
+   "kind": "county",
+   "city": "Freeport",
+   "county": "Stephenson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://stephensoncofair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Highland",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "https://madcofair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Edwards County Fair",
+   "kind": "county",
+   "city": "Albion",
+   "county": "Edwards",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "DuPage County Fair",
+   "kind": "county",
+   "city": "Wheaton",
+   "county": "DuPage",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Edgar County Fair",
+   "kind": "county",
+   "city": "Paris",
+   "county": "Edgar",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://edgarcountyfair.com",
+   "rides": true,
+   "source": "https://edgarcountyfair.com"
+  },
+  {
+   "name": "Jefferson County Youth Fair",
+   "kind": "county",
+   "city": "Ina",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "White County Fair",
+   "kind": "county",
+   "city": "Carmi",
+   "county": "White",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://whitecountyfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Scott County Junior Fair",
+   "kind": "county",
+   "city": "Winchester",
+   "county": "Scott",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Henderson County Fair",
+   "kind": "county",
+   "city": "Stronghurst",
+   "county": "Henderson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "https://hendersoncofair.com",
+   "rides": null,
+   "source": "https://hendersoncofair.com"
+  },
+  {
+   "name": "Pulaski Community Fair",
+   "kind": "regional",
+   "city": "Pulaski",
+   "county": "Pulaski",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "https://pulaskicofair.net",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Coles County Fair",
+   "kind": "county",
+   "city": "Charleston",
+   "county": "Coles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-02"
+   },
+   "website": "https://colescountyfair.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Moultrie-Douglas County Fair",
+   "kind": "county",
+   "city": "Arthur",
+   "county": "Douglas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Kankakee County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Kankakee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://kankakeefair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Grayslake",
+   "county": "Lake",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://lcfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "McLean County Fair",
+   "kind": "county",
+   "city": "Bloomington",
+   "county": "McLean",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://mcleancountyfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Ogle County Fair",
+   "kind": "county",
+   "city": "Oregon",
+   "county": "Ogle",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://oglecountyfair.com",
+   "rides": true,
+   "source": "https://oglecountyfair.com"
+  },
+  {
+   "name": "Adams County Fair",
+   "kind": "county",
+   "city": "Mendon",
+   "county": "Adams",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-04"
+   },
+   "website": "https://adamsfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "St. Clair County Fair",
+   "kind": "county",
+   "city": "Belleville",
+   "county": "St. Clair",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Lee County 4-H Fair and Junior Show",
+   "kind": "county",
+   "city": "Amboy",
+   "county": "Lee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://leecounty4hcenter.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Stark County Junior Fair",
+   "kind": "county",
+   "city": "Wyoming",
+   "county": "Stark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-27"
+   },
+   "website": "https://starkcountyjrfair4h.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Flora",
+   "county": "Clay",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Champaign County Fair",
+   "kind": "county",
+   "city": "Urbana",
+   "county": "Champaign",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://champaigncountyfair.cc",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Veterans Memorial Fair",
+   "kind": "county",
+   "city": "Pekin",
+   "county": "Tazewell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Williamson County Fair",
+   "kind": "county",
+   "city": "Marion",
+   "county": "Williamson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-15"
+   },
+   "website": "https://williamsoncountyillinoisfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Clark County Fair Marshall",
+   "kind": "county",
+   "city": "Marshall",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Milledgeville",
+   "county": "Carroll",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Brown County Fair",
+   "kind": "county",
+   "city": "Mount Sterling",
+   "county": "Brown",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Logan County Fair",
+   "kind": "county",
+   "city": "Lincoln",
+   "county": "Logan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-09"
+   },
+   "website": "https://logancountyfairil.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "McHenry County Fair",
+   "kind": "county",
+   "city": "Woodstock",
+   "county": "McHenry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Cullom Junior Fair",
+   "kind": "regional",
+   "city": "Cullom",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Cumberland County Fair",
+   "kind": "county",
+   "city": "Greenup",
+   "county": "Cumberland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-15"
+   },
+   "website": "https://thecumberlandcountyfair.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Boone County Fair",
+   "kind": "county",
+   "city": "Belvidere",
+   "county": "Boone",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "https://boonecountyfair.com",
+   "rides": null,
+   "source": "https://boonecountyfair.com"
+  },
+  {
+   "name": "Kendall County Fair",
+   "kind": "county",
+   "city": "Yorkville",
+   "county": "Kendall",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://kendallcountyfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Bond County Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Bond",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-04"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Jo Daviess County Fair",
+   "kind": "county",
+   "city": "Warren",
+   "county": "Jo Daviess",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-03"
+   },
+   "website": "https://jodaviesscountyfair.org",
+   "rides": true,
+   "source": "https://jodaviesscountyfair.org"
+  },
+  {
+   "name": "Effingham County Fair",
+   "kind": "county",
+   "city": "Altamont",
+   "county": "Effingham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://effinghamcountyfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Marion County Agricultural Fair",
+   "kind": "county",
+   "city": "Salem",
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://marioncountyagfair.org",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Winnebago County Fair",
+   "kind": "county",
+   "city": "Pecatonica",
+   "county": "Winnebago",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "https://winnebagocountyfair.com",
+   "rides": null,
+   "source": "https://winnebagocountyfair.com"
+  },
+  {
+   "name": "Bureau County Fair",
+   "kind": "county",
+   "city": "Princeton",
+   "county": "Bureau",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-24"
+   },
+   "website": "https://bureaucountyfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": "Anna",
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "https://unioncountyfair.net",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Will County Fair",
+   "kind": "county",
+   "city": "Peotone",
+   "county": "Will",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": "https://willcountyfair.org",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Pana Tri-County Fair",
+   "kind": "regional",
+   "city": "Pana",
+   "county": "Christian",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://panatricountyfair.com",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Mendota Tri-County Fair",
+   "kind": "regional",
+   "city": "Mendota",
+   "county": "LaSalle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://tricountyfair.net",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Sandwich Fair",
+   "kind": "regional",
+   "city": "Sandwich",
+   "county": "DeKalb",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-13"
+   },
+   "website": "https://sandwichfair.com",
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Calhoun County Fair",
+   "kind": "county",
+   "city": "Hardin",
+   "county": "Calhoun",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://calhounfair.net",
+   "rides": true,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Gallatin County Fair",
+   "kind": "county",
+   "city": "Ridgeway",
+   "county": "Gallatin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Whiteside County Fair",
+   "kind": "county",
+   "city": "Morrison",
+   "county": "Whiteside",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": "https://whitesidecountyfair.org",
+   "rides": true,
+   "source": "https://whitesidecountyfair.org"
+  },
+  {
+   "name": "Fairbury Fair",
+   "kind": "regional",
+   "city": "Fairbury",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Illinois State Fair",
+   "kind": "state",
+   "city": "Springfield",
+   "county": "Sangamon",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-23"
+   },
+   "website": "https://statefair.illinois.gov",
+   "rides": true,
+   "source": "https://statefair.illinois.gov"
+  },
+  {
+   "name": "Okawville Fair",
+   "kind": "regional",
+   "city": "Okawville",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agr.illinois.gov/content/dam/soi/en/web/agr/fairs/countyfairs/documents/2026%20fair-dates-access.pdf"
+  },
+  {
+   "name": "Du Quoin State Fair",
+   "kind": "state",
+   "city": "Du Quoin",
+   "county": "Perry",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-07"
+   },
+   "website": "https://dsf.illinois.gov",
+   "rides": true,
+   "source": "https://dsf.illinois.gov"
+  }
+ ]
+}

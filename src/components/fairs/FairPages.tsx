@@ -29,7 +29,7 @@ function DayTile({ f }: { f: Fair }) {
     </span>
   );
 }
-const when = (f: Fair): string => (f.next ? daysText(f.next) : f.last ? `${FAIR_YEAR} dates not out yet. ${LAST}: ${daysText(f.last, false)}` : "No dates published yet");
+const when = (f: Fair): string => (f.next ? daysText(f.next) : f.last ? `No ${FAIR_YEAR} dates yet. ${LAST}: ${daysText(f.last, false)}` : "We found no dates yet");
 
 function FairRow({ f, note }: { f: Fair; note?: string }) {
   return (
@@ -61,7 +61,17 @@ const RunningOne = ({ state }: { state?: State }) => (
 const Checked = () => <p className="mt-6 text-sm text-muted">Names, towns and dates come from each state&rsquo;s own list or the fair&rsquo;s own page, read in {CHECKED}. Dates change, so check the fair&rsquo;s website before you drive.</p>;
 
 // ------------------------------------------------------------------------------ /fairs
-const withDates = fairs.filter((f) => f.next).length;
+/** Which of them have dates, in words; says so when some have none at all. */
+function datesText(list: readonly Fair[]): string {
+  const dated = list.filter((f) => f.next).length, bare = list.filter((f) => !f.next && !f.last).length, older = list.length - dated - bare;
+  if (dated === list.length) return `All have ${FAIR_YEAR} dates.`;
+  const now = dated === 0 ? `We found no ${FAIR_YEAR} dates yet` : `${dated.toLocaleString("en-US")} already ${dated === 1 ? "has" : "have"} ${FAIR_YEAR} dates`;
+  if (bare === 0) return `${now}; for ${dated === 0 ? "each you see when it" : older === 1 ? "the other you see when it" : "the rest you see when they"} ran in ${LAST}.`;
+  if (older === 0) return dated === 0 ? `${now}.` : `${now}; for the rest we found none yet.`;
+  return `${now}, ${older.toLocaleString("en-US")} show when they ran in ${LAST}, and for ${bare.toLocaleString("en-US")} we found no dates yet.`;
+}
+const real = fairStates().filter((s) => s.code !== "dc").length;
+const STATES_TEXT = real === 50 ? "all 50 states" : `${real} states`;
 export const HUB_META = {
   title: `${FAIR_YEAR} Fairs and Carnivals by State, With Dates`,
   description: `State fairs, county fairs and carnivals in every state: ${fairs.length.toLocaleString("en-US")} of them, with the town, the ${FAIR_YEAR} dates where they are out, and the fair's own website.`,
@@ -78,7 +88,7 @@ export function FairsHub({ today }: { today: string }) {
       <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_26rem]">
         <div>
           <h1 className="text-4xl sm:text-5xl">Fairs and carnivals across the country</h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">{count(fairs.length, "fair", "fairs")} in {states.length} states, from the big state fairs to small-town carnivals. {withDates.toLocaleString("en-US")} already have {FAIR_YEAR} dates; for the rest you see when they ran in {LAST}.</p>
+          <p className="mt-4 max-w-2xl text-lg text-ink-soft">{count(fairs.length, "fair", "fairs")} in {STATES_TEXT}, from the big state fairs to small-town carnivals. {datesText(fairs)}</p>
           <p className="mt-5"><a href="#states" className="btn-primary inline-flex">Find fairs in your state</a></p>
         </div>
         <figure><Picture photo={photo} className="aspect-[3/2] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-xs text-muted"><PhotoCredit photo={photo} /></figcaption></figure>
@@ -119,7 +129,7 @@ export const stateFairsMeta = (s: State) => {
 };
 export function StateFairsPage({ state }: { state: State }) {
   const path = paths.fairsIn(state.slug), crumbs = [HOME, HUB, { name: state.name, path }];
-  const list = byDay(fairsIn(state.code)), dated = list.filter((f) => f.next).length;
+  const list = byDay(fairsIn(state.code));
   const months = [...new Set(list.map(monthOf))].map((m) => ({ m, label: m === null ? "No dates yet" : monthName(m), list: list.filter((f) => monthOf(f) === m) }));
   const photo = photoAmong(SCENES, `fairs-${state.code}`);
   const others = fairStates().filter((s) => s.code !== state.code);
@@ -130,7 +140,7 @@ export function StateFairsPage({ state }: { state: State }) {
       <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
           <h1 className="text-4xl">Fairs and carnivals in {state.name}, {FAIR_YEAR}</h1>
-          <p className="mt-3 max-w-2xl text-lg text-ink-soft">{count(list.length, "fair", "fairs")}, month by month. {dated === 0 ? `The ${FAIR_YEAR} dates aren’t out yet; you see when each ran in ${LAST}.` : dated === list.length ? `All have ${FAIR_YEAR} dates.` : `${dated} already ${dated === 1 ? "has" : "have"} ${FAIR_YEAR} dates; for the others you see when they ran in ${LAST}.`}</p>
+          <p className="mt-3 max-w-2xl text-lg text-ink-soft">{count(list.length, "fair", "fairs")}{list.length > 2 ? ", month by month" : ""}. {datesText(list)}</p>
           {months.length > 1 && <ul className="mt-5 flex flex-wrap gap-2" aria-label="Months">{months.map((x) => <li key={x.label}><a href={`#${x.label.toLowerCase().replace(/\s/g, "-")}`} className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-3.5 text-sm font-semibold hover:border-ink">{x.label} <span className="ml-1.5 font-normal text-muted">{x.list.length}</span></a></li>)}</ul>}
         </div>
         <figure className="max-lg:hidden"><Picture photo={photo} className="aspect-[3/2] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-xs text-muted">A fair like these. <PhotoCredit photo={photo} /></figcaption></figure>
@@ -156,7 +166,7 @@ export function fairMeta(f: Fair) {
   const where = placeOf(f);
   return {
     title: `${f.name} ${FAIR_YEAR}${f.next ? `: ${daysText(f.next, false)}` : " Dates"}, ${f.city ?? stateOfFair(f).name}`,
-    description: f.next ? `The ${f.name} runs ${daysText(f.next)} in ${where}. The place, the website, and other fairs close by.` : f.last ? `${FAIR_YEAR} dates for the ${f.name} in ${where} aren’t out yet. In ${LAST} it ran ${daysText(f.last, false)}. The website and other fairs close by.` : `The ${f.name} in ${where}: the website, and other fairs close by.`,
+    description: f.next ? `The ${f.name} runs ${daysText(f.next)} in ${where}. The place, the website, and other fairs close by.` : f.last ? `No ${FAIR_YEAR} dates yet for the ${f.name} in ${where}. In ${LAST} it ran ${daysText(f.last, false)}. The website and other fairs close by.` : `The ${f.name} in ${where}: the website, and other fairs close by.`,
   };
 }
 const Fact = ({ icon: Icon, label, children }: { icon: typeof MapPinIcon; label: string; children: React.ReactNode }) => (
@@ -185,7 +195,7 @@ export function FairPage({ fair: f, today }: { fair: Fair; today: string }) {
               </>
             ) : (
               <>
-                <p className="font-display text-2xl font-bold leading-tight">The {FAIR_YEAR} dates aren&rsquo;t out yet</p>
+                <p className="font-display text-2xl font-bold leading-tight">No {FAIR_YEAR} dates yet</p>
                 <p className="mt-2 text-ink-soft">{f.last ? <>In {LAST} it ran <strong className="text-ink">{daysText(f.last, false)}</strong>. Many fairs keep to about the same week every year.</> : <>We found no published dates. {site ? "The fair’s website has them first." : ""}</>}</p>
               </>
             )}

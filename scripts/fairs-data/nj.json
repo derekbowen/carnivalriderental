@@ -1,0 +1,419 @@
+{
+ "state": "nj",
+ "sources": [
+  {
+   "url": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml",
+   "what": "NJ Dept. of Agriculture 2026 agricultural fair dates",
+   "count": 18
+  },
+  {
+   "url": "https://nj4h.rutgers.edu/fairs",
+   "what": "Rutgers 4-H 2026 county fair list",
+   "count": 19
+  },
+  {
+   "url": "https://www.nj.com/entertainment/2026/07/nj-county-fair-guide-2026-dates-locations-and-details-for-all-18-fairs.html",
+   "what": "Newspaper guide, used for towns, venues, rides",
+   "count": 18
+  }
+ ],
+ "notes": "No official 2027 list; 2027 dates from fair sites. Wall Township Fair is June 2027, days not published. Fire company carnivals are a small sample.",
+ "fairs": [
+  {
+   "name": "Atlantic County 4-H Fair",
+   "kind": "county",
+   "city": "Mays Landing",
+   "county": "Atlantic",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-08"
+   },
+   "website": "https://ac4hfair.org/",
+   "rides": null,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Bergen County Fall Harvest Festival",
+   "kind": "county",
+   "city": "Ridgefield Park",
+   "county": "Bergen",
+   "venue": "Overpeck County Park",
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://bergen.njaes.rutgers.edu/4h/fair/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Burlington County Farm Fair",
+   "kind": "county",
+   "city": "Columbus",
+   "county": "Burlington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.burlingtoncountyfarmfair.com/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Cape May County 4-H Fair",
+   "kind": "county",
+   "city": "Cape May Court House",
+   "county": "Cape May",
+   "venue": "Cape May County 4-H Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-18"
+   },
+   "website": "https://capemay.njaes.rutgers.edu/2026/05/20/mark-your-calendar-cape-may-county-4-h-fair-set-for-july-16-17-and-18-2026/",
+   "rides": null,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Cumberland County Fair",
+   "kind": "county",
+   "city": "Millville",
+   "county": "Cumberland",
+   "venue": "Cumberland County Fairgrounds",
+   "next": {
+    "start": "2027-07-06",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://cumberlandcofair.com/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Gloucester County 4-H Fair",
+   "kind": "county",
+   "city": "Mullica Hill",
+   "county": "Gloucester",
+   "venue": "Gloucester County 4-H Fairgrounds",
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://gloucester.njaes.rutgers.edu/4h/fair/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Hunterdon County 4-H and Agricultural Fair",
+   "kind": "county",
+   "city": "Ringoes",
+   "county": "Hunterdon",
+   "venue": "South County Park",
+   "next": {
+    "start": "2027-08-25",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "https://hunterdoncountyfair.com/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Mercer County 4-H Fair",
+   "kind": "county",
+   "city": "Hopewell Township",
+   "county": "Mercer",
+   "venue": "Howell Living History Farm",
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-07-26"
+   },
+   "website": "https://howellfarm.org/mercer-county-4-h-fair/",
+   "rides": null,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Middlesex County Fair",
+   "kind": "county",
+   "city": "East Brunswick",
+   "county": "Middlesex",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-09"
+   },
+   "website": "https://middlesexcountyfair.com/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Monmouth County Fair",
+   "kind": "county",
+   "city": "Freehold",
+   "county": "Monmouth",
+   "venue": "East Freehold Showgrounds",
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.monmouthcountyparks.com/page.aspx?ID=2492",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Morris County 4-H Fair",
+   "kind": "county",
+   "city": "Mount Olive",
+   "county": "Morris",
+   "venue": "High View Farms",
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.morris4h.org/4-h-fair",
+   "rides": null,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Ocean County Fair",
+   "kind": "county",
+   "city": "Berkeley Township",
+   "county": "Ocean",
+   "venue": "Robert J. Miller Air Park",
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://www.oceancountyfair.org/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Passaic County Fair",
+   "kind": "county",
+   "city": "Woodland Park",
+   "county": "Passaic",
+   "venue": "Garret Mountain Reservation",
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "https://seepassaiccounty.org/events/passaic-county-fair/",
+   "rides": true,
+   "source": "https://nj4h.rutgers.edu/fairs"
+  },
+  {
+   "name": "Salem County Fair",
+   "kind": "county",
+   "city": "Woodstown",
+   "county": "Salem",
+   "venue": "Salem County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-07"
+   },
+   "website": "https://www.salemcountyfair.com/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Somerset County 4-H Fair",
+   "kind": "county",
+   "city": "Bridgewater",
+   "county": "Somerset",
+   "venue": "North Branch Park",
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-13"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-07"
+   },
+   "website": "https://4histops.org/visitors",
+   "rides": null,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "New Jersey State Fair / Sussex County Farm and Horse Show",
+   "kind": "state",
+   "city": "Augusta",
+   "county": "Sussex",
+   "venue": "Sussex County Fairgrounds",
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://sussexcountyfairgrounds.org/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Warren County Farmers' Fair & Balloon Festival",
+   "kind": "county",
+   "city": "Phillipsburg",
+   "county": "Warren",
+   "venue": "Warren County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.warrencountyfarmersfair.org/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "State Fair Meadowlands",
+   "kind": "regional",
+   "city": "East Rutherford",
+   "county": "Bergen",
+   "venue": "MetLife Stadium",
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "https://njfair.com/",
+   "rides": true,
+   "source": "https://njfair.com/"
+  },
+  {
+   "name": "L.E.A.D. Fest State Fair",
+   "kind": "festival",
+   "city": "West Windsor",
+   "county": "Mercer",
+   "venue": "Mercer County Park Festival Grounds",
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-07-05"
+   },
+   "website": "https://theleadfest.com/",
+   "rides": true,
+   "source": "https://www.nj.gov/agriculture/divisions/md/news/agriculturalfairs.shtml"
+  },
+  {
+   "name": "Essex County Spring Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Essex",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-26",
+    "end": "2026-04-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://nj4h.rutgers.edu/fairs"
+  },
+  {
+   "name": "Fair Haven Firemen's Fair",
+   "kind": "festival",
+   "city": "Fair Haven",
+   "county": "Monmouth",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": "https://fhfd.org/firemens-fair",
+   "rides": true,
+   "source": "https://fhfd.org/firemens-fair"
+  },
+  {
+   "name": "Boonton Fire Department Labor Day Carnival",
+   "kind": "festival",
+   "city": "Boonton",
+   "county": "Morris",
+   "venue": "Boonton High School Field",
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-05"
+   },
+   "last": null,
+   "website": "https://boontonfd.org/carnival",
+   "rides": true,
+   "source": "https://boontonfd.org/carnival"
+  },
+  {
+   "name": "Chester Firemen's Carnival",
+   "kind": "festival",
+   "city": "Chester",
+   "county": "Morris",
+   "venue": "Chubb Park",
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://patch.com/new-jersey/mendham-chester/calendar/event/20260623/44a6e31c-6312-4750-b24a-635daaa83b87/chesters-62nd-independence-day-firemen-s-carnival-and-fireworks"
+  },
+  {
+   "name": "Kenilworth Fire Department Carnival",
+   "kind": "festival",
+   "city": "Kenilworth",
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://tapinto.net/towns/kenilworth/sections/police-and-fire/articles/kenilworth-s-2026-fire-department-carnival-kicks-off"
+  },
+  {
+   "name": "Wall Township Fair",
+   "kind": "festival",
+   "city": "Wall Township",
+   "county": "Monmouth",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://wallnj.gov/DocumentCenter/View/19232/Wall-Fair-2027-Ride-RFP-Package"
+  }
+ ]
+}

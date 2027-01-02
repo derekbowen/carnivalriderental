@@ -7,15 +7,15 @@ import { fairGate, fairRoutes } from "@/lib/fairs/gate";
 import OPERATORS from "@/lib/inventory/operators.json";
 import { SOURCES } from "@/lib/sale/scan";
 
-/** Every state but those nobody publishes a list for. */
-const MIN_STATES = 30;
+/** All 50 states and D.C. */
+const MIN_STATES = 51;
 const DAY = `${FAIR_YEAR}-06-15`;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const text = (html: string) => html.replace(/<script.*?<\/script>/gs, " ").replace(/<[^>]+>/g, " ");
 
 describe("the list", () => {
   it("has fairs in nearly every state, each once, with a real place and real dates", () => {
-    expect(fairs.length).toBeGreaterThan(1500);
+    expect(fairs.length).toBeGreaterThan(2400);
     expect(fairStates().length).toBeGreaterThanOrEqual(MIN_STATES);
     for (const f of fairs) {
       expect(stateOfFair(f), f.name).toBeTruthy();
@@ -68,7 +68,7 @@ describe("pages", () => {
     expect(html).toContain('"@type":"Festival"');
     expect(html).toContain(`href="${dated.website!.replace(/&/g, "&amp;")}" target="_blank" rel="nofollow noopener"`);
     const other = renderToStaticMarkup(FairPage({ fair: old, today: DAY }));
-    expect(text(other)).toContain(`The ${FAIR_YEAR} dates aren`);
+    expect(text(other)).toContain(`No ${FAIR_YEAR} dates yet`);
     expect(text(other)).toContain(daysText(old.last!, false));
     expect(other).not.toContain('"@type":"Festival"');
     expect(fairMeta(old).title).toContain(String(FAIR_YEAR));

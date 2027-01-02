@@ -1,0 +1,85 @@
+{
+ "state": "ri",
+ "sources": [
+  {
+   "url": "https://washingtoncountyfair-ri.com/p/tickets",
+   "what": "Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://charlestownseafoodfestival.com/",
+   "what": "Festival site",
+   "count": 1
+  },
+  {
+   "url": "https://www.autumnfest.org/",
+   "what": "Festival site",
+   "count": 1
+  },
+  {
+   "url": "https://cumberlandfest.org/",
+   "what": "Festival site",
+   "count": 1
+  }
+ ],
+ "notes": "No state fair list found. Washington County Fair 2027 dates not yet on its own site. CumberlandFest site still shows 2022 material, so it may have stopped. Autumnfest 2026 days not printed.",
+ "fairs": [
+  {
+   "name": "The Washington County Fair",
+   "kind": "county",
+   "city": "Richmond",
+   "county": "Washington",
+   "venue": "Washington County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://washingtoncountyfair-ri.com/",
+   "rides": true,
+   "source": "https://washingtoncountyfair-ri.com/p/tickets"
+  },
+  {
+   "name": "Charlestown Seafood Festival",
+   "kind": "festival",
+   "city": "Charlestown",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "https://charlestownseafoodfestival.com/",
+   "rides": true,
+   "source": "https://charlestownseafoodfestival.com/"
+  },
+  {
+   "name": "Autumnfest",
+   "kind": "festival",
+   "city": "Woonsocket",
+   "county": "Providence",
+   "venue": "WWII Veterans Memorial Park",
+   "next": null,
+   "last": null,
+   "website": "https://www.autumnfest.org/",
+   "rides": true,
+   "source": "https://www.autumnfest.org/"
+  },
+  {
+   "name": "CumberlandFest",
+   "kind": "festival",
+   "city": "Cumberland",
+   "county": "Providence",
+   "venue": "Diamond Hill Park",
+   "next": null,
+   "last": null,
+   "website": "https://cumberlandfest.org/",
+   "rides": true,
+   "source": "https://cumberlandfest.org/"
+  }
+ ]
+}

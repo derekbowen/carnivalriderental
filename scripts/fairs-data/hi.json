@@ -1,0 +1,111 @@
+{
+ "state": "hi",
+ "sources": [
+  {
+   "url": "http://mauicounty.gov/m/newsflash/Home/Detail/19537",
+   "what": "Maui County news page on the 2026 Maui Fair",
+   "count": 1
+  },
+  {
+   "url": "https://www.hawaiistatefarmfair.org/",
+   "what": "Hawaii State Farm Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://carnival.punahou.edu/",
+   "what": "Punahou Carnival site (2027 dates)",
+   "count": 1
+  },
+  {
+   "url": "https://iolanifair.org/attractions",
+   "what": "'Iolani Fair site (2027 dates)",
+   "count": 1
+  },
+  {
+   "url": "https://hawaiinewsnow.com/2026/07/07/ewa-carnival-returns-second-year-wai-kai-august",
+   "what": "Local news on the 2026 Ewa Carnival",
+   "count": 1
+  }
+ ],
+ "notes": "No state fair list. 50th State Fair not held since 2024 (stadium demolished); Hawaii County Fair not held in recent years; Kauai's farm bureau fair has no confirmed 2026 carnival edition. All left out.",
+ "fairs": [
+  {
+   "name": "Maui Fair",
+   "kind": "county",
+   "city": "Wailuku",
+   "county": "Maui",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-04"
+   },
+   "website": "https://themauifair.com/",
+   "rides": true,
+   "source": "http://mauicounty.gov/m/newsflash/Home/Detail/19537"
+  },
+  {
+   "name": "Hawaii State Farm Fair",
+   "kind": "state",
+   "city": "Whitmore Village",
+   "county": "Honolulu",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-12"
+   },
+   "website": "https://www.hawaiistatefarmfair.org/",
+   "rides": null,
+   "source": "https://www.hawaiistatefarmfair.org/"
+  },
+  {
+   "name": "Punahou Carnival",
+   "kind": "festival",
+   "city": "Honolulu",
+   "county": "Honolulu",
+   "venue": "Punahou School",
+   "next": {
+    "start": "2027-02-05",
+    "end": "2027-02-06"
+   },
+   "last": null,
+   "website": "https://carnival.punahou.edu/",
+   "rides": true,
+   "source": "https://carnival.punahou.edu/"
+  },
+  {
+   "name": "'Iolani Fair",
+   "kind": "festival",
+   "city": "Honolulu",
+   "county": "Honolulu",
+   "venue": "'Iolani School",
+   "next": {
+    "start": "2027-04-16",
+    "end": "2027-04-17"
+   },
+   "last": {
+    "start": "2026-04-17",
+    "end": "2026-04-18"
+   },
+   "website": "https://iolanifair.org/",
+   "rides": true,
+   "source": "https://iolanifair.org/attractions"
+  },
+  {
+   "name": "The Ewa Carnival",
+   "kind": "festival",
+   "city": "Ewa Beach",
+   "county": "Honolulu",
+   "venue": "Wai Kai Events Lawn",
+   "next": null,
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-16"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://hawaiinewsnow.com/2026/07/07/ewa-carnival-returns-second-year-wai-kai-august"
+  }
+ ]
+}

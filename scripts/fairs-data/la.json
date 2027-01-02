@@ -1,0 +1,1086 @@
+{
+ "state": "la",
+ "sources": [
+  {
+   "url": "https://www.laffnet.org/p/fair-and-festival-events/events",
+   "what": "Louisiana Association of Fairs and Festivals, member events A-Z and 2027 event pages",
+   "count": 59
+  },
+  {
+   "url": "https://meetmonroe.us/things-to-do/ark-la-miss-fair-2026/",
+   "what": "Tourism and local news pages for fairs outside the association",
+   "count": 1
+  }
+ ],
+ "notes": "Parish fairs that are not LAFF members are thin (no official statewide fair list found); many 2027 dates not yet posted; festivals included only where the listing mentions a carnival or rides.",
+ "fairs": [
+  {
+   "name": "Allen Parish Fair",
+   "kind": "county",
+   "city": "Oberlin",
+   "county": "Allen",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Alligator Festival",
+   "kind": "festival",
+   "city": "Luling",
+   "county": "St. Charles",
+   "venue": "West Bank Bridge Park 13825 River Road",
+   "next": {
+    "start": "2027-09-23",
+    "end": "2027-09-26"
+   },
+   "last": null,
+   "website": "http://www.alligatorfestival.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Amite Oyster Festival",
+   "kind": "festival",
+   "city": "Amite",
+   "county": null,
+   "venue": "Downtown Amite",
+   "next": {
+    "start": "2027-03-19",
+    "end": "2027-03-21"
+   },
+   "last": null,
+   "website": "http://www.amiteoysterfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/amite-oyster-days"
+  },
+  {
+   "name": "Avoyelles Arts & Music Festival",
+   "kind": "festival",
+   "city": "Marksville",
+   "county": "Avoyelles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-04",
+    "end": "2026-07-04"
+   },
+   "website": "http://www.avoyellesarts.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Beauregard Parish Fair",
+   "kind": "county",
+   "city": "DeRidder",
+   "county": "Beauregard",
+   "venue": null,
+   "next": {
+    "start": "2027-10-05",
+    "end": "2027-10-09"
+   },
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": "http://www.beauregardparishfair.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/beauregard-parish-fair"
+  },
+  {
+   "name": "Beauregard Watermelon Festival",
+   "kind": "festival",
+   "city": "DeRidder",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-05-20",
+    "end": "2027-05-22"
+   },
+   "last": {
+    "start": "2026-05-21",
+    "end": "2026-05-23"
+   },
+   "website": "http://www.beauregardwatermelonfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/beauregard-watermelon-festival"
+  },
+  {
+   "name": "Berwick Light House Festival",
+   "kind": "festival",
+   "city": "Berwick",
+   "county": "St. Mary",
+   "venue": null,
+   "next": {
+    "start": "2027-11-05",
+    "end": "2027-11-07"
+   },
+   "last": {
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/berwick-lighthouse-festival"
+  },
+  {
+   "name": "Boggy Bayou Festival",
+   "kind": "festival",
+   "city": "Ville Platte",
+   "county": "Evangeline",
+   "venue": null,
+   "next": {
+    "start": "2027-05-06",
+    "end": "2027-05-08"
+   },
+   "last": {
+    "start": "2026-05-07",
+    "end": "2026-05-09"
+   },
+   "website": "http://www.boggybayoufestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/boggy-bayou-festival"
+  },
+  {
+   "name": "Bon Ton Festival",
+   "kind": "festival",
+   "city": "Sulphur",
+   "county": "Calcasieu",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Boucherie and Balloon Festival",
+   "kind": "festival",
+   "city": "Sorrento",
+   "county": "Ascension",
+   "venue": null,
+   "next": {
+    "start": "2027-10-15",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-18"
+   },
+   "website": "http://www.bourcheriefestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/bouchiere-festival"
+  },
+  {
+   "name": "Breaux Bridge Crawfish Festival",
+   "kind": "festival",
+   "city": "Breaux Bridge",
+   "county": "St. Martin",
+   "venue": null,
+   "next": {
+    "start": "2027-04-30",
+    "end": "2027-05-02"
+   },
+   "last": {
+    "start": "2026-05-01",
+    "end": "2026-05-03"
+   },
+   "website": "http://www.bbcrawfest.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/breaux-bridge-crawfish-festival"
+  },
+  {
+   "name": "Cajun Heartland State Fair",
+   "kind": "state",
+   "city": "Lafayette",
+   "county": "Lafayette",
+   "venue": null,
+   "next": {
+    "start": "2027-05-28",
+    "end": "2027-06-06"
+   },
+   "last": {
+    "start": "2026-05-22",
+    "end": "2026-05-31"
+   },
+   "website": "http://www.cajundome.com/events/chsf",
+   "rides": null,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Cajun Hot Sauce Festival",
+   "kind": "festival",
+   "city": "New Iberia",
+   "county": "Iberia",
+   "venue": null,
+   "next": {
+    "start": "2027-10-22",
+    "end": "2027-10-23"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Calcasieu Cameron Parish Fair",
+   "kind": "regional",
+   "city": "Sulphur",
+   "county": "Calcasieu",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-06"
+   },
+   "website": "http://www.calcamfair.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "C'est Bon Seasoning Festival",
+   "kind": "festival",
+   "city": "Carencro",
+   "county": "Lafayette",
+   "venue": null,
+   "next": {
+    "start": "2027-10-29",
+    "end": "2027-10-31"
+   },
+   "last": {
+    "start": "2026-10-30",
+    "end": "2026-11-01"
+   },
+   "website": "http://www.cestbonseasoningfest.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Cochon De Lait Festival",
+   "kind": "festival",
+   "city": "Mansura",
+   "county": "Avoyelles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-08",
+    "end": "2026-05-10"
+   },
+   "website": "http://www.cochondelaitfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Delcambre Shrimp Festival and Fair Association",
+   "kind": "festival",
+   "city": "Delcambre",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.shrimpfestival.net",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/delcambre-shrimp-festival"
+  },
+  {
+   "name": "Erath 4th of July Celebration",
+   "kind": "festival",
+   "city": "Erath",
+   "county": "Vermilion",
+   "venue": null,
+   "next": {
+    "start": "2027-06-30",
+    "end": "2027-07-04"
+   },
+   "last": null,
+   "website": "http://www.erath4.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Etouffée Festival",
+   "kind": "festival",
+   "city": "Arnaudville",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-04-22",
+    "end": "2027-04-24"
+   },
+   "last": {
+    "start": "2026-04-23",
+    "end": "2026-04-25"
+   },
+   "website": "http://www.arnaudvillecatholic.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/etouffee-festival"
+  },
+  {
+   "name": "French Food Festival",
+   "kind": "festival",
+   "city": "Larose",
+   "county": "Lafourche",
+   "venue": null,
+   "next": {
+    "start": "2027-10-29",
+    "end": "2027-10-31"
+   },
+   "last": {
+    "start": "2026-10-23",
+    "end": "2026-10-25"
+   },
+   "website": "http://www.bayoucivicclub.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/french-food-festival"
+  },
+  {
+   "name": "Gonzales Jambalaya Festival",
+   "kind": "festival",
+   "city": "Gonzales",
+   "county": "Ascension",
+   "venue": null,
+   "next": {
+    "start": "2027-05-21",
+    "end": "2027-05-23"
+   },
+   "last": {
+    "start": "2026-05-21",
+    "end": "2026-05-24"
+   },
+   "website": "http://www.jambalayafestival.net",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/gonzales-jambalaya-festival"
+  },
+  {
+   "name": "Greater Baton Rouge State Fair",
+   "kind": "state",
+   "city": "Baton Rouge",
+   "county": "East Baton Rouge",
+   "venue": null,
+   "next": {
+    "start": "2027-10-27",
+    "end": "2027-11-07"
+   },
+   "last": {
+    "start": "2026-10-22",
+    "end": "2026-11-01"
+   },
+   "website": "http://www.gbrsf.com",
+   "rides": null,
+   "source": "https://www.laffnet.org/events/2026/greater-baton-rouge-state-fair"
+  },
+  {
+   "name": "Hungarian Harvest Festival",
+   "kind": "festival",
+   "city": "Springfield",
+   "county": "Livingston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-26",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.albanymagyars.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "International Rice Festival",
+   "kind": "festival",
+   "city": "Crowley",
+   "county": "Acadia",
+   "venue": "Downtown Crowley",
+   "next": {
+    "start": "2027-10-14",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-18"
+   },
+   "website": "http://www.ricefestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/international-rice-festival"
+  },
+  {
+   "name": "Iowa Rabbit Festival",
+   "kind": "festival",
+   "city": "Lake Charles",
+   "county": "Calcasieu",
+   "venue": null,
+   "next": {
+    "start": "2027-03-18",
+    "end": "2027-03-21"
+   },
+   "last": {
+    "start": "2026-03-19",
+    "end": "2026-03-21"
+   },
+   "website": "http://www.iowarabbitfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/iowa-rabbit-festival"
+  },
+  {
+   "name": "Jeff Davis Parish Fair",
+   "kind": "county",
+   "city": "Jennings",
+   "county": "Jefferson Davis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Jonesville Soybean Festival",
+   "kind": "festival",
+   "city": "Jonesville",
+   "county": "Catahoula",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-09",
+    "end": "2026-10-10"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "La Fete Des Vieux Temps",
+   "kind": "festival",
+   "city": "Raceland",
+   "county": "Lafourche",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/la-fete-des-vieux-temps"
+  },
+  {
+   "name": "La Fete Du Monde",
+   "kind": "festival",
+   "city": "Raceland",
+   "county": "Lafourche",
+   "venue": null,
+   "next": {
+    "start": "2027-04-16",
+    "end": "2027-04-18"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/la-fete-du-monde"
+  },
+  {
+   "name": "Little Red Church Food & Fun Festival",
+   "kind": "festival",
+   "city": "Destrehan",
+   "county": "St. Charles",
+   "venue": null,
+   "next": {
+    "start": "2027-04-30",
+    "end": "2027-05-02"
+   },
+   "last": {
+    "start": "2026-05-01",
+    "end": "2026-05-03"
+   },
+   "website": "http://www.scblittleredchurch.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/little-red-church-food--fun-festival"
+  },
+  {
+   "name": "Livingston Parish Fair",
+   "kind": "county",
+   "city": "Livingston",
+   "county": "Livingston",
+   "venue": null,
+   "next": {
+    "start": "2027-10-05",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-11"
+   },
+   "website": "http://www.livingstonparishfair.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/livingston-parish-fair"
+  },
+  {
+   "name": "Louisiana Cattle Festival and Fair",
+   "kind": "festival",
+   "city": "Abbeville",
+   "county": "Vermilion",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.louisianacattlefestival.org",
+   "rides": null,
+   "source": "https://www.laffnet.org/events/2026/louisiana-cattle-festival"
+  },
+  {
+   "name": "Louisiana Corn Festival",
+   "kind": "festival",
+   "city": "Bunkie",
+   "county": "Avoyelles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-13"
+   },
+   "website": "http://www.bunkiechamber.net/lacornfest",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Louisiana Crawfish Festival",
+   "kind": "festival",
+   "city": "Chalmette",
+   "county": "St. Bernard",
+   "venue": null,
+   "next": {
+    "start": "2027-03-18",
+    "end": "2027-03-21"
+   },
+   "last": {
+    "start": "2026-03-26",
+    "end": "2026-03-29"
+   },
+   "website": "http://www.louisianacrawfishfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/louisiana-crawfish-festival2"
+  },
+  {
+   "name": "Louisiana Forest Festival of Winn",
+   "kind": "festival",
+   "city": "Winnfield",
+   "county": "Winn",
+   "venue": null,
+   "next": {
+    "start": "2027-04-24",
+    "end": "2027-04-25"
+   },
+   "last": {
+    "start": "2026-04-24",
+    "end": "2026-04-25"
+   },
+   "website": "http://www.louisianaforestfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/louisiana-forest-festival-of-winn"
+  },
+  {
+   "name": "Louisiana Fur & Wildlife Festival",
+   "kind": "festival",
+   "city": "Cameron",
+   "county": "Cameron",
+   "venue": null,
+   "next": {
+    "start": "2027-01-08",
+    "end": "2027-01-09"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/louisiana-fur--wildlife-festival"
+  },
+  {
+   "name": "Louisiana Gumbo Festival of Chackbay",
+   "kind": "festival",
+   "city": "Thibodaux",
+   "county": "Lafourche",
+   "venue": null,
+   "next": {
+    "start": "2027-10-08",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-09",
+    "end": "2026-10-11"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/louisiana-gumbo-festival-of-chacbay"
+  },
+  {
+   "name": "Louisiana Pecan Festival",
+   "kind": "festival",
+   "city": "Colfax",
+   "county": "Grant",
+   "venue": null,
+   "next": {
+    "start": "2027-11-05",
+    "end": "2027-11-07"
+   },
+   "last": {
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/louisiana-pecan-festival"
+  },
+  {
+   "name": "Louisiana Railroad Days Festival",
+   "kind": "festival",
+   "city": "DeQuincy",
+   "county": "Calcasieu",
+   "venue": null,
+   "next": {
+    "start": "2027-04-08",
+    "end": "2027-04-10"
+   },
+   "last": {
+    "start": "2026-04-09",
+    "end": "2026-04-11"
+   },
+   "website": "http://www.larailroaddaysfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/louisiana-railroad-days"
+  },
+  {
+   "name": "Louisiana Redbud Festival",
+   "kind": "festival",
+   "city": "Vivian",
+   "county": "Caddo",
+   "venue": null,
+   "next": {
+    "start": "2027-03-20",
+    "end": "2027-03-20"
+   },
+   "last": {
+    "start": "2026-03-21",
+    "end": "2026-03-21"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/louisiana-redbud-festival"
+  },
+  {
+   "name": "Louisiana Shrimp & Petroleum Festival",
+   "kind": "festival",
+   "city": "Morgan City",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Louisiana Sugar Cane Fair & Festival",
+   "kind": "festival",
+   "city": "New Iberia",
+   "county": "Iberia",
+   "venue": null,
+   "next": {
+    "start": "2027-09-23",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.hisugar.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Louisiana Swine Festival",
+   "kind": "festival",
+   "city": "Basile",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-11-05",
+    "end": "2027-11-07"
+   },
+   "last": {
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   "website": "http://www.louisianaswinefestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/louisiana-swine-festival"
+  },
+  {
+   "name": "New Iberia Spanish Festival",
+   "kind": "festival",
+   "city": "New Iberia",
+   "county": "Iberia",
+   "venue": null,
+   "next": {
+    "start": "2027-04-16",
+    "end": "2027-04-18"
+   },
+   "last": {
+    "start": "2026-04-17",
+    "end": "2026-04-19"
+   },
+   "website": "http://www.newiberiaspanishfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/el-festival-espanola-de-nueva-iberia"
+  },
+  {
+   "name": "OLPS Tomato Festival",
+   "kind": "festival",
+   "city": "Chalmette",
+   "county": "St. Bernard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-17",
+    "end": "2026-04-19"
+   },
+   "website": "http://www.olpsschool.org",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Plaquemines Parish Fair & Orange Festival",
+   "kind": "festival",
+   "city": "Buras",
+   "county": "Plaquemines",
+   "venue": "Fort Jackson",
+   "next": {
+    "start": "2027-12-03",
+    "end": "2027-12-05"
+   },
+   "last": {
+    "start": "2026-12-05",
+    "end": "2026-12-06"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/plaquemines-parish-fair--orange-festival2"
+  },
+  {
+   "name": "Plaquemines Parish Seafood & Heritage Festival",
+   "kind": "festival",
+   "city": "Belle Chasse",
+   "county": "Plaquemines",
+   "venue": null,
+   "next": {
+    "start": "2027-04-23",
+    "end": "2027-04-25"
+   },
+   "last": {
+    "start": "2026-04-24",
+    "end": "2026-04-26"
+   },
+   "website": "http://www.plawueminesparishfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/plaquemines-parish-seafood--heritage-festival"
+  },
+  {
+   "name": "Ponchatoula Strawberry Festival",
+   "kind": "festival",
+   "city": "Ponchatoula",
+   "county": "Tangipahoa",
+   "venue": "Memorial Park",
+   "next": {
+    "start": "2027-04-09",
+    "end": "2027-04-11"
+   },
+   "last": {
+    "start": "2026-04-10",
+    "end": "2026-04-12"
+   },
+   "website": "http://www.lastrawberryfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2027/ponchatoula-strawberry-festival"
+  },
+  {
+   "name": "Port Barre Cracklin Festival",
+   "kind": "festival",
+   "city": "Port Barre",
+   "county": "St. Landry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-12",
+    "end": "2026-11-15"
+   },
+   "website": "http://www.cracklinfest.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Rayne Frog Festival",
+   "kind": "festival",
+   "city": "Rayne",
+   "county": "Acadia",
+   "venue": null,
+   "next": {
+    "start": "2027-05-13",
+    "end": "2027-05-15"
+   },
+   "last": {
+    "start": "2026-05-07",
+    "end": "2026-05-09"
+   },
+   "website": "http://www.raynefrogfestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/rayne-frog-festival"
+  },
+  {
+   "name": "Sabine Free State Festival",
+   "kind": "festival",
+   "city": "Florien",
+   "county": "Sabine",
+   "venue": null,
+   "next": {
+    "start": "2027-11-05",
+    "end": "2027-11-07"
+   },
+   "last": {
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   "website": "http://www.sabinefreestatefestival.com/",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/sabine-free-state-festival"
+  },
+  {
+   "name": "St. John the Baptist Andouille Festival",
+   "kind": "festival",
+   "city": "LaPlace",
+   "county": "St. John the Baptist",
+   "venue": "Thomas F. Daley Memorial Park",
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-18"
+   },
+   "website": "http://www.andouillefestival.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "St. Tammany Parish Fair",
+   "kind": "county",
+   "city": "Covington",
+   "county": "St. Tammany",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-04"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Tangipahoa Parish Fair",
+   "kind": "county",
+   "city": "Amite",
+   "county": "Tangipahoa",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.tangifair.org",
+   "rides": null,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "The Gumbo Festival",
+   "kind": "festival",
+   "city": "Westwego",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-10-08",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-09",
+    "end": "2026-10-10"
+   },
+   "website": "http://www.thegumbofetival.TBD",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/bridge-city-gumbo-festival"
+  },
+  {
+   "name": "The Italian Festival",
+   "kind": "festival",
+   "city": "Tickfaw",
+   "county": "Tangipahoa",
+   "venue": null,
+   "next": {
+    "start": "2027-04-23",
+    "end": "2027-04-25"
+   },
+   "last": {
+    "start": "2026-04-24",
+    "end": "2026-04-26"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/the-italian-festival"
+  },
+  {
+   "name": "Washington Parish Balloon Festival",
+   "kind": "festival",
+   "city": "Franklinton",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-05-21",
+    "end": "2027-05-22"
+   },
+   "last": null,
+   "website": "https://wpballoonfest.com/",
+   "rides": true,
+   "source": "https://www.laffnet.org/p/fair-and-festival-events/events"
+  },
+  {
+   "name": "Washington Parish Fair",
+   "kind": "county",
+   "city": "Franklinton",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-10-20",
+    "end": "2027-10-24"
+   },
+   "last": {
+    "start": "2026-10-21",
+    "end": "2026-10-25"
+   },
+   "website": "http://www.freefair.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/washington-parish-free-fair"
+  },
+  {
+   "name": "West Louisiana Forestry Festival",
+   "kind": "festival",
+   "city": "Leesville",
+   "county": "Vernon",
+   "venue": null,
+   "next": {
+    "start": "2027-10-06",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-07",
+    "end": "2026-10-11"
+   },
+   "website": "http://www.vppjla.com",
+   "rides": true,
+   "source": "https://www.laffnet.org/events/2026/west-louisiana-forestry-festival"
+  },
+  {
+   "name": "State Fair of Louisiana",
+   "kind": "state",
+   "city": "Shreveport",
+   "county": "Caddo",
+   "venue": "Louisiana State Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-10-29",
+    "end": "2026-11-15"
+   },
+   "website": "https://www.statefairoflouisiana.com/",
+   "rides": true,
+   "source": "https://business.bossierchamber.com/news/Details/state-fair-of-louisiana-to-hold-120th-annual-event-in-shreveport-342430"
+  },
+  {
+   "name": "Rapides Parish Fair",
+   "kind": "county",
+   "city": "Alexandria",
+   "county": "Rapides",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-14",
+    "end": "2026-10-18"
+   },
+   "website": "https://www.rapidesparishfair.org/",
+   "rides": true,
+   "source": "https://www.kalb.com/2026/10/15/rapides-parish-fair-kicks-off-five-days-fun/"
+  },
+  {
+   "name": "Natchitoches Parish Fair",
+   "kind": "county",
+   "city": "Natchitoches",
+   "county": "Natchitoches",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-14",
+    "end": "2026-10-17"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://natchitochesparishjournal.com/2026/10/12/natchitoches-parish-fair-opens-with-carnival-rides-food-local-talent/"
+  },
+  {
+   "name": "Ark-La-Miss Fair",
+   "kind": "regional",
+   "city": "West Monroe",
+   "county": "Ouachita",
+   "venue": "Ike Hamilton Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-11"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://meetmonroe.us/things-to-do/ark-la-miss-fair-2026/"
+  },
+  {
+   "name": "North Central Louisiana District Fair",
+   "kind": "regional",
+   "city": "Olla",
+   "county": "LaSalle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-14",
+    "end": "2026-10-17"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://lasalleparishjournal.com/2026/10/14/118th-north-central-louisiana-district-fair-returns-to-olla-october-14-17/"
+  }
+ ]
+}

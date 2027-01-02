@@ -1,0 +1,670 @@
+{
+ "state": "ct",
+ "sources": [
+  {
+   "url": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map",
+   "what": "Association of Connecticut Fairs member fair list with 2026 dates",
+   "count": 41
+  }
+ ],
+ "notes": "2027 dates from fair sites where posted. Durham and Haddam Neck sites could not be read. Non-member fairs may be missing.",
+ "fairs": [
+  {
+   "name": "North Stonington Agr. Fair",
+   "kind": "regional",
+   "city": "North Stonington",
+   "county": "New London",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.northstoningtonfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Lebanon Country Fair",
+   "kind": "regional",
+   "city": "Lebanon",
+   "county": "New London",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.lebanoncountryfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Bridgewater Country Fair",
+   "kind": "regional",
+   "city": "Bridgewater",
+   "county": "Litchfield",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.bridgewaterfair.com",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Brooklyn Fair",
+   "kind": "regional",
+   "city": "Brooklyn",
+   "county": "Windham",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.brooklynfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Chester Fair",
+   "kind": "regional",
+   "city": "Chester",
+   "county": "Middlesex",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.chesterfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Terryville Lions Country Fair",
+   "kind": "regional",
+   "city": "Terryville",
+   "county": "Litchfield",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.terryvillefair.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Haddam Neck Fair",
+   "kind": "regional",
+   "city": "Haddam Neck",
+   "county": "Middlesex",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.haddamneckfair.com",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Woodstock Fair",
+   "kind": "regional",
+   "city": "Woodstock",
+   "county": "Windham",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.woodstockfair.com",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Goshen Fair",
+   "kind": "regional",
+   "city": "Goshen",
+   "county": "Litchfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-05",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.goshenfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Hebron Harvest Fair",
+   "kind": "regional",
+   "city": "Hebron",
+   "county": "Tolland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.hebronharvestfair.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "North Haven Fair",
+   "kind": "regional",
+   "city": "North Haven",
+   "county": "New Haven",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.northhaven-fair.com",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Bethlehem Fair",
+   "kind": "regional",
+   "city": "Bethlehem",
+   "county": "Litchfield",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.bethlehemfair.com",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Four Town Fair",
+   "kind": "regional",
+   "city": "Somers",
+   "county": "Tolland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://4townfair.com/",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Berlin Lions Agricultural Fair",
+   "kind": "regional",
+   "city": "East Berlin",
+   "county": "Hartford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "http://www.ctberlinfair.com",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Guilford Fair",
+   "kind": "regional",
+   "city": "Guilford",
+   "county": "New Haven",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "http://www.guilfordfair.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Orange Country Fair",
+   "kind": "regional",
+   "city": "Orange",
+   "county": "New Haven",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-19",
+    "end": "2026-09-20"
+   },
+   "website": "http://www.orangectfair.com",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Durham Fair",
+   "kind": "regional",
+   "city": "Durham",
+   "county": "Middlesex",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.durhamfair.com",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Harwinton Fair",
+   "kind": "regional",
+   "city": "Harwinton",
+   "county": "Litchfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.harwintonfair.com",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Portland Agricultural Fair",
+   "kind": "regional",
+   "city": "Portland",
+   "county": "Middlesex",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.portlandfair.com",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Wolcott Lions Country Fair",
+   "kind": "regional",
+   "city": "Wolcott",
+   "county": "New Haven",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.wolcottfair.com",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Hamburg Fair",
+   "kind": "regional",
+   "city": "Lyme",
+   "county": "New London",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "http://Hamburgfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Wapping Fair",
+   "kind": "regional",
+   "city": "South Windsor",
+   "county": "Hartford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://wappingfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Riverton Fair",
+   "kind": "regional",
+   "city": "Riverton",
+   "county": "Litchfield",
+   "venue": null,
+   "next": {
+    "start": "2027-10-08",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-09",
+    "end": "2026-10-11"
+   },
+   "website": "http://www.rivertonfair.org",
+   "rides": true,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "New London County 4-H Expo & Fair",
+   "kind": "county",
+   "city": "North Stonington",
+   "county": "New London",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "http://s.uconn.edu/newlondon",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Litchfield County 4-H Fair",
+   "kind": "county",
+   "city": "Goshen",
+   "county": "Litchfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-02"
+   },
+   "website": "https://4-h.extension.uconn.edu/litchfield-county/",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Middlesex & New Haven County 4-H Fair",
+   "kind": "county",
+   "city": "Durham",
+   "county": "Middlesex",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-02"
+   },
+   "website": "http://4-hfair.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Windham County 4-H Fair",
+   "kind": "county",
+   "city": "Brooklyn",
+   "county": "Windham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-26"
+   },
+   "website": "https://s.uconn.edu/windham",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Tolland County 4-H Fair",
+   "kind": "county",
+   "city": "Vernon",
+   "county": "Tolland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Hartford County 4-H Fair",
+   "kind": "county",
+   "city": "Somers",
+   "county": "Tolland",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "http://hartfordcounty4hfair.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Fairfield County 4-H Fair",
+   "kind": "county",
+   "city": "Bridgeport",
+   "county": "Fairfield",
+   "venue": "Connecticut's Beardsley Zoo",
+   "next": {
+    "start": "2027-10-09",
+    "end": "2027-10-09"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-11"
+   },
+   "website": "https://4-h.extension.uconn.edu/fairfield-county/",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Simsbury Grange Agricultural Fair",
+   "kind": "regional",
+   "city": "West Simsbury",
+   "county": "Hartford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-13",
+    "end": "2026-06-13"
+   },
+   "website": "http://simsburygrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Ekonk Community Grange Fair",
+   "kind": "regional",
+   "city": "Sterling",
+   "county": "Windham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.ekonkgrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Winchester Grange Fair",
+   "kind": "regional",
+   "city": "Winchester Center",
+   "county": "Litchfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-08"
+   },
+   "website": "http://winchestergrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Riverton Grange Fair",
+   "kind": "regional",
+   "city": "Riverton",
+   "county": "Litchfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Cheshire Grange Community Fair",
+   "kind": "regional",
+   "city": "Cheshire",
+   "county": "New Haven",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-23"
+   },
+   "website": "http://cheshiregrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Cannon Grange Agricultural Fair",
+   "kind": "regional",
+   "city": "Wilton",
+   "county": "Fairfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-30",
+    "end": "2026-08-30"
+   },
+   "website": "http://cannongrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Hillstown Grange Agricultural Fair",
+   "kind": "regional",
+   "city": "East Hartford",
+   "county": "Hartford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-12"
+   },
+   "website": "http://hillstowngrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Granby Grange Agricultural Fair",
+   "kind": "regional",
+   "city": "Granby",
+   "county": "Hartford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.granbygrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Norfield Grange Agricultural Fair & Market",
+   "kind": "regional",
+   "city": "Weston",
+   "county": "Fairfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-13",
+    "end": "2026-09-13"
+   },
+   "website": "https://www.norfieldgrange.com",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Wallingford Grange Fair",
+   "kind": "regional",
+   "city": "Wallingford",
+   "county": "New Haven",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.wallingfordgrange.org",
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  },
+  {
+   "name": "Greenfield Hill Grange Fair",
+   "kind": "regional",
+   "city": "Fairfield",
+   "county": "Fairfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.ctagfairs.org/p/ctagfairs-events-and-dates/event-map"
+  }
+ ]
+}

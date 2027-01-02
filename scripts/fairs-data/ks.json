@@ -1,0 +1,1729 @@
+{
+ "state": "ks",
+ "sources": [
+  {
+   "url": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf",
+   "what": "K-State Extension 2026 county fair dates",
+   "count": 102
+  },
+  {
+   "url": "https://www.kansasfairsassociation.com/member-fairs",
+   "what": "Kansas Fairs Association member fairs (2027)",
+   "count": 15
+  },
+  {
+   "url": "https://www.k-state.edu/",
+   "what": "District extension pages with 2027 fair dates",
+   "count": 20
+  },
+  {
+   "url": "https://www.kansasstatefair.gov/",
+   "what": "Kansas State Fair dates",
+   "count": 1
+  }
+ ],
+ "notes": "Most counties have not published 2027 dates; Cheyenne, Decatur and Wallace county fairs missing (no official source); rides mostly unknown; carnival festivals partial.",
+ "fairs": [
+  {
+   "name": "Allen County Fair",
+   "kind": "county",
+   "city": "Iola",
+   "county": "Allen",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.allencountyfairks.com/",
+   "rides": null,
+   "source": "https://www.allencountyfairks.com/"
+  },
+  {
+   "name": "Anderson County Fair",
+   "kind": "county",
+   "city": "Garnett",
+   "county": "Anderson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Atchison County Fair",
+   "kind": "county",
+   "city": "Effingham",
+   "county": "Atchison",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Barber County Fair",
+   "kind": "county",
+   "city": "Hardtner",
+   "county": "Barber",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Barton County Fair",
+   "kind": "county",
+   "city": "Great Bend",
+   "county": "Barton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Bourbon County Fair",
+   "kind": "county",
+   "city": "Fort Scott",
+   "county": "Bourbon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Brown County Free Fair",
+   "kind": "county",
+   "city": "Horton",
+   "county": "Brown",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Butler County Fair",
+   "kind": "county",
+   "city": "El Dorado",
+   "county": "Butler",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-19"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.kansasfairsassociation.com/member-fairs"
+  },
+  {
+   "name": "Chase County Fair",
+   "kind": "county",
+   "city": "Cottonwood Falls",
+   "county": "Chase",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Chautauqua County 4-H Fair",
+   "kind": "county",
+   "city": "Sedan",
+   "county": "Chautauqua",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Cherokee County Fair",
+   "kind": "county",
+   "city": "Columbus",
+   "county": "Cherokee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Ashland",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Clay County Free Fair",
+   "kind": "county",
+   "city": "Clay Center",
+   "county": "Clay",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-26"
+   },
+   "website": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/clay_county_fair",
+   "rides": null,
+   "source": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/clay_county_fair"
+  },
+  {
+   "name": "Cloud County Fair",
+   "kind": "county",
+   "city": "Concordia",
+   "county": "Cloud",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/cloud_county_fair",
+   "rides": null,
+   "source": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/cloud_county_fair"
+  },
+  {
+   "name": "Coffey County Fair",
+   "kind": "county",
+   "city": "Burlington",
+   "county": "Coffey",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Comanche County Fair",
+   "kind": "county",
+   "city": "Coldwater",
+   "county": "Comanche",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Cowley County Fair",
+   "kind": "county",
+   "city": "Winfield",
+   "county": "Cowley",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-02"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-03"
+   },
+   "website": "https://www.cowleycountyfair.com/",
+   "rides": null,
+   "source": "https://www.cowleycountyfair.com/"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Girard",
+   "county": "Crawford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": "https://crawfordcountyfair.org/",
+   "rides": null,
+   "source": "https://crawfordcountyfair.org/"
+  },
+  {
+   "name": "Central Kansas Free Fair",
+   "kind": "regional",
+   "city": "Abilene",
+   "county": "Dickinson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-03"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Tri-County Free Fair",
+   "kind": "regional",
+   "city": "Herington",
+   "county": "Dickinson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Doniphan County Fair",
+   "kind": "county",
+   "city": "Troy",
+   "county": "Doniphan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Douglas County Fair",
+   "kind": "county",
+   "city": "Lawrence",
+   "county": "Douglas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-29"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://douglas.k-state.edu/program-areas/4-h/4h-resources/youth-livestock"
+  },
+  {
+   "name": "Edwards County Fair",
+   "kind": "county",
+   "city": "Kinsley",
+   "county": "Edwards",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-16"
+   },
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "https://21central.k-state.edu/countyfairs",
+   "rides": null,
+   "source": "https://21central.k-state.edu/countyfairs"
+  },
+  {
+   "name": "Elk County 4-H Fair",
+   "kind": "county",
+   "city": "Longton",
+   "county": "Elk",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Howard - Elk County Fair",
+   "kind": "county",
+   "city": "Howard",
+   "county": "Elk",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Ellis County Fair",
+   "kind": "county",
+   "city": "Hays",
+   "county": "Ellis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Ellsworth County Fair",
+   "kind": "county",
+   "city": "Ellsworth",
+   "county": "Ellsworth",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Finney County Fair",
+   "kind": "county",
+   "city": "Garden City",
+   "county": "Finney",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Ford County Fair",
+   "kind": "county",
+   "city": "Dodge City",
+   "county": "Ford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Ottawa",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://frontierdistrict.k-state.edu/4-h/newsletters/November26Newsletter1.pdf"
+  },
+  {
+   "name": "Geary County Free Fair",
+   "kind": "county",
+   "city": "Junction City",
+   "county": "Geary",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-23"
+   },
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-23"
+   },
+   "website": "https://geary.k-state.edu/4-h/fair.html",
+   "rides": null,
+   "source": "https://geary.k-state.edu/4-h/fair.html"
+  },
+  {
+   "name": "Gove County Fair",
+   "kind": "county",
+   "city": "Grainfield",
+   "county": "Gove",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Graham County Fair",
+   "kind": "county",
+   "city": "Hill City",
+   "county": "Graham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": "Ulysses",
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Gray County Fair",
+   "kind": "county",
+   "city": "Cimarron",
+   "county": "Gray",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Greeley County Fair",
+   "kind": "county",
+   "city": "Tribune",
+   "county": "Greeley",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Greenwood County Fair",
+   "kind": "county",
+   "city": "Eureka",
+   "county": "Greenwood",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Hamilton County Fair",
+   "kind": "county",
+   "city": "Syracuse",
+   "county": "Hamilton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Harper County Fair",
+   "kind": "county",
+   "city": "Harper",
+   "county": "Harper",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Harvey County Free Fair",
+   "kind": "county",
+   "city": "Newton",
+   "county": "Harvey",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-03"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Haskell County Fair",
+   "kind": "county",
+   "city": "Sublette",
+   "county": "Haskell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Hodgeman County Fair",
+   "kind": "county",
+   "city": "Jetmore",
+   "county": "Hodgeman",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Holton",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-15"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-16"
+   },
+   "website": "https://www.meadowlark.k-state.edu/",
+   "rides": null,
+   "source": "https://www.meadowlark.k-state.edu/"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Valley Falls",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-29"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-30"
+   },
+   "website": "https://www.meadowlark.k-state.edu/",
+   "rides": null,
+   "source": "https://www.meadowlark.k-state.edu/"
+  },
+  {
+   "name": "Jewell County Fair",
+   "kind": "county",
+   "city": "Mankato",
+   "county": "Jewell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Johnson County Fair",
+   "kind": "county",
+   "city": "Gardner",
+   "county": "Johnson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Johnson County Old Settlers",
+   "kind": "festival",
+   "city": "Olathe",
+   "county": "Johnson",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-11"
+   },
+   "last": null,
+   "website": "https://johnsoncountyoldsettlers.com/",
+   "rides": true,
+   "source": "https://johnsoncountyoldsettlers.com/"
+  },
+  {
+   "name": "Old Shawnee Days",
+   "kind": "festival",
+   "city": "Shawnee",
+   "county": "Johnson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-04",
+    "end": "2026-06-07"
+   },
+   "website": "https://oldshawneedays.org/",
+   "rides": true,
+   "source": "https://oldshawneedays.org/carnival"
+  },
+  {
+   "name": "Kearny County Fair",
+   "kind": "county",
+   "city": "Lakin",
+   "county": "Kearny",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Kingman County Fair",
+   "kind": "county",
+   "city": "Kingman",
+   "county": "Kingman",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Kiowa County Fair",
+   "kind": "county",
+   "city": "Greensburg",
+   "county": "Kiowa",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Labette County Fair",
+   "kind": "county",
+   "city": "Oswego",
+   "county": "Labette",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.wildcatdistrict.k-state.edu/4-h/county-fairs/labette-county-fair/",
+   "rides": null,
+   "source": "https://www.wildcatdistrict.k-state.edu/4-h/county-fairs/"
+  },
+  {
+   "name": "Lane County Fair",
+   "kind": "county",
+   "city": "Dighton",
+   "county": "Lane",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Leavenworth County Fair",
+   "kind": "county",
+   "city": "Tonganoxie",
+   "county": "Leavenworth",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "https://leavenworthcountyfair.com/",
+   "rides": null,
+   "source": "https://leavenworthcountyfair.com/fair"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Sylvan Grove",
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Linn County Fair and Rodeo",
+   "kind": "county",
+   "city": "Mound City",
+   "county": "Linn",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Logan County Fair",
+   "kind": "county",
+   "city": "Oakley",
+   "county": "Logan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Lyon County Fair",
+   "kind": "county",
+   "city": "Emporia",
+   "county": "Lyon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-10"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Hillsboro",
+   "county": "Marion",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Marshall County Fair",
+   "kind": "county",
+   "city": "Blue Rapids",
+   "county": "Marshall",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "McPherson County 4-H Fair",
+   "kind": "county",
+   "city": "McPherson",
+   "county": "McPherson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-07-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Meade County Fair",
+   "kind": "county",
+   "city": "Meade",
+   "county": "Meade",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Miami County Fair and Rodeo",
+   "kind": "county",
+   "city": "Paola",
+   "county": "Miami",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Mitchell County Fair",
+   "kind": "county",
+   "city": "Beloit",
+   "county": "Mitchell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Interstate Fair & Rodeo",
+   "kind": "regional",
+   "city": "Coffeyville",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-14"
+   },
+   "website": "https://fairandrodeo.com/",
+   "rides": true,
+   "source": "https://www.wildcatdistrict.k-state.edu/4-h/county-fairs/"
+  },
+  {
+   "name": "Montgomery County 4-H Fair",
+   "kind": "county",
+   "city": "Independence",
+   "county": "Montgomery",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-26"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-27"
+   },
+   "website": "https://www.wildcatdistrict.k-state.edu/4-h/county-fairs/montgomery-county-fair/",
+   "rides": null,
+   "source": "https://www.wildcatdistrict.k-state.edu/4-h/county-fairs/"
+  },
+  {
+   "name": "Neewollah",
+   "kind": "festival",
+   "city": "Independence",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.neewollah.com/",
+   "rides": true,
+   "source": "https://www.neewollah.com/"
+  },
+  {
+   "name": "Morris County Fair",
+   "kind": "county",
+   "city": "Council Grove",
+   "county": "Morris",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Morton County Fair",
+   "kind": "county",
+   "city": "Elkhart",
+   "county": "Morton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-10"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Nemaha County Free Fair",
+   "kind": "county",
+   "city": "Seneca",
+   "county": "Nemaha",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-26"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-27"
+   },
+   "website": "https://www.meadowlark.k-state.edu/",
+   "rides": null,
+   "source": "https://www.meadowlark.k-state.edu/"
+  },
+  {
+   "name": "Neosho County Fair",
+   "kind": "county",
+   "city": "Erie",
+   "county": "Neosho",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Ness County Fair",
+   "kind": "county",
+   "city": "Ness City",
+   "county": "Ness",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Norton County Fair",
+   "kind": "county",
+   "city": "Norton",
+   "county": "Norton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Osage County Fair-Osage City",
+   "kind": "county",
+   "city": "Osage City",
+   "county": "Osage",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://frontierdistrict.k-state.edu/4-h/newsletters/November26Newsletter1.pdf"
+  },
+  {
+   "name": "Osage County Fair-Overbrook",
+   "kind": "county",
+   "city": "Overbrook",
+   "county": "Osage",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-14"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Ottawa County Fair",
+   "kind": "county",
+   "city": "Minneapolis",
+   "county": "Ottawa",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.centralkansas.k-state.edu/4-h/county-fairs/",
+   "rides": null,
+   "source": "https://www.centralkansas.k-state.edu/4-h/county-fairs/"
+  },
+  {
+   "name": "Pawnee County Fair",
+   "kind": "county",
+   "city": "Larned",
+   "county": "Pawnee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Phillips County Fair",
+   "kind": "county",
+   "city": "Phillipsburg",
+   "county": "Phillips",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Pottawatomie County Fair",
+   "kind": "county",
+   "city": "Onaga",
+   "county": "Pottawatomie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Pratt County Fair",
+   "kind": "county",
+   "city": "Pratt",
+   "county": "Pratt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Rawlins County Fair",
+   "kind": "county",
+   "city": "Atwood",
+   "county": "Rawlins",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Kansas State Fair",
+   "kind": "state",
+   "city": "Hutchinson",
+   "county": "Reno",
+   "venue": "Kansas State Fairgrounds",
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.kansasstatefair.gov/",
+   "rides": true,
+   "source": "https://www.kansasstatefair.gov/"
+  },
+  {
+   "name": "Reno County Fair",
+   "kind": "county",
+   "city": "Hutchinson",
+   "county": "Reno",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-26"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-27"
+   },
+   "website": "https://reno.k-state.edu/4-h/fair",
+   "rides": null,
+   "source": "https://reno.k-state.edu/4-h/fair"
+  },
+  {
+   "name": "NCK Free Fair",
+   "kind": "regional",
+   "city": "Belleville",
+   "county": "Republic",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/republic_county_fair",
+   "rides": null,
+   "source": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/republic_county_fair"
+  },
+  {
+   "name": "Rice County 4-H Fair",
+   "kind": "county",
+   "city": "Lyons",
+   "county": "Rice",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-16"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Riley County Fair",
+   "kind": "county",
+   "city": "Manhattan",
+   "county": "Riley",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Rooks County Free Fair",
+   "kind": "county",
+   "city": "Stockton",
+   "county": "Rooks",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Rush County Fair",
+   "kind": "county",
+   "city": "La Crosse",
+   "county": "Rush",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.kansasfairsassociation.com/member-fairs"
+  },
+  {
+   "name": "Russell County Free Fair",
+   "kind": "county",
+   "city": "Russell",
+   "county": "Russell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Tri-Rivers Fair",
+   "kind": "regional",
+   "city": "Salina",
+   "county": "Saline",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-03"
+   },
+   "website": "https://www.centralkansas.k-state.edu/4-h/county-fairs/",
+   "rides": null,
+   "source": "https://www.centralkansas.k-state.edu/4-h/county-fairs/"
+  },
+  {
+   "name": "Scott County Free Fair",
+   "kind": "county",
+   "city": "Scott City",
+   "county": "Scott",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Sedgwick County Fair",
+   "kind": "county",
+   "city": "Cheney",
+   "county": "Sedgwick",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "5 State Free Fair",
+   "kind": "regional",
+   "city": "Liberal",
+   "county": "Seward",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Shawnee County Fair",
+   "kind": "county",
+   "city": "Topeka",
+   "county": "Shawnee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Sheridan County Fair",
+   "kind": "county",
+   "city": "Hoxie",
+   "county": "Sheridan",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://sheridancountyks.gov/sheridan-county-fair-carnival",
+   "rides": true,
+   "source": "https://sheridancountyks.gov/sheridan-county-fair-carnival"
+  },
+  {
+   "name": "Northwest Kansas District Free Fair",
+   "kind": "regional",
+   "city": "Goodland",
+   "county": "Sherman",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Smith County Free Fair",
+   "kind": "county",
+   "city": "Smith Center",
+   "county": "Smith",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Stafford County Fair",
+   "kind": "county",
+   "city": "Stafford",
+   "county": "Stafford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-16"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://21central.k-state.edu/countyfairs",
+   "rides": null,
+   "source": "https://21central.k-state.edu/countyfairs"
+  },
+  {
+   "name": "Stanton County 4-H/FFA Fair",
+   "kind": "county",
+   "city": "Johnson City",
+   "county": "Stanton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Stevens County Fair",
+   "kind": "county",
+   "city": "Hugoton",
+   "county": "Stevens",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-30"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.kansasfairsassociation.com/member-fairs"
+  },
+  {
+   "name": "Sumner County 4-H Fair",
+   "kind": "county",
+   "city": "Wellington",
+   "county": "Sumner",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Thomas County Fair",
+   "kind": "county",
+   "city": "Colby",
+   "county": "Thomas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Trego County Free Fair",
+   "kind": "county",
+   "city": "WaKeeney",
+   "county": "Trego",
+   "venue": null,
+   "next": {
+    "start": "2027-07-05",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://tregocountyfair.com/",
+   "rides": true,
+   "source": "https://www.kansasfairsassociation.com/member-fairs"
+  },
+  {
+   "name": "Wabaunsee County Fair",
+   "kind": "county",
+   "city": "Alma",
+   "county": "Wabaunsee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-27"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-28"
+   },
+   "website": "https://www.wabaunsee.k-state.edu/county-fair/",
+   "rides": null,
+   "source": "https://www.kansasfairsassociation.com/member-fairs"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Washington",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/washington_county_fair",
+   "rides": null,
+   "source": "https://rivervalley.k-state.edu/program-areas/4-h/fair_forms/washington_county_fair"
+  },
+  {
+   "name": "Wichita County Fair",
+   "kind": "county",
+   "city": "Leoti",
+   "county": "Wichita",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Wilson County Fair",
+   "kind": "county",
+   "city": "Fredonia",
+   "county": "Wilson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.wildcatdistrict.k-state.edu/4-h/county-fairs/Wilson%20County%20Fair.html",
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Woodson County Fair",
+   "kind": "county",
+   "city": "Yates Center",
+   "county": "Woodson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-21"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Wyandotte County Fair",
+   "kind": "county",
+   "city": "Kansas City",
+   "county": "Wyandotte",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.k-state.edu/about/statewide-locations/2026%20County%20Fair%20Dates.pdf"
+  },
+  {
+   "name": "Mulvane Old Settlers",
+   "kind": "festival",
+   "city": "Mulvane",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "https://officialmulvaneoldsettlers.com/",
+   "rides": true,
+   "source": "https://officialmulvaneoldsettlers.com/events.cfm"
+  }
+ ]
+}

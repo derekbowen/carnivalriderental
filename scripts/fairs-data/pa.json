@@ -1,0 +1,1802 @@
+{
+ "state": "pa",
+ "sources": [
+  {
+   "url": "https://www.pafairs.org/p/fairs/chronological-fair-dates",
+   "what": "PA State Association of County Fairs 2026 chronological fair dates",
+   "count": 105
+  },
+  {
+   "url": "https://www.pafairs.org/p/fairs/map-of-fairs",
+   "what": "Association fair pages: town, county, website, dates",
+   "count": 105
+  },
+  {
+   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pda/documents/business-industry/pafairfund/documents/2026_fair%20guide%20brochure.pdf",
+   "what": "PA Dept. of Agriculture 2026 Fair Guide (read from a search index copy; the link now returns 404)",
+   "count": 108
+  }
+ ],
+ "notes": "No official 2027 list yet; 2027 dates only where a fair site or association page prints them. Left out as not called a fair or no carnival: PA Maple Festival, Delaware Valley University A-Day, Morrisons Cove Dairy Show, Cumberland Ag Expo. Fire company carnivals are a small sample.",
+ "fairs": [
+  {
+   "name": "Albion Area Fair",
+   "kind": "regional",
+   "city": "Albion",
+   "county": "Erie",
+   "venue": null,
+   "next": {
+    "start": "2027-09-14",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.albionfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/albion-fair"
+  },
+  {
+   "name": "Waterford Community Fair",
+   "kind": "regional",
+   "city": "Waterford",
+   "county": "Erie",
+   "venue": null,
+   "next": {
+    "start": "2027-09-06",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-07",
+    "end": "2026-09-12"
+   },
+   "website": "http://www.waterfordfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/waterford-community-fair"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Meadville",
+   "county": "Crawford",
+   "venue": null,
+   "next": {
+    "start": "2027-08-21",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.crawfordcountyfairpa.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/crawford-county-fair"
+  },
+  {
+   "name": "Erie County Fair at Wattsburg",
+   "kind": "county",
+   "city": "Wattsburg",
+   "county": "Erie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-30",
+    "end": "2026-09-05"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/wattsburg-agricultural-society-incerie-county"
+  },
+  {
+   "name": "Spartansburg Community Fair",
+   "kind": "regional",
+   "city": "Spartansburg",
+   "county": "Crawford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-07",
+    "end": "2026-09-12"
+   },
+   "website": "https://spartansburgcommunityfair.com/",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/spartansburg-community-fair"
+  },
+  {
+   "name": "Jamestown Community Fair",
+   "kind": "regional",
+   "city": "Jamestown",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": "http://www.jamestownpafair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/jamestown-community-fair2"
+  },
+  {
+   "name": "Cochranton Community Fair",
+   "kind": "regional",
+   "city": "Cochranton",
+   "county": "Crawford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.cochrantonfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/cochranton-community-fair"
+  },
+  {
+   "name": "Venango County Fair",
+   "kind": "county",
+   "city": "Franklin",
+   "county": "Venango",
+   "venue": null,
+   "next": {
+    "start": "2027-08-07",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/venango-county-fair"
+  },
+  {
+   "name": "Transfer Harvest Home Fair",
+   "kind": "regional",
+   "city": "Transfer",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/transfer-harvest-home-fair"
+  },
+  {
+   "name": "The Great Stoneboro Fair",
+   "kind": "regional",
+   "city": "Stoneboro",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.stoneborofair.info",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/stoneboro-fair"
+  },
+  {
+   "name": "Jefferson Township Fair",
+   "kind": "regional",
+   "city": "Mercer",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.jeffersontwpfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/jefferson-township-fair"
+  },
+  {
+   "name": "Mercer County Grange Fair",
+   "kind": "county",
+   "city": "Mercer",
+   "county": "Mercer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "http://www.mercercountygrangefair.net",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/mercer-county-grange-fair2"
+  },
+  {
+   "name": "Lawrence County Fair",
+   "kind": "county",
+   "city": "New Castle",
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.LawrenceCountyFair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/lawrence-county-fair"
+  },
+  {
+   "name": "Butler Farm Show",
+   "kind": "regional",
+   "city": "Butler",
+   "county": "Butler",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.butlerfarmshow.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/butler-farm-show"
+  },
+  {
+   "name": "Big Butler Fair",
+   "kind": "regional",
+   "city": "Prospect",
+   "county": "Butler",
+   "venue": null,
+   "next": {
+    "start": "2027-07-02",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-07-03",
+    "end": "2026-07-11"
+   },
+   "website": "http://www.bigbutlerfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2026/butler-fair"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Pittsfield",
+   "county": "Warren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "https://warrencountyfair.net/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/warren-county-fair"
+  },
+  {
+   "name": "Wolf's Corners Fair",
+   "kind": "regional",
+   "city": "Tionesta",
+   "county": "Clarion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-28",
+    "end": "2026-07-04"
+   },
+   "website": "http://www.wolfscornersfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2026/wolfs-corners-fair"
+  },
+  {
+   "name": "Clarion County Fair",
+   "kind": "county",
+   "city": "New Bethlehem",
+   "county": "Clarion",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.clarioncountyfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/clarion-county-fair"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Brookville",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.jeffcofair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/jefferson-county-fair"
+  },
+  {
+   "name": "Sykesville Ag & Youth Fair",
+   "kind": "regional",
+   "city": "Sykesville",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/sykesville-ag--youth-fair"
+  },
+  {
+   "name": "Clearfield County Fair",
+   "kind": "county",
+   "city": "Clearfield",
+   "county": "Clearfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.clearfieldcountyfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2026/clearfield-county-fair"
+  },
+  {
+   "name": "Harmony Grange Fair",
+   "kind": "regional",
+   "city": "Westover",
+   "county": "Clearfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "http://www.harmonygrangefair.org/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/harmony-grange-fair"
+  },
+  {
+   "name": "Elk County Fair",
+   "kind": "county",
+   "city": "Kersey",
+   "county": "Elk",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "https://elkcountyfair.com/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/elk-county-fair"
+  },
+  {
+   "name": "Cameron County Fair",
+   "kind": "county",
+   "city": "Emporium",
+   "county": "Cameron",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": "http://cameroncountyfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/cameron-county-fair"
+  },
+  {
+   "name": "Cookport Fair",
+   "kind": "regional",
+   "city": "Cookport",
+   "county": "Indiana",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.cookportfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/cookport-fair"
+  },
+  {
+   "name": "Indiana County Fair",
+   "kind": "county",
+   "city": "Indiana",
+   "county": "Indiana",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": "https://indianacountyfair.com/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/indiana-county-fair"
+  },
+  {
+   "name": "Dayton Fair",
+   "kind": "regional",
+   "city": "Dayton",
+   "county": "Armstrong",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "https://daytonfair.org/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/dayton-fair"
+  },
+  {
+   "name": "Ox Hill Community Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-06",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/ox-hill-community-fair-2"
+  },
+  {
+   "name": "McKean County Fair",
+   "kind": "county",
+   "city": "Smethport",
+   "county": "McKean",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/mckean-county-fair"
+  },
+  {
+   "name": "Potter County Fair",
+   "kind": "county",
+   "city": "Millport",
+   "county": "Potter",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/potter-county-fair"
+  },
+  {
+   "name": "Juniata County Fair",
+   "kind": "county",
+   "city": "Port Royal",
+   "county": "Juniata",
+   "venue": null,
+   "next": {
+    "start": "2027-09-04",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-05",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.juniatacountyfair.com/",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/juniata-county-fair"
+  },
+  {
+   "name": "Mifflin County Youth Fair",
+   "kind": "county",
+   "city": "Reedsville",
+   "county": "Mifflin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/mifflin-county-youth-fair"
+  },
+  {
+   "name": "Centre County Grange Encampment & Fair",
+   "kind": "county",
+   "city": "Centre Hall",
+   "county": "Centre",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.grangefair.net",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/centre-county-grange-encampment--fair"
+  },
+  {
+   "name": "Tioga County Fair",
+   "kind": "county",
+   "city": "Wellsboro",
+   "county": "Tioga",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.tiogacountyfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/tioga-county-fair"
+  },
+  {
+   "name": "Clinton County Fair",
+   "kind": "county",
+   "city": "Mackeyville",
+   "county": "Clinton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.ClintonCountyFairPA.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/clinton-county-fair"
+  },
+  {
+   "name": "Lycoming County Fair",
+   "kind": "county",
+   "city": "Hughesville",
+   "county": "Lycoming",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.lycomingfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/lycoming-county-fair"
+  },
+  {
+   "name": "Union County West End Fair",
+   "kind": "county",
+   "city": "Laurelton",
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/union-county-west-end-fair"
+  },
+  {
+   "name": "Beaver Community Fair",
+   "kind": "regional",
+   "city": "Beaver Springs",
+   "county": "Snyder",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-20",
+    "end": "2026-09-26"
+   },
+   "website": "http://www.beaverfair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/beaver-community-fair"
+  },
+  {
+   "name": "McClure Bean Soup Festival & Fair",
+   "kind": "regional",
+   "city": "McClure",
+   "county": "Snyder",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-13",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.mcclurebeansoupfair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/mcclure-bean-soup-festival--fair"
+  },
+  {
+   "name": "Bloomsburg Fair",
+   "kind": "regional",
+   "city": "Bloomsburg",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-09-24",
+    "end": "2027-10-02"
+   },
+   "last": {
+    "start": "2026-09-26",
+    "end": "2026-10-03"
+   },
+   "website": "http://www.bloomsburgfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/bloomsburg-fair2"
+  },
+  {
+   "name": "Northumberland County Fair",
+   "kind": "county",
+   "city": "Sunbury",
+   "county": "Northumberland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.northumberlandcountyfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/northumberland-county-fair"
+  },
+  {
+   "name": "Schuylkill County Fair",
+   "kind": "county",
+   "city": "Summit Station",
+   "county": "Schuylkill",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/schuylkill-county-fair"
+  },
+  {
+   "name": "Gratz Fair",
+   "kind": "regional",
+   "city": "Gratz",
+   "county": "Dauphin",
+   "venue": null,
+   "next": {
+    "start": "2027-09-12",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-13",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.gratzfair.net",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/gratz-fair"
+  },
+  {
+   "name": "Carbon County Fair",
+   "kind": "county",
+   "city": "Palmerton",
+   "county": "Carbon",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.carboncountyfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/carbon-county-fair"
+  },
+  {
+   "name": "West End Fair",
+   "kind": "regional",
+   "city": "Gilbert",
+   "county": "Monroe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.thewestendfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/west-end-fair"
+  },
+  {
+   "name": "Troy Fair",
+   "kind": "regional",
+   "city": "Troy",
+   "county": "Bradford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.troyfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2026/troy-fair"
+  },
+  {
+   "name": "Sullivan County Fair",
+   "kind": "county",
+   "city": "Forksville",
+   "county": "Sullivan",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-06"
+   },
+   "website": "https://sullivancountyfair.org/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/sullivan-county-fair"
+  },
+  {
+   "name": "Wyoming County Fair",
+   "kind": "county",
+   "city": "Meshoppen",
+   "county": "Wyoming",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/wyoming-county-community-fair2"
+  },
+  {
+   "name": "Luzerne County Fair",
+   "kind": "county",
+   "city": "Dallas",
+   "county": "Luzerne",
+   "venue": null,
+   "next": {
+    "start": "2027-09-08",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.luzernecountyfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/luzerne-county-fair"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Honesdale",
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-15"
+   },
+   "website": "https://waynecountyfair.com/site/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/wayne-county-fair"
+  },
+  {
+   "name": "Greene-Dreher-Sterling Fair",
+   "kind": "regional",
+   "city": "Newfoundland",
+   "county": "Wayne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-06"
+   },
+   "website": "http://www.gdsfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/greene-dreher-sterling-fair"
+  },
+  {
+   "name": "Harford Fair",
+   "kind": "regional",
+   "city": "Harford",
+   "county": "Susquehanna",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/harford-fair"
+  },
+  {
+   "name": "Montour-Delong Community Fair",
+   "kind": "regional",
+   "city": "Washingtonville",
+   "county": "Montour",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.montourdelongfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/montour-delong-community-fair"
+  },
+  {
+   "name": "Hookstown Fair",
+   "kind": "regional",
+   "city": "Hookstown",
+   "county": "Beaver",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.hookstownfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/hookstown-fair"
+  },
+  {
+   "name": "Big Knob Grange Fair",
+   "kind": "regional",
+   "city": "Rochester",
+   "county": "Beaver",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-05"
+   },
+   "website": "http://www.bigknobgrangefair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/big-knob-grange-fair"
+  },
+  {
+   "name": "Washington County Agricultural Fair",
+   "kind": "county",
+   "city": "Washington",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-08-14",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.washingtonfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/washington-county-ag-fair"
+  },
+  {
+   "name": "West Alexander Fair",
+   "kind": "regional",
+   "city": "West Alexander",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-07",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/west-alexander-fair"
+  },
+  {
+   "name": "Jacktown Fair",
+   "kind": "regional",
+   "city": "Wind Ridge",
+   "county": "Greene",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.jacktownfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/jacktown-fair"
+  },
+  {
+   "name": "Greene County Fair",
+   "kind": "county",
+   "city": "Waynesburg",
+   "county": "Greene",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.greenecountyfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/greene-county-fair"
+  },
+  {
+   "name": "Derry Township Agricultural Fair",
+   "kind": "regional",
+   "city": "New Derry",
+   "county": "Westmoreland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.derrytwpagfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/derry-township-agricultural-fair"
+  },
+  {
+   "name": "Sewickley Township Community Fair",
+   "kind": "regional",
+   "city": "West Newton",
+   "county": "Westmoreland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/sewickley-township-community-fair"
+  },
+  {
+   "name": "Westmoreland Fair",
+   "kind": "regional",
+   "city": "Greensburg",
+   "county": "Westmoreland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.westmorelandfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/westmoreland-fair"
+  },
+  {
+   "name": "Bullskin Township Community Fair",
+   "kind": "regional",
+   "city": "Woodale",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.bullskinfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/bullskin-township-community-fair"
+  },
+  {
+   "name": "Dawson Grange Community Fair",
+   "kind": "regional",
+   "city": "Dawson",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/dawson-grange-419-community-fair"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "Dunbar",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.fayettefair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/fayette-county-fair"
+  },
+  {
+   "name": "Mountain Area Fair",
+   "kind": "regional",
+   "city": "Farmington",
+   "county": "Fayette",
+   "venue": null,
+   "next": {
+    "start": "2027-06-27",
+    "end": "2027-07-03"
+   },
+   "last": {
+    "start": "2026-06-22",
+    "end": "2026-06-27"
+   },
+   "website": "http://www.mtareafair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/mountain-area-fair"
+  },
+  {
+   "name": "Somerset County Fair",
+   "kind": "county",
+   "city": "Meyersdale",
+   "county": "Somerset",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.somersetcountyfairpa.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/somerset-county-fair"
+  },
+  {
+   "name": "Berlin Brothersvalley Community Fair",
+   "kind": "regional",
+   "city": "Berlin",
+   "county": "Somerset",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/berlin-brothersvalley-community-fair"
+  },
+  {
+   "name": "Bedford County Fair",
+   "kind": "county",
+   "city": "Bedford",
+   "county": "Bedford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/bedford-county-fair"
+  },
+  {
+   "name": "Fulton County Fair",
+   "kind": "county",
+   "city": "McConnellsburg",
+   "county": "Fulton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/fulton-county-fair"
+  },
+  {
+   "name": "Claysburg Farm Show",
+   "kind": "regional",
+   "city": "Claysburg",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/claysburg-farm-show"
+  },
+  {
+   "name": "Hollidaysburg Community Fair",
+   "kind": "regional",
+   "city": "Hollidaysburg",
+   "county": "Blair",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-21",
+    "end": "2026-09-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/hollidaysburg-community-fair"
+  },
+  {
+   "name": "Sinking Valley Fair",
+   "kind": "regional",
+   "city": "Skelp",
+   "county": "Blair",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/sinking-valley-fair"
+  },
+  {
+   "name": "Williamsburg Community Farm Show",
+   "kind": "regional",
+   "city": "Williamsburg",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/williamsburg-community-farm-show"
+  },
+  {
+   "name": "Huntingdon County Fair",
+   "kind": "county",
+   "city": "Huntingdon",
+   "county": "Huntingdon",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.huntingdoncountyfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/huntingdon-county-fair"
+  },
+  {
+   "name": "Cambria County Fair",
+   "kind": "county",
+   "city": "Ebensburg",
+   "county": "Cambria",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-06",
+    "end": "2026-09-12"
+   },
+   "website": "http://www.cambriacofair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/cambria-county-fair2"
+  },
+  {
+   "name": "Blue Valley Farm Show",
+   "kind": "regional",
+   "city": "Bangor",
+   "county": "Northampton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/blue-valley-farm-show"
+  },
+  {
+   "name": "Plainfield Farmers Fair",
+   "kind": "regional",
+   "city": "Stockertown",
+   "county": "Northampton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.plainfieldfarmersfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/plainfield-farmers-fair"
+  },
+  {
+   "name": "Schnecksville Community Fair",
+   "kind": "regional",
+   "city": "Schnecksville",
+   "county": "Lehigh",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-16",
+    "end": "2026-06-20"
+   },
+   "website": "http://www.schnecksvillefair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/schnecksville-community-fair"
+  },
+  {
+   "name": "Allentown Fair",
+   "kind": "regional",
+   "city": "Allentown",
+   "county": "Lehigh",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.allentownfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/allentown-fair2"
+  },
+  {
+   "name": "Unionville Community Fair",
+   "kind": "regional",
+   "city": "Kennett Square",
+   "county": "Chester",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.ucfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/unionville-community-fair"
+  },
+  {
+   "name": "Middletown Grange Fair",
+   "kind": "regional",
+   "city": "Wrightstown",
+   "county": "Bucks",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.grangefair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/middletown-grange-fair"
+  },
+  {
+   "name": "Goshen Country Fair",
+   "kind": "regional",
+   "city": "West Chester",
+   "county": "Chester",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.goshencountryfair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/goshen-country-fair"
+  },
+  {
+   "name": "Kimberton Community Fair",
+   "kind": "regional",
+   "city": "Kimberton",
+   "county": "Chester",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.kimbertonfair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2026/kimberton-community-fair"
+  },
+  {
+   "name": "Oley Valley Community Fair",
+   "kind": "regional",
+   "city": "Oley",
+   "county": "Berks",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.oleyfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/oley-valley-community-fair"
+  },
+  {
+   "name": "Kutztown Fair",
+   "kind": "regional",
+   "city": "Kutztown",
+   "county": "Berks",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.kutztownfairgrounds.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/kutztown-fair"
+  },
+  {
+   "name": "Reading Fair",
+   "kind": "regional",
+   "city": "Reading",
+   "county": "Berks",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/reading-fair"
+  },
+  {
+   "name": "Denver Fair",
+   "kind": "regional",
+   "city": "Denver",
+   "county": "Lancaster",
+   "venue": null,
+   "next": {
+    "start": "2027-09-14",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.thedenverfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/denver-fair"
+  },
+  {
+   "name": "New Holland Farmers Fair",
+   "kind": "regional",
+   "city": "New Holland",
+   "county": "Lancaster",
+   "venue": null,
+   "next": {
+    "start": "2027-09-29",
+    "end": "2027-10-02"
+   },
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-03"
+   },
+   "website": "http://www.newhollandfair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/new-holland-farmers-fair"
+  },
+  {
+   "name": "West Lampeter Community Fair",
+   "kind": "regional",
+   "city": "Lampeter",
+   "county": "Lancaster",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-25"
+   },
+   "website": "http://www.WestLampeterFair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/west-lampeter-community-fair"
+  },
+  {
+   "name": "Southern Lancaster County Fair",
+   "kind": "county",
+   "city": "Quarryville",
+   "county": "Lancaster",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-18"
+   },
+   "website": "http://solancofair.com/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/southern-lancaster-county-fair"
+  },
+  {
+   "name": "Mason Dixon Fair",
+   "kind": "regional",
+   "city": "Delta",
+   "county": "York",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-11"
+   },
+   "website": "http://www.MasonDixonFair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/mason-dixon-fair"
+  },
+  {
+   "name": "Ephrata Fair",
+   "kind": "regional",
+   "city": "Ephrata",
+   "county": "Lancaster",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "http://www.ephratafair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/ephrata-fair"
+  },
+  {
+   "name": "Manheim Community Farm Show",
+   "kind": "regional",
+   "city": "Manheim",
+   "county": "Lancaster",
+   "venue": null,
+   "next": {
+    "start": "2027-10-04",
+    "end": "2027-10-08"
+   },
+   "last": {
+    "start": "2026-10-05",
+    "end": "2026-10-09"
+   },
+   "website": "https://www.manheimfarmshow.org/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/manheim-community-farm-show"
+  },
+  {
+   "name": "York State Fair",
+   "kind": "county",
+   "city": "York",
+   "county": "York",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.yorkfair.org",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2026/york-fair2"
+  },
+  {
+   "name": "Elizabethtown Fair",
+   "kind": "regional",
+   "city": "Elizabethtown",
+   "county": "Lancaster",
+   "venue": null,
+   "next": {
+    "start": "2027-08-23",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.etownfair.com",
+   "rides": true,
+   "source": "https://www.pafairs.org/events/2025/elizabethtown-fair"
+  },
+  {
+   "name": "Dillsburg Community Fair",
+   "kind": "regional",
+   "city": "Dillsburg",
+   "county": "York",
+   "venue": null,
+   "next": {
+    "start": "2027-10-11",
+    "end": "2027-10-16"
+   },
+   "last": {
+    "start": "2026-10-12",
+    "end": "2026-10-17"
+   },
+   "website": "http://www.dillsburgfarmersfair.org",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/dillsburg-community-fair"
+  },
+  {
+   "name": "Perry County Community Fair",
+   "kind": "regional",
+   "city": "Newport",
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/perry-county-community-fair"
+  },
+  {
+   "name": "Shippensburg Community Fair",
+   "kind": "regional",
+   "city": "Shippensburg",
+   "county": "Cumberland",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.shippensburgfair.com",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/shippensburg-community-fair"
+  },
+  {
+   "name": "South Mountain Fair",
+   "kind": "regional",
+   "city": "Arendtsville",
+   "county": "Adams",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2025/south-mountain-fair"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Chambersburg",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-05",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.franklincountyfair.org/",
+   "rides": null,
+   "source": "https://www.pafairs.org/events/2026/franklin-county-fair"
+  },
+  {
+   "name": "Kempton Fair",
+   "kind": "regional",
+   "city": "Kempton",
+   "county": "Berks",
+   "venue": null,
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-20"
+   },
+   "website": "https://www.kemptonfair.org/",
+   "rides": null,
+   "source": "https://www.pafairs.org/p/fairs/chronological-fair-dates"
+  },
+  {
+   "name": "Lebanon Area Fair",
+   "kind": "regional",
+   "city": "Lebanon",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.lebanonareafair.com/",
+   "rides": null,
+   "source": "https://www.pafairs.org/p/fairs/chronological-fair-dates"
+  },
+  {
+   "name": "Pennsylvania Farm Show",
+   "kind": "state",
+   "city": "Harrisburg",
+   "county": "Dauphin",
+   "venue": null,
+   "next": {
+    "start": "2027-01-09",
+    "end": "2027-01-16"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.pa.gov/content/dam/copapwp-pagov/en/pda/documents/business-industry/pafairfund/documents/2026_fair%20guide%20brochure.pdf"
+  },
+  {
+   "name": "Bushkill Township Volunteer Fire Company Carnival",
+   "kind": "festival",
+   "city": "Nazareth",
+   "county": "Northampton",
+   "venue": null,
+   "next": {
+    "start": "2027-05-18",
+    "end": "2027-05-22"
+   },
+   "last": null,
+   "website": "http://bushkilltownshipfireco.com/",
+   "rides": true,
+   "source": "http://bushkilltownshipfireco.com/annual-carnival.html"
+  },
+  {
+   "name": "Wind Gap Fire Company Carnival",
+   "kind": "festival",
+   "city": "Wind Gap",
+   "county": "Northampton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://windgapfirecompany.com/",
+   "rides": true,
+   "source": "https://windgapfirecompany.com/"
+  },
+  {
+   "name": "New Bloomfield Fireman's Carnival",
+   "kind": "festival",
+   "city": "New Bloomfield",
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-30",
+    "end": "2026-07-04"
+   },
+   "website": "https://nbfd8.org/",
+   "rides": true,
+   "source": "https://nbfd8.org/news/468/Before-You-Know-It-Its-carnival-Week"
+  },
+  {
+   "name": "Fayetteville Volunteer Firemen's Carnival",
+   "kind": "festival",
+   "city": "Fayetteville",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-28",
+    "end": "2026-06-06"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://lcfa.com/event/fayetteville-volunteer-firemans-carnival"
+  },
+  {
+   "name": "Chippewa Township Fire Department Carnival",
+   "kind": "festival",
+   "city": "Beaver Falls",
+   "county": "Beaver",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://chippewafire.org/",
+   "rides": null,
+   "source": "https://chippewafire.org/news/225/Wont-be-long-till-the-fun-begins"
+  },
+  {
+   "name": "Wellsville Fire Company Carnival",
+   "kind": "festival",
+   "city": "Wellsville",
+   "county": "York",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://wellsvillefire.com/",
+   "rides": null,
+   "source": "https://wellsvillefire.com/"
+  },
+  {
+   "name": "Ickesburg Carnival",
+   "kind": "festival",
+   "city": "Ickesburg",
+   "county": "Perry",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://ickesburgfire.com/",
+   "rides": null,
+   "source": "https://ickesburgfire.com/"
+  },
+  {
+   "name": "Hickory Corners & Community Fire Company Carnival",
+   "kind": "festival",
+   "city": "Dalmatia",
+   "county": "Northumberland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://hcfc64.org/",
+   "rides": true,
+   "source": "https://hcfc64.org/2026-carnival-home-page"
+  },
+  {
+   "name": "Mont Alto Fireman's Carnival",
+   "kind": "festival",
+   "city": "Mont Alto",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.montaltofire.com/",
+   "rides": null,
+   "source": "https://www.montaltofire.com/"
+  },
+  {
+   "name": "Cochranville Fire Company Carnival",
+   "kind": "festival",
+   "city": "Cochranville",
+   "county": "Chester",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.cochranvillefire.com/",
+   "rides": null,
+   "source": "https://www.cochranvillefire.com/"
+  }
+ ]
+}

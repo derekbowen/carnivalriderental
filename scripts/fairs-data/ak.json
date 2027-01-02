@@ -1,0 +1,151 @@
+{
+ "state": "ak",
+ "sources": [
+  {
+   "url": "https://www.alaskastatefair.org/site/fair-info/",
+   "what": "Alaska State Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://www.tvsfa.org/events/2026/2027-tanana-valley-state-fair",
+   "what": "Tanana Valley State Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://www.seakfair.org/fair",
+   "what": "Southeast Alaska State Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://www.kenaipeninsulafair.com/",
+   "what": "Kenai Peninsula Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://deltanafair.com/2026-fair-events",
+   "what": "Deltana Fair site",
+   "count": 1
+  },
+  {
+   "url": "https://kodiak.org/event/2026-kodiak-rodeo-and-state-fair",
+   "what": "Kodiak visitor bureau event page",
+   "count": 1
+  },
+  {
+   "url": "https://cer.org/bear-paw-festival",
+   "what": "Chamber of commerce Bear Paw Festival page",
+   "count": 1
+  }
+ ],
+ "notes": "Alaska Association of Fairs site unreachable; no state list, so built from fairs' own pages. Small community fairs may be missing; Girdwood Forest Fair (art and music) left out.",
+ "fairs": [
+  {
+   "name": "Alaska State Fair",
+   "kind": "state",
+   "city": "Palmer",
+   "county": "Matanuska-Susitna",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-09-06"
+   },
+   "last": null,
+   "website": "https://www.alaskastatefair.org/",
+   "rides": true,
+   "source": "https://www.alaskastatefair.org/site/fair-info/"
+  },
+  {
+   "name": "Tanana Valley State Fair",
+   "kind": "state",
+   "city": "Fairbanks",
+   "county": "Fairbanks North Star",
+   "venue": null,
+   "next": {
+    "start": "2027-07-30",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://www.tvsfa.org/",
+   "rides": null,
+   "source": "https://www.tvsfa.org/events/2026/2027-tanana-valley-state-fair"
+  },
+  {
+   "name": "Southeast Alaska State Fair",
+   "kind": "state",
+   "city": "Haines",
+   "county": "Haines",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://seakfair.org/",
+   "rides": true,
+   "source": "https://www.seakfair.org/fair"
+  },
+  {
+   "name": "Kenai Peninsula Fair",
+   "kind": "regional",
+   "city": "Ninilchik",
+   "county": "Kenai Peninsula",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.kenaipeninsulafair.com/",
+   "rides": null,
+   "source": "https://www.kenaipeninsulafair.com/"
+  },
+  {
+   "name": "Deltana Fair",
+   "kind": "regional",
+   "city": "Delta Junction",
+   "county": "Southeast Fairbanks",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-15",
+    "end": "2026-08-16"
+   },
+   "website": "https://deltanafair.com/",
+   "rides": true,
+   "source": "https://deltanafair.com/2026-fair-events"
+  },
+  {
+   "name": "Kodiak Rodeo and State Fair",
+   "kind": "regional",
+   "city": "Kodiak",
+   "county": "Kodiak Island",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-05",
+    "end": "2026-09-06"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://kodiak.org/event/2026-kodiak-rodeo-and-state-fair"
+  },
+  {
+   "name": "Bear Paw Festival",
+   "kind": "festival",
+   "city": "Eagle River",
+   "county": "Anchorage",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "https://www.bearpawfestival.org/",
+   "rides": true,
+   "source": "https://cer.org/bear-paw-festival"
+  }
+ ]
+}

@@ -1,0 +1,1615 @@
+{
+ "state": "wi",
+ "sources": [
+  {
+   "url": "https://www.wifairs.com",
+   "what": "Wisconsin Association of Fairs event pages, 2027 dates",
+   "count": 71
+  },
+  {
+   "url": "https://cdn.saffire.com/files.ashx?t=fg&rid=WIFairs&f=2026_Entertainment_Guide_Online(2).pdf&cb=a32e49a3",
+   "what": "Association 2026 entertainment guide, 2026 dates and carnivals",
+   "count": 80
+  },
+  {
+   "url": "https://datcp.wi.gov/Documents2/20260709_2025FairsAnnualReportFinal.pdf",
+   "what": "DATCP 2025 fairs annual report, town and county of state-aided fairs",
+   "count": 73
+  },
+  {
+   "url": "https://www.travelwisconsin.com",
+   "what": "State tourism event pages for festivals with a carnival",
+   "count": 7
+  }
+ ],
+ "notes": "All 73 state-aided fairs plus a few others; no 2027 date yet for Calumet, Oneida, Blake's Prairie, Amherst, Alto. Festivals with a carnival are a sample, not complete; Milton and East Troy have only 2026 dates.",
+ "fairs": [
+  {
+   "name": "Adams County Fair",
+   "kind": "county",
+   "city": "Friendship",
+   "county": "Adams",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-05"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://adamscountyfairwi.net",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/httpswwwadamscountyfairwinet"
+  },
+  {
+   "name": "Ashland County Fair",
+   "kind": "county",
+   "city": "Marengo",
+   "county": "Ashland",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://ashlandcofair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/ashland-county-fair"
+  },
+  {
+   "name": "Barron County Fair",
+   "kind": "county",
+   "city": "Rice Lake",
+   "county": "Barron",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.barroncountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/barron-county-fair"
+  },
+  {
+   "name": "Bayfield County Fair",
+   "kind": "county",
+   "city": "Iron River",
+   "county": "Bayfield",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://bayfieldcounty.wi.gov/fair",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/bayfield-county-fair"
+  },
+  {
+   "name": "Brown County Fair",
+   "kind": "county",
+   "city": "De Pere",
+   "county": "Brown",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.browncountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/brown-county-fair3"
+  },
+  {
+   "name": "Buffalo County Fair",
+   "kind": "county",
+   "city": "Mondovi",
+   "county": "Buffalo",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "http://buffalopepincountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/buffalopepincountyfaircom"
+  },
+  {
+   "name": "Burnett County Agricultural Society Fair",
+   "kind": "county",
+   "city": "Grantsburg",
+   "county": "Burnett",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "http://burnettcoagfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/burnett-county-fair"
+  },
+  {
+   "name": "Calumet County Fair",
+   "kind": "county",
+   "city": "Chilton",
+   "county": "Calumet",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "https://calumetcountyfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WIFairs&f=2026_Entertainment_Guide_Online(2).pdf&cb=a32e49a3"
+  },
+  {
+   "name": "Northern Wisconsin State Fair",
+   "kind": "regional",
+   "city": "Chippewa Falls",
+   "county": "Chippewa",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "http://nwsfa.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/northern-wi-state-fair"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Neillsville",
+   "county": "Clark",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.clarkcountywi.gov/clark-county-fair",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/clark-county-fair"
+  },
+  {
+   "name": "Columbia County Fair",
+   "kind": "county",
+   "city": "Portage",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.columbiacountyfairwi.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/columbiacountyfairwiorg"
+  },
+  {
+   "name": "Lodi Agricultural Fair",
+   "kind": "regional",
+   "city": "Lodi",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.lodiagfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/lodi-ag-fair"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Gays Mills",
+   "county": "Crawford",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "http://crawfordcountywisconsinfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/crawford-county-fair"
+  },
+  {
+   "name": "Dane County Fair",
+   "kind": "county",
+   "city": "Madison",
+   "county": "Dane",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "http://danecountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/dane-county-fair"
+  },
+  {
+   "name": "Dodge County Fair",
+   "kind": "county",
+   "city": "Beaver Dam",
+   "county": "Dodge",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.dodgecountyfairgrounds.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/dodge-county-fair"
+  },
+  {
+   "name": "Door County Fair",
+   "kind": "county",
+   "city": "Sturgeon Bay",
+   "county": "Door",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "http://doorcountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/door-county-fair"
+  },
+  {
+   "name": "Head of the Lakes Fair",
+   "kind": "county",
+   "city": "Superior",
+   "county": "Douglas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://headofthelakesfairgrounds.com/",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/head-of-the-lakes-fair"
+  },
+  {
+   "name": "Dunn County Fair",
+   "kind": "county",
+   "city": "Menomonie",
+   "county": "Dunn",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.dunncountyfair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/dunn-county-fair"
+  },
+  {
+   "name": "Eau Claire County Fair",
+   "kind": "county",
+   "city": "Eau Claire",
+   "county": "Eau Claire",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-26"
+   },
+   "website": "http://eauclairecountyfair.com/index.html",
+   "rides": null,
+   "source": "https://www.wifairs.com/events/2027/eauclairecountyfaircom"
+  },
+  {
+   "name": "Florence County Fair",
+   "kind": "county",
+   "city": "Florence",
+   "county": "Florence",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.florencecountyfair.com",
+   "rides": null,
+   "source": "https://www.wifairs.com/events/2027/florence-county-fair"
+  },
+  {
+   "name": "Fond du Lac County Fair",
+   "kind": "county",
+   "city": "Fond du Lac",
+   "county": "Fond du Lac",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://fonddulaccountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/fond-du-lac-county-fair"
+  },
+  {
+   "name": "Forest County Fair",
+   "kind": "county",
+   "city": "Crandon",
+   "county": "Forest",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.wifairs.com/events/2027/forest-county-fair"
+  },
+  {
+   "name": "Blake's Prairie Junior Fair",
+   "kind": "regional",
+   "city": "Bloomington",
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-19"
+   },
+   "website": "https://blakesprairiefair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WIFairs&f=2026_Entertainment_Guide_Online(2).pdf&cb=a32e49a3"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": "Lancaster",
+   "county": "Grant",
+   "venue": null,
+   "next": {
+    "start": "2027-08-15",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.grantcountyfairwi.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/grant-county-fair"
+  },
+  {
+   "name": "Green County Fair",
+   "kind": "county",
+   "city": "Monroe",
+   "county": "Green",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://greencountyfair.net",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/green-county-fair"
+  },
+  {
+   "name": "Green Lake County Fair",
+   "kind": "county",
+   "city": "Green Lake",
+   "county": "Green Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://greenlake.extension.wisc.edu/fair",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/green-lake-county-fair"
+  },
+  {
+   "name": "Iowa County Fair",
+   "kind": "county",
+   "city": "Mineral Point",
+   "county": "Iowa",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "http://iowacountyfair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/iowa-county-fair2"
+  },
+  {
+   "name": "Iron County Fair",
+   "kind": "county",
+   "city": "Saxon",
+   "county": "Iron",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-02"
+   },
+   "website": "http://ironcountyfairwi.net",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/iron-county-fair"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Black River Falls",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-02"
+   },
+   "website": "http://jacksoncountyfairwi.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/jacksoncountyfairwicom"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Jefferson",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.jcfairpark.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/jefferson-county-fair"
+  },
+  {
+   "name": "Elroy Fair",
+   "kind": "regional",
+   "city": "Elroy",
+   "county": "Juneau",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": "http://www.elroyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/elroyfaircom"
+  },
+  {
+   "name": "Juneau County Fair",
+   "kind": "county",
+   "city": "Mauston",
+   "county": "Juneau",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "http://juneaucountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/juneau-county-fair"
+  },
+  {
+   "name": "Kenosha County Fair",
+   "kind": "county",
+   "city": "Wilmot",
+   "county": "Kenosha",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.kenoshacofair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/kenosha-county-fair"
+  },
+  {
+   "name": "Kewaunee County Fair",
+   "kind": "county",
+   "city": "Luxemburg",
+   "county": "Kewaunee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": "http://kewauneecountyfair.com/",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/kewaunee-county-fair"
+  },
+  {
+   "name": "La Crosse Interstate Fair",
+   "kind": "regional",
+   "city": "West Salem",
+   "county": "La Crosse",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.lacrosseinterstatefair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/la-crosse-interstate-fair"
+  },
+  {
+   "name": "Lafayette County Fair",
+   "kind": "county",
+   "city": "Darlington",
+   "county": "Lafayette",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "http://lafayettecountyfair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/lafayette-county-fair"
+  },
+  {
+   "name": "Langlade County Fair",
+   "kind": "county",
+   "city": "Antigo",
+   "county": "Langlade",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.langladecountyfair.net",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/langlade-county-fair"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Merrill",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "http://lincolncofair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/lincoln-county-fair"
+  },
+  {
+   "name": "Manitowoc County Fair",
+   "kind": "county",
+   "city": "Manitowoc",
+   "county": "Manitowoc",
+   "venue": null,
+   "next": {
+    "start": "2027-08-25",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": "http://expo.manitowoccountywi.gov",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/manitowoc-county-fair"
+  },
+  {
+   "name": "Athens Fair",
+   "kind": "regional",
+   "city": "Athens",
+   "county": "Marathon",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "https://athenswifair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/athens-fair"
+  },
+  {
+   "name": "Wisconsin Valley Fair",
+   "kind": "regional",
+   "city": "Wausau",
+   "county": "Marathon",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.wisconsinvalleyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/wisconsin-valley-fair"
+  },
+  {
+   "name": "Marinette County Fair",
+   "kind": "county",
+   "city": "Wausaukee",
+   "county": "Marinette",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.marinettecountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/marinette-county-fair"
+  },
+  {
+   "name": "Marquette County Fair",
+   "kind": "county",
+   "city": "Westfield",
+   "county": "Marquette",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.marquettecountyfairwi.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/marquettecountyfairwiorg"
+  },
+  {
+   "name": "Monroe County Fair",
+   "kind": "county",
+   "city": "Tomah",
+   "county": "Monroe",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.monroecountyfairwi.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/monroe-county-fair"
+  },
+  {
+   "name": "Oconto County Youth Fair",
+   "kind": "county",
+   "city": "Gillett",
+   "county": "Oconto",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": "http://ocontocountyfair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/oconto-county-fair"
+  },
+  {
+   "name": "Oneida County Fair",
+   "kind": "county",
+   "city": "Rhinelander",
+   "county": "Oneida",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://ocfairwi.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WIFairs&f=2026_Entertainment_Guide_Online(2).pdf&cb=a32e49a3"
+  },
+  {
+   "name": "Outagamie County Fair",
+   "kind": "county",
+   "city": "Seymour",
+   "county": "Outagamie",
+   "venue": null,
+   "next": {
+    "start": "2027-06-23",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": "http://outagamiecountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/outagamie-county-fair"
+  },
+  {
+   "name": "Ozaukee County Fair",
+   "kind": "county",
+   "city": "Cedarburg",
+   "county": "Ozaukee",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "http://ozaukeecountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/ozaukee-county-fair"
+  },
+  {
+   "name": "Pierce County Fair",
+   "kind": "county",
+   "city": "Ellsworth",
+   "county": "Pierce",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "https://co.pierce.wi.us/departments/fair/index.php",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/pierce-county-fair"
+  },
+  {
+   "name": "Polk County Fair",
+   "kind": "county",
+   "city": "St. Croix Falls",
+   "county": "Polk",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://polkcountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/polk-county-fair"
+  },
+  {
+   "name": "Portage County Fair Rosholt",
+   "kind": "county",
+   "city": "Rosholt",
+   "county": "Portage",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "http://rosholtfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/portage-county-fair---rosholt"
+  },
+  {
+   "name": "Price County Fair",
+   "kind": "county",
+   "city": "Phillips",
+   "county": "Price",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-22"
+   },
+   "website": "http://pricecountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/price-county-fair"
+  },
+  {
+   "name": "Racine County Fair",
+   "kind": "county",
+   "city": "Union Grove",
+   "county": "Racine",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.racinecountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/racine-county-fair2"
+  },
+  {
+   "name": "Richland County Fair",
+   "kind": "county",
+   "city": "Richland Center",
+   "county": "Richland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-08",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-13"
+   },
+   "website": "http://fair.co.richland.wi.us",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/richland-county-fair"
+  },
+  {
+   "name": "Rock County 4-H Fair",
+   "kind": "county",
+   "city": "Janesville",
+   "county": "Rock",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.rockcounty4hfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/rock-county-fair"
+  },
+  {
+   "name": "Rusk County Junior Fair",
+   "kind": "county",
+   "city": "Ladysmith",
+   "county": "Rusk",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://jrfair.wixsite.com/mysite",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/rusk-county-jr-fair2"
+  },
+  {
+   "name": "Sauk County Fair",
+   "kind": "county",
+   "city": "Baraboo",
+   "county": "Sauk",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.saukcountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/sauk-county-fair"
+  },
+  {
+   "name": "Sawyer County Fair",
+   "kind": "county",
+   "city": "Hayward",
+   "county": "Sawyer",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.sawyercountyfair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/sawyer-county-fair"
+  },
+  {
+   "name": "Shawano County Fair",
+   "kind": "county",
+   "city": "Shawano",
+   "county": "Shawano",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.shawanocountyfair.net",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/shawano-county-fair"
+  },
+  {
+   "name": "Sheboygan County Fair",
+   "kind": "county",
+   "city": "Plymouth",
+   "county": "Sheboygan",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "http://shebcofair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/sheboygan-county-fair"
+  },
+  {
+   "name": "St. Croix County Fair",
+   "kind": "county",
+   "city": "Glenwood City",
+   "county": "St. Croix",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.stcroixcofair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/st-croix-county-fair"
+  },
+  {
+   "name": "Taylor County Fair",
+   "kind": "county",
+   "city": "Medford",
+   "county": "Taylor",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "http://witaylorcountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/taylor-county-fair"
+  },
+  {
+   "name": "Trempealeau County Fair",
+   "kind": "county",
+   "city": "Galesville",
+   "county": "Trempealeau",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.trempealeaucountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/trempeleau-county-fair"
+  },
+  {
+   "name": "Vernon County Fair",
+   "kind": "county",
+   "city": "Viroqua",
+   "county": "Vernon",
+   "venue": null,
+   "next": {
+    "start": "2027-09-15",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-20"
+   },
+   "website": "https://vernoncountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/vernon-county-fair2"
+  },
+  {
+   "name": "Vilas County Fair",
+   "kind": "county",
+   "city": "Eagle River",
+   "county": "Vilas",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.vilascountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/vilas-county-fair"
+  },
+  {
+   "name": "Walworth County Fair",
+   "kind": "county",
+   "city": "Elkhorn",
+   "county": "Walworth",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.walworthcountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/walworth-county-fair---elkhorn"
+  },
+  {
+   "name": "Washburn County Fair",
+   "kind": "county",
+   "city": "Spooner",
+   "county": "Washburn",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "http://washburncountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/washburn-county-fair"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "West Bend",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "http://wcfairpark.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/washington-county-fair"
+  },
+  {
+   "name": "Waukesha County Fair",
+   "kind": "county",
+   "city": "Waukesha",
+   "county": "Waukesha",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://waukeshacountyfair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/waukesha-county-fair"
+  },
+  {
+   "name": "Waupaca County Fair",
+   "kind": "county",
+   "city": "Weyauwega",
+   "county": "Waupaca",
+   "venue": null,
+   "next": {
+    "start": "2027-08-24",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.waupacacountyfair.org",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/waupaca-county-fair"
+  },
+  {
+   "name": "Waushara County Fair",
+   "kind": "county",
+   "city": "Wautoma",
+   "county": "Waushara",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "http://wausharacofair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/waushara-county-fair"
+  },
+  {
+   "name": "Winnebago County Fair",
+   "kind": "county",
+   "city": "Oshkosh",
+   "county": "Winnebago",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "http://winnebagofairoshkosh.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/winnebagofairoshkoshcom"
+  },
+  {
+   "name": "Central Wisconsin State Fair",
+   "kind": "regional",
+   "city": "Marshfield",
+   "county": "Wood",
+   "venue": null,
+   "next": {
+    "start": "2027-08-24",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-30"
+   },
+   "website": "http://centralwisconsinstatefair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/central-wi-state-fair"
+  },
+  {
+   "name": "Wisconsin State Fair",
+   "kind": "state",
+   "city": "West Allis",
+   "county": "Milwaukee",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-16"
+   },
+   "website": "https://wistatefair.com",
+   "rides": true,
+   "source": "https://www.wifairs.com/events/2027/wi-state-fair"
+  },
+  {
+   "name": "Stoughton Fair",
+   "kind": "regional",
+   "city": "Stoughton",
+   "county": "Dane",
+   "venue": "Mandt Park",
+   "next": {
+    "start": "2027-06-30",
+    "end": "2027-07-04"
+   },
+   "last": {
+    "start": "2026-07-01",
+    "end": "2026-07-05"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/stoughton-fair"
+  },
+  {
+   "name": "Portage County Fair Amherst",
+   "kind": "county",
+   "city": "Amherst",
+   "county": "Portage",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "https://amherstfair.org",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WIFairs&f=2026_Entertainment_Guide_Online(2).pdf&cb=a32e49a3"
+  },
+  {
+   "name": "Alto Fair",
+   "kind": "regional",
+   "city": "Alto",
+   "county": "Fond du Lac",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-13"
+   },
+   "website": "http://altofair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=WIFairs&f=2026_Entertainment_Guide_Online(2).pdf&cb=a32e49a3"
+  },
+  {
+   "name": "Belmont School and Community Fair",
+   "kind": "regional",
+   "city": "Belmont",
+   "county": "Lafayette",
+   "venue": null,
+   "next": {
+    "start": "2027-09-13",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-20"
+   },
+   "website": "https://belmontschoolfair.org",
+   "rides": true,
+   "source": "https://belmontschoolfair.org"
+  },
+  {
+   "name": "Milton 4th of July Festival",
+   "kind": "festival",
+   "city": "Milton",
+   "county": "Rock",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-01",
+    "end": "2026-07-04"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://opendoorsmilton.org/4thactivities"
+  },
+  {
+   "name": "East Troy Lions Club Music Festival",
+   "kind": "festival",
+   "city": "East Troy",
+   "county": "Walworth",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-11",
+    "end": "2026-06-14"
+   },
+   "website": "https://easttroylions.org",
+   "rides": true,
+   "source": "https://easttroy.org/events/2026/jun/11/east-troy-lions-club-music-festival"
+  },
+  {
+   "name": "Inter-County Fair",
+   "kind": "regional",
+   "city": "Turtle Lake",
+   "county": "Barron",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/inter-county-fair"
+  },
+  {
+   "name": "Wo-Zha-Wa Fall Festival",
+   "kind": "festival",
+   "city": "Wisconsin Dells",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-09-19"
+   },
+   "last": null,
+   "website": "https://www.wozhawa.com",
+   "rides": true,
+   "source": "https://www.wozhawa.com"
+  },
+  {
+   "name": "Colby Cheese Days",
+   "kind": "festival",
+   "city": "Colby",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/colby-cheese-days"
+  },
+  {
+   "name": "Clear Lake Heritage Days",
+   "kind": "festival",
+   "city": "Clear Lake",
+   "county": "Polk",
+   "venue": null,
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/clear-lake-heritage-days"
+  },
+  {
+   "name": "Loyal Corn Festival",
+   "kind": "festival",
+   "city": "Loyal",
+   "county": "Clark",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-08-29"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/loyal-corn-festival"
+  },
+  {
+   "name": "Great Wisconsin Cheese Festival",
+   "kind": "festival",
+   "city": "Little Chute",
+   "county": "Outagamie",
+   "venue": null,
+   "next": {
+    "start": "2027-06-04",
+    "end": "2027-06-06"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/great-wisconsin-cheese-festival"
+  },
+  {
+   "name": "Elkhorn Ribfest",
+   "kind": "festival",
+   "city": "Elkhorn",
+   "county": "Walworth",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelwisconsin.com/events/elkhorn-ribfest-1"
+  },
+  {
+   "name": "WaunaFest",
+   "kind": "festival",
+   "city": "Waunakee",
+   "county": "Dane",
+   "venue": "Centennial Park",
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "https://waunafest.org",
+   "rides": true,
+   "source": "https://waunafest.org"
+  },
+  {
+   "name": "Sun Prairie Sweet Corn Festival",
+   "kind": "festival",
+   "city": "Sun Prairie",
+   "county": "Dane",
+   "venue": "Angell Park",
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "https://sunprairiecornfest.com",
+   "rides": true,
+   "source": "https://business.sunprairiechamber.com/events/details/sun-prairie-sweet-corn-festival-2027-10874"
+  },
+  {
+   "name": "Cottage Grove Firemen's Festival",
+   "kind": "festival",
+   "city": "Cottage Grove",
+   "county": "Dane",
+   "venue": "Firemen's Park",
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "https://www.cottagegrovefire.org",
+   "rides": true,
+   "source": "https://www.cottagegrovefire.org/festival-2027.html"
+  },
+  {
+   "name": "Mount Horeb Summer Frolic",
+   "kind": "festival",
+   "city": "Mount Horeb",
+   "county": "Dane",
+   "venue": "Grundahl Park",
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-13"
+   },
+   "last": null,
+   "website": "https://mthorebsummerfrolic.com",
+   "rides": true,
+   "source": "https://mthorebsummerfrolic.com"
+  }
+ ]
+}

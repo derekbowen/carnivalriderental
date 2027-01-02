@@ -1,0 +1,297 @@
+{
+ "state": "ms",
+ "sources": [
+  {
+   "url": "https://msfarmcountry.com/travel/mississippi-county-fairs-schedule/",
+   "what": "Mississippi Farm Bureau magazine 2026 county fair schedule",
+   "count": 3
+  },
+  {
+   "url": "https://www.msstatefair.com/",
+   "what": "fair, county and local news pages, one per fair (first shown)",
+   "count": 16
+  }
+ ],
+ "notes": "Thin: no official statewide county fair list found (MDAC pages carry only the State Fair). Many county fairs known only from commercial listings are left out; George, Benton, Alcorn, Pike and Lowndes have no confirmed 2026 dates.",
+ "fairs": [
+  {
+   "name": "Mississippi State Fair",
+   "kind": "state",
+   "city": "Jackson",
+   "county": "Hinds",
+   "venue": "Mississippi State Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-18"
+   },
+   "website": "https://www.msstatefair.com/",
+   "rides": true,
+   "source": "https://www.msstatefair.com/"
+  },
+  {
+   "name": "Neshoba County Fair",
+   "kind": "county",
+   "city": "Philadelphia",
+   "county": "Neshoba",
+   "venue": null,
+   "next": {
+    "start": "2027-06-18",
+    "end": "2027-06-25"
+   },
+   "last": {
+    "start": "2026-06-19",
+    "end": "2026-06-26"
+   },
+   "website": "https://neshobacountyfair.org/",
+   "rides": true,
+   "source": "https://neshobacountyfair.org/"
+  },
+  {
+   "name": "Choctaw Indian Fair",
+   "kind": "festival",
+   "city": "Choctaw",
+   "county": "Neshoba",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-18"
+   },
+   "website": "https://choctawindianfair.com/",
+   "rides": true,
+   "source": "https://choctawindianfair.com/"
+  },
+  {
+   "name": "South Mississippi Fair",
+   "kind": "regional",
+   "city": "Laurel",
+   "county": "Jones",
+   "venue": "South Mississippi Fairgrounds",
+   "next": {
+    "start": "2027-10-22",
+    "end": "2027-10-30"
+   },
+   "last": {
+    "start": "2026-10-23",
+    "end": "2026-10-31"
+   },
+   "website": "https://somissfair.com/",
+   "rides": true,
+   "source": "https://visitjones.jonescounty.com/events/details/south-mississippi-fair-15515"
+  },
+  {
+   "name": "Great Forrest County Fair",
+   "kind": "county",
+   "city": "Hattiesburg",
+   "county": "Forrest",
+   "venue": "Forrest County Multi-Purpose Center",
+   "next": null,
+   "last": {
+    "start": "2026-04-17",
+    "end": "2026-04-26"
+   },
+   "website": "https://forrestcountycenter.com/event/fair/",
+   "rides": true,
+   "source": "https://forrestcountycenter.com/event/fair/"
+  },
+  {
+   "name": "Mid-South Fair",
+   "kind": "regional",
+   "city": "Southaven",
+   "county": "DeSoto",
+   "venue": "Landers Center",
+   "next": null,
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-11"
+   },
+   "website": "https://www.landerscenter.com/mid-south-fair/",
+   "rides": true,
+   "source": "https://www.landerscenter.com/mid-south-fair/"
+  },
+  {
+   "name": "Pearl River County Fair",
+   "kind": "county",
+   "city": "Poplarville",
+   "county": "Pearl River",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "https://pearlrivercounty.net/335/County-Fair-Rodeo",
+   "rides": true,
+   "source": "https://pearlrivercounty.net/335/County-Fair-Rodeo"
+  },
+  {
+   "name": "Hancock County Fair",
+   "kind": "county",
+   "city": "Kiln",
+   "county": "Hancock",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.hancockcountyfair.us/",
+   "rides": true,
+   "source": "https://www.hancockcountyfair.us/"
+  },
+  {
+   "name": "Yazoo County Fair",
+   "kind": "county",
+   "city": "Yazoo City",
+   "county": "Yazoo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-24"
+   },
+   "website": "https://visityazoo.org/yazoo-county-fair/",
+   "rides": true,
+   "source": "https://visityazoo.org/yazoo-county-fair/"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Pascagoula",
+   "county": "Jackson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-18",
+    "end": "2026-10-26"
+   },
+   "website": "https://www.co.jackson.ms.us/251/County-Fair",
+   "rides": true,
+   "source": "https://www.co.jackson.ms.us/251/County-Fair"
+  },
+  {
+   "name": "George County Fair",
+   "kind": "county",
+   "city": "Lucedale",
+   "county": "George",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://msgulfcoastheritage.ms.gov/george-county-fair/",
+   "rides": null,
+   "source": "https://msfarmcountry.com/travel/mississippi-county-fairs-schedule/"
+  },
+  {
+   "name": "Tippah County Fair",
+   "kind": "county",
+   "city": "Ripley",
+   "county": "Tippah",
+   "venue": "Tippah County Coliseum & Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://tippahcountyfair.com/",
+   "rides": true,
+   "source": "https://tippahcountyfair.com/"
+  },
+  {
+   "name": "Central Mississippi Fair",
+   "kind": "regional",
+   "city": "Kosciusko",
+   "county": "Attala",
+   "venue": "Attala County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-06-04",
+    "end": "2026-06-06"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.starherald.net/central-mississippi-fair-returns-june-4-6-rides-exhibits-and-community-events"
+  },
+  {
+   "name": "Tate County Fair",
+   "kind": "county",
+   "city": "Senatobia",
+   "county": "Tate",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-20"
+   },
+   "website": "https://tatecountyfair.org/",
+   "rides": true,
+   "source": "https://tatecountyfair.org/"
+  },
+  {
+   "name": "Tishomingo County Fair",
+   "kind": "county",
+   "city": "Iuka",
+   "county": "Tishomingo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-17"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://alcornnewsms.com/mississippi-news/tishomingo-county-fair-2026-iuka"
+  },
+  {
+   "name": "Alcorn County Fair",
+   "kind": "county",
+   "city": "Corinth",
+   "county": "Alcorn",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://msfarmcountry.com/travel/mississippi-county-fairs-schedule/"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": "Ashland",
+   "county": "Benton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://msfarmcountry.com/travel/mississippi-county-fairs-schedule/"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": "McComb",
+   "county": "Pike",
+   "venue": "Pike County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.enterprise-journal.com/news/fair-plans-big-comeback"
+  },
+  {
+   "name": "Lowndes County Fair",
+   "kind": "county",
+   "city": "Columbus",
+   "county": "Lowndes",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://cdispatch.com/lifestyles/we-come-every-year-families-make-memories-at-annual-fair"
+  }
+ ]
+}

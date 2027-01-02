@@ -1,0 +1,447 @@
+{
+ "state": "ma",
+ "sources": [
+  {
+   "url": "https://mafa.org/2027fairsbydate.html",
+   "what": "Massachusetts Agricultural Fairs Association 2027 fairs by date",
+   "count": 23
+  },
+  {
+   "url": "https://mafa.org/2026fairsbydate.html",
+   "what": "MAFA 2026 fairs by date",
+   "count": 24
+  }
+ ],
+ "notes": "Missing: grange fairs (Rochester, Ware, Dartmouth and others), Worcester County and East Middleboro 4-H fairs, and non-members; mass.gov flyer refused automated access. Festivals with carnivals not searched.",
+ "fairs": [
+  {
+   "name": "Westport Fair",
+   "kind": "regional",
+   "city": "Westport",
+   "county": "Bristol",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.westportfair.com",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Barnstable County Fair",
+   "kind": "county",
+   "city": "East Falmouth",
+   "county": "Barnstable",
+   "venue": "Cape Cod Fairgrounds",
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.capecodfairgrounds.com",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Hampshire County 4-H Fair",
+   "kind": "county",
+   "city": "Cummington",
+   "county": "Hampshire",
+   "venue": "Cummington Fairgrounds",
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Hampden County 4-H Fair",
+   "kind": "county",
+   "city": "West Springfield",
+   "county": "Hampden",
+   "venue": "Eastern States Exposition",
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Littleville Fair",
+   "kind": "regional",
+   "city": "Chester",
+   "county": "Hampden",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.littlevillefair.com",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Martha's Vineyard Agricultural Fair",
+   "kind": "regional",
+   "city": "West Tisbury",
+   "county": "Dukes",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.marthasvineyardagriculturalsociety.org/",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Bolton Fair",
+   "kind": "regional",
+   "city": "Lancaster",
+   "county": "Worcester",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.boltonfair.org",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Middlefield Fair",
+   "kind": "regional",
+   "city": "Middlefield",
+   "county": "Hampshire",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.middlefieldfair.org",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Hardwick Community Fair",
+   "kind": "regional",
+   "city": "Hardwick",
+   "county": "Worcester",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.hardwickfair.com",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Middlesex County 4-H Fair",
+   "kind": "county",
+   "city": "Westford",
+   "county": "Middlesex",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.4hmiddlesexfair.org/",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Heath Fair",
+   "kind": "regional",
+   "city": "Heath",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.heathfair.org",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Westfield Fair",
+   "kind": "regional",
+   "city": "Westfield",
+   "county": "Hampden",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.thewestfieldfair.org",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Marshfield Fair",
+   "kind": "regional",
+   "city": "Marshfield",
+   "county": "Plymouth",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.marshfieldfair.org",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Cummington Fair",
+   "kind": "regional",
+   "city": "Cummington",
+   "county": "Hampshire",
+   "venue": "Cummington Fairgrounds",
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.cummingtonfair.com",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Shelburne Grange Fair",
+   "kind": "regional",
+   "city": "Shelburne",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-08-28",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-29",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.shelburnegrange.org/",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Three County Fair",
+   "kind": "regional",
+   "city": "Northampton",
+   "county": "Hampshire",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.3countyfair.com",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Blandford Fair",
+   "kind": "regional",
+   "city": "Blandford",
+   "county": "Hampden",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.theblandfordfair.com",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Spencer Fair",
+   "kind": "regional",
+   "city": "Spencer",
+   "county": "Worcester",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.spencerfair.org",
+   "rides": null,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Greenfield",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.fcas.com",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Sterling Fair",
+   "kind": "regional",
+   "city": "Sterling",
+   "county": "Worcester",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.sterlingfair.org",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "The Big E (Eastern States Exposition)",
+   "kind": "state",
+   "city": "West Springfield",
+   "county": "Hampden",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.thebige.com",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Belchertown Fair",
+   "kind": "regional",
+   "city": "Belchertown",
+   "county": "Hampshire",
+   "venue": null,
+   "next": {
+    "start": "2027-09-24",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.btownfair.com",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Topsfield Fair",
+   "kind": "regional",
+   "city": "Topsfield",
+   "county": "Essex",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-11"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-12"
+   },
+   "website": "http://www.topsfieldfair.org",
+   "rides": true,
+   "source": "https://mafa.org/2027fairsbydate.html"
+  },
+  {
+   "name": "Sheffield Fair",
+   "kind": "regional",
+   "city": "Sheffield",
+   "county": "Berkshire",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://mafa.org/2026fairsbydate.html"
+  }
+ ]
+}

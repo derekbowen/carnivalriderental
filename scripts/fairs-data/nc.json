@@ -1,0 +1,587 @@
+{
+ "state": "nc",
+ "sources": [
+  {
+   "url": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC",
+   "what": "NC Association of Agricultural Fairs 2026 list (towns, carnival)",
+   "count": 29
+  },
+  {
+   "url": "https://www.ncagr.gov/marketing/nc-county-agricultural-fairs-2/download?attachment",
+   "what": "NC Department of Agriculture 2026 county fair list",
+   "count": 31
+  },
+  {
+   "url": "https://www.ncagr.gov/divisions/ncstatefair",
+   "what": "Fairs own sites and local pages for 2027 dates and additions",
+   "count": 36
+  }
+ ],
+ "notes": "Fairs not on either list (e.g. Stanly, Gaston, Madison, Alamance) could not be confirmed from an official page; carnival festivals are mostly missing (one listed).",
+ "fairs": [
+  {
+   "name": "Alleghany Agricultural Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Alleghany",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.ncagr.gov/marketing/nc-county-agricultural-fairs-2/download?attachment"
+  },
+  {
+   "name": "Avery County Agriculture and Horticulture Fair",
+   "kind": "county",
+   "city": "Newland",
+   "county": "Avery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-05"
+   },
+   "website": "https://averyahfair.com/",
+   "rides": null,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Benson Mule Days",
+   "kind": "festival",
+   "city": "Benson",
+   "county": "Johnston",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://bensonmuledays.com/",
+   "rides": true,
+   "source": "https://bensonmuledays.com/"
+  },
+  {
+   "name": "Brunswick County Agricultural Fair & Expo",
+   "kind": "county",
+   "city": "Ash",
+   "county": "Brunswick",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-21",
+    "end": "2026-10-25"
+   },
+   "website": "http://www.brunswickfair.com/",
+   "rides": true,
+   "source": "https://carolinacountry.com/events/brunswick-county-agricultural-fair-expo"
+  },
+  {
+   "name": "Burke County Fair",
+   "kind": "county",
+   "city": "Morganton",
+   "county": "Burke",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-10",
+    "end": "2026-04-19"
+   },
+   "website": "https://burkecountyfairgrounds.org/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Cabarrus County Fair",
+   "kind": "county",
+   "city": "Concord",
+   "county": "Cabarrus",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.cabarruscountyfair.com/",
+   "rides": null,
+   "source": "https://www.ncagr.gov/marketing/nc-county-agricultural-fairs-2/download?attachment"
+  },
+  {
+   "name": "Caldwell Agricultural Fair",
+   "kind": "county",
+   "city": "Hudson",
+   "county": "Caldwell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-27"
+   },
+   "website": "https://caldwellagfair.com/",
+   "rides": null,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Carolina Classic Fair",
+   "kind": "regional",
+   "city": "Winston-Salem",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-11"
+   },
+   "website": "https://carolinaclassicfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Chatham County Agricultural & Industrial Fair",
+   "kind": "county",
+   "city": "Pittsboro",
+   "county": "Chatham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://chathamcountyfairnc.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Chowan County Regional Fair",
+   "kind": "regional",
+   "city": "Edenton",
+   "county": "Chowan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-29",
+    "end": "2026-10-03"
+   },
+   "website": "https://www.chowanfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Cleveland County Fair",
+   "kind": "county",
+   "city": "Shelby",
+   "county": "Cleveland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-30",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-11"
+   },
+   "website": "https://clevelandcountyfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Columbus County Agricultural Fair",
+   "kind": "county",
+   "city": "Whiteville",
+   "county": "Columbus",
+   "venue": null,
+   "next": {
+    "start": "2027-10-12",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-18"
+   },
+   "website": "https://columbuscountyfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Cumberland County Fair",
+   "kind": "county",
+   "city": "Fayetteville",
+   "county": "Cumberland",
+   "venue": "Crown Complex",
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-13"
+   },
+   "website": "https://www.crowncomplexnc.com/events/cumberlandcountyfair",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Davidson County Agricultural Fair",
+   "kind": "county",
+   "city": "Lexington",
+   "county": "Davidson",
+   "venue": null,
+   "next": {
+    "start": "2027-09-20",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-21",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.davidsoncountyagfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Drexel Community Fair",
+   "kind": "regional",
+   "city": "Drexel",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "https://drexelfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Duplin Agribusiness Fair",
+   "kind": "county",
+   "city": "Kenansville",
+   "county": "Duplin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://ncfieldfamily.org/travel/north-carolina-county-fairs-schedule"
+  },
+  {
+   "name": "Haywood County Fair",
+   "kind": "county",
+   "city": "Waynesville",
+   "county": "Haywood",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "https://www.haywoodcountyfair.com/",
+   "rides": null,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Hickory American Legion Fair",
+   "kind": "county",
+   "city": "Newton",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://hickoryfair.com/",
+   "rides": true,
+   "source": "https://hickoryfair.com/"
+  },
+  {
+   "name": "Iredell County Agricultural Fair",
+   "kind": "county",
+   "city": "Troutman",
+   "county": "Iredell",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.iredellcountyfair.org/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Lee Regional Fair",
+   "kind": "regional",
+   "city": "Sanford",
+   "county": "Lee",
+   "venue": null,
+   "next": {
+    "start": "2027-09-15",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.leeregionalfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Lenoir County Agricultural Fair",
+   "kind": "county",
+   "city": "Kinston",
+   "county": "Lenoir",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": "http://www.lenoircountyfair.org/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Macon County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Macon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.themaconcofair.com/",
+   "rides": null,
+   "source": "https://www.ncagr.gov/marketing/nc-county-agricultural-fairs-2/download?attachment"
+  },
+  {
+   "name": "Moore County Agricultural Fair",
+   "kind": "county",
+   "city": "Carthage",
+   "county": "Moore",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-17"
+   },
+   "website": "https://www.moorecountyfairvpweb.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "NC Mountain State Fair",
+   "kind": "state",
+   "city": "Fletcher",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.wncagcenter.org/p/mountainstatefair",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "North Carolina State Fair",
+   "kind": "state",
+   "city": "Raleigh",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-14",
+    "end": "2027-10-24"
+   },
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-25"
+   },
+   "website": "https://www.ncagr.gov/divisions/ncstatefair",
+   "rides": true,
+   "source": "https://www.ncagr.gov/divisions/ncstatefair"
+  },
+  {
+   "name": "Onslow County Agricultural Fair",
+   "kind": "county",
+   "city": "Jacksonville",
+   "county": "Onslow",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-17"
+   },
+   "website": "https://www.onslowcountyfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Pitt County American Legion Agricultural Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Pitt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.pittfair.org/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Richmond County Agricultural Fair",
+   "kind": "county",
+   "city": "Hamlet",
+   "county": "Richmond",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Robeson Regional Agricultural Fair",
+   "kind": "regional",
+   "city": "Lumberton",
+   "county": "Robeson",
+   "venue": null,
+   "next": {
+    "start": "2027-09-30",
+    "end": "2027-10-09"
+   },
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-10"
+   },
+   "website": "http://www.robesoncountyfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Rowan County Agricultural & Industrial Fair",
+   "kind": "county",
+   "city": "Salisbury",
+   "county": "Rowan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-21",
+    "end": "2026-09-26"
+   },
+   "website": "http://www.rowancountyfair.net/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Stokes County Agricultural Fair",
+   "kind": "county",
+   "city": "King",
+   "county": "Stokes",
+   "venue": null,
+   "next": {
+    "start": "2027-09-14",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "http://stokescountyfair.org/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Surry County Agricultural Fair",
+   "kind": "county",
+   "city": "Mount Airy",
+   "county": "Surry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.surrycountyagfair.org/",
+   "rides": null,
+   "source": "https://www.ncagr.gov/marketing/nc-county-agricultural-fairs-2/download?attachment"
+  },
+  {
+   "name": "Swain County Agricultural Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Swain",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.swainfair.org/",
+   "rides": null,
+   "source": "https://www.ncagr.gov/marketing/nc-county-agricultural-fairs-2/download?attachment"
+  },
+  {
+   "name": "Wayne Regional Agricultural Fair",
+   "kind": "regional",
+   "city": "Dudley",
+   "county": "Wayne",
+   "venue": null,
+   "next": {
+    "start": "2027-09-30",
+    "end": "2027-10-09"
+   },
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-10"
+   },
+   "website": "https://www.waynefair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Wilkes County Agricultural Fair",
+   "kind": "county",
+   "city": "North Wilkesboro",
+   "county": "Wilkes",
+   "venue": null,
+   "next": {
+    "start": "2027-09-29",
+    "end": "2027-10-02"
+   },
+   "last": {
+    "start": "2026-10-07",
+    "end": "2026-10-10"
+   },
+   "website": "http://www.wilkesfair.com/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  },
+  {
+   "name": "Wilson County Fair",
+   "kind": "county",
+   "city": "Wilson",
+   "county": "Wilson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-27"
+   },
+   "website": "https://www.wilsoncountyfair.org/",
+   "rides": true,
+   "source": "https://ncagfairs.com/tracker-viewer.asp?seasonYear=2026&mode=fairsSortedFiltered&filterKey=fair&filterData=NC&filterOrder=displayName||ASC"
+  }
+ ]
+}

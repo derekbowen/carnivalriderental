@@ -1,0 +1,574 @@
+{
+ "state": "ga",
+ "sources": [
+  {
+   "url": "https://www.gafairs.com/fair-dates",
+   "what": "Georgia Association of Agricultural Fairs 2026 fair dates",
+   "count": 29
+  },
+  {
+   "url": "https://agr.georgia.gov/fairs",
+   "what": "Georgia Department of Agriculture fair directory (towns, websites)",
+   "count": 24
+  },
+  {
+   "url": "https://www.georgianationalfair.com/",
+   "what": "Fairs own sites and local tourism page for 2027 dates, rides and a few extra fairs",
+   "count": 35
+  },
+  {
+   "url": "https://vidaliaonionfestival.com/",
+   "what": "Festival page (carnival)",
+   "count": 1
+  }
+ ],
+ "notes": "Several small county fairs lack 2027 dates, website or confirmed rides; non-member county fairs (e.g. Putnam, Rabun, Towns, Butts, Thomas, Decatur) could not be confirmed from an official page. Okefenokee, North Georgia Spring and Central Georgia fairs have thin detail.",
+ "fairs": [
+  {
+   "name": "Central Georgia Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Chattahoochee Mountain Fair",
+   "kind": "regional",
+   "city": "Clarkesville",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Chattooga County Agricultural Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Chattooga",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Cherokee County Fair",
+   "kind": "county",
+   "city": "Canton",
+   "county": "Cherokee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-10-04"
+   },
+   "website": "https://galegion45.org/county-fair",
+   "rides": null,
+   "source": "https://galegion45.org/county-fair"
+  },
+  {
+   "name": "Columbia County Fall Fair",
+   "kind": "county",
+   "city": "Grovetown",
+   "county": "Columbia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-05",
+    "end": "2026-11-15"
+   },
+   "website": "https://columbiacountyfair.net/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Columbia County Spring Fair",
+   "kind": "county",
+   "city": "Grovetown",
+   "county": "Columbia",
+   "venue": null,
+   "next": {
+    "start": "2027-04-16",
+    "end": "2027-04-25"
+   },
+   "last": {
+    "start": "2026-04-17",
+    "end": "2026-04-26"
+   },
+   "website": "https://columbiacountyfair.net/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Coosa Valley Fair",
+   "kind": "regional",
+   "city": "Rome",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Cumming Country Fair & Festival",
+   "kind": "county",
+   "city": "Cumming",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-18"
+   },
+   "website": "http://www.cummingfair.net/",
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Dublin Fall Fair",
+   "kind": "county",
+   "city": "Dublin",
+   "county": null,
+   "venue": "Civitan Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-10-21",
+    "end": "2026-10-24"
+   },
+   "website": "https://visitdublinga.org/event/dublin-fall-fair/2026-10-23/",
+   "rides": true,
+   "source": "https://visitdublinga.org/event/dublin-fall-fair/2026-10-23/"
+  },
+  {
+   "name": "Effingham County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Effingham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Elberton 12-County Fair",
+   "kind": "regional",
+   "city": "Elberton",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-21",
+    "end": "2027-10-31"
+   },
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-25"
+   },
+   "website": "https://elbertonfair.com/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Exchange Club Fair of Southwest Georgia",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-27",
+    "end": "2026-11-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Exchange Club of Brunswick Fair",
+   "kind": "regional",
+   "city": "Brunswick",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-27",
+    "end": "2026-10-31"
+   },
+   "website": "https://www.exchangeclubofbrunswick.org/fair",
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Georgia Mountain Fair",
+   "kind": "regional",
+   "city": "Hiawassee",
+   "county": null,
+   "venue": "Georgia Mountain Fairgrounds",
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-22"
+   },
+   "website": "https://georgiamountainfairgrounds.com/",
+   "rides": true,
+   "source": "https://georgiamountainfairgrounds.com/localevents"
+  },
+  {
+   "name": "Georgia Mountain Fall Festival",
+   "kind": "festival",
+   "city": "Hiawassee",
+   "county": null,
+   "venue": "Georgia Mountain Fairgrounds",
+   "next": {
+    "start": "2027-10-08",
+    "end": "2027-10-16"
+   },
+   "last": null,
+   "website": "https://georgiamountainfairgrounds.com/",
+   "rides": true,
+   "source": "https://georgiamountainfairgrounds.com/localevents"
+  },
+  {
+   "name": "Georgia National Fair",
+   "kind": "state",
+   "city": "Perry",
+   "county": null,
+   "venue": "Georgia National Fairgrounds & Agricenter",
+   "next": {
+    "start": "2027-10-07",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-18"
+   },
+   "website": "https://www.georgianationalfair.com/",
+   "rides": true,
+   "source": "https://www.georgianationalfair.com/"
+  },
+  {
+   "name": "Georgia State Fair (Fall)",
+   "kind": "state",
+   "city": "Hampton",
+   "county": null,
+   "venue": "EchoPark Speedway",
+   "next": null,
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-11"
+   },
+   "website": "https://www.georgiastatefair.com/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Georgia State Fair (Spring)",
+   "kind": "state",
+   "city": "Hampton",
+   "county": null,
+   "venue": "EchoPark Speedway",
+   "next": {
+    "start": "2027-04-30",
+    "end": "2027-05-09"
+   },
+   "last": {
+    "start": "2026-04-24",
+    "end": "2026-05-03"
+   },
+   "website": "https://www.georgiastatefair.com/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Georgia-Carolina State Fair",
+   "kind": "regional",
+   "city": "Augusta",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-25"
+   },
+   "website": "https://augustaexchangeclub.com/",
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Gilmer County Fair",
+   "kind": "county",
+   "city": "Ellijay",
+   "county": "Gilmer",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://ellijaylionsclub.com/fair",
+   "rides": true,
+   "source": "https://ellijaylionsclub.com/fair"
+  },
+  {
+   "name": "Gwinnett County Fair",
+   "kind": "county",
+   "city": "Lawrenceville",
+   "county": "Gwinnett",
+   "venue": "Gwinnett County Fairgrounds",
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-27"
+   },
+   "website": "https://www.gwinnettcountyfair.com/",
+   "rides": true,
+   "source": "https://www.gwinnettcountyfair.com/"
+  },
+  {
+   "name": "Kiwanis Coweta County Fair",
+   "kind": "county",
+   "city": "Newnan",
+   "county": "Coweta",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-10-04"
+   },
+   "website": "https://www.cowetacountyfair.net/",
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Kiwanis Henry County Fair",
+   "kind": "county",
+   "city": "Hampton",
+   "county": "Henry",
+   "venue": "Nash Farm Park",
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-18"
+   },
+   "website": "https://fair.kiwanishenry.com/",
+   "rides": true,
+   "source": "https://fair.kiwanishenry.com/"
+  },
+  {
+   "name": "Kiwanis Ogeechee Fair",
+   "kind": "regional",
+   "city": "Statesboro",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-19",
+    "end": "2026-10-24"
+   },
+   "website": "https://kiwanisogeecheefair.com/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Kiwanis Spalding County Fair",
+   "kind": "county",
+   "city": "Griffin",
+   "county": "Spalding",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.kiwanisofgriffin.com/",
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Lions Club of Jones County Fair",
+   "kind": "county",
+   "city": "Gray",
+   "county": "Jones",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agr.georgia.gov/fairs"
+  },
+  {
+   "name": "North Georgia Agricultural Fair",
+   "kind": "regional",
+   "city": "Dalton",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-22",
+    "end": "2026-10-31"
+   },
+   "website": "https://www.northgafair.com/",
+   "rides": null,
+   "source": "https://www.northgafair.com/"
+  },
+  {
+   "name": "North Georgia Spring Fair",
+   "kind": "regional",
+   "city": null,
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-14",
+    "end": "2026-05-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "North Georgia State Fair",
+   "kind": "regional",
+   "city": "Marietta",
+   "county": null,
+   "venue": "Jim R. Miller Park",
+   "next": {
+    "start": "2027-09-23",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-10-04"
+   },
+   "website": "https://www.northgeorgiastatefair.com/",
+   "rides": true,
+   "source": "https://www.northgeorgiastatefair.com/"
+  },
+  {
+   "name": "Northwest Georgia Regional Fair",
+   "kind": "regional",
+   "city": "Calhoun",
+   "county": null,
+   "venue": "Cherokee Capital Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.northwestgeorgiaregionalfair.com/",
+   "rides": true,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Okefenokee Fair",
+   "kind": "regional",
+   "city": "Waycross",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-03",
+    "end": "2026-11-07"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Polk County Fair",
+   "kind": "county",
+   "city": "Cedartown",
+   "county": "Polk",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "South Georgia State Fair",
+   "kind": "regional",
+   "city": "Savannah",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-27",
+    "end": "2026-11-08"
+   },
+   "website": "https://southgeorgiastatefair.com/",
+   "rides": null,
+   "source": "https://www.gafairs.com/fair-dates"
+  },
+  {
+   "name": "Southeast Georgia Jaycee Fair",
+   "kind": "regional",
+   "city": "Swainsboro",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agr.georgia.gov/fairs"
+  },
+  {
+   "name": "Vidalia Onion Festival",
+   "kind": "festival",
+   "city": "Vidalia",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-04-22",
+    "end": "2027-04-25"
+   },
+   "last": null,
+   "website": "https://vidaliaonionfestival.com/",
+   "rides": true,
+   "source": "https://vidaliaonionfestival.com/"
+  },
+  {
+   "name": "Waynesboro Exchange Club Fair",
+   "kind": "county",
+   "city": "Waynesboro",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://agr.georgia.gov/fairs"
+  }
+ ]
+}

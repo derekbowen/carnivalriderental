@@ -1,0 +1,351 @@
+{
+ "state": "al",
+ "sources": [
+  {
+   "url": "https://www.alabamafairs.com/all-fairs-by-location",
+   "what": "Alabama Association of Fairs list and district pages (2026 dates, carnival => rides)",
+   "count": 21
+  },
+  {
+   "url": "https://alnationalfair.org/",
+   "what": "Fairs own sites for 2027 dates and non-members",
+   "count": 25
+  }
+ ],
+ "notes": "Many association entries say dates TBA. Non-member county fairs (e.g. St. Clair, Clarke-Washington, Walker, Tallapoosa) could not be confirmed from an official page.",
+ "fairs": [
+  {
+   "name": "Alabama National Fair",
+   "kind": "regional",
+   "city": "Montgomery",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-07",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-18"
+   },
+   "website": "https://alnationalfair.org/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-3-green"
+  },
+  {
+   "name": "Alabama State Fair",
+   "kind": "state",
+   "city": "Birmingham",
+   "county": null,
+   "venue": "Birmingham Race Course",
+   "next": {
+    "start": "2027-04-16",
+    "end": "2027-04-25"
+   },
+   "last": null,
+   "website": "https://www.alabamastatefair.com/",
+   "rides": true,
+   "source": "https://www.alabamastatefair.com/"
+  },
+  {
+   "name": "Autauga County Fair",
+   "kind": "county",
+   "city": "Prattville",
+   "county": "Autauga",
+   "venue": "Mac Gray Park",
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-17"
+   },
+   "website": "http://www.autaugacountyfair.com/",
+   "rides": true,
+   "source": "http://www.autaugacountyfair.com/2026-prices-and-times/"
+  },
+  {
+   "name": "Baldwin County Fair",
+   "kind": "county",
+   "city": "Robertsdale",
+   "county": "Baldwin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "http://www.baldwincofair.com/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-4-yellow"
+  },
+  {
+   "name": "Blount County Fair",
+   "kind": "county",
+   "city": "Oneonta",
+   "county": "Blount",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/all-fairs-by-location"
+  },
+  {
+   "name": "Butler County Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Butler",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-4-yellow"
+  },
+  {
+   "name": "Calhoun County Fair",
+   "kind": "county",
+   "city": "Anniston",
+   "county": "Calhoun",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/all-fairs-by-location"
+  },
+  {
+   "name": "Central Alabama Fair",
+   "kind": "regional",
+   "city": "Selma",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-02",
+    "end": "2026-11-07"
+   },
+   "website": "http://www.centralalabamafair.com/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-3-green"
+  },
+  {
+   "name": "Chilton County Fair",
+   "kind": "county",
+   "city": "Clanton",
+   "county": "Chilton",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-3-green"
+  },
+  {
+   "name": "Cullman County Fair",
+   "kind": "county",
+   "city": "Cullman",
+   "county": "Cullman",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-24"
+   },
+   "website": "https://www.cullmanfair.org/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-2-red"
+  },
+  {
+   "name": "DeKalb County VFW Agricultural Fair",
+   "kind": "county",
+   "city": "Fort Payne",
+   "county": "DeKalb",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-24"
+   },
+   "website": "https://dekalbcountyvfwfair.com/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-1-blue"
+  },
+  {
+   "name": "Etowah County Fair",
+   "kind": "county",
+   "city": "Attalla",
+   "county": "Etowah",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-06"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-2-red"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "Fayette",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-07",
+    "end": "2026-10-10"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-2-red"
+  },
+  {
+   "name": "Greater Gulf State Fair",
+   "kind": "regional",
+   "city": "Mobile",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-10-29",
+    "end": "2027-11-07"
+   },
+   "last": null,
+   "website": "https://www.greatergulfstatefair.com/",
+   "rides": null,
+   "source": "https://www.greatergulfstatefair.com/"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Scottsboro",
+   "county": "Jackson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.jacksoncountyalfair.com/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-1-blue"
+  },
+  {
+   "name": "Kiwanis Covington County Fair",
+   "kind": "county",
+   "city": "Andalusia",
+   "county": "Covington",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.kiwanisccf.org/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-4-yellow"
+  },
+  {
+   "name": "Lawrence County Fair",
+   "kind": "county",
+   "city": "Moulton",
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.alabamafairs.com/all-fairs-by-location"
+  },
+  {
+   "name": "Lee County Fair",
+   "kind": "county",
+   "city": "Opelika",
+   "county": "Lee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-04"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-3-green"
+  },
+  {
+   "name": "Marshall County Fair",
+   "kind": "county",
+   "city": "Boaz",
+   "county": "Marshall",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-1-blue"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "Decatur",
+   "county": "Morgan",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/all-fairs-by-location"
+  },
+  {
+   "name": "National Peanut Festival",
+   "kind": "festival",
+   "city": "Dothan",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-06",
+    "end": "2026-11-14"
+   },
+   "website": "https://www.nationalpeanutfestival.com/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-4-yellow"
+  },
+  {
+   "name": "North Alabama State Fair",
+   "kind": "regional",
+   "city": "Muscle Shoals",
+   "county": null,
+   "venue": null,
+   "next": {
+    "start": "2027-09-14",
+    "end": "2027-09-19"
+   },
+   "last": null,
+   "website": "https://northalabamastatefair.org/",
+   "rides": true,
+   "source": "https://www.alabamafairs.com/district-1-blue"
+  },
+  {
+   "name": "Northwest Alabama Fair",
+   "kind": "regional",
+   "city": "Jasper",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/all-fairs-by-location"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": "Troy",
+   "county": "Pike",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.alabamafairs.com/all-fairs-by-location"
+  }
+ ]
+}

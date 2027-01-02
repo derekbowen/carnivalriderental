@@ -1,0 +1,1772 @@
+{
+ "state": "in",
+ "sources": [
+  {
+   "url": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates",
+   "what": "Indiana Association of Fairs and Festivals 2026 county fair dates and websites",
+   "count": 92
+  },
+  {
+   "url": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf",
+   "what": "Indiana State Festivals Association 2026 guide (towns, rides, some 2027 dates, festivals)",
+   "count": 17
+  },
+  {
+   "url": "https://extension.purdue.edu/4-H/about/county-fair-dates.html",
+   "what": "Purdue Extension 2026 county fair dates (cross-check)",
+   "count": 92
+  }
+ ],
+ "notes": "No statewide 2027 list yet; 2027 dates only where a fair site, extension page or guide prints them. Daviess County Fair has stopped. Several county fair towns unknown; some fair sites refuse automated visits.",
+ "fairs": [
+  {
+   "name": "Adams County Fair",
+   "kind": "county",
+   "city": "Monroe",
+   "county": "Adams",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-23"
+   },
+   "website": "https://www.townofmonroe.com/services/4-H/2",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Allen County Fair",
+   "kind": "county",
+   "city": "Fort Wayne",
+   "county": "Allen",
+   "venue": "Allen County Fairgrounds",
+   "next": {
+    "start": "2027-06-22",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-28"
+   },
+   "website": "https://www.allencountyfairgroundsin.com/allen-county-fair-overview",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Bartholomew County Fair",
+   "kind": "county",
+   "city": "Columbus",
+   "county": "Bartholomew",
+   "venue": null,
+   "next": {
+    "start": "2027-06-25",
+    "end": "2027-07-03"
+   },
+   "last": {
+    "start": "2026-06-19",
+    "end": "2026-06-27"
+   },
+   "website": "https://bartholomewcountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Benton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Blackford County Fair",
+   "kind": "county",
+   "city": "Hartford City",
+   "county": "Blackford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Boone County Fair",
+   "kind": "county",
+   "city": "Lebanon",
+   "county": "Boone",
+   "venue": "Boone County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.boonecounty4h.org/home",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Brown County Fair",
+   "kind": "county",
+   "city": "Nashville",
+   "county": "Brown",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-08",
+    "end": "2026-06-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Flora",
+   "county": "Carroll",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://extension.purdue.edu/county/carroll/2026-carroll-co-4h-fair.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Cass County Fair",
+   "kind": "county",
+   "city": "Logansport",
+   "county": "Cass",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-06",
+    "end": "2026-07-10"
+   },
+   "website": "https://casscounty4hfairground.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Charlestown",
+   "county": "Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-27"
+   },
+   "website": "https://clarkcountyfairgrounds.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Brazil",
+   "county": "Clay",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-23"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-24"
+   },
+   "website": "https://extension.purdue.edu/county/clay/clay-county-4-h-homepage.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Clinton County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Clinton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Marengo",
+   "county": "Crawford",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Dearborn County Fair",
+   "kind": "county",
+   "city": "Lawrenceburg",
+   "county": "Dearborn",
+   "venue": null,
+   "next": {
+    "start": "2027-06-19",
+    "end": "2027-06-25"
+   },
+   "last": {
+    "start": "2026-06-21",
+    "end": "2026-06-26"
+   },
+   "website": "https://dearborncountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Decatur County Fair",
+   "kind": "county",
+   "city": "Greensburg",
+   "county": "Decatur",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "DeKalb County Fair",
+   "kind": "county",
+   "city": "Auburn",
+   "county": "DeKalb",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-28",
+    "end": "2026-10-03"
+   },
+   "website": "https://dekalbcountyfair.org/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Delaware County Fair",
+   "kind": "county",
+   "city": "Muncie",
+   "county": "Delaware",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-22"
+   },
+   "website": "https://delawarecountyfair.net/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Dubois County Fair",
+   "kind": "county",
+   "city": "Huntingburg",
+   "county": "Dubois",
+   "venue": "Dubois County 4H Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Elkhart County Fair",
+   "kind": "county",
+   "city": "Goshen",
+   "county": "Elkhart",
+   "venue": "Elkhart County 4-H Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.4hfair.org/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "Connersville",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Floyd County Fair",
+   "kind": "county",
+   "city": "New Albany",
+   "county": "Floyd",
+   "venue": null,
+   "next": {
+    "start": "2027-06-07",
+    "end": "2027-06-11"
+   },
+   "last": {
+    "start": "2026-06-08",
+    "end": "2026-06-12"
+   },
+   "website": "https://floydcounty4h.org/fair/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Fountain County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Fountain",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-16"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Brookville",
+   "county": "Franklin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Fulton County Fair",
+   "kind": "county",
+   "city": "Rochester",
+   "county": "Fulton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Gibson County Fair",
+   "kind": "county",
+   "city": "Princeton",
+   "county": "Gibson",
+   "venue": "Gibson County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-05",
+    "end": "2026-07-11"
+   },
+   "website": "http://www.gibsoncountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-27"
+   },
+   "website": "http://www.grantcountyinfair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Greene County Fair",
+   "kind": "county",
+   "city": "Bloomfield",
+   "county": "Greene",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Hamilton County Fair",
+   "kind": "county",
+   "city": "Noblesville",
+   "county": "Hamilton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-20"
+   },
+   "website": "https://extension.purdue.edu/county/hamilton/hamilton-county-fair/visitor-information.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Hancock County Fair",
+   "kind": "county",
+   "city": "Greenfield",
+   "county": "Hancock",
+   "venue": "Hancock County 4-H Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-06-19",
+    "end": "2026-06-27"
+   },
+   "website": "https://yourhancockfairgrounds.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Harrison County Fair",
+   "kind": "county",
+   "city": "Corydon",
+   "county": "Harrison",
+   "venue": "Harrison County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-26"
+   },
+   "website": "https://harrisoncountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Hendricks County Fair",
+   "kind": "county",
+   "city": "Danville",
+   "county": "Hendricks",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.4hcomplex.org/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "New Castle",
+   "county": "Henry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-17"
+   },
+   "website": "https://extension.purdue.edu/county/henry/county-fair.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Howard County Fair",
+   "kind": "county",
+   "city": "Greentown",
+   "county": "Howard",
+   "venue": "Howard County Fairgrounds",
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.howardcofair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Huntington County Fair",
+   "kind": "county",
+   "city": "Huntington",
+   "county": "Huntington",
+   "venue": "Huntington County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-07-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Brownstown",
+   "county": "Jackson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "https://jacksoncountyfair.org/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Jasper County Fair",
+   "kind": "county",
+   "city": "Rensselaer",
+   "county": "Jasper",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://jaspercountyfair.weebly.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Jay County Fair",
+   "kind": "county",
+   "city": "Portland",
+   "county": "Jay",
+   "venue": "Jay County Fairgrounds",
+   "next": {
+    "start": "2027-07-04",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.jaycountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Madison",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.jeffersoncounty4hfair.com/home.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Jennings County Fair",
+   "kind": "county",
+   "city": "North Vernon",
+   "county": "Jennings",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-07",
+    "end": "2026-06-12"
+   },
+   "website": "https://jenningscountyfair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Johnson County Fair",
+   "kind": "county",
+   "city": "Franklin",
+   "county": "Johnson",
+   "venue": "Johnson County Fairgrounds",
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.jocofairin.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Knox County Fair",
+   "kind": "county",
+   "city": "Bicknell",
+   "county": "Knox",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://knoxcountyfairindiana.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Kosciusko County Fair",
+   "kind": "county",
+   "city": "Warsaw",
+   "county": "Kosciusko",
+   "venue": null,
+   "next": {
+    "start": "2027-07-11",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.kcfair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "LaGrange County Fair",
+   "kind": "county",
+   "city": "LaGrange",
+   "county": "LaGrange",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.lagrangecounty4hfair.org/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Crown Point",
+   "county": "Lake",
+   "venue": "Lake County Fairgrounds",
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.lake-county-fair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "La Porte County Fair",
+   "kind": "county",
+   "city": "La Porte",
+   "county": "La Porte",
+   "venue": null,
+   "next": {
+    "start": "2027-07-10",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://lpfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Lawrence County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lawrence",
+   "venue": null,
+   "next": {
+    "start": "2027-07-10",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Alexandria",
+   "county": "Madison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://madisoncounty4hfair.org/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Indianapolis",
+   "county": "Marion",
+   "venue": "Marion County Fairgrounds",
+   "next": {
+    "start": "2027-07-02",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-07-05"
+   },
+   "website": "https://marioncountyfair.org/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Marshall County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Marshall",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Martin County Fair",
+   "kind": "county",
+   "city": "Loogootee",
+   "county": "Martin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-14"
+   },
+   "website": "https://extension.purdue.edu/county/martin/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Miami County Fair",
+   "kind": "county",
+   "city": "Peru",
+   "county": "Miami",
+   "venue": "Miami County Fairgrounds",
+   "next": {
+    "start": "2027-06-20",
+    "end": "2027-06-26"
+   },
+   "last": {
+    "start": "2026-06-21",
+    "end": "2026-06-27"
+   },
+   "website": "https://miamicounty4hfair.com/miamicountyfair",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Monroe County Fair",
+   "kind": "county",
+   "city": "Bloomington",
+   "county": "Monroe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-27",
+    "end": "2026-07-05"
+   },
+   "website": "https://www.monroecountyfairgrounds.in/fair-schedule.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": "Crawfordsville",
+   "county": "Montgomery",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "Martinsville",
+   "county": "Morgan",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-18"
+   },
+   "website": "https://morgancountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Newton County Fair",
+   "kind": "county",
+   "city": "Kentland",
+   "county": "Newton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://newtoncountyfair.weebly.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Noble County Fair",
+   "kind": "county",
+   "city": "Kendallville",
+   "county": "Noble",
+   "venue": "Noble County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://noblecountycommunityfair.weebly.com/#/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Ohio County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Ohio",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-07-04"
+   },
+   "website": "https://extension.purdue.edu/news/county/ohio/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Orange County Fair",
+   "kind": "county",
+   "city": "Paoli",
+   "county": "Orange",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-26"
+   },
+   "website": "https://extension.purdue.edu/county/orange/index.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Owen County Fair",
+   "kind": "county",
+   "city": "Spencer",
+   "county": "Owen",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-05",
+    "end": "2026-07-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Parke County Fair",
+   "kind": "county",
+   "city": "Rockville",
+   "county": "Parke",
+   "venue": "Parke County Fairgrounds",
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-16"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Perry County Fair",
+   "kind": "county",
+   "city": "Tell City",
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-13"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": "Petersburg",
+   "county": "Pike",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Porter County Fair",
+   "kind": "county",
+   "city": "Valparaiso",
+   "county": "Porter",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.portercountyfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Posey County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Posey",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.poseycountyfair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Pulaski County Fair",
+   "kind": "county",
+   "city": "Winamac",
+   "county": "Pulaski",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-07-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Putnam County Fair",
+   "kind": "county",
+   "city": "Greencastle",
+   "county": "Putnam",
+   "venue": "Putnam County Fairgrounds",
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-30"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-24"
+   },
+   "website": "https://www.putcofair.org/fair",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Randolph County Fair",
+   "kind": "county",
+   "city": "Winchester",
+   "county": "Randolph",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Ripley County Fair",
+   "kind": "county",
+   "city": "Osgood",
+   "county": "Ripley",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Rush County Fair",
+   "kind": "county",
+   "city": "Rushville",
+   "county": "Rush",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-27",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.rushcountyfairin.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Scott County Fair",
+   "kind": "county",
+   "city": "Scottsburg",
+   "county": "Scott",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-21",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.scottcountyfairgrounds.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Shelby County Fair",
+   "kind": "county",
+   "city": "Shelbyville",
+   "county": "Shelby",
+   "venue": "Shelby County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Spencer County Fair",
+   "kind": "county",
+   "city": "Chrisney",
+   "county": "Spencer",
+   "venue": null,
+   "next": {
+    "start": "2027-06-25",
+    "end": "2027-06-28"
+   },
+   "last": {
+    "start": "2026-06-26",
+    "end": "2026-06-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Starke County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Starke",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Steuben County Fair",
+   "kind": "county",
+   "city": "Angola",
+   "county": "Steuben",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-19",
+    "end": "2026-06-25"
+   },
+   "website": "https://extension.purdue.edu/county/steuben/4-h-fair.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "St. Joseph County Fair",
+   "kind": "county",
+   "city": "South Bend",
+   "county": "St. Joseph",
+   "venue": null,
+   "next": {
+    "start": "2027-07-02",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-07-03",
+    "end": "2026-07-11"
+   },
+   "website": "https://4hfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Sullivan County Fair",
+   "kind": "county",
+   "city": "Sullivan",
+   "county": "Sullivan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.sullivancounty4hfair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Switzerland County Fair",
+   "kind": "county",
+   "city": "Vevay",
+   "county": "Switzerland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Tippecanoe County Fair",
+   "kind": "county",
+   "city": "Lafayette",
+   "county": "Tippecanoe",
+   "venue": "Tippecanoe County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "https://tippe4hfair.org/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Tipton County Fair",
+   "kind": "county",
+   "city": "Tipton",
+   "county": "Tipton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-23",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": "Liberty",
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-17"
+   },
+   "website": "https://extension.purdue.edu/county/union/index.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Vanderburgh County Fair",
+   "kind": "county",
+   "city": "Evansville",
+   "county": "Vanderburgh",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.vanderburghcountyfair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Vermillion County Fair",
+   "kind": "county",
+   "city": "Cayuga",
+   "county": "Vermillion",
+   "venue": "Vermillion County Fairgrounds",
+   "next": {
+    "start": "2027-06-12",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-13",
+    "end": "2026-06-20"
+   },
+   "website": "https://vermillioncountyfairboard.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Vigo County Fair",
+   "kind": "county",
+   "city": "Terre Haute",
+   "county": "Vigo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.vigofair.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Wabash County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Wabash",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Williamsport",
+   "county": "Warren",
+   "venue": null,
+   "next": {
+    "start": "2027-06-14",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-15",
+    "end": "2026-06-20"
+   },
+   "website": "https://extension.purdue.edu/county/warren/warren-county-4-h.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Warrick County Fair",
+   "kind": "county",
+   "city": "Boonville",
+   "county": "Warrick",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://warrickcounty4hcenter.com/fair/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Salem",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-14",
+    "end": "2026-06-20"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Richmond",
+   "county": "Wayne",
+   "venue": null,
+   "next": {
+    "start": "2027-06-19",
+    "end": "2027-06-26"
+   },
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.wayneco4hfair.com/",
+   "rides": true,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Wells County Fair",
+   "kind": "county",
+   "city": "Bluffton",
+   "county": "Wells",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-16"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "White County Fair",
+   "kind": "county",
+   "city": "Reynolds",
+   "county": "White",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-23"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-23"
+   },
+   "website": "https://extension.purdue.edu/county/white/4-h/index.html",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Whitley County Fair",
+   "kind": "county",
+   "city": "Columbia City",
+   "county": "Whitley",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-22"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-23"
+   },
+   "website": "https://www.whitleycounty4h.com/",
+   "rides": null,
+   "source": "https://www.indianafairsandfestivals.org/p/member-services/indiana-county-fair-dates"
+  },
+  {
+   "name": "Indiana State Fair",
+   "kind": "state",
+   "city": "Indianapolis",
+   "county": "Marion",
+   "venue": "Indiana State Fairgrounds",
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-23"
+   },
+   "website": "https://indianastatefair.com/",
+   "rides": true,
+   "source": "https://indianastatefair.com/events/2027/indiana-state-fair"
+  },
+  {
+   "name": "Banks of the Wabash Festival",
+   "kind": "festival",
+   "city": "Terre Haute",
+   "county": "Vigo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-21",
+    "end": "2026-05-30"
+   },
+   "website": "https://terrehaute.in.gov/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Huntington Heritage Days",
+   "kind": "festival",
+   "city": "Huntington",
+   "county": "Huntington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-10",
+    "end": "2026-06-14"
+   },
+   "website": "https://huntington-chamber.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "North Webster Mermaid Festival",
+   "kind": "festival",
+   "city": "North Webster",
+   "county": "Kosciusko",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-17",
+    "end": "2026-06-20"
+   },
+   "website": "https://nwlionsclub.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Haynes Apperson Festival",
+   "kind": "festival",
+   "city": "Kokomo",
+   "county": "Howard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-20"
+   },
+   "website": "https://haynesappersonfestival.org/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Lapel Village Fair",
+   "kind": "regional",
+   "city": "Lapel",
+   "county": "Madison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-10"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-11"
+   },
+   "website": "https://lapelvillagefair.com/",
+   "rides": null,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Festival of the Lakes",
+   "kind": "festival",
+   "city": "Hammond",
+   "county": "Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://festivalofthelakes.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Schweizer Fest",
+   "kind": "festival",
+   "city": "Tell City",
+   "county": "Perry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://tellcityschweizerfest.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Elwood Glass Festival",
+   "kind": "festival",
+   "city": "Elwood",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-16"
+   },
+   "website": "https://elwoodchamber-in.org/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Marshall County Blueberry Festival",
+   "kind": "festival",
+   "city": "Plymouth",
+   "county": "Marshall",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "https://blueberryfestival.org/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Princeton Labor Day Celebration",
+   "kind": "festival",
+   "city": "Princeton",
+   "county": "Gibson",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   "website": "https://labordayassoc.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Tipton County Pork Festival",
+   "kind": "festival",
+   "city": "Tipton",
+   "county": "Tipton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-12"
+   },
+   "website": "https://tiptoncountyporkfestival.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Zionsville Fall Festival",
+   "kind": "festival",
+   "city": "Zionsville",
+   "county": "Boone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   "website": "https://zionsvillelions.com/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Sullivan County Rotary Corn Festival",
+   "kind": "festival",
+   "city": "Sullivan",
+   "county": "Sullivan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": "https://sullivanrotary.org/corn-festival-details",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Nappanee Apple Festival",
+   "kind": "festival",
+   "city": "Nappanee",
+   "county": "Elkhart",
+   "venue": null,
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://nappaneeapplefestival.org/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Frankton Heritage Days",
+   "kind": "festival",
+   "city": "Frankton",
+   "county": "Madison",
+   "venue": null,
+   "next": {
+    "start": "2027-09-17",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   "website": "https://franktonheritagedays.org/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Bluffton Free Street Fair",
+   "kind": "regional",
+   "city": "Bluffton",
+   "county": "Wells",
+   "venue": null,
+   "next": {
+    "start": "2027-09-21",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://blufftonstreetfair.com/",
+   "rides": null,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  },
+  {
+   "name": "Huntingburg Herbstfest",
+   "kind": "festival",
+   "city": "Huntingburg",
+   "county": "Dubois",
+   "venue": null,
+   "next": {
+    "start": "2027-09-23",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "https://huntingburgherbstfest.org/",
+   "rides": true,
+   "source": "https://indianafestivals.org/wp-content/uploads/2025/12/2026-ISFG-WEB-12-29.pdf"
+  }
+ ]
+}

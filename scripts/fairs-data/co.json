@@ -1,0 +1,714 @@
+{
+ "state": "co",
+ "sources": [
+  {
+   "url": "https://www.rmaf.net/",
+   "what": "Rocky Mountain Association of Fairs event and member pages",
+   "count": 4
+  },
+  {
+   "url": "https://extension.colostate.edu/",
+   "what": "Colorado State University Extension 2026/2027 events",
+   "count": 13
+  },
+  {
+   "url": "https://www.coloradofairs.org/",
+   "what": "Colorado Association of Fairs and Shows member pages",
+   "count": 10
+  },
+  {
+   "url": "https://coloradostatefair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://business.parkerchamber.com",
+   "what": "chamber event page",
+   "count": 1
+  },
+  {
+   "url": "https://www.adamscountyco.gov",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://fair.archuletacounty.gov",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://arkvalleyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://douglascountyfairandrodeo.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://garfieldcountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://kitcarsoncounty.colorado.gov",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://laplatacountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://www.treventscomplex.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://moffatcountyfair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://montrosecountyfairandrodeo.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://parkcofair.com",
+   "what": "fair or county website",
+   "count": 1
+  },
+  {
+   "url": "https://tcafas.org",
+   "what": "fair or county website",
+   "count": 1
+  }
+ ],
+ "notes": "Fairs without dates come from association member pages. No confirmed fair for Alamosa/Conejos/Costilla (see San Luis Valley), Bent, Crowley, Gunnison, Prowers, Sedgwick, Washington and some other counties; few festivals checked.",
+ "fairs": [
+  {
+   "name": "Colorado State Fair",
+   "kind": "state",
+   "city": "Pueblo",
+   "county": "Pueblo",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-07"
+   },
+   "website": "https://coloradostatefair.com",
+   "rides": true,
+   "source": "https://coloradostatefair.com"
+  },
+  {
+   "name": "Adams County Fair",
+   "kind": "county",
+   "city": "Brighton",
+   "county": "Adams",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.adamscountyco.gov/fair/",
+   "rides": null,
+   "source": "https://www.adamscountyco.gov/fair/"
+  },
+  {
+   "name": "Arapahoe County Fair",
+   "kind": "county",
+   "city": "Aurora",
+   "county": "Arapahoe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://arapahoecountyfair.com",
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/arapahoe-county-fair/"
+  },
+  {
+   "name": "Archuleta County Fair",
+   "kind": "county",
+   "city": "Pagosa Springs",
+   "county": "Archuleta",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://fair.archuletacounty.gov",
+   "rides": null,
+   "source": "https://fair.archuletacounty.gov"
+  },
+  {
+   "name": "Arkansas Valley Fair",
+   "kind": "regional",
+   "city": "Rocky Ford",
+   "county": "Otero",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": "https://arkvalleyfair.com",
+   "rides": null,
+   "source": "https://arkvalleyfair.com"
+  },
+  {
+   "name": "Baca County Fair",
+   "kind": "county",
+   "city": "Springfield",
+   "county": "Baca",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/2027-baca-county-fair-aug-1-7/"
+  },
+  {
+   "name": "Boulder County Fair",
+   "kind": "county",
+   "city": "Longmont",
+   "county": "Boulder",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://bouldercountyfair.org",
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/boulder-county-fair/"
+  },
+  {
+   "name": "Chaffee County Fair",
+   "kind": "county",
+   "city": "Salida",
+   "county": "Chaffee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://chaffeecountyfair.com",
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/chaffee-county-fair/"
+  },
+  {
+   "name": "Cheyenne County Tumbleweed Fair",
+   "kind": "county",
+   "city": "Cheyenne Wells",
+   "county": "Cheyenne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "https://cheyennecountyfairandrodeo.com",
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/cheyenne-county-tumbleweed-fair/"
+  },
+  {
+   "name": "Delta County Fair",
+   "kind": "county",
+   "city": "Hotchkiss",
+   "county": "Delta",
+   "venue": null,
+   "next": null,
+   "last": [
+    "2026-08-01",
+    "2026-08-09"
+   ],
+   "website": "https://deltacountyfair.com",
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/delta-county-fair--rodeo"
+  },
+  {
+   "name": "Douglas County Fair",
+   "kind": "county",
+   "city": "Castle Rock",
+   "county": "Douglas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-30",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-02"
+   },
+   "website": "https://douglascountyfairandrodeo.com",
+   "rides": true,
+   "source": "https://douglascountyfairandrodeo.com"
+  },
+  {
+   "name": "Eagle County Fair",
+   "kind": "county",
+   "city": "Eagle",
+   "county": "Eagle",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://eaglecountyfairandrodeo.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/eagle-county-fair--rodeo"
+  },
+  {
+   "name": "El Paso County Fair",
+   "kind": "county",
+   "city": "Calhan",
+   "county": "El Paso",
+   "venue": null,
+   "next": {
+    "start": "2027-07-17",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "https://elpasocountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/el-paso-county-fair"
+  },
+  {
+   "name": "Elbert County Fair",
+   "kind": "county",
+   "city": "Kiowa",
+   "county": "Elbert",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-02"
+   },
+   "website": "https://elbertcountyfair.com",
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/elbert-county-fair/"
+  },
+  {
+   "name": "Fremont County Fair",
+   "kind": "county",
+   "city": "Florence",
+   "county": "Fremont",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://fremontcountyco.gov/fair/fremont-county-fair-rodeo",
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/fremont-county-fair/"
+  },
+  {
+   "name": "Garfield County Fair",
+   "kind": "county",
+   "city": "Rifle",
+   "county": "Garfield",
+   "venue": null,
+   "next": {
+    "start": "2027-07-31",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "https://garfieldcountyfair.com",
+   "rides": null,
+   "source": "https://garfieldcountyfair.com"
+  },
+  {
+   "name": "Jeffco 4-H Fair",
+   "kind": "county",
+   "city": "Golden",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/jeffco-4-h-fair/"
+  },
+  {
+   "name": "Kiowa County Fair",
+   "kind": "county",
+   "city": "Eads",
+   "county": "Kiowa",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/kiowa-county-fair"
+  },
+  {
+   "name": "Kit Carson County Fair",
+   "kind": "county",
+   "city": "Burlington",
+   "county": "Kit Carson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "https://kitcarsoncounty.colorado.gov/fair-grounds/county-fair",
+   "rides": null,
+   "source": "https://kitcarsoncounty.colorado.gov/fair-grounds/county-fair"
+  },
+  {
+   "name": "La Plata County Fair",
+   "kind": "county",
+   "city": "Durango",
+   "county": "La Plata",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://laplatacountyfair.com",
+   "rides": null,
+   "source": "https://laplatacountyfair.com"
+  },
+  {
+   "name": "Larimer County Fair",
+   "kind": "county",
+   "city": "Loveland",
+   "county": "Larimer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-04"
+   },
+   "website": "https://www.treventscomplex.com/events/larimer-county-fair",
+   "rides": true,
+   "source": "https://www.treventscomplex.com/events/larimer-county-fair"
+  },
+  {
+   "name": "Las Animas County Fair",
+   "kind": "county",
+   "city": "Trinidad",
+   "county": "Las Animas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/las-animas-county-fair/"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Hugo",
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/2026-lincoln-county-fair-rodeo/"
+  },
+  {
+   "name": "Logan County Fair",
+   "kind": "county",
+   "city": "Sterling",
+   "county": "Logan",
+   "venue": null,
+   "next": [
+    "2027-07-29",
+    "2027-08-08"
+   ],
+   "last": null,
+   "website": "https://lcfair.org",
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/logan-county-fair"
+  },
+  {
+   "name": "Mesa County Fair",
+   "kind": "county",
+   "city": "Grand Junction",
+   "county": "Mesa",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://mesacountyfair.com",
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/mesa-county-fair"
+  },
+  {
+   "name": "Middle Park Fair",
+   "kind": "regional",
+   "city": "Kremmling",
+   "county": "Grand",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-09"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/middle-park-fair-and-rodeo/"
+  },
+  {
+   "name": "Moffat County Fair",
+   "kind": "county",
+   "city": "Craig",
+   "county": "Moffat",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://moffatcountyfair.com",
+   "rides": null,
+   "source": "https://moffatcountyfair.com"
+  },
+  {
+   "name": "Montrose County Fair",
+   "kind": "county",
+   "city": "Montrose",
+   "county": "Montrose",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "https://montrosecountyfairandrodeo.com",
+   "rides": null,
+   "source": "https://montrosecountyfairandrodeo.com"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "Fort Morgan",
+   "county": "Morgan",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/morgan-county-fair"
+  },
+  {
+   "name": "Ouray County Fair",
+   "kind": "county",
+   "city": "Ridgway",
+   "county": "Ouray",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/ouray-county-fair--fairgrounds"
+  },
+  {
+   "name": "Park County Fair",
+   "kind": "county",
+   "city": "Fairplay",
+   "county": "Park",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-18"
+   },
+   "website": "https://parkcofair.com",
+   "rides": null,
+   "source": "https://parkcofair.com"
+  },
+  {
+   "name": "Phillips County Fair",
+   "kind": "county",
+   "city": "Holyoke",
+   "county": "Phillips",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/phillips-county-fair"
+  },
+  {
+   "name": "Pueblo County Fair",
+   "kind": "county",
+   "city": "Pueblo",
+   "county": "Pueblo",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://pueblocountyfair.com",
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/pueblo-county-fair"
+  },
+  {
+   "name": "Rio Blanco County Fair",
+   "kind": "county",
+   "city": "Meeker",
+   "county": "Rio Blanco",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/rio-blanco-county-fair/"
+  },
+  {
+   "name": "Routt County Fair",
+   "kind": "county",
+   "city": "Hayden",
+   "county": "Routt",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/business/routt-county-fair"
+  },
+  {
+   "name": "San Luis Valley Fair",
+   "kind": "regional",
+   "city": "Monte Vista",
+   "county": "Rio Grande",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/san-luis-valley-fair"
+  },
+  {
+   "name": "San Miguel County Fair",
+   "kind": "county",
+   "city": "Norwood",
+   "county": "San Miguel",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-18"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://extension.colostate.edu/event/san-miguel-county-fair/"
+  },
+  {
+   "name": "Teller County Fair",
+   "kind": "county",
+   "city": "Cripple Creek",
+   "county": "Teller",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-02"
+   },
+   "website": "https://tcafas.org",
+   "rides": null,
+   "source": "https://tcafas.org"
+  },
+  {
+   "name": "Weld County Fair",
+   "kind": "county",
+   "city": "Greeley",
+   "county": "Weld",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-08-02"
+   },
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-27"
+   },
+   "website": "https://weldcountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/weld-county-fair"
+  },
+  {
+   "name": "Yuma County Fair",
+   "kind": "county",
+   "city": "Wray",
+   "county": "Yuma",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.coloradofairs.org/business/yuma-county-fair"
+  },
+  {
+   "name": "Parker Days Festival",
+   "kind": "festival",
+   "city": "Parker",
+   "county": "Douglas",
+   "venue": null,
+   "next": {
+    "start": "2027-06-09",
+    "end": "2027-06-13"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://business.parkerchamber.com/events/details/parker-days-festival-9204"
+  }
+ ]
+}

@@ -1,0 +1,1733 @@
+{
+ "state": "oh",
+ "sources": [
+  {
+   "url": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule",
+   "what": "Ohio Department of Agriculture 2027 fair schedule",
+   "count": 95
+  },
+  {
+   "url": "https://ohiofairs.org/wp-content/uploads/2026/02/proof-26-0150-oh-fair.pdf",
+   "what": "Ohio Fair Managers Association 2026 fair schedule (2026 dates)",
+   "count": 96
+  },
+  {
+   "url": "https://ohiofairs.org/ohiofairsalpha/",
+   "what": "Ohio Fair Managers Association list of fair websites",
+   "count": 96
+  }
+ ],
+ "notes": "State, county and independent fairs only; town festivals with a carnival are not yet included. Venue and rides are not in the lists (null).",
+ "fairs": [
+  {
+   "name": "Paulding County Fair",
+   "kind": "county",
+   "city": "Paulding",
+   "county": "Paulding",
+   "venue": null,
+   "next": {
+    "start": "2027-06-12",
+    "end": "2027-06-19"
+   },
+   "last": {
+    "start": "2026-06-06",
+    "end": "2026-06-13"
+   },
+   "website": "http://www.pauldingcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Pickaway County Fair",
+   "kind": "county",
+   "city": "Circleville",
+   "county": "Pickaway",
+   "venue": null,
+   "next": {
+    "start": "2027-06-19",
+    "end": "2027-06-26"
+   },
+   "last": {
+    "start": "2026-06-20",
+    "end": "2026-06-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Harrison County Fair",
+   "kind": "county",
+   "city": "Cadiz",
+   "county": "Harrison",
+   "venue": null,
+   "next": {
+    "start": "2027-06-21",
+    "end": "2027-06-26"
+   },
+   "last": {
+    "start": "2026-06-22",
+    "end": "2026-06-27"
+   },
+   "website": "http://www.harrisoncofairohio.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Putnam County Fair",
+   "kind": "county",
+   "city": "Ottawa",
+   "county": "Putnam",
+   "venue": null,
+   "next": {
+    "start": "2027-06-21",
+    "end": "2027-06-26"
+   },
+   "last": {
+    "start": "2026-06-22",
+    "end": "2026-06-27"
+   },
+   "website": "http://www.putnamcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Hamilton County Fair",
+   "kind": "county",
+   "city": "Carthage",
+   "county": "Hamilton",
+   "venue": null,
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "http://www.hamiltoncountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Marion County Fair",
+   "kind": "county",
+   "city": "Marion",
+   "county": "Marion",
+   "venue": null,
+   "next": {
+    "start": "2027-06-27",
+    "end": "2027-07-03"
+   },
+   "last": {
+    "start": "2026-06-28",
+    "end": "2026-07-04"
+   },
+   "website": "http://www.marioncountyfairgrounds.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Clinton County Fair",
+   "kind": "county",
+   "city": "Wilmington",
+   "county": "Clinton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-10",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.clintoncountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "London",
+   "county": "Madison",
+   "venue": null,
+   "next": {
+    "start": "2027-07-10",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-11",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.madisoncountyfairoh.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Adams County Fair",
+   "kind": "county",
+   "city": "West Union",
+   "county": "Adams",
+   "venue": null,
+   "next": {
+    "start": "2027-07-11",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.adamscofair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Logan County Fair",
+   "kind": "county",
+   "city": "Bellefontaine",
+   "county": "Logan",
+   "venue": null,
+   "next": {
+    "start": "2027-07-11",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-12",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.LoCofair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": "Dayton",
+   "county": "Montgomery",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.montcofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Lawrence County Fair",
+   "kind": "county",
+   "city": "Proctorville",
+   "county": "Lawrence",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.lawrencecountyohiofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Marietta",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-09-05",
+    "end": "2026-09-08"
+   },
+   "website": "http://www.washcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Lucas County Fair",
+   "kind": "county",
+   "city": "Maumee",
+   "county": "Lucas",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-19"
+   },
+   "website": "https://lucascountyfair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Trumbull County Fair",
+   "kind": "county",
+   "city": "Cortland",
+   "county": "Trumbull",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-14",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.trumbullcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Wellston",
+   "county": "Jackson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-17",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.jacksoncoohfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Ottawa County Fair",
+   "kind": "county",
+   "city": "Oak Harbor",
+   "county": "Ottawa",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-19",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.ottawacountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Crawford County Fair",
+   "kind": "county",
+   "city": "Bucyrus",
+   "county": "Crawford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.crawfordcofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "Washington Court House",
+   "county": "Fayette",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://fayettecofairoh.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Perry County Fair",
+   "kind": "county",
+   "city": "New Lexington",
+   "county": "Perry",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.perrycountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "Lebanon",
+   "county": "Warren",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "http://www.warrencountyfairohio.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Franklin County Fair",
+   "kind": "county",
+   "city": "Hilliard",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.fcfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Carrollton",
+   "county": "Carroll",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.carrollcountyfairohio.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Clark County Fair",
+   "kind": "county",
+   "city": "Springfield",
+   "county": "Clark",
+   "venue": null,
+   "next": {
+    "start": "2027-07-23",
+    "end": "2027-07-30"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-07-31"
+   },
+   "website": "https://clarkcoag.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Knox County Fair",
+   "kind": "county",
+   "city": "Mount Vernon",
+   "county": "Knox",
+   "venue": null,
+   "next": {
+    "start": "2027-07-24",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.knoxcountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Butler County Fair",
+   "kind": "county",
+   "city": "Hamilton",
+   "county": "Butler",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.butlercountyohfair.org/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Seneca County Fair",
+   "kind": "county",
+   "city": "Tiffin",
+   "county": "Seneca",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.senecacountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": "Marysville",
+   "county": "Union",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.ohiounioncountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Shelby County Fair",
+   "kind": "county",
+   "city": "Sidney",
+   "county": "Shelby",
+   "venue": null,
+   "next": {
+    "start": "2027-07-25",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.ShelbyCountyFair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Clermont County Fair",
+   "kind": "county",
+   "city": "Owensville",
+   "county": "Clermont",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.clermontcountyfair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Vinton County Fair",
+   "kind": "county",
+   "city": "McArthur",
+   "county": "Vinton",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.vintoncountyjrfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Painesville",
+   "county": "Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.lakecountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Summit County Fair",
+   "kind": "county",
+   "city": "Tallmadge",
+   "county": "Summit",
+   "venue": null,
+   "next": {
+    "start": "2027-07-27",
+    "end": "2027-08-01"
+   },
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-02"
+   },
+   "website": "http://www.summitfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Ohio State Fair",
+   "kind": "state",
+   "city": "Columbus",
+   "county": "Franklin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.ohiostatefair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Pike County Fair",
+   "kind": "county",
+   "city": "Piketon",
+   "county": "Pike",
+   "venue": null,
+   "next": {
+    "start": "2027-07-30",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "http://www.pikecountyfairground.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Preble County Fair",
+   "kind": "county",
+   "city": "Eaton",
+   "county": "Preble",
+   "venue": null,
+   "next": {
+    "start": "2027-07-31",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.preblecountyfair.org/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Auglaize County Fair",
+   "kind": "county",
+   "city": "Wapakoneta",
+   "county": "Auglaize",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.auglaizecountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Greene County Fair",
+   "kind": "county",
+   "city": "Xenia",
+   "county": "Greene",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.greenecountyfairgrounds.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Wood County Fair",
+   "kind": "county",
+   "city": "Bowling Green",
+   "county": "Wood",
+   "venue": null,
+   "next": {
+    "start": "2027-08-01",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-02",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.woodcounty-fair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Gallia County Fair",
+   "kind": "county",
+   "city": "Gallipolis",
+   "county": "Gallia",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.galliacountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Columbiana County Fair",
+   "kind": "county",
+   "city": "Lisbon",
+   "county": "Columbiana",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.columbianacountyfair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Medina County Fair",
+   "kind": "county",
+   "city": "Medina",
+   "county": "Medina",
+   "venue": null,
+   "next": {
+    "start": "2027-08-02",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-09"
+   },
+   "website": "http://www.medinaohiofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Champaign County Fair",
+   "kind": "county",
+   "city": "Urbana",
+   "county": "Champaign",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-13"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-14"
+   },
+   "website": "https://champaigncountyfair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Athens County Fair",
+   "kind": "county",
+   "city": "Athens",
+   "county": "Athens",
+   "venue": null,
+   "next": {
+    "start": "2027-08-06",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.athenscofair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Hartford Independent Fair",
+   "kind": "regional",
+   "city": null,
+   "county": "Licking",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.hartfordfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Ross County Fair",
+   "kind": "county",
+   "city": "Chillicothe",
+   "county": "Ross",
+   "venue": null,
+   "next": {
+    "start": "2027-08-07",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.rosscountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Holmes County Fair",
+   "kind": "county",
+   "city": "Millersburg",
+   "county": "Holmes",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.holmescountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Scioto County Fair",
+   "kind": "county",
+   "city": "Lucasville",
+   "county": "Scioto",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.sciotocountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Erie County Fair",
+   "kind": "county",
+   "city": "Sandusky",
+   "county": "Erie",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.eriefair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Attica Independent Fair",
+   "kind": "regional",
+   "city": "Attica",
+   "county": "Seneca",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.atticafair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Ashtabula County Fair",
+   "kind": "county",
+   "city": "Jefferson",
+   "county": "Ashtabula",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.ashtabulafair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Cuyahoga County Fair",
+   "kind": "county",
+   "city": "Berea",
+   "county": "Cuyahoga",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.cuyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Mercer County Fair",
+   "kind": "county",
+   "city": "Celina",
+   "county": "Mercer",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-18"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-19"
+   },
+   "website": "http://www.mercercountyohiofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "Napoleon",
+   "county": "Henry",
+   "venue": null,
+   "next": {
+    "start": "2027-08-12",
+    "end": "2027-08-19"
+   },
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-20"
+   },
+   "website": "http://www.henrycountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Miami County Fair",
+   "kind": "county",
+   "city": "Troy",
+   "county": "Miami",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-19"
+   },
+   "last": {
+    "start": "2026-08-14",
+    "end": "2026-08-20"
+   },
+   "website": "http://www.miamicountyohiofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Huron County Fair",
+   "kind": "county",
+   "city": "Norwalk",
+   "county": "Huron",
+   "venue": null,
+   "next": {
+    "start": "2027-08-15",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.huroncountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Muskingum County Fair",
+   "kind": "county",
+   "city": "Zanesville",
+   "county": "Muskingum",
+   "venue": null,
+   "next": {
+    "start": "2027-08-15",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-16",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.muskingumcofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Meigs County Fair",
+   "kind": "county",
+   "city": "Pomeroy",
+   "county": "Meigs",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-21"
+   },
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-22"
+   },
+   "website": "http://www.themeigscountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Smithfield",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-23"
+   },
+   "website": "http://www.thejeffersoncountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Allen County Fair",
+   "kind": "county",
+   "city": "Lima",
+   "county": "Allen",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "https://allencofair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Darke County Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Darke",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.darkecountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Defiance County Fair",
+   "kind": "county",
+   "city": "Hicksville",
+   "county": "Defiance",
+   "venue": null,
+   "next": {
+    "start": "2027-08-21",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.defiancefair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Lorain County Fair",
+   "kind": "county",
+   "city": "Wellington",
+   "county": "Lorain",
+   "venue": null,
+   "next": {
+    "start": "2027-08-22",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.loraincountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Monroe County Fair",
+   "kind": "county",
+   "city": "Woodsfield",
+   "county": "Monroe",
+   "venue": null,
+   "next": {
+    "start": "2027-08-23",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.monroecountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Sandusky County Fair",
+   "kind": "county",
+   "city": "Fremont",
+   "county": "Sandusky",
+   "venue": null,
+   "next": {
+    "start": "2027-08-23",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.sanduskycountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Portage County Fair",
+   "kind": "county",
+   "city": "Randolph",
+   "county": "Portage",
+   "venue": null,
+   "next": {
+    "start": "2027-08-24",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-30"
+   },
+   "website": "http://www.randolphfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Noble County Fair",
+   "kind": "county",
+   "city": "Caldwell",
+   "county": "Noble",
+   "venue": null,
+   "next": {
+    "start": "2027-08-30",
+    "end": "2027-09-04"
+   },
+   "last": {
+    "start": "2026-08-31",
+    "end": "2026-09-05"
+   },
+   "website": "http://www.noblecountyfair.net",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Morrow County Fair",
+   "kind": "county",
+   "city": "Mount Gilead",
+   "county": "Morrow",
+   "venue": null,
+   "next": {
+    "start": "2027-08-30",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-31",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.morrowcountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Hancock County Fair",
+   "kind": "county",
+   "city": "Findlay",
+   "county": "Hancock",
+   "venue": null,
+   "next": {
+    "start": "2027-08-31",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.hancockfairgrounds.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Richwood Independent Fair",
+   "kind": "regional",
+   "city": "Richwood",
+   "county": "Union",
+   "venue": null,
+   "next": {
+    "start": "2027-08-31",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.richwoodfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Stark County Fair",
+   "kind": "county",
+   "city": "Canton",
+   "county": "Stark",
+   "venue": null,
+   "next": {
+    "start": "2027-08-31",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.starkcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Van Wert County Fair",
+   "kind": "county",
+   "city": "Van Wert",
+   "county": "Van Wert",
+   "venue": null,
+   "next": {
+    "start": "2027-08-31",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.vanwertcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Mahoning County Fair",
+   "kind": "county",
+   "city": "Canfield",
+   "county": "Mahoning",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.canfieldfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Geauga County Fair",
+   "kind": "county",
+   "city": "Burton",
+   "county": "Geauga",
+   "venue": null,
+   "next": {
+    "start": "2027-09-02",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "http://www.geaugafair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Fulton County Fair",
+   "kind": "county",
+   "city": "Wauseon",
+   "county": "Fulton",
+   "venue": null,
+   "next": {
+    "start": "2027-09-03",
+    "end": "2027-09-09"
+   },
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-10"
+   },
+   "website": "http://www.fultoncountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Highland County Fair",
+   "kind": "county",
+   "city": "Hillsboro",
+   "county": "Highland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-05",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-06",
+    "end": "2026-09-12"
+   },
+   "website": "http://www.highlandcountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "McConnelsville",
+   "county": "Morgan",
+   "venue": null,
+   "next": {
+    "start": "2027-09-06",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": "http://www.morgan-county-fair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Belmont County Fair",
+   "kind": "county",
+   "city": "St. Clairsville",
+   "county": "Belmont",
+   "venue": null,
+   "next": {
+    "start": "2027-09-06",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-07",
+    "end": "2026-09-13"
+   },
+   "website": "https://www.belmontcountyfair.org/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Hardin County Fair",
+   "kind": "county",
+   "city": "Kenton",
+   "county": "Hardin",
+   "venue": null,
+   "next": {
+    "start": "2027-09-07",
+    "end": "2027-09-12"
+   },
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-13"
+   },
+   "website": "http://www.hardincountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Wayne County Fair",
+   "kind": "county",
+   "city": "Wooster",
+   "county": "Wayne",
+   "venue": null,
+   "next": {
+    "start": "2027-09-11",
+    "end": "2027-09-16"
+   },
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-17"
+   },
+   "website": "http://www.waynecountyfairohio.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Williams County Fair",
+   "kind": "county",
+   "city": "Montpelier",
+   "county": "Williams",
+   "venue": null,
+   "next": {
+    "start": "2027-09-11",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-12",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.wcofair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Hocking County Fair",
+   "kind": "county",
+   "city": "Logan",
+   "county": "Hocking",
+   "venue": null,
+   "next": {
+    "start": "2027-09-13",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.hockingcofair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Wyandot County Fair",
+   "kind": "county",
+   "city": "Upper Sandusky",
+   "county": "Wyandot",
+   "venue": null,
+   "next": {
+    "start": "2027-09-13",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.thewyandotcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Guernsey County Fair",
+   "kind": "county",
+   "city": "Old Washington",
+   "county": "Guernsey",
+   "venue": null,
+   "next": {
+    "start": "2027-09-13",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.guernseycountyfairgrounds.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Bellville Independent Fair",
+   "kind": "regional",
+   "city": "Bellville",
+   "county": "Richland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-15",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-16",
+    "end": "2026-09-19"
+   },
+   "website": "http://www.bellvillestreetfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Delaware County Fair",
+   "kind": "county",
+   "city": "Delaware",
+   "county": "Delaware",
+   "venue": null,
+   "next": {
+    "start": "2027-09-18",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-19",
+    "end": "2026-09-26"
+   },
+   "website": "http://www.delawarecountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Ashland County Fair",
+   "kind": "county",
+   "city": "Ashland",
+   "county": "Ashland",
+   "venue": null,
+   "next": {
+    "start": "2027-09-19",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-20",
+    "end": "2026-09-26"
+   },
+   "website": "http://www.ashlandcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Tuscarawas County Fair",
+   "kind": "county",
+   "city": "Dover",
+   "county": "Tuscarawas",
+   "venue": null,
+   "next": {
+    "start": "2027-09-20",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-21",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.tusccountyfairgrounds.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Barlow Independent Fair",
+   "kind": "regional",
+   "city": "Barlow",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-09-22",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-04"
+   },
+   "website": "http://www.barlowfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Brown County Fair",
+   "kind": "county",
+   "city": "Georgetown",
+   "county": "Brown",
+   "venue": null,
+   "next": {
+    "start": "2027-09-27",
+    "end": "2027-10-02"
+   },
+   "last": {
+    "start": "2026-09-28",
+    "end": "2026-10-03"
+   },
+   "website": "https://thelittlestatefair.com/",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Albany Independent Fair",
+   "kind": "regional",
+   "city": "Albany",
+   "county": "Athens",
+   "venue": null,
+   "next": {
+    "start": "2027-09-29",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-27"
+   },
+   "website": "http://www.albanyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Coshocton County Fair",
+   "kind": "county",
+   "city": "Coshocton",
+   "county": "Coshocton",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-07"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-08"
+   },
+   "website": "http://www.coshoctoncountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Loudonville Independent Fair",
+   "kind": "regional",
+   "city": "Loudonville",
+   "county": "Ashland",
+   "venue": null,
+   "next": {
+    "start": "2027-10-05",
+    "end": "2027-10-09"
+   },
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-10"
+   },
+   "website": "http://www.loudonvillefair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Fairfield County Fair",
+   "kind": "county",
+   "city": "Lancaster",
+   "county": "Fairfield",
+   "venue": null,
+   "next": {
+    "start": "2027-10-10",
+    "end": "2027-10-16"
+   },
+   "last": {
+    "start": "2026-10-11",
+    "end": "2026-10-17"
+   },
+   "website": "http://www.fairfieldcountyfair.org",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  },
+  {
+   "name": "Richland County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Richland",
+   "venue": null,
+   "next": {
+    "start": "2027-08-08",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-09",
+    "end": "2026-08-15"
+   },
+   "website": "http://www.richlandcountyfair.com",
+   "rides": null,
+   "source": "https://agri.ohio.gov/home/news-and-events/all-news/2027-ohio-fair-schedule"
+  }
+ ]
+}

@@ -121,6 +121,13 @@ for path in sorted(glob.glob(os.path.join(src, "??.json"))):
             problems.append(f"{where}: no source")
         fairs.append({k: v for k, v in f.items() if v is not None})
 
+# Two counties of the same name: one of them has been given the other's website, and its dates with it.
+by_host: dict = {}
+for f in fairs:
+    if "website" in f:
+        by_host.setdefault(re.sub(r"^www\.", "", urlsplit(f["website"]).hostname.lower()), {})[f["state"]] = f["name"]
+problems += [f"one website, two states: {h} {v}" for h, v in by_host.items() if len(v) > 1]
+
 for p in problems:
     print("PROBLEM", p)
 print(f"{len(fairs)} fairs in {len({f['state'] for f in fairs})} states; {sum('next' in f for f in fairs)} with {YEAR} dates, {sum('last' in f for f in fairs)} with {YEAR - 1}, {sum('website' in f for f in fairs)} websites, {sum('rides' in f for f in fairs)} say rides, {far} without a place on the map")

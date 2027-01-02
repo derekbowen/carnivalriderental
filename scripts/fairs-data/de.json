@@ -1,0 +1,66 @@
+{
+ "state": "de",
+ "sources": [
+  {
+   "url": "https://delawarestatefair.com/",
+   "what": "State fair site (2027 and 2026 dates)",
+   "count": 1
+  },
+  {
+   "url": "https://www.yahoo.com/lifestyle/articles/18-delaware-summer-festivals-tap-084900324.html",
+   "what": "Delaware News Journal 2026 summer festivals list",
+   "count": 2
+  }
+ ],
+ "notes": "No state fair list beyond the State Fair; carnival festivals (fire company and others) only a small sample.",
+ "fairs": [
+  {
+   "name": "Delaware State Fair",
+   "kind": "state",
+   "city": "Harrington",
+   "county": "Kent",
+   "venue": "Delaware State Fairgrounds",
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-08-01"
+   },
+   "website": "https://delawarestatefair.com/",
+   "rides": true,
+   "source": "https://delawarestatefair.com/"
+  },
+  {
+   "name": "St. Anthony's Italian Festival",
+   "kind": "festival",
+   "city": "Wilmington",
+   "county": "New Castle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-07",
+    "end": "2026-06-13"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.yahoo.com/lifestyle/articles/18-delaware-summer-festivals-tap-084900324.html"
+  },
+  {
+   "name": "St. Joseph Parish Carnival",
+   "kind": "festival",
+   "city": "Middletown",
+   "county": "New Castle",
+   "venue": "St. Joseph Parish",
+   "next": null,
+   "last": {
+    "start": "2026-06-09",
+    "end": "2026-06-13"
+   },
+   "website": "https://www.stjosephmiddletown.com/",
+   "rides": true,
+   "source": "https://www.yahoo.com/lifestyle/articles/18-delaware-summer-festivals-tap-084900324.html"
+  }
+ ]
+}

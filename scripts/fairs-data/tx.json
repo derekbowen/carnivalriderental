@@ -1,0 +1,1320 @@
+{
+ "state": "tx",
+ "sources": [
+  {
+   "url": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf",
+   "what": "Texas Association of Fairs and Events 2026 membership directory",
+   "count": 40
+  },
+  {
+   "url": "https://angelinacountyfair.com",
+   "what": "fairs' own sites, one per fair (first one shown; see each fair's source); names partly found via a county-by-county directory",
+   "count": 49
+  }
+ ],
+ "notes": "No state list of fairs. Facebook-only fairs and junior livestock shows not called a fair are left out (except large stock shows with carnivals); many 2027 dates not posted; State Fair of Texas page shows Sep. 24-Oct. 17 with no year, so 2027 left blank.",
+ "fairs": [
+  {
+   "name": "State Fair of Texas",
+   "kind": "state",
+   "city": "Dallas",
+   "county": "Dallas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-18"
+   },
+   "website": "https://bigtex.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Gillespie County Fair",
+   "kind": "county",
+   "city": "Fredericksburg",
+   "county": "Gillespie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": "https://www.gillespiefair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Tri-State Fair & Rodeo",
+   "kind": "regional",
+   "city": "Amarillo",
+   "county": "Potter",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.tristatefair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Angelina County Fair",
+   "kind": "county",
+   "city": "Lufkin",
+   "county": "Angelina",
+   "venue": null,
+   "next": {
+    "start": "2027-03-29",
+    "end": "2027-04-03"
+   },
+   "last": null,
+   "website": "https://angelinacountyfair.com",
+   "rides": null,
+   "source": "https://angelinacountyfair.com"
+  },
+  {
+   "name": "Austin County Fair",
+   "kind": "county",
+   "city": "Bellville",
+   "county": "Austin",
+   "venue": null,
+   "next": {
+    "start": "2027-10-09",
+    "end": "2027-10-17"
+   },
+   "last": {
+    "start": "2026-10-03",
+    "end": "2026-10-11"
+   },
+   "website": "https://austincountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Baytown Youth Fair",
+   "kind": "county",
+   "city": "Baytown",
+   "county": "Harris",
+   "venue": null,
+   "next": {
+    "start": "2027-04-29",
+    "end": "2027-05-04"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Blanco County Fair & Rodeo",
+   "kind": "county",
+   "city": "Johnson City",
+   "county": "Blanco",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Brazoria County Fair",
+   "kind": "county",
+   "city": "Angleton",
+   "county": "Brazoria",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-09",
+    "end": "2026-10-17"
+   },
+   "website": "https://www.bcfa.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Brazos Valley Fair & Rodeo",
+   "kind": "regional",
+   "city": "Bryan",
+   "county": "Brazos",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-25"
+   },
+   "website": "https://www.brazosvalleyfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Burleson County Fair",
+   "kind": "county",
+   "city": "Caldwell",
+   "county": "Burleson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-19",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.burlesoncountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Calhoun County Fair",
+   "kind": "county",
+   "city": "Port Lavaca",
+   "county": "Calhoun",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-13",
+    "end": "2026-10-17"
+   },
+   "website": "https://calcofair.com",
+   "rides": true,
+   "source": "https://calcofair.com"
+  },
+  {
+   "name": "Central Texas State Fair",
+   "kind": "regional",
+   "city": "Belton",
+   "county": "Bell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-06"
+   },
+   "website": "https://www.centraltexasstatefair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Colorado County Fair",
+   "kind": "county",
+   "city": "Columbus",
+   "county": "Colorado",
+   "venue": null,
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-11"
+   },
+   "last": null,
+   "website": "https://coloradocountyfair.org",
+   "rides": true,
+   "source": "https://coloradocountyfair.org"
+  },
+  {
+   "name": "Comal County Fair & Rodeo",
+   "kind": "county",
+   "city": "New Braunfels",
+   "county": "Comal",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "https://www.comalcountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Crosby Fair & Rodeo",
+   "kind": "festival",
+   "city": "Crosby",
+   "county": "Harris",
+   "venue": null,
+   "next": {
+    "start": "2027-05-28",
+    "end": "2027-06-05"
+   },
+   "last": null,
+   "website": "https://www.crosbyfairandrodeo.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "East Texas State Fair",
+   "kind": "regional",
+   "city": "Tyler",
+   "county": "Smith",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-04"
+   },
+   "website": "https://www.etstatefair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Fayette County Fair",
+   "kind": "county",
+   "city": "La Grange",
+   "county": "Fayette",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.fayettecountyfair.org",
+   "rides": true,
+   "source": "https://fayettecountyfair.org/p/visit-the-fair/schedule"
+  },
+  {
+   "name": "Fort Bend County Fair",
+   "kind": "county",
+   "city": "Rosenberg",
+   "county": "Fort Bend",
+   "venue": null,
+   "next": {
+    "start": "2027-09-23",
+    "end": "2027-10-03"
+   },
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-04"
+   },
+   "website": "https://fortbendcountyfair.com",
+   "rides": null,
+   "source": "https://fortbendcountyfair.com"
+  },
+  {
+   "name": "Fort Worth Stock Show & Rodeo",
+   "kind": "regional",
+   "city": "Fort Worth",
+   "county": "Tarrant",
+   "venue": null,
+   "next": {
+    "start": "2027-01-15",
+    "end": "2027-02-06"
+   },
+   "last": null,
+   "website": "https://www.fwssr.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Galveston County Fair & Rodeo",
+   "kind": "county",
+   "city": "Santa Fe",
+   "county": "Galveston",
+   "venue": null,
+   "next": {
+    "start": "2027-04-09",
+    "end": "2027-04-17"
+   },
+   "last": null,
+   "website": "https://www.galvestoncountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Gregg County Fair",
+   "kind": "county",
+   "city": "Longview",
+   "county": "Gregg",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": "https://greggcountyfair.com",
+   "rides": true,
+   "source": "https://greggcountyfair.com"
+  },
+  {
+   "name": "Grimes County Fair",
+   "kind": "county",
+   "city": "Anderson",
+   "county": "Grimes",
+   "venue": null,
+   "next": {
+    "start": "2027-06-02",
+    "end": "2027-06-12"
+   },
+   "last": null,
+   "website": "https://www.grimescountyfair.com",
+   "rides": null,
+   "source": "https://www.grimescountyfair.com"
+  },
+  {
+   "name": "Guadalupe County Fair & Rodeo",
+   "kind": "county",
+   "city": "Seguin",
+   "county": "Guadalupe",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-02"
+   },
+   "last": {
+    "start": "2026-10-02",
+    "end": "2026-10-11"
+   },
+   "website": "https://www.gcfair.org",
+   "rides": true,
+   "source": "https://www.gcfair.org"
+  },
+  {
+   "name": "Harris County Fair & Rodeo",
+   "kind": "county",
+   "city": "Humble",
+   "county": "Harris",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-21",
+    "end": "2026-10-24"
+   },
+   "website": "https://www.hcfairandrodeo.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Heart O' Texas Fair & Rodeo",
+   "kind": "regional",
+   "city": "Waco",
+   "county": "McLennan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-18"
+   },
+   "website": "https://www.hotfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Houston Livestock Show and Rodeo",
+   "kind": "regional",
+   "city": "Houston",
+   "county": "Harris",
+   "venue": null,
+   "next": {
+    "start": "2027-03-02",
+    "end": "2027-03-21"
+   },
+   "last": null,
+   "website": "https://www.rodeohouston.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Howard County Fair",
+   "kind": "county",
+   "city": "Big Spring",
+   "county": "Howard",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-08",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.hcfairtx.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Hunt County Fair",
+   "kind": "county",
+   "city": "Greenville",
+   "county": "Hunt",
+   "venue": null,
+   "next": {
+    "start": "2027-04-23",
+    "end": "2027-05-02"
+   },
+   "last": null,
+   "website": "https://huntcountyfair.net",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Jackson County Youth Fair",
+   "kind": "county",
+   "city": "Edna",
+   "county": "Jackson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-26",
+    "end": "2026-10-11"
+   },
+   "website": "https://jcyf.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Jim Wells County Fair",
+   "kind": "county",
+   "city": "Alice",
+   "county": "Jim Wells",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-21",
+    "end": "2026-10-24"
+   },
+   "website": "https://www.jimwellscountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Kaufman County Junior Livestock Show and Fair",
+   "kind": "county",
+   "city": "Kaufman",
+   "county": "Kaufman",
+   "venue": null,
+   "next": {
+    "start": "2027-01-09",
+    "end": "2027-01-16"
+   },
+   "last": null,
+   "website": "https://kcjls.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Kendall County Fair",
+   "kind": "county",
+   "city": "Boerne",
+   "county": "Kendall",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://kcfa.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Laredo International Fair & Exposition",
+   "kind": "regional",
+   "city": "Laredo",
+   "county": "Webb",
+   "venue": null,
+   "next": {
+    "start": "2027-02-22",
+    "end": "2027-02-27"
+   },
+   "last": null,
+   "website": "https://www.lifefair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "La Salle County Fair",
+   "kind": "county",
+   "city": "Cotulla",
+   "county": "La Salle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-03-12",
+    "end": "2026-03-15"
+   },
+   "website": "https://lasallecountyfair.net",
+   "rides": null,
+   "source": "https://lasallecountyfair.net"
+  },
+  {
+   "name": "Lee County Fair",
+   "kind": "county",
+   "city": "Giddings",
+   "county": "Lee",
+   "venue": null,
+   "next": {
+    "start": "2027-05-13",
+    "end": "2027-05-15"
+   },
+   "last": {
+    "start": "2026-05-14",
+    "end": "2026-05-16"
+   },
+   "website": "https://www.leecountyfairtx.com",
+   "rides": null,
+   "source": "https://www.leecountyfairtx.com"
+  },
+  {
+   "name": "Matagorda County Fair & Livestock Show",
+   "kind": "county",
+   "city": "Bay City",
+   "county": "Matagorda",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://matagordacountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Midland County Fair",
+   "kind": "county",
+   "city": "Midland",
+   "county": "Midland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": "https://midlandcountyfair.com",
+   "rides": true,
+   "source": "https://midlandcountyfair.com"
+  },
+  {
+   "name": "Montgomery County Fair",
+   "kind": "county",
+   "city": "Conroe",
+   "county": "Montgomery",
+   "venue": null,
+   "next": {
+    "start": "2027-04-08",
+    "end": "2027-04-18"
+   },
+   "last": null,
+   "website": "https://mcfa.org",
+   "rides": true,
+   "source": "https://mcfa.org"
+  },
+  {
+   "name": "North Texas Fair & Rodeo",
+   "kind": "regional",
+   "city": "Denton",
+   "county": "Denton",
+   "venue": null,
+   "next": {
+    "start": "2027-08-20",
+    "end": "2027-08-29"
+   },
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-30"
+   },
+   "website": "https://ntfair.com",
+   "rides": true,
+   "source": "https://ntfair.com"
+  },
+  {
+   "name": "Panhandle-South Plains Fair",
+   "kind": "regional",
+   "city": "Lubbock",
+   "county": "Lubbock",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-25",
+    "end": "2026-10-03"
+   },
+   "website": "https://www.southplainsfair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Pasadena Livestock Show & Rodeo",
+   "kind": "regional",
+   "city": "Pasadena",
+   "county": "Harris",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-18",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.pasadenarodeo.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Permian Basin Fair & Exposition",
+   "kind": "regional",
+   "city": "Odessa",
+   "county": "Ector",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-13"
+   },
+   "website": "https://pbfair.com",
+   "rides": true,
+   "source": "https://pbfair.com"
+  },
+  {
+   "name": "Pineywoods Fair",
+   "kind": "regional",
+   "city": "Nacogdoches",
+   "county": "Nacogdoches",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-09",
+    "end": "2026-10-11"
+   },
+   "website": "https://www.co.nacogdoches.tx.us/expo",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Red River Valley Fair",
+   "kind": "regional",
+   "city": "Paris",
+   "county": "Lamar",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-03"
+   },
+   "website": "https://www.paristx-rrvfair.com",
+   "rides": null,
+   "source": "https://www.paristx-rrvfair.com"
+  },
+  {
+   "name": "Rio Grande Valley Livestock Show",
+   "kind": "regional",
+   "city": "Mercedes",
+   "county": "Hidalgo",
+   "venue": null,
+   "next": {
+    "start": "2027-03-11",
+    "end": "2027-03-21"
+   },
+   "last": null,
+   "website": "https://www.rgvls.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Rockdale Fair & Rodeo",
+   "kind": "county",
+   "city": "Rockdale",
+   "county": "Milam",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-14",
+    "end": "2026-10-17"
+   },
+   "website": "https://rockdalefairassociation.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Rodeo Austin",
+   "kind": "regional",
+   "city": "Austin",
+   "county": "Travis",
+   "venue": null,
+   "next": {
+    "start": "2027-03-12",
+    "end": "2027-03-27"
+   },
+   "last": null,
+   "website": "https://rodeoaustin.com",
+   "rides": true,
+   "source": "https://rodeoaustin.com"
+  },
+  {
+   "name": "San Angelo Stock Show & Rodeo",
+   "kind": "regional",
+   "city": "San Angelo",
+   "county": "Tom Green",
+   "venue": null,
+   "next": {
+    "start": "2027-04-02",
+    "end": "2027-04-18"
+   },
+   "last": null,
+   "website": "https://www.sanangelorodeo.com",
+   "rides": true,
+   "source": "https://www.sanangelorodeo.com"
+  },
+  {
+   "name": "San Antonio Stock Show & Rodeo",
+   "kind": "regional",
+   "city": "San Antonio",
+   "county": "Bexar",
+   "venue": null,
+   "next": {
+    "start": "2027-02-11",
+    "end": "2027-02-28"
+   },
+   "last": null,
+   "website": "https://www.sarodeo.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "South Texas State Fair",
+   "kind": "regional",
+   "city": "Beaumont",
+   "county": "Jefferson",
+   "venue": null,
+   "next": {
+    "start": "2027-03-25",
+    "end": "2027-04-04"
+   },
+   "last": null,
+   "website": "https://www.ymbl.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Texas State Forest Festival",
+   "kind": "festival",
+   "city": "Lufkin",
+   "county": "Angelina",
+   "venue": null,
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-19"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.texasstateforestfestival.com",
+   "rides": true,
+   "source": "https://www.texasstateforestfestival.com"
+  },
+  {
+   "name": "Titus County Fair",
+   "kind": "county",
+   "city": "Mount Pleasant",
+   "county": "Titus",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-03"
+   },
+   "website": "https://www.tituscountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Trinity Valley Exposition Fair & Rodeo",
+   "kind": "county",
+   "city": "Liberty",
+   "county": "Liberty",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-16",
+    "end": "2026-10-25"
+   },
+   "website": "https://www.tvefair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Walker County Fair",
+   "kind": "county",
+   "city": "Huntsville",
+   "county": "Walker",
+   "venue": null,
+   "next": {
+    "start": "2027-03-26",
+    "end": "2027-04-03"
+   },
+   "last": null,
+   "website": "https://www.walkercountyfair.com",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Waller County Fair & Rodeo",
+   "kind": "county",
+   "city": "Hempstead",
+   "county": "Waller",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-21"
+   },
+   "website": "https://www.wallercountyfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": "Brenham",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-18"
+   },
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": "https://washingtoncofair.com",
+   "rides": true,
+   "source": "https://washingtoncofair.com/p/tickets-deals"
+  },
+  {
+   "name": "West Texas Fair & Rodeo",
+   "kind": "regional",
+   "city": "Abilene",
+   "county": "Taylor",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-19"
+   },
+   "website": "https://westtexasfairrodeo.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Wharton County Youth Fair",
+   "kind": "county",
+   "city": "Glen Flora",
+   "county": "Wharton",
+   "venue": null,
+   "next": {
+    "start": "2027-04-03",
+    "end": "2027-04-10"
+   },
+   "last": null,
+   "website": "https://whartoncountyyouthfair.org",
+   "rides": null,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Williamson County Fair",
+   "kind": "county",
+   "city": "Taylor",
+   "county": "Williamson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.wilcofair.com",
+   "rides": true,
+   "source": "https://cdn.saffire.com/files.ashx?t=fg&rid=TexasFairs&f=2026_TAFE_Directory_8.5x11_R2_SM_11-11-2026.pdf"
+  },
+  {
+   "name": "Anderson County Fair",
+   "kind": "county",
+   "city": "Palestine",
+   "county": "Anderson",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://andersoncyla.com",
+   "rides": null,
+   "source": "https://andersoncyla.com"
+  },
+  {
+   "name": "Bandera County Fair",
+   "kind": "county",
+   "city": "Bandera",
+   "county": "Bandera",
+   "venue": null,
+   "next": {
+    "start": "2027-10-08",
+    "end": "2027-10-10"
+   },
+   "last": {
+    "start": "2026-10-08",
+    "end": "2026-10-10"
+   },
+   "website": "https://banderacountyfair.com",
+   "rides": true,
+   "source": "https://banderacountyfair.com"
+  },
+  {
+   "name": "Brown County Fair",
+   "kind": "county",
+   "city": "Brownwood",
+   "county": "Brown",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.browncountyfair.net",
+   "rides": null,
+   "source": "https://www.browncountyfair.net"
+  },
+  {
+   "name": "Burnet County Area Fair",
+   "kind": "county",
+   "city": "Burnet",
+   "county": "Burnet",
+   "venue": null,
+   "next": {
+    "start": "2027-05-21",
+    "end": "2027-05-22"
+   },
+   "last": null,
+   "website": "https://www.burnetcountyareafair.com",
+   "rides": null,
+   "source": "https://www.burnetcountyareafair.com"
+  },
+  {
+   "name": "Cameron County Fair",
+   "kind": "county",
+   "city": "Brownsville",
+   "county": "Cameron",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://ccfls.net",
+   "rides": null,
+   "source": "https://ccfls.net"
+  },
+  {
+   "name": "Cherokee County Stock Show & Exposition",
+   "kind": "county",
+   "city": "Rusk",
+   "county": "Cherokee",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.cherokeecountyexpo.org",
+   "rides": null,
+   "source": "https://www.cherokeecountyexpo.org"
+  },
+  {
+   "name": "Clay County Pioneer Reunion & Rodeo",
+   "kind": "festival",
+   "city": "Henrietta",
+   "county": "Clay",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.ccpr1932.com",
+   "rides": true,
+   "source": "https://www.ccpr1932.com"
+  },
+  {
+   "name": "Delta County Fair",
+   "kind": "county",
+   "city": "Cooper",
+   "county": "Delta",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-04-11",
+    "end": "2026-04-11"
+   },
+   "website": "https://deltacountychamber.com/event/delta-county-fair/",
+   "rides": null,
+   "source": "https://deltacountychamber.com/event/delta-county-fair/"
+  },
+  {
+   "name": "El Paso County Fair",
+   "kind": "county",
+   "city": "El Paso",
+   "county": "El Paso",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-25"
+   },
+   "website": "https://epcfa.org",
+   "rides": null,
+   "source": "https://epcfa.org"
+  },
+  {
+   "name": "Fannin County Fair",
+   "kind": "county",
+   "city": "Bonham",
+   "county": "Fannin",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.fannincountyfair.net",
+   "rides": true,
+   "source": "https://www.fannincountyfair.net"
+  },
+  {
+   "name": "Freestone County Fair and Rodeo",
+   "kind": "county",
+   "city": "Fairfield",
+   "county": "Freestone",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.fcfar.org",
+   "rides": null,
+   "source": "https://www.fcfar.org"
+  },
+  {
+   "name": "Goliad County Fair",
+   "kind": "county",
+   "city": "Goliad",
+   "county": "Goliad",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-03-18",
+    "end": "2026-03-22"
+   },
+   "website": "https://www.visitgoliad.com/event-details/goliad-fair",
+   "rides": null,
+   "source": "https://www.visitgoliad.com/event-details/goliad-fair"
+  },
+  {
+   "name": "Houston County Fair",
+   "kind": "county",
+   "city": "Crockett",
+   "county": "Houston",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://houstoncountyfair.org",
+   "rides": null,
+   "source": "https://houstoncountyfair.org"
+  },
+  {
+   "name": "Johnson County Fair",
+   "kind": "county",
+   "city": "Cleburne",
+   "county": "Johnson",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://jclaa.net",
+   "rides": null,
+   "source": "https://jclaa.net"
+  },
+  {
+   "name": "Limestone County Fair",
+   "kind": "county",
+   "city": "Groesbeck",
+   "county": "Limestone",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://limestonefair.org",
+   "rides": true,
+   "source": "https://limestonefair.org"
+  },
+  {
+   "name": "Llano County Fair",
+   "kind": "county",
+   "city": "Llano",
+   "county": "Llano",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://visitllanocounty.com/events/llano-county-fair/",
+   "rides": true,
+   "source": "https://visitllanocounty.com/events/llano-county-fair/"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Madisonville",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.mcfa.net",
+   "rides": null,
+   "source": "https://www.mcfa.net"
+  },
+  {
+   "name": "Rains County Fair",
+   "kind": "county",
+   "city": "Emory",
+   "county": "Rains",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://rainscountyfair.com",
+   "rides": null,
+   "source": "https://rainscountyfair.com"
+  },
+  {
+   "name": "Refugio County Fair",
+   "kind": "county",
+   "city": "Refugio",
+   "county": "Refugio",
+   "venue": null,
+   "next": {
+    "start": "2027-03-31",
+    "end": "2027-04-03"
+   },
+   "last": null,
+   "website": "https://www.refugiocountyfair.com",
+   "rides": true,
+   "source": "https://www.refugiocountyfair.com"
+  },
+  {
+   "name": "San Jacinto County Fair",
+   "kind": "county",
+   "city": "Coldspring",
+   "county": "San Jacinto",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.sjcfairandrodeo.com",
+   "rides": true,
+   "source": "https://www.sjcfairandrodeo.com"
+  },
+  {
+   "name": "Starr County Fair",
+   "kind": "county",
+   "city": "Rio Grande City",
+   "county": "Starr",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://starrcountyfair.com",
+   "rides": true,
+   "source": "https://starrcountyfair.com"
+  },
+  {
+   "name": "Van Zandt County Fair",
+   "kind": "county",
+   "city": "Canton",
+   "county": "Van Zandt",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.vzfair.org",
+   "rides": true,
+   "source": "https://www.vzfair.org"
+  },
+  {
+   "name": "Uvalde County Fair",
+   "kind": "county",
+   "city": "Uvalde",
+   "county": "Uvalde",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.uvaldecountyfairplex.com",
+   "rides": null,
+   "source": "https://www.uvaldecountyfairplex.com"
+  },
+  {
+   "name": "Zapata County Fair",
+   "kind": "county",
+   "city": "Zapata",
+   "county": "Zapata",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://zapatacountyfair.com",
+   "rides": null,
+   "source": "https://zapatacountyfair.com"
+  },
+  {
+   "name": "East Texas Yamboree",
+   "kind": "festival",
+   "city": "Gilmer",
+   "county": "Upshur",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-14",
+    "end": "2026-10-17"
+   },
+   "website": "https://yamboree.com",
+   "rides": true,
+   "source": "https://yamboree.com"
+  },
+  {
+   "name": "Poteet Strawberry Festival",
+   "kind": "festival",
+   "city": "Poteet",
+   "county": "Atascosa",
+   "venue": null,
+   "next": {
+    "start": "2027-04-09",
+    "end": "2027-04-11"
+   },
+   "last": null,
+   "website": "https://poteetstrawberryfestival.com",
+   "rides": null,
+   "source": "https://poteetstrawberryfestival.com"
+  },
+  {
+   "name": "Buc Days",
+   "kind": "festival",
+   "city": "Corpus Christi",
+   "county": "Nueces",
+   "venue": null,
+   "next": {
+    "start": "2027-04-29",
+    "end": "2027-05-09"
+   },
+   "last": null,
+   "website": "https://bucdays.com",
+   "rides": true,
+   "source": "https://bucdays.com"
+  },
+  {
+   "name": "Charro Days Fiesta",
+   "kind": "festival",
+   "city": "Brownsville",
+   "county": "Cameron",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.charrodaysfiesta.com",
+   "rides": true,
+   "source": "https://www.charrodaysfiesta.com"
+  },
+  {
+   "name": "Pasadena Strawberry Festival",
+   "kind": "festival",
+   "city": "Pasadena",
+   "county": "Harris",
+   "venue": null,
+   "next": {
+    "start": "2027-05-13",
+    "end": "2027-05-16"
+   },
+   "last": null,
+   "website": "https://www.strawberryfest.org",
+   "rides": true,
+   "source": "https://www.strawberryfest.org"
+  },
+  {
+   "name": "Luling Watermelon Thump",
+   "kind": "festival",
+   "city": "Luling",
+   "county": "Caldwell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "https://www.watermelonthump.com",
+   "rides": true,
+   "source": "https://www.watermelonthump.com"
+  }
+ ]
+}

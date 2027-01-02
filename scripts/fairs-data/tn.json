@@ -1,0 +1,916 @@
+{
+ "state": "tn",
+ "sources": [
+  {
+   "url": "https://tennesseefairs.com/fair-directory/",
+   "what": "Tennessee Association of Fairs member fair directory (2026 dates)",
+   "count": 55
+  },
+  {
+   "url": "https://www.tn.gov/agriculture/farms/fairs/fair-information.html",
+   "what": "Tennessee Dept. of Agriculture 2026 fair lists (East, Middle, West)",
+   "count": 56
+  },
+  {
+   "url": "https://pokesallet.org/poke-sallet-festival",
+   "what": "Festival page (carnival)",
+   "count": 1
+  },
+  {
+   "url": "https://www.middletennesseestrawberryfestival.net/schedule",
+   "what": "Festival page (carnival)",
+   "count": 1
+  }
+ ],
+ "notes": "No 2027 dates published yet on the state lists. A Marion County fair row (Jasper) on the state list has no name or dates and was left out; non-member, unlisted fairs may be missing.",
+ "fairs": [
+  {
+   "name": "Anderson County Fair",
+   "kind": "county",
+   "city": "Clinton",
+   "county": "Anderson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.andersoncountyfairtn.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/anderson-county-fair/"
+  },
+  {
+   "name": "Appalachian Fair",
+   "kind": "regional",
+   "city": "Gray",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-08-21",
+    "end": "2027-08-28"
+   },
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.appalachianfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/appalachian-fair/"
+  },
+  {
+   "name": "Bedford County Fair",
+   "kind": "county",
+   "city": "Shelbyville",
+   "county": "Bedford",
+   "venue": null,
+   "next": {
+    "start": "2027-07-12",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-13",
+    "end": "2026-07-18"
+   },
+   "website": "https://www.bedfordcountytnfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/bedford-county-fair/"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": "Camden",
+   "county": "Benton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.bentoncouontytnfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/benton-county-fair/"
+  },
+  {
+   "name": "Bledsoe County Fair",
+   "kind": "county",
+   "city": "Pikeville",
+   "county": "Bledsoe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/bledsoe-county-fair/"
+  },
+  {
+   "name": "Carroll County Fair",
+   "kind": "county",
+   "city": "Huntingdon",
+   "county": "Carroll",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.carrollcofairtn.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/carroll-county-fair/"
+  },
+  {
+   "name": "Cheatham County Fair",
+   "kind": "county",
+   "city": "Ashland City",
+   "county": "Cheatham",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/cheatham-county-fair/"
+  },
+  {
+   "name": "Claiborne County Fair",
+   "kind": "county",
+   "city": "Tazewell",
+   "county": "Claiborne",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-31",
+    "end": "2026-09-05"
+   },
+   "website": "https://www.claibornecountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/claiborne-county-fair/"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Celina",
+   "county": "Clay",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-05-26",
+    "end": "2026-05-30"
+   },
+   "website": "https://www.claycountytnfair.org",
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/clay-county-fair/"
+  },
+  {
+   "name": "Cocke County Fair",
+   "kind": "county",
+   "city": "Newport",
+   "county": "Cocke",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.cockecountyfairtn.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/cocke-county-fair/"
+  },
+  {
+   "name": "Coffee County Fair",
+   "kind": "county",
+   "city": "Manchester",
+   "county": "Coffee",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.coffeecountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/coffee-county-fair/"
+  },
+  {
+   "name": "Cumberland County Fair",
+   "kind": "county",
+   "city": "Crossville",
+   "county": "Cumberland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.cumberlandcountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/cumberland-county-fair/"
+  },
+  {
+   "name": "DeKalb County Fair",
+   "kind": "county",
+   "city": "Alexandria",
+   "county": "DeKalb",
+   "venue": null,
+   "next": {
+    "start": "2027-06-21",
+    "end": "2027-06-26"
+   },
+   "last": {
+    "start": "2026-06-22",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.dekalbcountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/dekalb-county-fair/"
+  },
+  {
+   "name": "Decatur County Fair",
+   "kind": "county",
+   "city": "Parsons",
+   "county": "Decatur",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-22"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/decatur-county-fair/"
+  },
+  {
+   "name": "Delta Fair",
+   "kind": "regional",
+   "city": "Memphis",
+   "county": "Shelby",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-04",
+    "end": "2026-09-13"
+   },
+   "website": "https://www.deltafest.com",
+   "rides": null,
+   "source": "https://www.tn.gov/content/dam/tn/agriculture/documents/fairs/2026/2026%20West%20Tennessee%20Fairs-ADA.xlsx"
+  },
+  {
+   "name": "Dickson County Fair",
+   "kind": "county",
+   "city": "Dickson",
+   "county": "Dickson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.dicksonfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/dickson-county-fair/"
+  },
+  {
+   "name": "Dyer County Fair",
+   "kind": "county",
+   "city": "Dyersburg",
+   "county": "Dyer",
+   "venue": null,
+   "next": {
+    "start": "2027-09-06",
+    "end": "2027-09-11"
+   },
+   "last": {
+    "start": "2026-09-07",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.dyercofair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/dyer-county-fair/"
+  },
+  {
+   "name": "Fentress County Fair",
+   "kind": "county",
+   "city": "Jamestown",
+   "county": "Fentress",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.fentresscountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/fentress-county-fair/"
+  },
+  {
+   "name": "Gibson County Fair",
+   "kind": "county",
+   "city": "Trenton",
+   "county": "Gibson",
+   "venue": null,
+   "next": {
+    "start": "2027-08-30",
+    "end": "2027-09-04"
+   },
+   "last": {
+    "start": "2026-08-31",
+    "end": "2026-09-05"
+   },
+   "website": "https://www.gibsoncountytnfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/gibson-county-fair/"
+  },
+  {
+   "name": "Giles County Fair",
+   "kind": "county",
+   "city": "Pulaski",
+   "county": "Giles",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-12",
+    "end": "2026-10-17"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/giles-county-fair/"
+  },
+  {
+   "name": "Greene County Fair",
+   "kind": "county",
+   "city": "Greeneville",
+   "county": "Greene",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://www.greenecountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/greene-county-fair/"
+  },
+  {
+   "name": "Hamilton County Fair",
+   "kind": "county",
+   "city": "Sale Creek",
+   "county": "Hamilton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   "website": "https://www.hamiltontnfair.com",
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/hamilton-county-fair/"
+  },
+  {
+   "name": "Hardin County Fair",
+   "kind": "county",
+   "city": "Savannah",
+   "county": "Hardin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/hardin-county-fair/"
+  },
+  {
+   "name": "Henderson County Fair",
+   "kind": "county",
+   "city": "Lexington",
+   "county": "Henderson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/henderson-county-fair/"
+  },
+  {
+   "name": "Henry County Fair",
+   "kind": "county",
+   "city": "Paris",
+   "county": "Henry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.henrycountytnfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/henry-county-fair/"
+  },
+  {
+   "name": "Houston County Fair",
+   "kind": "county",
+   "city": "Erin",
+   "county": "Houston",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.houstoncofair.com",
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/houston-county-fair/"
+  },
+  {
+   "name": "Humphreys County Fair",
+   "kind": "county",
+   "city": "Waverly",
+   "county": "Humphreys",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/humphreys-county-fair/"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Jefferson City",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-07",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.jeffersoncountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/jefferson-county-fair/"
+  },
+  {
+   "name": "Lauderdale County Fair",
+   "kind": "county",
+   "city": "Halls",
+   "county": "Lauderdale",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.lauderdalecountytn.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/lauderdale-county-fair/"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Fayetteville",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-09-18",
+    "end": "2027-09-25"
+   },
+   "last": {
+    "start": "2026-09-19",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.lincolncountyfairtn.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/lincoln-county-fair/"
+  },
+  {
+   "name": "Macon County Fair",
+   "kind": "county",
+   "city": "Lafayette",
+   "county": "Macon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.maconcountytnfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/macon-county-fair/"
+  },
+  {
+   "name": "Maury County Fair",
+   "kind": "county",
+   "city": "Columbia",
+   "county": "Maury",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.maurycountyfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/maury-county-fair/"
+  },
+  {
+   "name": "Meigs County Fair",
+   "kind": "county",
+   "city": "Decatur",
+   "county": "Meigs",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-25",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/meigs-county-fair/"
+  },
+  {
+   "name": "Middle Tennessee District Fair",
+   "kind": "regional",
+   "city": "Lawrenceburg",
+   "county": "Lawrence",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-10-03"
+   },
+   "website": "https://www.mtdfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/middle-tn-district-fair/"
+  },
+  {
+   "name": "Middle Tennessee Strawberry Festival",
+   "kind": "festival",
+   "city": "Portland",
+   "county": null,
+   "venue": "Richland Park",
+   "next": {
+    "start": "2027-05-06",
+    "end": "2027-05-08"
+   },
+   "last": null,
+   "website": "https://www.middletennesseestrawberryfestival.net/",
+   "rides": true,
+   "source": "https://www.middletennesseestrawberryfestival.net/schedule"
+  },
+  {
+   "name": "Morgan County Fair",
+   "kind": "county",
+   "city": "Lancing",
+   "county": "Morgan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/morgan-county-fair/"
+  },
+  {
+   "name": "Obion County Fair",
+   "kind": "county",
+   "city": "Union City",
+   "county": "Obion",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.obioncountyfair.net",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/obion-county-fair/"
+  },
+  {
+   "name": "Overton County Fair",
+   "kind": "county",
+   "city": "Livingston",
+   "county": "Overton",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.overtoncountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/overton-county-fair/"
+  },
+  {
+   "name": "Poke Sallet Festival",
+   "kind": "festival",
+   "city": "Whitleyville",
+   "county": "Jackson",
+   "venue": "Jackson County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://pokesallet.org/",
+   "rides": true,
+   "source": "https://pokesallet.org/poke-sallet-festival"
+  },
+  {
+   "name": "Polk County Fair",
+   "kind": "county",
+   "city": "Benton",
+   "county": "Polk",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.polkcountytnfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/polk-county-fair/"
+  },
+  {
+   "name": "Putnam County Fair",
+   "kind": "county",
+   "city": "Cookeville",
+   "county": "Putnam",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.putnamcountyfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/putnam-county-fair/"
+  },
+  {
+   "name": "Rhea County Fair",
+   "kind": "county",
+   "city": "Evensville",
+   "county": "Rhea",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.rheacountyfair.org",
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/rhea-county-fair/"
+  },
+  {
+   "name": "Robertson County Fair",
+   "kind": "county",
+   "city": "Springfield",
+   "county": "Robertson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-22",
+    "end": "2026-09-26"
+   },
+   "website": "https://www.robertsoncountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/robertson-county-fair/"
+  },
+  {
+   "name": "Scott County Fair",
+   "kind": "county",
+   "city": "Oneida",
+   "county": "Scott",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.scottcountytnfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/scott-county-fair/"
+  },
+  {
+   "name": "Sequatchie County Fair",
+   "kind": "county",
+   "city": "Dunlap",
+   "county": "Sequatchie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.sequatchiecountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/sequatchie-county-fair/"
+  },
+  {
+   "name": "Sevier County Fair",
+   "kind": "county",
+   "city": "Sevierville",
+   "county": "Sevier",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-01",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.seviercountyfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/sevier-county-fair/"
+  },
+  {
+   "name": "Smith County Fair",
+   "kind": "county",
+   "city": "Carthage",
+   "county": "Smith",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-29",
+    "end": "2026-07-04"
+   },
+   "website": "https://www.smithcountyfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/smith-county-fair/"
+  },
+  {
+   "name": "South Central Area Fair",
+   "kind": "regional",
+   "city": "Hohenwald",
+   "county": "Lewis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-15",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.scafair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/south-central-area-fair/"
+  },
+  {
+   "name": "Stewart County Fair",
+   "kind": "county",
+   "city": "Dover",
+   "county": "Stewart",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/stewart-county-fair/"
+  },
+  {
+   "name": "Tennessee Valley Fair",
+   "kind": "regional",
+   "city": "Knoxville",
+   "county": "Knox",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.tnvalleyfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/tennessee-valley-fair/"
+  },
+  {
+   "name": "The Nashville Fair",
+   "kind": "regional",
+   "city": "Nashville",
+   "county": null,
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-20"
+   },
+   "website": "https://www.nashfair.fun",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/the-nashville-fair/"
+  },
+  {
+   "name": "Trousdale County Fair",
+   "kind": "county",
+   "city": "Hartsville",
+   "county": "Trousdale",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.trousdalecountyfair.org",
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/trousdale-county-fair/"
+  },
+  {
+   "name": "Van Buren County Fair",
+   "kind": "county",
+   "city": "Spencer",
+   "county": "Van Buren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-12",
+    "end": "2026-10-17"
+   },
+   "website": "https://www.vanburentnfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/van-buren-county-fair/"
+  },
+  {
+   "name": "Warren County Fair",
+   "kind": "county",
+   "city": "McMinnville",
+   "county": "Warren",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-11",
+    "end": "2026-09-19"
+   },
+   "website": "https://www.warrencountyalfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/warren-county-fair/"
+  },
+  {
+   "name": "West Tennessee State Fair",
+   "kind": "state",
+   "city": "Henderson",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-15",
+    "end": "2026-10-24"
+   },
+   "website": "https://www.wtsfair.com",
+   "rides": null,
+   "source": "https://tennesseefairs.com/fairs/west-tennessee-state-fair/"
+  },
+  {
+   "name": "White County Fair",
+   "kind": "county",
+   "city": "Sparta",
+   "county": "White",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-28",
+    "end": "2026-09-05"
+   },
+   "website": "https://www.whitecountyagfair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/white-county-fair/"
+  },
+  {
+   "name": "Williamson County Fair",
+   "kind": "county",
+   "city": "Franklin",
+   "county": "Williamson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-15"
+   },
+   "website": "https://www.williamsoncountyfair.org",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/williamson-county-fair/"
+  },
+  {
+   "name": "Wilson County/Tennessee State Fair",
+   "kind": "state",
+   "city": "Lebanon",
+   "county": "Wilson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.wilsoncountytnstatefair.com",
+   "rides": true,
+   "source": "https://tennesseefairs.com/fairs/wilson-county-tennessee-state-fair/"
+  }
+ ]
+}

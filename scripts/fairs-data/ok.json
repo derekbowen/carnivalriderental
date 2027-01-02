@@ -1,0 +1,872 @@
+{
+ "state": "ok",
+ "sources": [
+  {
+   "url": "https://www.travelok.com/",
+   "what": "Oklahoma Tourism (TravelOK) county free fair and festival listings",
+   "count": 35
+  },
+  {
+   "url": "https://klaw.com/southwest-oklahoma-county-fairs/",
+   "what": "KLAW radio list of southwest Oklahoma county fairs, 2026",
+   "count": 12
+  },
+  {
+   "url": "https://oklahomaschoiceweekly.com/fairseason.html",
+   "what": "OCW 2026 fair guide and fair websites",
+   "count": 2
+  }
+ ],
+ "notes": "No statewide official list reachable (OSU Extension refuses automated visits). Many TravelOK listings print only an end date, so 2026 dates are null there; several counties (Adair, Alfalfa, Cherokee, Cimarron, Coal, Ellis, Dewey, LeFlore, Lincoln, Logan and others) not confirmed.",
+ "fairs": [
+  {
+   "name": "Caddo County Free Fair",
+   "kind": "county",
+   "city": "Anadarko",
+   "county": "Caddo",
+   "venue": "Caddo County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-26"
+   },
+   "website": "https://extension.okstate.edu/county/caddo",
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Carnegie Tri-County Free Fair",
+   "kind": "regional",
+   "city": "Carnegie",
+   "county": "Caddo",
+   "venue": "Carnegie Park",
+   "next": null,
+   "last": null,
+   "website": "https://carnegiefair.com/",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.15842"
+  },
+  {
+   "name": "Cotton County Free Fair",
+   "kind": "county",
+   "city": "Walters",
+   "county": "Cotton",
+   "venue": "Cotton County Fair & Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Woodward County Free Fair",
+   "kind": "county",
+   "city": "Woodward",
+   "county": "Woodward",
+   "venue": "Woodward County Event Center & Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://www.woodwardeventcenter.com/free-fair",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.16293"
+  },
+  {
+   "name": "Kay County Free Fair",
+   "kind": "county",
+   "city": "Blackwell",
+   "county": "Kay",
+   "venue": "Blackwell Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.16389"
+  },
+  {
+   "name": "Hughes County Free Fair",
+   "kind": "county",
+   "city": "Holdenville",
+   "county": "Hughes",
+   "venue": "Hughes County Expo Center",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.17265"
+  },
+  {
+   "name": "Payne County Free Fair",
+   "kind": "county",
+   "city": "Stillwater",
+   "county": "Payne",
+   "venue": "Payne County Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-08-24",
+    "end": "2026-08-30"
+   },
+   "website": "https://pcexpocenter.com/exhibitors/payne-county-free-fair/",
+   "rides": true,
+   "source": "https://oklahomaschoiceweekly.com/fairseason.html"
+  },
+  {
+   "name": "Okmulgee County Fair",
+   "kind": "county",
+   "city": "Okmulgee",
+   "county": "Okmulgee",
+   "venue": "Okmulgee County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.17783"
+  },
+  {
+   "name": "Beaver County Free Fair & Cow Chip Throwing Contest",
+   "kind": "county",
+   "city": "Beaver",
+   "county": "Beaver",
+   "venue": "Beaver County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://www.beavercountyfair.org/faircow-chip-schedule",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.17823"
+  },
+  {
+   "name": "Pontotoc County Free Fair",
+   "kind": "county",
+   "city": "Ada",
+   "county": "Pontotoc",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": "http://www.pontotoccountyfairada.com",
+   "rides": true,
+   "source": "http://pontotoccountyfairada.com"
+  },
+  {
+   "name": "Pottawatomie County Free Fair",
+   "kind": "county",
+   "city": "Shawnee",
+   "county": "Pottawatomie",
+   "venue": "Heart of Oklahoma Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-12"
+   },
+   "website": "http://www.freefair.org",
+   "rides": true,
+   "source": "http://www.freefair.org"
+  },
+  {
+   "name": "Choctaw County Free Fair",
+   "kind": "county",
+   "city": "Hugo",
+   "county": "Choctaw",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "http://oces.okstate.edu/choctaw",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.18125"
+  },
+  {
+   "name": "Mountain View Free Fair",
+   "kind": "regional",
+   "city": "Mountain View",
+   "county": "Kiowa",
+   "venue": "Tolbert Park",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.18136"
+  },
+  {
+   "name": "Canadian County Free Fair",
+   "kind": "county",
+   "city": "El Reno",
+   "county": "Canadian",
+   "venue": "Canadian County Expo & Event Center",
+   "next": null,
+   "last": null,
+   "website": "https://ccexpocenter.com/canadian-county-free-fair",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.18156"
+  },
+  {
+   "name": "Cleveland County Free Fair",
+   "kind": "county",
+   "city": "Norman",
+   "county": "Cleveland",
+   "venue": "Cleveland County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "http://www.clevelandcountyfair.org/101/County-Fair",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.18244"
+  },
+  {
+   "name": "Delaware County Free Fair",
+   "kind": "county",
+   "city": "Jay",
+   "county": "Delaware",
+   "venue": "Delaware County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.18378"
+  },
+  {
+   "name": "Custer County Free Fair",
+   "kind": "county",
+   "city": "Clinton",
+   "county": "Custer",
+   "venue": "Custer County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.18567"
+  },
+  {
+   "name": "Woods County Free Fair",
+   "kind": "county",
+   "city": "Alva",
+   "county": "Woods",
+   "venue": "Woods County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.18605"
+  },
+  {
+   "name": "Craig County Free Fair",
+   "kind": "county",
+   "city": "Vinita",
+   "county": "Craig",
+   "venue": "Craig County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://craigcountyfairgrounds.com/fair/",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.18610"
+  },
+  {
+   "name": "Harper County Fair",
+   "kind": "county",
+   "city": "Buffalo",
+   "county": "Harper",
+   "venue": "Harper County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.18634"
+  },
+  {
+   "name": "Rogers County Free Fair",
+   "kind": "county",
+   "city": "Claremore",
+   "county": "Rogers",
+   "venue": "Claremore Expo Center",
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-19"
+   },
+   "last": null,
+   "website": "http://www.rogerscountyfair.com",
+   "rides": true,
+   "source": "https://rogerscountyfair.com/"
+  },
+  {
+   "name": "Stephens County Free Fair",
+   "kind": "county",
+   "city": "Duncan",
+   "county": "Stephens",
+   "venue": "Stephens County Fair & Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-29"
+   },
+   "website": "https://stephenscountyfairandexpocenter.com",
+   "rides": true,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Osage County Free Fair",
+   "kind": "county",
+   "city": "Pawhuska",
+   "county": "Osage",
+   "venue": "Osage County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-14",
+    "end": "2026-09-19"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://oklahomaschoiceweekly.com/fairseason.html"
+  },
+  {
+   "name": "Kiowa County Free Fair",
+   "kind": "county",
+   "city": "Hobart",
+   "county": "Kiowa",
+   "venue": "Kiowa County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "McClain County Free Fair",
+   "kind": "county",
+   "city": "Purcell",
+   "county": "McClain",
+   "venue": "McClain County Expo Center",
+   "next": null,
+   "last": [
+    "2026-09-10",
+    "2026-09-12"
+   ],
+   "website": "https://www.mcclaincountyfair.com/home/mcclain-county-free-fair",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.19173"
+  },
+  {
+   "name": "Mayes County Fair",
+   "kind": "county",
+   "city": "Pryor",
+   "county": "Mayes",
+   "venue": "Mayes County Fairgrounds",
+   "next": {
+    "start": "2027-09-09",
+    "end": "2027-09-13"
+   },
+   "last": null,
+   "website": "http://www.mayescountyfair.com",
+   "rides": null,
+   "source": "https://mayescountyfair.com/"
+  },
+  {
+   "name": "Ottawa County Free Fair",
+   "kind": "county",
+   "city": "Miami",
+   "county": "Ottawa",
+   "venue": "Miami Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://extension.okstate.edu/county/ottawa",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.19195"
+  },
+  {
+   "name": "Pittsburg County Free Fair",
+   "kind": "county",
+   "city": "McAlester",
+   "county": "Pittsburg",
+   "venue": "Southeast Expo Center",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.19197"
+  },
+  {
+   "name": "Comanche County Free Fair",
+   "kind": "county",
+   "city": "Lawton",
+   "county": "Comanche",
+   "venue": "Comanche County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Tillman County Free Fair",
+   "kind": "county",
+   "city": "Frederick",
+   "county": "Tillman",
+   "venue": "Tillman County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Texas County Free Fair",
+   "kind": "county",
+   "city": "Guymon",
+   "county": "Texas",
+   "venue": "Texas County Fairgrounds",
+   "next": null,
+   "last": [
+    "2026-09-08",
+    "2026-09-12"
+   ],
+   "website": "https://www.texascountyfair.com/",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.19657"
+  },
+  {
+   "name": "Carter County Free Fair",
+   "kind": "county",
+   "city": "Ardmore",
+   "county": "Carter",
+   "venue": "Hardy Murphy Coliseum",
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-13"
+   },
+   "website": "https://cartercountyfair.com",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.21271"
+  },
+  {
+   "name": "Murray County Free Fair",
+   "kind": "county",
+   "city": "Sulphur",
+   "county": "Murray",
+   "venue": "Murray County Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-04"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.24246"
+  },
+  {
+   "name": "Pawnee County Free Fair",
+   "kind": "county",
+   "city": "Pawnee",
+   "county": "Pawnee",
+   "venue": "Pawnee County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.24908"
+  },
+  {
+   "name": "Atoka County Free Fair",
+   "kind": "county",
+   "city": "Atoka",
+   "county": "Atoka",
+   "venue": "Atoka County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.25515"
+  },
+  {
+   "name": "Nowata County Free Fair",
+   "kind": "county",
+   "city": "Nowata",
+   "county": "Nowata",
+   "venue": "Nowata County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.27176"
+  },
+  {
+   "name": "Pushmataha County Free Fair",
+   "kind": "county",
+   "city": "Antlers",
+   "county": "Pushmataha",
+   "venue": "Pushmataha County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.28545"
+  },
+  {
+   "name": "Garvin County Free Fair",
+   "kind": "county",
+   "city": "Pauls Valley",
+   "county": "Garvin",
+   "venue": "Garvin County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://extension.okstate.edu/garvin",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.28616"
+  },
+  {
+   "name": "Creek County Fall Free Fair",
+   "kind": "county",
+   "city": "Kellyville",
+   "county": "Creek",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": "https://creekcountyfairgrounds.com/fall-free-fair.php",
+   "rides": true,
+   "source": "https://creekcountyfairgrounds.com/fall-free-fair"
+  },
+  {
+   "name": "Jefferson County Free Fair",
+   "kind": "county",
+   "city": "Waurika",
+   "county": "Jefferson",
+   "venue": "Jefferson County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.36733"
+  },
+  {
+   "name": "Blaine County Fair",
+   "kind": "county",
+   "city": "Watonga",
+   "county": "Blaine",
+   "venue": "Blaine County Fairgrounds",
+   "next": null,
+   "last": null,
+   "website": "https://extension.okstate.edu/county/blaine/fairs-and-livestock-shows",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.36696"
+  },
+  {
+   "name": "Major County Free Fair",
+   "kind": "county",
+   "city": "Fairview",
+   "county": "Major",
+   "venue": "Major County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-07",
+    "end": "2026-09-12"
+   },
+   "website": "https://extension.okstate.edu/county/major/major-county-fair-and-shows.html",
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.32898"
+  },
+  {
+   "name": "McCurtain County Free Fair",
+   "kind": "county",
+   "city": "Idabel",
+   "county": "McCurtain",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-08",
+    "end": "2026-09-12"
+   },
+   "website": "https://www.mccurtaincountyfreefair.com/",
+   "rides": true,
+   "source": "https://www.mccurtaincountyfreefair.com/"
+  },
+  {
+   "name": "Hydro Free Fair",
+   "kind": "regional",
+   "city": "Hydro",
+   "county": "Caddo",
+   "venue": "City Park",
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-22"
+   },
+   "website": "https://www.hydrofair.org/",
+   "rides": true,
+   "source": "https://www.hydrofair.org/"
+  },
+  {
+   "name": "Tulsa County Free Fair",
+   "kind": "county",
+   "city": "Tulsa",
+   "county": "Tulsa",
+   "venue": "Tulsa Expo Square",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.travelok.com/listings/view.profile/id.20284"
+  },
+  {
+   "name": "Oklahoma County Free Fair",
+   "kind": "county",
+   "city": "Oklahoma City",
+   "county": "Oklahoma",
+   "venue": "Oklahoma State Fair Park",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.20552"
+  },
+  {
+   "name": "Grady County Free Fair",
+   "kind": "county",
+   "city": "Chickasha",
+   "county": "Grady",
+   "venue": "Grady County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": "https://www.gradycountyfairgrounds.com",
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Altus",
+   "county": "Jackson",
+   "venue": "Expo Center",
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Washita County Fair",
+   "kind": "county",
+   "city": "Cordell",
+   "county": "Washita",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Beckham County Free Fair",
+   "kind": "county",
+   "city": "Sayre",
+   "county": "Beckham",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Greer County Free Fair",
+   "kind": "county",
+   "city": "Mangum",
+   "county": "Greer",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Harmon County Free Fair",
+   "kind": "county",
+   "city": "Hollis",
+   "county": "Harmon",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://klaw.com/southwest-oklahoma-county-fairs/"
+  },
+  {
+   "name": "Sequoyah County Free Fair",
+   "kind": "county",
+   "city": "Sallisaw",
+   "county": "Sequoyah",
+   "venue": "Sequoyah County Fairgrounds",
+   "next": null,
+   "last": {
+    "start": "2026-09-09",
+    "end": "2026-09-12"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.kxmx.com/post/sequoyah-county-free-fair-set-for-september-9-12"
+  },
+  {
+   "name": "Washington County Free Fair",
+   "kind": "county",
+   "city": "Bartlesville",
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-12"
+   },
+   "website": "https://washingtoncountyok.gov/free-fair",
+   "rides": null,
+   "source": "https://washingtoncountyok.gov/free-fair"
+  },
+  {
+   "name": "Oklahoma State Fair",
+   "kind": "state",
+   "city": "Oklahoma City",
+   "county": "Oklahoma",
+   "venue": "Oklahoma State Fair Park",
+   "next": {
+    "start": "2027-09-16",
+    "end": "2027-09-26"
+   },
+   "last": {
+    "start": "2026-09-17",
+    "end": "2026-09-27"
+   },
+   "website": "https://okstatefair.com/",
+   "rides": true,
+   "source": "https://okstatefair.com/"
+  },
+  {
+   "name": "Tulsa State Fair",
+   "kind": "state",
+   "city": "Tulsa",
+   "county": "Tulsa",
+   "venue": "Tulsa Expo Square",
+   "next": null,
+   "last": {
+    "start": "2026-10-01",
+    "end": "2026-10-11"
+   },
+   "website": "https://www.tulsastatefair.com/",
+   "rides": true,
+   "source": "https://www.exposquare.com/events/2026/tulsa-state-fair-2026-10"
+  },
+  {
+   "name": "Comanche Nation Fair",
+   "kind": "festival",
+   "city": "Lawton",
+   "county": "Comanche",
+   "venue": "Comanche Nation Complex",
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+   },
+   "last": null,
+   "website": "https://www.comanchenationfair.com/",
+   "rides": true,
+   "source": "https://www.comanchenationfair.com/"
+  },
+  {
+   "name": "Oklahoma Czech Festival",
+   "kind": "festival",
+   "city": "Yukon",
+   "county": "Canadian",
+   "venue": null,
+   "next": {
+    "start": "2027-10-01",
+    "end": "2027-10-02"
+   },
+   "last": null,
+   "website": "https://www.czechfestivaloklahoma.com/",
+   "rides": true,
+   "source": "https://www.czechfestivaloklahoma.com/"
+  },
+  {
+   "name": "Prague Kolache Festival",
+   "kind": "festival",
+   "city": "Prague",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-05-01",
+    "end": "2027-05-01"
+   },
+   "last": null,
+   "website": "https://praguekolachefestival.com",
+   "rides": true,
+   "source": "https://praguekolachefestival.com/"
+  },
+  {
+   "name": "Magnolia Festival of Oklahoma",
+   "kind": "festival",
+   "city": "Durant",
+   "county": "Bryan",
+   "venue": "Choctaw Event Center",
+   "next": null,
+   "last": null,
+   "website": "https://www.durantchamber.org/events/magnoliafestival",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.18402"
+  },
+  {
+   "name": "Rush Springs Watermelon Festival & Rodeo",
+   "kind": "festival",
+   "city": "Rush Springs",
+   "county": "Grady",
+   "venue": "Jeff Davis Park",
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.17748"
+  },
+  {
+   "name": "Blackberry Festival",
+   "kind": "festival",
+   "city": "McLoud",
+   "county": "Pottawatomie",
+   "venue": "Veterans Memorial Park",
+   "next": null,
+   "last": null,
+   "website": "http://mcloudchamber.com/blackberry-festival.html",
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.19661"
+  },
+  {
+   "name": "Huckleberry Festival",
+   "kind": "festival",
+   "city": "Jay",
+   "county": "Delaware",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://www.travelok.com/listings/view.profile/id.18818"
+  }
+ ]
+}

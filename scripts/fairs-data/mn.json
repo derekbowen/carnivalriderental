@@ -1,0 +1,1482 @@
+{
+ "state": "mn",
+ "sources": [
+  {
+   "url": "https://www.mfcf.com/events",
+   "what": "Minnesota Federation of County Fairs event pages",
+   "count": 31
+  },
+  {
+   "url": "https://www.mnstatefair.org",
+   "what": "Fairs' and festivals' own websites",
+   "count": 65
+  }
+ ],
+ "notes": "Federation list is partial, so many dates come from fair sites; some sites refuse automated visits (Goodhue, Marshall, Rock, Swift, Washington, etc.) and have null dates. Festivals with a carnival are a sample.",
+ "fairs": [
+  {
+   "name": "Minnesota State Fair",
+   "kind": "state",
+   "city": "Saint Paul",
+   "county": "Ramsey",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-09-07"
+   },
+   "website": "https://www.mnstatefair.org",
+   "rides": true,
+   "source": "https://www.mnstatefair.org"
+  },
+  {
+   "name": "Aitkin County Fair",
+   "kind": "county",
+   "city": "Aitkin",
+   "county": "Aitkin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-11"
+   },
+   "website": "https://www.aitkinfair.com",
+   "rides": true,
+   "source": "https://www.aitkinfair.com"
+  },
+  {
+   "name": "Anoka County Fair",
+   "kind": "county",
+   "city": "Anoka",
+   "county": "Anoka",
+   "venue": null,
+   "next": {
+    "start": "2027-07-20",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.anokacountyfair.com",
+   "rides": true,
+   "source": "https://www.anokacountyfair.com"
+  },
+  {
+   "name": "Becker County Fair",
+   "kind": "county",
+   "city": "Detroit Lakes",
+   "county": "Becker",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": "https://beckercountyfair.com",
+   "rides": true,
+   "source": "https://beckercountyfair.com"
+  },
+  {
+   "name": "Beltrami County Fair",
+   "kind": "county",
+   "city": "Bemidji",
+   "county": "Beltrami",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://beltramicountyfair.org",
+   "rides": true,
+   "source": "https://beltramicountyfair.org"
+  },
+  {
+   "name": "Benton County Fair",
+   "kind": "county",
+   "city": "Sauk Rapids",
+   "county": "Benton",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "http://www.bentonfairmn.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/3000/benton-county-fair"
+  },
+  {
+   "name": "Big Stone County Fair",
+   "kind": "county",
+   "city": "Clinton",
+   "county": "Big Stone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": "https://www.bigstonecountyfair.com",
+   "rides": null,
+   "source": "https://www.bigstonecountyfair.com"
+  },
+  {
+   "name": "Blue Earth County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Blue Earth",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://blueearthcountyfair.org",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/3000/blue-earth-county-fair"
+  },
+  {
+   "name": "Brown County Free Fair",
+   "kind": "county",
+   "city": "New Ulm",
+   "county": "Brown",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "http://www.browncountyfreefair.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/3000/brown-county-free-fair"
+  },
+  {
+   "name": "Carlton County Fair",
+   "kind": "county",
+   "city": "Barnum",
+   "county": "Carlton",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": "http://carltoncountyfairmn.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2026/carlton-county-fair"
+  },
+  {
+   "name": "Carver County Fair",
+   "kind": "county",
+   "city": "Waconia",
+   "county": "Carver",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.carvercountyfair.com",
+   "rides": true,
+   "source": "https://www.carvercountyfair.com"
+  },
+  {
+   "name": "Cass County Fair",
+   "kind": "county",
+   "city": "Pine River",
+   "county": "Cass",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-27"
+   },
+   "website": "https://www.thecasscountyfairmn.org",
+   "rides": null,
+   "source": "https://www.thecasscountyfairmn.org"
+  },
+  {
+   "name": "Chippewa County Fair",
+   "kind": "county",
+   "city": "Montevideo",
+   "county": "Chippewa",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-02"
+   },
+   "website": "https://www.chippewacofairmn.com",
+   "rides": true,
+   "source": "https://irp.cdn-website.com/806bed78/files/uploaded/Fair+Schedule+2026+final+ENGLISH.pdf"
+  },
+  {
+   "name": "Chisago County Fair",
+   "kind": "county",
+   "city": "Rush City",
+   "county": "Chisago",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://www.chisagocountyfair.org",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/3000/chisago-county-fair"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Barnesville",
+   "county": "Clay",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-09",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.mnclaycountyfair.com",
+   "rides": true,
+   "source": "http://www.mnclaycountyfair.com"
+  },
+  {
+   "name": "Clearwater County Fair",
+   "kind": "county",
+   "city": "Bagley",
+   "county": "Clearwater",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://clearwatercountyfair.net",
+   "rides": true,
+   "source": "https://clearwatercountyfair.net"
+  },
+  {
+   "name": "Cottonwood County Fair",
+   "kind": "county",
+   "city": "Windom",
+   "county": "Cottonwood",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.cottonwoodcountyfair.org",
+   "rides": null,
+   "source": "http://www.cottonwoodcountyfair.org"
+  },
+  {
+   "name": "Crow Wing County Fair",
+   "kind": "county",
+   "city": "Brainerd",
+   "county": "Crow Wing",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.crowwingcountyfair.com",
+   "rides": true,
+   "source": "https://www.crowwingcountyfair.com"
+  },
+  {
+   "name": "Dakota County Fair",
+   "kind": "county",
+   "city": "Farmington",
+   "county": "Dakota",
+   "venue": null,
+   "next": {
+    "start": "2027-08-09",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-16"
+   },
+   "website": "https://www.dakotacountyfair.org",
+   "rides": true,
+   "source": "https://www.dakotacountyfair.org"
+  },
+  {
+   "name": "Dodge County Free Fair",
+   "kind": "county",
+   "city": "Kasson",
+   "county": "Dodge",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://dodgecountyfreefair.com",
+   "rides": true,
+   "source": "https://dodgecountyfreefair.com"
+  },
+  {
+   "name": "Douglas County Fair",
+   "kind": "county",
+   "city": "Alexandria",
+   "county": "Douglas",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": "https://dcmnfair.com",
+   "rides": null,
+   "source": "https://dcmnfair.com"
+  },
+  {
+   "name": "Faribault County Fair",
+   "kind": "county",
+   "city": "Blue Earth",
+   "county": "Faribault",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": "http://faribaultcountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/3000/faribault-county-fair"
+  },
+  {
+   "name": "Fillmore County Fair",
+   "kind": "county",
+   "city": "Preston",
+   "county": "Fillmore",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/fillmore-county-fair"
+  },
+  {
+   "name": "Freeborn County Fair",
+   "kind": "county",
+   "city": "Albert Lea",
+   "county": "Freeborn",
+   "venue": null,
+   "next": {
+    "start": "2027-08-03",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "http://www.freeborncountymn.gov/490/Freeborn-County-Fair",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/freeborn-county-fair"
+  },
+  {
+   "name": "Goodhue County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Goodhue",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://goodhuecountyfair.com",
+   "rides": null,
+   "source": "https://goodhuecountyfair.com"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": "Herman",
+   "county": "Grant",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.grantcountyfairmn.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/grant-county-fair"
+  },
+  {
+   "name": "Hennepin County Fair",
+   "kind": "county",
+   "city": "Corcoran",
+   "county": "Hennepin",
+   "venue": null,
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-19"
+   },
+   "last": null,
+   "website": "https://hennepincountyfair.com",
+   "rides": true,
+   "source": "https://hennepincountyfair.com"
+  },
+  {
+   "name": "Houston County Fair",
+   "kind": "county",
+   "city": "Caledonia",
+   "county": "Houston",
+   "venue": null,
+   "next": {
+    "start": "2027-08-18",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "https://houstoncountyfair.com",
+   "rides": true,
+   "source": "https://houstoncountyfair.com"
+  },
+  {
+   "name": "Hubbard County Fair",
+   "kind": "county",
+   "city": "Park Rapids",
+   "county": "Hubbard",
+   "venue": null,
+   "next": {
+    "start": "2027-07-13",
+    "end": "2027-07-17"
+   },
+   "last": null,
+   "website": "https://www.hubbardcountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/hubbard-county-fair---park-rapids"
+  },
+  {
+   "name": "Isanti County Fair",
+   "kind": "county",
+   "city": "Cambridge",
+   "county": "Isanti",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://isanticountyfair.com",
+   "rides": true,
+   "source": "https://isanticountyfair.com"
+  },
+  {
+   "name": "Itasca County Fair",
+   "kind": "county",
+   "city": "Grand Rapids",
+   "county": "Itasca",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://itascacountyfair.org",
+   "rides": null,
+   "source": "https://itascacountyfair.org"
+  },
+  {
+   "name": "Jackson County Fair",
+   "kind": "county",
+   "city": "Jackson",
+   "county": "Jackson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-28",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.jacksoncountyfairmn.com",
+   "rides": true,
+   "source": "https://www.jacksoncountyfairmn.com"
+  },
+  {
+   "name": "Kanabec County Fair",
+   "kind": "county",
+   "city": "Mora",
+   "county": "Kanabec",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "http://kanabecfair.com",
+   "rides": true,
+   "source": "http://kanabecfair.com"
+  },
+  {
+   "name": "Kandiyohi County Fair",
+   "kind": "county",
+   "city": "Willmar",
+   "county": "Kandiyohi",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "http://www.kandifair.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/kandiyohi-county-fair"
+  },
+  {
+   "name": "Kittson County Fair",
+   "kind": "county",
+   "city": "Hallock",
+   "county": "Kittson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://kittsoncountyfair.org",
+   "rides": true,
+   "source": "https://kittsoncountyfair.org"
+  },
+  {
+   "name": "Koochiching County Fair",
+   "kind": "county",
+   "city": "Northome",
+   "county": "Koochiching",
+   "venue": null,
+   "next": {
+    "start": "2027-08-13",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "https://koochichingcountyfair.org",
+   "rides": null,
+   "source": "https://koochichingcountyfair.org"
+  },
+  {
+   "name": "Lac qui Parle County Fair",
+   "kind": "county",
+   "city": "Madison",
+   "county": "Lac qui Parle",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   "website": "https://lqpfair.com",
+   "rides": true,
+   "source": "https://lqpfair.com"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Two Harbors",
+   "county": "Lake",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "http://www.thelakecountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/lake-county-fair"
+  },
+  {
+   "name": "Lake of the Woods County Fair",
+   "kind": "county",
+   "city": "Baudette",
+   "county": "Lake of the Woods",
+   "venue": null,
+   "next": {
+    "start": "2027-06-24",
+    "end": "2027-06-27"
+   },
+   "last": null,
+   "website": "http://lotwfair.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/lake-of-the-woods-county-fair"
+  },
+  {
+   "name": "Le Sueur County Fair",
+   "kind": "county",
+   "city": "Le Center",
+   "county": "Le Sueur",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://lesueurcountyfair.org",
+   "rides": true,
+   "source": "https://lesueurcountyfair.org"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Tyler",
+   "county": "Lincoln",
+   "venue": null,
+   "next": {
+    "start": "2027-07-29",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "http://www.lincolncountyfairmn.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/lincoln-county-fair"
+  },
+  {
+   "name": "Lyon County Fair",
+   "kind": "county",
+   "city": "Marshall",
+   "county": "Lyon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://lyoncountyfairmn.com",
+   "rides": true,
+   "source": "https://lyoncountyfairmn.com"
+  },
+  {
+   "name": "McLeod County Fair",
+   "kind": "county",
+   "city": "Hutchinson",
+   "county": "McLeod",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "https://www.mcleodcountyfair.com",
+   "rides": true,
+   "source": "https://www.mcleodcountyfair.com"
+  },
+  {
+   "name": "Mahnomen County Fair",
+   "kind": "county",
+   "city": "Mahnomen",
+   "county": "Mahnomen",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.mahnomenmncountyfair.org",
+   "rides": true,
+   "source": "https://www.mahnomenmncountyfair.org"
+  },
+  {
+   "name": "Marshall County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Marshall",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.marshallcountyfair.org",
+   "rides": null,
+   "source": "https://www.marshallcountyfair.org"
+  },
+  {
+   "name": "Martin County Fair",
+   "kind": "county",
+   "city": "Fairmont",
+   "county": "Martin",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-22"
+   },
+   "last": null,
+   "website": "https://martincountyfairmn.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/martin-county-fair"
+  },
+  {
+   "name": "Meeker County Fair",
+   "kind": "county",
+   "city": "Litchfield",
+   "county": "Meeker",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://www.meekerfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/meeker-county-fair"
+  },
+  {
+   "name": "Mille Lacs County Fair",
+   "kind": "county",
+   "city": "Princeton",
+   "county": "Mille Lacs",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.millelacscountyfair.com",
+   "rides": true,
+   "source": "https://www.millelacscountyfair.com"
+  },
+  {
+   "name": "Morrison County Fair (Little Falls)",
+   "kind": "county",
+   "city": "Little Falls",
+   "county": "Morrison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "http://morrisonfair.com",
+   "rides": true,
+   "source": "http://morrisonfair.com"
+  },
+  {
+   "name": "Morrison County Fair (Motley)",
+   "kind": "regional",
+   "city": "Motley",
+   "county": "Morrison",
+   "venue": null,
+   "next": {
+    "start": "2027-06-10",
+    "end": "2027-06-13"
+   },
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mfcf.com/events/3000/morrison-county-fair2"
+  },
+  {
+   "name": "Mower County Free Fair",
+   "kind": "county",
+   "city": "Austin",
+   "county": "Mower",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-15"
+   },
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": "https://www.mowercountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2026/mower-county-free-fair"
+  },
+  {
+   "name": "Murray County Fair",
+   "kind": "county",
+   "city": "Slayton",
+   "county": "Murray",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://murraycountyfair.com",
+   "rides": true,
+   "source": "https://murraycountyfair.com"
+  },
+  {
+   "name": "Nicollet County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Nicollet",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-15"
+   },
+   "last": null,
+   "website": "http://www.nicolletcountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/nicollet-county-fair"
+  },
+  {
+   "name": "Nobles County Fair",
+   "kind": "county",
+   "city": "Worthington",
+   "county": "Nobles",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://noblesmnfair.my.canva.site",
+   "rides": null,
+   "source": "https://noblesmnfair.my.canva.site"
+  },
+  {
+   "name": "Norman County Fair",
+   "kind": "county",
+   "city": "Ada",
+   "county": "Norman",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://normancountyfair.com",
+   "rides": true,
+   "source": "https://normancountyfair.com"
+  },
+  {
+   "name": "Olmsted County Fair",
+   "kind": "county",
+   "city": "Rochester",
+   "county": "Olmsted",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://www.olmstedcountyfair.com",
+   "rides": true,
+   "source": "https://www.olmstedcountyfair.com"
+  },
+  {
+   "name": "East Otter Tail County Fair",
+   "kind": "county",
+   "city": "Perham",
+   "county": "Otter Tail",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-26"
+   },
+   "website": "https://www.eotcountyfair.org",
+   "rides": true,
+   "source": "https://www.eotcountyfair.org"
+  },
+  {
+   "name": "West Otter Tail County Fair",
+   "kind": "county",
+   "city": "Fergus Falls",
+   "county": "Otter Tail",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "http://www.wotcountyfair.com",
+   "rides": true,
+   "source": "http://www.wotcountyfair.com"
+  },
+  {
+   "name": "Pennington County Fair",
+   "kind": "county",
+   "city": "Thief River Falls",
+   "county": "Pennington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://penningtoncountyfair.org",
+   "rides": true,
+   "source": "https://penningtoncountyfair.org"
+  },
+  {
+   "name": "Pine County Fair",
+   "kind": "county",
+   "city": "Pine City",
+   "county": "Pine",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://www.pinecountyfair.com",
+   "rides": true,
+   "source": "https://www.pinecountyfair.com"
+  },
+  {
+   "name": "Pipestone County Fair",
+   "kind": "county",
+   "city": "Pipestone",
+   "county": "Pipestone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.pipestonecountyfair.com",
+   "rides": true,
+   "source": "https://www.pipestonecountyfair.com"
+  },
+  {
+   "name": "Polk County Fair",
+   "kind": "county",
+   "city": "Fertile",
+   "county": "Polk",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.polkcountyfairfertilemn.com",
+   "rides": true,
+   "source": "https://www.polkcountyfairfertilemn.com"
+  },
+  {
+   "name": "Pope County Fair",
+   "kind": "county",
+   "city": "Glenwood",
+   "county": "Pope",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": "https://www.popecountyfair.org",
+   "rides": true,
+   "source": "https://www.popecountyfair.org"
+  },
+  {
+   "name": "Ramsey County Fair",
+   "kind": "county",
+   "city": "Maplewood",
+   "county": "Ramsey",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "https://www.ramseycountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/3000/ramsey-county-fair"
+  },
+  {
+   "name": "Red Lake County Fair",
+   "kind": "county",
+   "city": "Oklee",
+   "county": "Red Lake",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": null,
+   "rides": null,
+   "source": "https://www.mfcf.com/events/3000/red-lake-county-fair"
+  },
+  {
+   "name": "Redwood County Fair",
+   "kind": "county",
+   "city": "Redwood Falls",
+   "county": "Redwood",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "http://www.redwoodcountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/redwood-co-fair"
+  },
+  {
+   "name": "Renville County Fair",
+   "kind": "county",
+   "city": "Bird Island",
+   "county": "Renville",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-13"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-14"
+   },
+   "website": "https://renvillecountyfair.org",
+   "rides": null,
+   "source": "https://renvillecountyfair.org"
+  },
+  {
+   "name": "Rice County Fair",
+   "kind": "county",
+   "city": "Faribault",
+   "county": "Rice",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": null,
+   "website": "https://ricecountyfair.net",
+   "rides": true,
+   "source": "https://ricecountyfair.net"
+  },
+  {
+   "name": "Rock County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Rock",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://rockcountyfair.org",
+   "rides": null,
+   "source": "https://rockcountyfair.org"
+  },
+  {
+   "name": "Roseau County Fair",
+   "kind": "county",
+   "city": "Roseau",
+   "county": "Roseau",
+   "venue": null,
+   "next": {
+    "start": "2027-07-18",
+    "end": "2027-07-23"
+   },
+   "last": null,
+   "website": "https://roseaucountyfair.com",
+   "rides": true,
+   "source": "https://roseaucountyfair.com"
+  },
+  {
+   "name": "Scott County Fair",
+   "kind": "county",
+   "city": "Jordan",
+   "county": "Scott",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://scottcountyfair.org",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2026/scott-county-fair"
+  },
+  {
+   "name": "Sherburne County Fair",
+   "kind": "county",
+   "city": "Elk River",
+   "county": "Sherburne",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": null,
+   "website": "https://www.sherburnecountyfair.org",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/sherburne-county-fair"
+  },
+  {
+   "name": "Sibley County Fair",
+   "kind": "county",
+   "city": "Arlington",
+   "county": "Sibley",
+   "venue": null,
+   "next": {
+    "start": "2027-08-04",
+    "end": "2027-08-08"
+   },
+   "last": null,
+   "website": "https://www.sibleycountyfair.com",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/sibley-county-fair"
+  },
+  {
+   "name": "South St. Louis County Fair",
+   "kind": "county",
+   "city": "Proctor",
+   "county": "St. Louis",
+   "venue": null,
+   "next": {
+    "start": "2027-07-08",
+    "end": "2027-07-11"
+   },
+   "last": null,
+   "website": "http://proctorduluthfair.org",
+   "rides": null,
+   "source": "https://www.mfcf.com/events/2027/south-saint-louis-county-fair---proctor"
+  },
+  {
+   "name": "Southwest St. Louis County Fair",
+   "kind": "county",
+   "city": "Floodwood",
+   "county": "St. Louis",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   "website": "http://swstlouiscountyfair.com",
+   "rides": null,
+   "source": "http://swstlouiscountyfair.com"
+  },
+  {
+   "name": "Stearns County Fair",
+   "kind": "county",
+   "city": "Sauk Centre",
+   "county": "Stearns",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://stearnscountyfair.com",
+   "rides": true,
+   "source": "https://stearnscountyfair.com"
+  },
+  {
+   "name": "Steele County Free Fair",
+   "kind": "county",
+   "city": "Owatonna",
+   "county": "Steele",
+   "venue": null,
+   "next": {
+    "start": "2027-08-17",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-23"
+   },
+   "website": "https://www.scff.org",
+   "rides": true,
+   "source": "https://www.scff.org"
+  },
+  {
+   "name": "Stevens County Fair",
+   "kind": "county",
+   "city": "Morris",
+   "county": "Stevens",
+   "venue": null,
+   "next": {
+    "start": "2027-08-10",
+    "end": "2027-08-15"
+   },
+   "last": null,
+   "website": "http://www.stevenscountyfair.org",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/stevens-county-fair"
+  },
+  {
+   "name": "Swift County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Swift",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://www.swiftcountyfair.org",
+   "rides": null,
+   "source": "https://www.swiftcountyfair.org"
+  },
+  {
+   "name": "Todd County Fair",
+   "kind": "county",
+   "city": "Long Prairie",
+   "county": "Todd",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-25",
+    "end": "2026-06-28"
+   },
+   "website": "https://www.toddcountyfairmn.com",
+   "rides": true,
+   "source": "https://www.toddcountyfairmn.com"
+  },
+  {
+   "name": "Traverse County Fair",
+   "kind": "county",
+   "city": "Wheaton",
+   "county": "Traverse",
+   "venue": null,
+   "next": {
+    "start": "2027-08-26",
+    "end": "2027-08-29"
+   },
+   "last": null,
+   "website": "https://traversecountyfair.com",
+   "rides": true,
+   "source": "https://traversecountyfair.com"
+  },
+  {
+   "name": "Wabasha County Fair",
+   "kind": "county",
+   "city": "Wabasha",
+   "county": "Wabasha",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "http://www.wabashacountyfair.org",
+   "rides": null,
+   "source": "http://www.wabashacountyfair.org"
+  },
+  {
+   "name": "Wadena County Fair",
+   "kind": "county",
+   "city": "Wadena",
+   "county": "Wadena",
+   "venue": null,
+   "next": {
+    "start": "2027-06-17",
+    "end": "2027-06-20"
+   },
+   "last": {
+    "start": "2026-06-18",
+    "end": "2026-06-21"
+   },
+   "website": "https://www.wadenacountyfairmn.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/wadena-county-fair"
+  },
+  {
+   "name": "Waseca County Free Fair",
+   "kind": "county",
+   "city": "Waseca",
+   "county": "Waseca",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "http://www.wasecacountyfreefair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/waseca-county-free-fair"
+  },
+  {
+   "name": "Washington County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Washington",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://washingtoncountyfair.org",
+   "rides": null,
+   "source": "https://washingtoncountyfair.org"
+  },
+  {
+   "name": "Watonwan County Fair",
+   "kind": "county",
+   "city": "Saint James",
+   "county": "Watonwan",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "http://www.watonwancountyfair.com",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/fair/district-2"
+  },
+  {
+   "name": "Wilkin County Fair",
+   "kind": "county",
+   "city": "Breckenridge",
+   "county": "Wilkin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-15"
+   },
+   "website": "https://wilkincountyfair.org",
+   "rides": null,
+   "source": "https://wilkincountyfair.org"
+  },
+  {
+   "name": "Winona County Fair",
+   "kind": "county",
+   "city": "Saint Charles",
+   "county": "Winona",
+   "venue": null,
+   "next": {
+    "start": "2027-07-07",
+    "end": "2027-07-11"
+   },
+   "last": {
+    "start": "2026-07-08",
+    "end": "2026-07-12"
+   },
+   "website": "https://winonacountyfair.com",
+   "rides": true,
+   "source": "https://winonacountyfair.com"
+  },
+  {
+   "name": "Wright County Fair",
+   "kind": "county",
+   "city": "Buffalo",
+   "county": "Wright",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-26"
+   },
+   "website": "http://www.wrightcountyfair.org",
+   "rides": true,
+   "source": "https://www.mfcf.com/events/2027/wright-county-fair"
+  },
+  {
+   "name": "Yellow Medicine County Fair",
+   "kind": "county",
+   "city": "Canby",
+   "county": "Yellow Medicine",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": null,
+   "website": "https://www.ymcfair.org",
+   "rides": null,
+   "source": "https://www.ymcfair.org"
+  },
+  {
+   "name": "Cannon Valley Fair",
+   "kind": "regional",
+   "city": "Cannon Falls",
+   "county": "Goodhue",
+   "venue": null,
+   "next": {
+    "start": "2027-07-01",
+    "end": "2027-07-04"
+   },
+   "last": null,
+   "website": "https://cannonvalleyfair.org",
+   "rides": null,
+   "source": "https://cannonvalleyfair.org"
+  },
+  {
+   "name": "Corn and Clover Carnival",
+   "kind": "festival",
+   "city": "Hinckley",
+   "county": "Pine",
+   "venue": null,
+   "next": {
+    "start": "2027-07-09",
+    "end": "2027-07-10"
+   },
+   "last": null,
+   "website": null,
+   "rides": true,
+   "source": "https://hinckleychamber.com/corn-and-clover"
+  },
+  {
+   "name": "Woodbury Days",
+   "kind": "festival",
+   "city": "Woodbury",
+   "county": "Washington",
+   "venue": null,
+   "next": {
+    "start": "2027-08-27",
+    "end": "2027-08-29"
+   },
+   "last": null,
+   "website": "https://woodburydays.org",
+   "rides": true,
+   "source": "https://woodburydays.org"
+  },
+  {
+   "name": "Canadian Days",
+   "kind": "festival",
+   "city": "Little Canada",
+   "county": "Ramsey",
+   "venue": null,
+   "next": {
+    "start": "2027-07-30",
+    "end": "2027-08-01"
+   },
+   "last": null,
+   "website": "https://littlecanada.gov/Faq.aspx?QID=117",
+   "rides": true,
+   "source": "https://littlecanada.gov/Faq.aspx?QID=117"
+  },
+  {
+   "name": "Rivertown Days",
+   "kind": "festival",
+   "city": "Hastings",
+   "county": "Dakota",
+   "venue": null,
+   "next": {
+    "start": "2027-07-16",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-19"
+   },
+   "website": "https://rivertowndaysmn.com",
+   "rides": true,
+   "source": "https://rivertowndaysmn.com"
+  },
+  {
+   "name": "James J. Hill Days",
+   "kind": "festival",
+   "city": "Wayzata",
+   "county": "Hennepin",
+   "venue": null,
+   "next": {
+    "start": "2027-09-10",
+    "end": "2027-09-12"
+   },
+   "last": null,
+   "website": "https://jamesjhilldays.wayzatachamber.com",
+   "rides": true,
+   "source": "https://jamesjhilldays.wayzatachamber.com"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "state": "sd",
+ "sources": [
+  {
+   "url": "https://sdstatefair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://browncountysdfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://siouxempirefair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://centralstatesfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://turnercountyfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://claycountyfair.net",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://www.mitchellnow.com",
+   "what": "local news",
+   "count": 1
+  },
+  {
+   "url": "https://oahedays.com",
+   "what": "festival website",
+   "count": 1
+  }
+ ],
+ "notes": "SDSU Extension refused automated visits, so county coverage is partial. Fairs named only in 2021-2022 trade-press schedules are left out as unconfirmed. Achievement Days not called a fair are left out.",
+ "fairs": [
+  {
+   "name": "South Dakota State Fair",
+   "kind": "state",
+   "city": "Huron",
+   "county": "Beadle",
+   "venue": null,
+   "next": {
+    "start": "2027-09-01",
+    "end": "2027-09-06"
+   },
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-07"
+   },
+   "website": "https://sdstatefair.com",
+   "rides": null,
+   "source": "https://sdstatefair.com"
+  },
+  {
+   "name": "Brown County Fair",
+   "kind": "county",
+   "city": "Aberdeen",
+   "county": "Brown",
+   "venue": null,
+   "next": {
+    "start": "2027-08-16",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-10",
+    "end": "2026-08-16"
+   },
+   "website": "https://browncountysdfair.com",
+   "rides": true,
+   "source": "https://browncountysdfair.com"
+  },
+  {
+   "name": "Sioux Empire Fair",
+   "kind": "regional",
+   "city": "Sioux Falls",
+   "county": "Minnehaha",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://siouxempirefair.com",
+   "rides": true,
+   "source": "https://siouxempirefair.com"
+  },
+  {
+   "name": "Central States Fair",
+   "kind": "regional",
+   "city": "Rapid City",
+   "county": "Pennington",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-21",
+    "end": "2026-08-29"
+   },
+   "website": "https://centralstatesfair.com",
+   "rides": null,
+   "source": "https://centralstatesfair.com"
+  },
+  {
+   "name": "Turner County Fair",
+   "kind": "county",
+   "city": "Parker",
+   "county": "Turner",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-17",
+    "end": "2026-08-20"
+   },
+   "website": "https://turnercountyfair.com",
+   "rides": true,
+   "source": "https://turnercountyfair.com"
+  },
+  {
+   "name": "Clay County Fair",
+   "kind": "county",
+   "city": "Vermillion",
+   "county": "Clay",
+   "venue": null,
+   "next": {
+    "start": "2027-08-11",
+    "end": "2027-08-14"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": "https://claycountyfair.net",
+   "rides": null,
+   "source": "https://claycountyfair.net"
+  },
+  {
+   "name": "Corn Palace Festival",
+   "kind": "festival",
+   "city": "Mitchell",
+   "county": "Davison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-26",
+    "end": "2026-08-30"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.mitchellnow.com/news/236632-what-to-know-before-the-2026-corn-palace-festival-begins"
+  },
+  {
+   "name": "Oahe Days",
+   "kind": "festival",
+   "city": "Pierre",
+   "county": "Hughes",
+   "venue": null,
+   "next": {
+    "start": "2027-06-18",
+    "end": "2027-06-19"
+   },
+   "last": null,
+   "website": "https://oahedays.com",
+   "rides": true,
+   "source": "https://oahedays.com"
+  }
+ ]
+}

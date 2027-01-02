@@ -1,0 +1,762 @@
+{
+ "state": "mt",
+ "sources": [
+  {
+   "url": "https://www.rmaf.net/events/",
+   "what": "Rocky Mountain Association of Fairs event pages",
+   "count": 20
+  },
+  {
+   "url": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html",
+   "what": "Montana State University Extension 2026 4-H fair dates by town",
+   "count": 20
+  },
+  {
+   "url": "https://news.mt.gov/",
+   "what": "Governor news release listing county fairs (names and towns)",
+   "count": 0
+  },
+  {
+   "url": "https://www.cascadecountymt.gov",
+   "what": "county page",
+   "count": 1
+  },
+  {
+   "url": "https://cmtfair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://chocofair.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://townsendfairgrounds.com",
+   "what": "fair website",
+   "count": 1
+  },
+  {
+   "url": "https://visitmt.com",
+   "what": "state tourism event page",
+   "count": 1
+  }
+ ],
+ "notes": "2026 dates marked from MSU are the 4-H fair dates for that town and may be shorter or longer than the public fair; names and towns checked against a 2025 state news release. No Teton, Stillwater or Meagher fair confirmed.",
+ "fairs": [
+  {
+   "name": "Montana State Fair",
+   "kind": "state",
+   "city": "Great Falls",
+   "county": "Cascade",
+   "venue": null,
+   "next": {
+    "start": "2027-07-30",
+    "end": "2027-08-07"
+   },
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": "https://goexpopark.com",
+   "rides": true,
+   "source": "https://www.cascadecountymt.gov/213/2027-MONTANA-STATE-FAIR"
+  },
+  {
+   "name": "MontanaFair",
+   "kind": "regional",
+   "city": "Billings",
+   "county": "Yellowstone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-15"
+   },
+   "website": "https://montanafair.com",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Northwest Montana Fair",
+   "kind": "regional",
+   "city": "Kalispell",
+   "county": "Flathead",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-16"
+   },
+   "website": "https://nwmtfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/northwest-montana-fair"
+  },
+  {
+   "name": "Western Montana Fair",
+   "kind": "regional",
+   "city": "Missoula",
+   "county": "Missoula",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://missoulafairgrounds.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/western-montana-fair"
+  },
+  {
+   "name": "Central Montana Fair",
+   "kind": "regional",
+   "city": "Lewistown",
+   "county": "Fergus",
+   "venue": null,
+   "next": {
+    "start": "2027-07-28",
+    "end": "2027-07-31"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": "https://cmtfair.com",
+   "rides": true,
+   "source": "https://cmtfair.com"
+  },
+  {
+   "name": "Eastern Montana Fair",
+   "kind": "regional",
+   "city": "Miles City",
+   "county": "Custer",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-22"
+   },
+   "website": "https://custercountymt.gov/custer-county-montana/eastern-montana-fair/",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/eastern-montana-fair"
+  },
+  {
+   "name": "Northeast Montana Fair",
+   "kind": "regional",
+   "city": "Glasgow",
+   "county": "Valley",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": "https://northeastmontanafair.com",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Great Northern Fair",
+   "kind": "regional",
+   "city": "Havre",
+   "county": "Hill",
+   "venue": null,
+   "next": {
+    "start": "2027-07-14",
+    "end": "2027-07-18"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-19"
+   },
+   "website": "https://greatnorthernfair.net",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/great-northern-fair"
+  },
+  {
+   "name": "Marias Fair",
+   "kind": "regional",
+   "city": "Shelby",
+   "county": "Toole",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-18"
+   },
+   "website": "https://mariasfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/marias-fair"
+  },
+  {
+   "name": "Big Sky Country State Fair",
+   "kind": "county",
+   "city": "Bozeman",
+   "county": "Gallatin",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-25"
+   },
+   "last": {
+    "start": "2026-07-10",
+    "end": "2026-07-19"
+   },
+   "website": "https://406statefair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/big-sky-country-state-fair"
+  },
+  {
+   "name": "Sheridan County Fair",
+   "kind": "county",
+   "city": "Plentywood",
+   "county": "Sheridan",
+   "venue": null,
+   "next": {
+    "start": "2027-07-15",
+    "end": "2027-07-17"
+   },
+   "last": {
+    "start": "2026-07-16",
+    "end": "2026-07-18"
+   },
+   "website": "https://sheridancountymt.gov/fair",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/sheridan-county-fair-montana"
+  },
+  {
+   "name": "Carbon County Fair",
+   "kind": "county",
+   "city": "Red Lodge",
+   "county": "Carbon",
+   "venue": null,
+   "next": {
+    "start": "2027-07-19",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://carbonmt.gov/fairgrounds/",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/carbon-county-fair"
+  },
+  {
+   "name": "Rosebud-Treasure County Fair",
+   "kind": "county",
+   "city": "Forsyth",
+   "county": "Rosebud",
+   "venue": null,
+   "next": {
+    "start": "2027-07-21",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-15",
+    "end": "2026-07-18"
+   },
+   "website": "https://rosebudcountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/rosebudtreasure-county-fair"
+  },
+  {
+   "name": "Daniels County Fair",
+   "kind": "county",
+   "city": "Scobey",
+   "county": "Daniels",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-22",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": true,
+   "source": "https://www.rmaf.net/events/2027/daniels-county-fair"
+  },
+  {
+   "name": "Dawson County Fair",
+   "kind": "county",
+   "city": "Glendive",
+   "county": "Dawson",
+   "venue": null,
+   "next": {
+    "start": "2027-07-22",
+    "end": "2027-07-24"
+   },
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-25"
+   },
+   "website": "https://dawsonfair.com",
+   "rides": true,
+   "source": "https://www.rmaf.net/events/2027/dawson-county-fair"
+  },
+  {
+   "name": "Roosevelt County Fair",
+   "kind": "county",
+   "city": "Culbertson",
+   "county": "Roosevelt",
+   "venue": null,
+   "next": {
+    "start": "2027-07-26",
+    "end": "2027-07-30"
+   },
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-07"
+   },
+   "website": "https://rooseveltcountyfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2027/roosevelt-county-fair"
+  },
+  {
+   "name": "Chouteau County Fair",
+   "kind": "county",
+   "city": "Fort Benton",
+   "county": "Chouteau",
+   "venue": null,
+   "next": {
+    "start": "2027-08-19",
+    "end": "2027-08-22"
+   },
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://chocofair.com",
+   "rides": null,
+   "source": "https://chocofair.com"
+  },
+  {
+   "name": "Broadwater County Fair",
+   "kind": "county",
+   "city": "Townsend",
+   "county": "Broadwater",
+   "venue": null,
+   "next": {
+    "start": "2027-08-05",
+    "end": "2027-08-08"
+   },
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://townsendfairgrounds.com",
+   "rides": null,
+   "source": "https://townsendfairgrounds.com"
+  },
+  {
+   "name": "Beaverhead County Fair",
+   "kind": "county",
+   "city": "Dillon",
+   "county": "Beaverhead",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-06"
+   },
+   "website": "https://beaverheadcountymt.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/beaverhead-county-fair"
+  },
+  {
+   "name": "Fallon County Fair",
+   "kind": "county",
+   "city": "Baker",
+   "county": "Fallon",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-13",
+    "end": "2026-08-16"
+   },
+   "website": "https://falcofair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/fallon-county-fair"
+  },
+  {
+   "name": "Mineral County Fair",
+   "kind": "county",
+   "city": "Superior",
+   "county": "Mineral",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-05"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/mineral-county-fair"
+  },
+  {
+   "name": "Phillips County Fair",
+   "kind": "county",
+   "city": "Dodson",
+   "county": "Phillips",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": "https://phillipscountyfair.com",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/phillips-county-fair"
+  },
+  {
+   "name": "Prairie County Fair",
+   "kind": "county",
+   "city": "Terry",
+   "county": "Prairie",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://prairiecounty.org/fair",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/prairie-county-fair"
+  },
+  {
+   "name": "Ravalli County Fair",
+   "kind": "county",
+   "city": "Hamilton",
+   "county": "Ravalli",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-05"
+   },
+   "website": "https://rcfair.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/ravalli-county-fair"
+  },
+  {
+   "name": "Richland County Fair",
+   "kind": "county",
+   "city": "Sidney",
+   "county": "Richland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": "https://richlandcountyfairandrodeo.org",
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/richland-county-fair"
+  },
+  {
+   "name": "Wibaux County Fair",
+   "kind": "county",
+   "city": "Wibaux",
+   "county": "Wibaux",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.rmaf.net/events/2026/wibaux-county-fair"
+  },
+  {
+   "name": "Sweet Grass County Fair",
+   "kind": "county",
+   "city": "Big Timber",
+   "county": "Sweet Grass",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://visitmt.com/events/sweet-grass-county-fair-54147"
+  },
+  {
+   "name": "Big Horn County Fair",
+   "kind": "county",
+   "city": "Hardin",
+   "county": "Big Horn",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Last Chance Stampede and Fair",
+   "kind": "county",
+   "city": "Helena",
+   "county": "Lewis and Clark",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": "https://lastchancestampede.com",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Powder River County Fair",
+   "kind": "county",
+   "city": "Broadus",
+   "county": "Powder River",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Musselshell County Fair",
+   "kind": "county",
+   "city": "Roundup",
+   "county": "Musselshell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Judith Basin County Fair",
+   "kind": "county",
+   "city": "Stanford",
+   "county": "Judith Basin",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-27",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Wheatland County Fair",
+   "kind": "county",
+   "city": "Harlowton",
+   "county": "Wheatland",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-07-31"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Butte Silver Bow County Fair",
+   "kind": "county",
+   "city": "Butte",
+   "county": "Silver Bow",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Madison County Fair",
+   "kind": "county",
+   "city": "Twin Bridges",
+   "county": "Madison",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-09"
+   },
+   "website": "https://madisoncountymt.gov",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Carter County Fair",
+   "kind": "county",
+   "city": "Ekalaka",
+   "county": "Carter",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Garfield County Fair",
+   "kind": "county",
+   "city": "Jordan",
+   "county": "Garfield",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Blaine County Fair",
+   "kind": "county",
+   "city": "Chinook",
+   "county": "Blaine",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-09"
+   },
+   "website": "https://blainecountyfair.net",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Tri-County Fair",
+   "kind": "regional",
+   "city": "Deer Lodge",
+   "county": "Powell",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-16"
+   },
+   "website": "https://powellcountymt.gov",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "McCone County Fair",
+   "kind": "county",
+   "city": "Circle",
+   "county": "McCone",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-12",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Jefferson County Fair",
+   "kind": "county",
+   "city": "Boulder",
+   "county": "Jefferson",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": "Eureka",
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-06-24",
+    "end": "2026-06-28"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Park County Fair",
+   "kind": "county",
+   "city": "Livingston",
+   "county": "Park",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-18",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Sanders County Fair",
+   "kind": "county",
+   "city": "Plains",
+   "county": "Sanders",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-06"
+   },
+   "website": "https://sanderscountyfair.com",
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  },
+  {
+   "name": "Lake County Fair",
+   "kind": "county",
+   "city": "Ronan",
+   "county": "Lake",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://www.montana.edu/extension/lila_extn/summer2026/fairdates.html"
+  }
+ ]
+}

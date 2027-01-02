@@ -1,0 +1,575 @@
+{
+ "state": "nm",
+ "sources": [
+  {
+   "url": "https://fairs.nmsu.edu/",
+   "what": "NMSU \"2026 County Fairs\" list",
+   "count": 35
+  },
+  {
+   "url": "https://snmstatefairgrounds.net",
+   "what": "fair site",
+   "count": 1
+  },
+  {
+   "url": "https://statefair.exponm.com",
+   "what": "fair site",
+   "count": 1
+  }
+ ],
+ "notes": "Towns mostly not given by the NMSU list. No 2027 dates published in it; State Fair dates not read. San Juan is Aug 7 and Aug 10-16. No carnival town festivals added (Deming Duck Race site refused the visit).",
+ "fairs": [
+  {
+   "name": "Rio Arriba County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Rio Arriba",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-29",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Chaves County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Chaves",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-26",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Eastern New Mexico State Fair",
+   "kind": "regional",
+   "city": "Roswell",
+   "county": "Chaves",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-05",
+    "end": "2026-10-10"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Colfax County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Colfax",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-20",
+    "end": "2026-07-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Eddy County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Eddy",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-21",
+    "end": "2026-07-25"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Eastern Navajo State Fair",
+   "kind": "regional",
+   "city": null,
+   "county": "McKinley",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-23",
+    "end": "2026-07-24"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Bernalillo County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Bernalillo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-24",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Santa Fe County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Santa Fe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-25",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Guadalupe County Fair",
+   "kind": "county",
+   "city": "Santa Rosa",
+   "county": "Guadalupe",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-30",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Lea County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lea",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.leacountyfair.gov",
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "DeBaca County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "DeBaca",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-02"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Doña Ana County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Doña Ana",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-07-31",
+    "end": "2026-08-08"
+   },
+   "website": "https://www.donaanacountyfair.com",
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Cibola Bicounty Fair",
+   "kind": "regional",
+   "city": null,
+   "county": "Cibola",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-03",
+    "end": "2026-08-07"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Sandoval County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sandoval",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-01",
+    "end": "2026-08-01"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Lincoln County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Lincoln",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-04",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Union County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Union",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": "https://unionextension.nmsu.edu/fair.html",
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "San Miguel/Mora County Fair",
+   "kind": "regional",
+   "city": null,
+   "county": "San Miguel",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-05",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Harding County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Harding",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-08"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Quay County Fair",
+   "kind": "county",
+   "city": "Tucumcari",
+   "county": "Quay",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-06",
+    "end": "2026-08-08"
+   },
+   "website": "https://quayextension.nmsu.edu/events/fair.html",
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "San Juan County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "San Juan",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-16"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Los Alamos County Fair",
+   "kind": "county",
+   "city": "Los Alamos",
+   "county": "Los Alamos",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Curry County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Curry",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-15"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Torrance County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Torrance",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-11",
+    "end": "2026-08-14"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Roosevelt County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Roosevelt",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-18",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Catron County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Catron",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-19",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Taos County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Taos",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-20",
+    "end": "2026-08-23"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Cliff-Gila Grant County Fair",
+   "kind": "regional",
+   "city": "Cliff",
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-23",
+    "end": "2026-08-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Valencia County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Valencia",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-22",
+    "end": "2026-08-29"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Hidalgo County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Hidalgo",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-08-27",
+    "end": "2026-08-30"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Socorro County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Socorro",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-02",
+    "end": "2026-09-06"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Cibola County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Cibola",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-03",
+    "end": "2026-09-07"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Grant County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Grant",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-23",
+    "end": "2026-09-26"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Otero County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Otero",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-24",
+    "end": "2026-09-27"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Sierra County Fair",
+   "kind": "county",
+   "city": null,
+   "county": "Sierra",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-06",
+    "end": "2026-10-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Southwestern New Mexico State Fair",
+   "kind": "regional",
+   "city": null,
+   "county": "Luna",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-10-07",
+    "end": "2026-10-11"
+   },
+   "website": null,
+   "rides": null,
+   "source": "https://fairs.nmsu.edu/"
+  },
+  {
+   "name": "Southern New Mexico State Fair & Rodeo",
+   "kind": "regional",
+   "city": "Las Cruces",
+   "county": "Doña Ana",
+   "venue": null,
+   "next": null,
+   "last": {
+    "start": "2026-09-30",
+    "end": "2026-10-04"
+   },
+   "website": "https://snmstatefairgrounds.net",
+   "rides": null,
+   "source": "https://snmstatefairgrounds.net"
+  },
+  {
+   "name": "New Mexico State Fair",
+   "kind": "state",
+   "city": "Albuquerque",
+   "county": "Bernalillo",
+   "venue": null,
+   "next": null,
+   "last": null,
+   "website": "https://statefair.exponm.com",
+   "rides": null,
+   "source": "https://statefair.exponm.com"
+  }
+ ]
+}
