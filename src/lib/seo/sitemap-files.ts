@@ -4,9 +4,9 @@ import { SITEMAP_PARTS, type SitemapRoute } from "./sitemap-routes";
 
 /**
  * /sitemap.xml lists the files, /sitemap-{file}.xml the addresses. They stand at the top of the site because a sitemap
- * may only speak for addresses below its own folder. Two come from the site's stores (rental items, for-sale ads).
+ * may only speak for addresses below its own folder. Three come from the site's stores (rental items, for-sale ads, jobs).
  */
-export const SITEMAP_FILES = [...SITEMAP_PARTS, "rental-items", "for-sale"] as const;
+export const SITEMAP_FILES = [...SITEMAP_PARTS, "rental-items", "for-sale", "jobs"] as const;
 export const MAX_PER_FILE = 50_000;
 
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n${body}\n`, { headers: { "Content-Type": "application/xml; charset=utf-8" } });

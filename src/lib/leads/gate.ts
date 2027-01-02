@@ -13,7 +13,7 @@ const KNOWN = "crr_known", SEEN = "crr_seen", ME = "crr_me";
 export const knownCookie = (secure = process.env.APP_ENV !== "development"): string => `${KNOWN}=1; Path=/; Max-Age=34560000; SameSite=Lax${secure ? "; Secure" : ""}`;
 
 /** Never asked here: what people must be able to read first, ride operators, and pages with a form of their own. */
-const OPEN = /^\/(privacy|terms|accessibility|access-policy|contact|photo-credits|operators|connect|pass|internal|concierge|signed-up|preview)(\/|$)|^\/rides-for-sale\/(thanks|ad-sent|manage|place-an-ad|financing)$/;
+const OPEN = /^\/(privacy|terms|accessibility|access-policy|contact|photo-credits|operators|connect|pass|internal|concierge|signed-up|preview)(\/|$)|^\/rides-for-sale\/(thanks|ad-sent|manage|place-an-ad|financing)$|^\/jobs\/(post|posted|sent|manage)$/;
 export const isOpenPage = (pathname: string) => OPEN.test(pathname);
 
 /** A browser that refuses storage is never asked: it could not remember the answer either. */
@@ -24,7 +24,7 @@ export const isKnown = (s: Pick<Storage, "getItem"> | null = store(), jar: strin
   if (jar.split("; ").includes(`${KNOWN}=1`)) return true;
   try { return s?.getItem(KNOWN) === "1"; } catch { return false; }
 };
-/** After this form, or a longer one that asks the same and more (find operators, want to buy, place an ad). */
+/** After this form, or a longer one that asks the same and more (find operators, want to buy, place an ad, jobs). */
 export function remember(said?: FormData, s: Pick<Storage, "setItem"> | null = store()): void {
   try {
     s?.setItem(KNOWN, "1");

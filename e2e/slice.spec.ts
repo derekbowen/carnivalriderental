@@ -109,7 +109,7 @@ test("SEO surfaces: canonicals, noindex, empty sitemap files, valid internal lin
   const sitemap = await sitemapRes.text();
   expect(sitemap).toContain("<sitemapindex");
   expect(sitemap).not.toContain("<sitemap>");
-  for (const f of ["pages", "rides", "cities", "city-rides", "events", "rentals", "rental-items", "industry", "for-sale"]) {
+  for (const f of ["pages", "rides", "cities", "city-rides", "events", "rentals", "rental-items", "industry", "fairs", "for-sale", "jobs"]) {
     const file = await request.get(`/sitemap-${f}.xml`);
     expect(file.status(), f).toBe(200);
     expect(file.headers()["content-type"], f).toContain("application/xml");

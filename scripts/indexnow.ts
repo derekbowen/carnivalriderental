@@ -29,18 +29,19 @@ process.env.SITE_URL = SITE;
   const { canonicalUrl } = await import("../src/lib/seo/routes");
   const empty = { records: [], rejected: [], fetchedAt: new Date().toISOString(), source: "live-catalog" as const };
   const routes = sitemapRoutes(empty).filter((r) => r.gate.indexable);
-  // For-sale ads and party rental items live in the site's database and key-value store: take them from the live sitemap.
+  // For-sale ads, jobs and party rental items live in the site's database and key-value store: take them from the live sitemap.
   const listed = (await liveSitemap(SITE, SITE)).locs;
   const own = new Set(routes.map((r) => canonicalUrl(r.path)));
   const sale = listed.filter((u) => u.startsWith(`${SITE}/rides-for-sale`));
+  const jobs = listed.filter((u) => u === `${SITE}/jobs` || u.startsWith(`${SITE}/jobs/`));
   const items = listed.filter((u) => u.startsWith(`${SITE}/rentals/`) && !own.has(u));
-  const all = new Set([...own, ...sale, ...items]);
+  const all = new Set([...own, ...sale, ...jobs, ...items]);
   const urls = [...all];
   const inMap = new Set(listed);
   const apart = [...urls.filter((u) => !inMap.has(u)), ...listed.filter((u) => !all.has(u))];
-  if (apart.length || items.length === 0 || sale.length === 0) throw new Error(`The live sitemap is not complete yet (${listed.length} pages, ${apart.length} differ). Try again when the release is out. ${apart.slice(0, 3).join(" ")}`);
+  if (apart.length || items.length === 0 || sale.length === 0 || jobs.length === 0) throw new Error(`The live sitemap is not complete yet (${listed.length} pages, ${apart.length} differ). Try again when the release is out. ${apart.slice(0, 3).join(" ")}`);
   const byFamily = routes.reduce<Record<string, number>>((a, r) => ((a[r.family] = (a[r.family] ?? 0) + 1), a), {});
-  console.log(`${urls.length} indexable URLs ${JSON.stringify({ ...byFamily, sale: sale.length, items: items.length })}`);
+  console.log(`${urls.length} indexable URLs ${JSON.stringify({ ...byFamily, sale: sale.length, jobs: jobs.length, items: items.length })}`);
   if (!urls.every((u) => u.startsWith(`${SITE}/`) || u === SITE)) throw new Error("Refusing: a URL is not on the production host");
   if (!process.argv.includes("--submit")) {
     console.log(urls.slice(0, 8).join("\n"));

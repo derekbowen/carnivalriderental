@@ -8,7 +8,8 @@ type NavLink = { href: string; label: string };
 export interface SiteSide {
   /** First path segment of everything on this side; null: the rest of the site. */
   root: string | null;
-  tab: NavLink;
+  /** `short` is what a phone shows, where five tabs have to fit. */
+  tab: NavLink & { short?: string };
   links: NavLink[];
   cta: NavLink;
 }
@@ -18,15 +19,15 @@ const useSide = (sides: SiteSide[]) => {
   return sides.find((s) => s.root && (path === s.root || path.startsWith(`${s.root}/`))) ?? sides[0];
 };
 
-/** The sides of the site (renting, buying, the industry directory) as tabs above the header. Each has its own menu and pages. */
+/** The sides of the site (renting, buying, fairs, jobs, the industry directory) as tabs above the header. Each has its own menu and pages. */
 export function SideTabs({ sides }: { sides: SiteSide[] }) {
   const here = useSide(sides);
   return (
     <nav aria-label="Parts of the site" className="border-b border-line bg-canvas" data-testid="side-tabs">
-      <ul className="mx-auto flex max-w-7xl gap-1 px-4 sm:px-6 lg:px-10">
+      <ul className="mx-auto flex max-w-7xl justify-between px-2 sm:justify-start sm:gap-1 sm:px-6 lg:px-10">
         {sides.map((s) => (
           <li key={s.tab.href}>
-            <Link href={s.tab.href} aria-current={s === here ? "true" : undefined} className={`flex h-10 items-center border-b-[3px] px-3 text-sm font-semibold transition-colors ${s === here ? "border-accent text-ink" : "border-transparent text-ink-soft hover:text-ink"}`}>{s.tab.label}</Link>
+            <Link href={s.tab.href} aria-current={s === here ? "true" : undefined} aria-label={s.tab.short ? s.tab.label : undefined} className={`flex h-10 items-center whitespace-nowrap border-b-[3px] px-2 text-sm sm:px-3 font-semibold transition-colors ${s === here ? "border-accent text-ink" : "border-transparent text-ink-soft hover:text-ink"}`}>{s.tab.short ? <><span className="sm:hidden">{s.tab.short}</span><span className="max-sm:hidden">{s.tab.label}</span></> : s.tab.label}</Link>
           </li>
         ))}
       </ul>

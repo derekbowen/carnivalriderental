@@ -189,6 +189,42 @@ export function videoObject(v: VideoInfo, path: string): Json {
   };
 }
 
+/** One fair with published dates (components/fairs). Only what the page shows: no price, no organizer, no availability. */
+export function eventNode(opts: { path: string; name: string; days: [string, string]; venue: string | null; city: string; state: string; website: string | null }): Json {
+  return {
+    "@type": "Festival",
+    "@id": `${canonicalUrl(opts.path)}#event`,
+    name: opts.name,
+    startDate: opts.days[0],
+    endDate: opts.days[1],
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url: canonicalUrl(opts.path),
+    ...(opts.website ? { sameAs: opts.website } : {}),
+    location: { "@type": "Place", name: opts.venue ?? `${opts.city}, ${opts.state}`, address: { "@type": "PostalAddress", addressLocality: opts.city, addressRegion: opts.state, addressCountry: "US" } },
+  };
+}
+
+/**
+ * A job placed with us, for Google's job search. Only for ads people can apply to here: official job orders live on the
+ * government's page. An employer who keeps the name off the ad is "confidential", the word Google asks for.
+ */
+export function jobPostingNode(j: { path: string; title: string; html: string; company: string | null; postedOn: string; applyBy: string; city: string; state: string; payFrom: number | null; payTo: number | null; payPer: string; openings: number | null }): Json {
+  return {
+    "@type": "JobPosting",
+    "@id": `${canonicalUrl(j.path)}#job`,
+    title: j.title,
+    description: j.html,
+    datePosted: j.postedOn,
+    validThrough: `${j.applyBy}T23:59:59Z`,
+    directApply: true,
+    hiringOrganization: { "@type": "Organization", name: j.company ?? "confidential" },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.city, addressRegion: j.state, addressCountry: "US" } },
+    ...(j.openings ? { totalJobOpenings: j.openings } : {}),
+    ...(j.payFrom === null ? {} : { baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", ...(j.payTo ? { minValue: j.payFrom, maxValue: j.payTo } : { value: j.payFrom }), unitText: j.payPer.toUpperCase() } } }),
+  };
+}
+
 /**
  * The ONE way a page builds its structured data. Every public template calls this, so every page
  * carries the same skeleton: WebPage (typed) → BreadcrumbList (only when breadcrumbs are visible)

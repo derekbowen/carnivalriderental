@@ -2,7 +2,7 @@ import { getContent } from "../content";
 import { OCCASIONS, US_STATES } from "../taxonomy";
 
 /** Top-level path segments owned by fixed routes. A state slug may never equal one of these. */
-export const RESERVED_TOP_LEVEL = ["rides", "categories", "events", "operators", "request", "requests", "internal", "api", "preview", "sitemap.xml", "robots.txt", "favicon.ico", "about", "placeholders", "_next", "rides-for-sale"];
+export const RESERVED_TOP_LEVEL = ["rides", "categories", "events", "operators", "request", "requests", "internal", "api", "preview", "sitemap.xml", "robots.txt", "favicon.ico", "about", "placeholders", "_next", "rides-for-sale", "fairs", "jobs"];
 
 /**
  * /{state}/{x} serves both cities and occasions, so their slugs must never overlap,

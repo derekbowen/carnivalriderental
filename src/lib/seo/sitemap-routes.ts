@@ -1,5 +1,6 @@
 import type { CatalogSnapshot } from "../catalog/source";
 import { coreRoutes, directoryRoutes, inventoryRoutes, listingRoutes } from "../inventory";
+import { fairRoutes } from "../fairs/gate";
 import { industryRoutes } from "../industry/gate";
 import { partyRoutes } from "../party/routes";
 import { pseoRoutes, sitePageRoutes } from "./pseo";
@@ -20,6 +21,7 @@ const PARTS = {
   events: (snap: CatalogSnapshot): SitemapRoute[] => pseoRoutes(snap).filter((r) => r.family === "occasion-state"),
   rentals: (): SitemapRoute[] => partyRoutes(),
   industry: (): SitemapRoute[] => industryRoutes(),
+  fairs: (): SitemapRoute[] => fairRoutes(),
 };
 export type SitemapPart = keyof typeof PARTS;
 export const SITEMAP_PARTS = Object.keys(PARTS) as SitemapPart[];

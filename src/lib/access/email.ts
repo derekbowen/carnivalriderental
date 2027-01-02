@@ -156,6 +156,25 @@ export const buyerForSellerEmail = (p: { title: string; name: string; phone: str
     { label: "Sold already? Take the ad down", url: p.manageUrl },
   );
 
+interface JobFacts { title: string; pay: string; place: string; kind: string }
+const jobRows = (p: JobFacts): [string, string][] => [["Job", p.title], ["Pay", p.pay], ["Kind of work", p.kind], ["Where", p.place]];
+/** Team notification: a job ad waits for a yes or a no. */
+export const jobTeamEmail = (p: JobFacts & { details: string; company: string | null; name: string; phone: string; email: string; url: string }) =>
+  teamNotice(`New job to check: ${p.title.slice(0, 80)} (${p.pay})`, `${p.name} posted a job on ${BRAND.name}. Nobody can see it until you put it up. Say no to anything that asks people for money, or that picks people by race, sex, age, religion or where their family is from.`, [...jobRows(p), ["Company on the ad", p.company ?? "None: the ad says it stays private"], ["In their words", p.details], ["Name", p.name], ["Phone", p.phone], ["Email", p.email]], { label: "Look at it and say yes or no", url: p.url });
+/** Goes to an address nobody has proven is theirs, so it repeats no free text but the title. */
+export const jobReceivedEmail = (p: JobFacts & { url: string }) =>
+  teamNotice(`We have your job ad: ${p.title.slice(0, 80)}`, `Thanks for posting a job on ${BRAND.name}. A person looks at every ad before it goes up, and we'll email you when yours does. Keep this email: the link below is the way to take the ad down when you've hired. To change something, reply to this email.`, jobRows(p), { label: "Your job ad", url: p.url });
+export const jobUpEmail = (p: { title: string; url: string; manageUrl: string }) =>
+  teamNotice(`Your job is up: ${p.title.slice(0, 80)}`, "People can see your job now. When someone applies, their name, phone and answers come to this email address. Your own details stay off the page. The ad stays up for 60 days, or until you take it down.", [["See it", p.url]], { label: "Hired? Take it down", url: p.manageUrl });
+/** To the employer of a job placed with us: one person's answers. They were told the answers go to the employer. */
+export const applicantEmail = (p: { title: string; name: string; phone: string; email: string; state: string | null; adult: string; experience: string; start: string; details: string | null; manageUrl: string }) =>
+  teamNotice(
+    `${p.name.slice(0, 60)} applied: ${p.title.slice(0, 80)}`,
+    `${p.name} applied for your job on ${BRAND.name}. Call or email them yourself; replies to this email come to us.`,
+    [["Name", p.name], ["Phone", p.phone], ["Email", p.email], ["State", p.state ?? "Not given"], ["18 or older", p.adult], ["Carnival experience", p.experience], ["Can start", p.start], ...(p.details ? [["In their words", p.details] as [string, string]] : [])],
+    { label: "Hired already? Take the ad down", url: p.manageUrl },
+  );
+
 export async function sendNow(to: string, content: { subject: string; html: string; text: string }, idempotencyKey: string): Promise<{ sent: boolean; deliveredTo: string | null; error?: string }> {
   const cfg = emailConfig();
   // Every outcome is logged (recipient masked) so production shows whether pass emails actually go out.

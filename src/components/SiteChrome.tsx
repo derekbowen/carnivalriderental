@@ -4,7 +4,7 @@ import { HeaderNav, OnSide, SideTabs, type SiteSide } from "./HeaderNav";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "lucide-react";
 import { appEnv, BRAND, publicIndexingEnabled, SOCIAL_LINKS } from "@/lib/config";
 import { CTA_LABEL } from "@/lib/access/free-copy";
-import { FOOTER_CITIES, FOOTER_COUNTS, FOOTER_EVENTS, FOOTER_GUIDES, FOOTER_INDUSTRY, FOOTER_PARTY, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
+import { FOOTER_CITIES, FOOTER_COUNTS, FOOTER_EVENTS, FOOTER_FAIRS, FOOTER_GUIDES, FOOTER_INDUSTRY, FOOTER_PARTY, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
 import { LISTS } from "@/lib/industry";
 import { SALE_SECTIONS } from "@/lib/sale/sections";
 import { paths } from "@/lib/seo/routes";
@@ -35,14 +35,26 @@ const NAV = [
   { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent" },
 ];
 
-/** Renting and buying are two separate sides of the site (founder, 2026-12-31): own tab, own menu, own pages. So is the industry directory (2027-01-01). */
+/** Renting and buying are two separate sides of the site (founder, 2026-12-31): own tab, own menu, own pages. So are the industry directory (2027-01-01) and the fairs and the jobs (2027-01-02). */
 const SIDES: SiteSide[] = [
   { root: null, tab: { href: paths.home(), label: "Rent rides" }, links: NAV, cta: { href: paths.connect(), label: CTA_LABEL } },
   {
     root: paths.sale(),
-    tab: { href: paths.sale(), label: "Rides for sale" },
+    tab: { href: paths.sale(), label: "Rides for sale", short: "For sale" },
     links: [...["carnival-rides", "kiddie-rides", "games", "food-stands"].map((id) => SALE_SECTIONS.find((x) => x.id === id)!).map((x) => ({ href: paths.saleSection(x.id), label: x.menu })), { href: paths.sale(), label: "All sections" }, { href: paths.salePlaceAd(), label: "Place an ad" }],
     cta: { href: `${paths.sale()}#wanted`, label: "Tell us what you need" },
+  },
+  {
+    root: paths.fairs(),
+    tab: { href: paths.fairs(), label: "Fairs" },
+    links: [{ href: `${paths.fairs()}#coming-up`, label: "Coming up" }, { href: `${paths.fairs()}#states`, label: "By state" }, { href: `${paths.fairs()}#running-one`, label: "Running a fair?" }],
+    cta: { href: paths.contact(), label: "Add your fair" },
+  },
+  {
+    root: paths.jobs(),
+    tab: { href: paths.jobs(), label: "Jobs" },
+    links: [{ href: paths.jobs(), label: "All jobs" }, { href: `${paths.jobs()}#by-state`, label: "By state" }],
+    cta: { href: paths.postJob(), label: "Post a job" },
   },
   {
     root: paths.industry(),
@@ -153,6 +165,7 @@ export function SiteFooter() {
               <FooterColumn title="Guides" links={FOOTER_GUIDES} />
             </div>
             <div className="space-y-9">
+              <FooterColumn title="Fairs" links={FOOTER_FAIRS} />
               <FooterColumn title="Industry" links={FOOTER_INDUSTRY} />
               <FooterColumn
                 title={BRAND.name}

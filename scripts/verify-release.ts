@@ -83,6 +83,9 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   const isSale = (u: string) => u.startsWith(`${CANONICAL}${paths.sale()}`);
   const sale = locs.filter(isSale);
   check("for-sale URLs are its front page, sections and ads", sale.every((u) => /^\/rides-for-sale(\/[a-z-]+(\/[a-z0-9-]+-[a-z]\d+)?)?$/.test(u.replace(CANONICAL, ""))), `${sale.length} listed`);
+  const isJob = (u: string) => u === `${CANONICAL}${paths.jobs()}` || u.startsWith(`${CANONICAL}${paths.jobs()}/`);
+  const jobs = locs.filter(isJob);
+  check("job URLs are the front page, the form, states and jobs", jobs.length > 1 && jobs.every((u) => /^\/jobs(\/[a-z-]+(\/[a-z0-9-]+-[gj]\d+)?)?$/.test(u.replace(CANONICAL, ""))), `${jobs.length} listed`);
   // The party rental items come from storage, like the ads from the database: one per line of the private sheet.
   const ours = new Set(routes.map((r) => `${CANONICAL}${r.path}`));
   const isItem = (u: string) => /^\/rentals\/[a-z0-9-]+\/[a-z0-9-]+$/.test(u.replace(CANONICAL, "")) && !ours.has(u);
@@ -91,7 +94,7 @@ const PRIVATE = [/mailto:(?!support@|claims@|hello@|notifications@)/i, /\b\(?\d{
   check("every party rental item is listed", items.length === itemCount, `${items.length} listed, ${itemCount} expected`);
   const expected = routes.filter((r) => r.gate.indexable).map((r) => `${CANONICAL}${r.path === "/" ? "" : r.path}`);
   const norm = (u: string) => u.replace(/\/$/, "");
-  const got = new Set(locs.filter((u) => !isSale(u) && !isItem(u)).map(norm));
+  const got = new Set(locs.filter((u) => !isSale(u) && !isJob(u) && !isItem(u)).map(norm));
   const want = new Set(expected.map(norm));
   check("sitemap lists exactly the indexable set", got.size === want.size && [...want].every((u) => got.has(u)), `listed ${got.size}, expected ${want.size}; missing ${[...want].filter((u) => !got.has(u)).join(" ") || "none"}; extra ${[...got].filter((u) => !want.has(u)).join(" ") || "none"}`);
   check("sitemap URLs are canonical HTTPS production URLs without query strings", locs.every((u) => u.startsWith(`${CANONICAL}`) && !u.includes("?")));

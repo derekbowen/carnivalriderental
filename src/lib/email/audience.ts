@@ -8,11 +8,12 @@
  *
  * Contacts need an API key with full access; the sending key alone is refused (401/403), which `EmailitRefused` reports.
  */
-export type ListId = "rent" | "equipment" | "info";
+export type ListId = "rent" | "equipment" | "work" | "info";
 /** One audience per reason to be here; the public name is what a person sees on Emailit's "manage subscriptions" page. */
 export const LISTS: Record<ListId, { name: string; public_name: string }> = {
   rent: { name: "Carnival: wants to rent rides", public_name: "Carnival rides you can rent" },
   equipment: { name: "Carnival: buying or selling equipment", public_name: "Carnival equipment for sale" },
+  work: { name: "Carnival: wants to work at a carnival", public_name: "Carnival jobs" },
   info: { name: "Carnival: just looking", public_name: "Carnival Ride Rental news" },
 };
 const API = "https://api.emailit.com/v2";

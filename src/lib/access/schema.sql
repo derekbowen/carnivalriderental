@@ -305,6 +305,63 @@ CREATE TABLE IF NOT EXISTS sale_own_ads (
 );
 CREATE INDEX IF NOT EXISTS sale_own_ads_status ON sale_own_ads (status);
 
+-- Carnival jobs (src/lib/jobs): official job orders and ads placed with us. All of it may be shown once status is 'up'.
+CREATE TABLE IF NOT EXISTS jobs (
+  id TEXT PRIMARY KEY,
+  source TEXT NOT NULL,
+  source_ref TEXT NOT NULL,
+  status TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  details TEXT,
+  company TEXT,
+  city TEXT NOT NULL,
+  state TEXT NOT NULL,
+  travels INTEGER NOT NULL DEFAULT 0,
+  housing INTEGER NOT NULL DEFAULT 0,
+  pay_from_cents BIGINT,
+  pay_to_cents BIGINT,
+  pay_per TEXT NOT NULL,
+  openings INTEGER,
+  hours INTEGER,
+  experience_months INTEGER,
+  starts_on TEXT,
+  ends_on TEXT,
+  apply_by TEXT NOT NULL,
+  url TEXT,
+  posted_on TEXT NOT NULL,
+  first_seen_at TEXT NOT NULL,
+  last_seen_at TEXT NOT NULL,
+  ended_at TEXT
+);
+CREATE INDEX IF NOT EXISTS jobs_open ON jobs (status, apply_by);
+
+-- Who placed a job ad with us. Never on a page: people apply with the form on the ad and the answers go to this address.
+CREATE TABLE IF NOT EXISTS job_posters (
+  job_id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL,
+  decided_at TEXT,
+  created_at TEXT NOT NULL
+);
+
+-- Who applied for a job placed with us.
+CREATE TABLE IF NOT EXISTS job_applications (
+  id TEXT PRIMARY KEY,
+  job_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL,
+  state TEXT,
+  adult TEXT NOT NULL,
+  experience TEXT NOT NULL,
+  start_when TEXT NOT NULL,
+  details TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS job_applications_created ON job_applications (created_at);
+
 -- One row each time a visitor opens an ad's own page: which equipment people want, and roughly where they are.
 CREATE TABLE IF NOT EXISTS sale_clicks (
   id TEXT PRIMARY KEY,

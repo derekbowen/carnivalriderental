@@ -5,6 +5,7 @@
  * people search for, once: no lists of keywords.
  */
 import { CATEGORY_PAGES } from "../content/category-pages";
+import { fairsIn, fairStates } from "../fairs";
 import { LISTS } from "../industry";
 import { milesBetween } from "../catalog/operator-search";
 import { CITIES, PSEO_INVENTORY, RIDES } from "../inventory";
@@ -52,6 +53,12 @@ export const FOOTER_INDUSTRY: FooterLink[] = [
   { href: paths.industryList("amusement-parks"), label: "Amusement parks by state" },
   ...LISTS.map((l) => ({ href: paths.industryList(l.id), label: INDUSTRY_LABELS[l.id] ?? l.label })),
   { href: paths.industry(), label: "Industry directory" },
+];
+
+/** Fairs: the states with the most of them. */
+export const FOOTER_FAIRS: FooterLink[] = [
+  ...fairStates().sort((a, b) => fairsIn(b.code).length - fairsIn(a.code).length).slice(0, 4).map((s) => ({ href: paths.fairsIn(s.slug), label: `Fairs in ${s.name}` })),
+  { href: paths.fairs(), label: "Fairs in every state" },
 ];
 
 const EVENT_IDS = ["school-carnivals", "company-picnics", "church-festivals", "community-festivals", "birthday-parties", "graduation-parties", "fall-festivals", "fourth-of-july-celebrations"];

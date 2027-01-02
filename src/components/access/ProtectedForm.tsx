@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { fillIn, remember as markKnown } from "@/lib/leads/gate";
 
-/** The long forms: find operators, want to buy, place an ad. They ask who it is, so nobody is asked twice (gate.ts). */
-const LONG = /^\/api\/(access\/start|sale\/(inquiry|ads))$/;
+/** The long forms: find operators, want to buy, place an ad, post a job, apply for one. They ask who it is, so nobody is asked twice (gate.ts). */
+const LONG = /^\/api\/(access\/start|sale\/(inquiry|ads)|jobs\/(post|apply))$/;
 
 /**
  * A form that posts with fetch, so a refusal shows here instead of on a blank page,

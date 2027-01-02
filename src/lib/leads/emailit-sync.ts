@@ -77,7 +77,7 @@ function seller(r: Row): Entry {
 }
 
 function signup(r: Row): Entry {
-  const kind = SIGNUP_KINDS.find((k) => k.id === String(r.kind)) ?? SIGNUP_KINDS[2];
+  const kind = SIGNUP_KINDS.find((k) => k.id === String(r.kind)) ?? SIGNUP_KINDS.find((k) => k.id === "info")!;
   return {
     table: "email_signups", list: kind.id, id: String(r.id), email: String(r.email),
     contact: {

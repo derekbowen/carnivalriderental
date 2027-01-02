@@ -17,6 +17,8 @@ import { siteUrl } from "../config";
  *   /directory, /directory/{state}          site directory (every location, ride type, listing)
  *   /connect, /connect/{eventRequest}       the free search for operator contacts (noindex, no-store)
  *   /pass/{pass}                            a customer's access pass (private, no-store, noindex)
+ *   /fairs, /fairs/{state}, /fairs/{state}/{fair}   fairs and carnivals across the country, with dates
+ *   /jobs, /jobs/{state}, /jobs/{state}/{title}-{job}   carnival jobs: official job orders and ads placed with us
  *   /industry, /industry/{list}             industry directory: parks, ride insurance, ride makers, game suppliers
  *   /industry/amusement-parks/{state}       parks in a state
  *   /industry/insurance-companies/{company} an insurer's own page
@@ -102,6 +104,19 @@ export const paths = {
   industryInsurance: (state: string) => `/industry/ride-insurance/${seg(state)}`,
   insurer: (slug: string) => `/industry/insurance-companies/${seg(slug)}`,
   insuranceFor: (cover: string) => `/industry/insurance-for/${seg(cover)}`,
+  /** Fairs and carnivals across the country (src/lib/fairs). */
+  fairs: () => "/fairs",
+  fairsIn: (state: string) => `/fairs/${seg(state)}`,
+  fair: (state: string, slug: string) => `/fairs/${seg(state)}/${seg(slug)}`,
+  /** Carnival jobs (src/lib/jobs). */
+  jobs: () => "/jobs",
+  jobsIn: (state: string) => `/jobs/${seg(state)}`,
+  job: (state: string, slug: string, id: string) => `/jobs/${seg(state)}/${seg(`${slug}-${id}`)}`,
+  postJob: () => "/jobs/post",
+  jobPosted: () => "/jobs/posted",
+  jobSent: () => "/jobs/sent",
+  /** Opens one job ad for the team or the employer who placed it (lib/jobs/own.ts). Private. */
+  jobManage: (id: string, key: string) => `/jobs/manage?job=${seg(id)}&key=${encodeURIComponent(key)}`,
   /** Rides for sale: a separate part of the site with its own sections (src/lib/sale). */
   sale: () => "/rides-for-sale",
   saleSection: (section: string) => `/rides-for-sale/${seg(section)}`,

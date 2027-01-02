@@ -210,7 +210,7 @@ describe("open indexing (founder 2026-10-27)", () => {
     const routes = (fs.readdirSync("src/app") as string[]).filter((f) => /^sitemap-.*\.xml$/.test(f));
     expect(named.map((n) => n.slice(1)).sort()).toEqual(routes.sort());
     // What comes from the database or from storage is made when it is asked for: a stored copy would be empty after every release.
-    for (const f of routes) expect(fs.readFileSync(`src/app/${f}/route.ts`, "utf8"), f).toContain(`export const dynamic = "${/rental-items|for-sale/.test(f) ? "force-dynamic" : "force-static"}";`);
+    for (const f of routes) expect(fs.readFileSync(`src/app/${f}/route.ts`, "utf8"), f).toContain(`export const dynamic = "${/rental-items|for-sale|jobs/.test(f) ? "force-dynamic" : "force-static"}";`);
     for (const part of SITEMAP_PARTS) {
       expect(fs.readFileSync(`src/app/sitemap-${part}.xml/route.ts`, "utf8")).toContain(`sitemapPart("${part}"`);
       const list = locs(await files.sitemapFile(sitemapPart(part, snap)).text());

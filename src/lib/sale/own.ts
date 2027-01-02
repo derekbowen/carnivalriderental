@@ -47,7 +47,7 @@ export type PublicAd = Pick<OwnAd, "id" | "condition" | "details" | "city" | "st
 
 const line = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 /** The seller's words without ways to reach them, and without the "Call me at" that led there. */
-const describe = (raw: unknown) =>
+export const describe = (raw: unknown) =>
   withoutContacts(typeof raw === "string" ? raw.replace(/\r/g, "") : "")
     .replace(/[ \t]+/g, " ")
     .replace(/(?:please )?\b(?:call|text|phone|email|e-mail|contact|reach|write)(?: or (?:call|text|email))?(?: (?:me|us)(?: (?:at|on|to))?| (?:at|on|to))(?: or(?: at)?)*(?=\s*(?:[.,;:!]|\n|$))[ .,;:!]*/gi, "")
