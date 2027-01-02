@@ -5,6 +5,7 @@
  *
  *   npm run seo:indexnow              # dry run: counts by family and the first URLs
  *   npm run seo:indexnow -- --submit  # POST the list to api.indexnow.org
+ *   npm run seo:indexnow -- --submit --only=/a,/b  # only these pages
  *
  * The list is exactly the live sitemap: the pages our gates open, evaluated with indexing on and an empty managed catalog
  * (retired), plus the for-sale ads and party rental items, which live in the site's own stores. It stops if the two differ,
@@ -43,6 +44,13 @@ process.env.SITE_URL = SITE;
   const byFamily = routes.reduce<Record<string, number>>((a, r) => ((a[r.family] = (a[r.family] ?? 0) + 1), a), {});
   console.log(`${urls.length} indexable URLs ${JSON.stringify({ ...byFamily, sale: sale.length, jobs: jobs.length, items: items.length })}`);
   if (!urls.every((u) => u.startsWith(`${SITE}/`) || u === SITE)) throw new Error("Refusing: a URL is not on the production host");
+  // One new page doesn't need the whole list sent again: --only=/how-we-collect-data,/fairs
+  const only = process.argv.find((x) => x.startsWith("--only="))?.slice(7).split(",").map((p) => canonicalUrl(p));
+  if (only) {
+    const strange = only.filter((u) => !all.has(u));
+    if (strange.length) throw new Error(`Not in the live sitemap: ${strange.join(", ")}`);
+    urls.splice(0, urls.length, ...only);
+  }
   if (!process.argv.includes("--submit")) {
     console.log(urls.slice(0, 8).join("\n"));
     console.log("DRY RUN — nothing submitted. Pass --submit to send.");
