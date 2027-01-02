@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { remember as markKnown } from "@/lib/leads/gate";
 
 /**
  * A form that posts with fetch, so a refusal shows here instead of on a blank page,
@@ -22,6 +23,8 @@ export function ProtectedForm({ action, className, children, testId, onSend }: {
       const res = await fetch(action, { method: "POST", body: new FormData(e.currentTarget), headers: { Accept: "application/json" } });
       const body = (await res.json().catch(() => null)) as { location?: string; error?: string } | null;
       if (body?.location) {
+        // Who fills in one of the long forms is not asked again by the one everybody gets (gate.ts).
+        if (/^\/api\/(access\/start|sale\/)/.test(action)) markKnown();
         window.location.assign(body.location);
         return;
       }

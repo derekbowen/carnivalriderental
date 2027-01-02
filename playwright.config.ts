@@ -45,6 +45,8 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // Somebody who already filled in the form everybody gets (src/lib/leads/gate.ts); signup.spec.ts starts without.
+    storageState: { cookies: [], origins: [{ origin: `http://localhost:${PORT}`, localStorage: [{ name: "crr_known", value: "1" }] }] },
     launchOptions: { executablePath: process.env.CHROMIUM_PATH || "/opt/pw-browsers/chromium" },
   },
   webServer: {

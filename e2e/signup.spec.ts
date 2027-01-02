@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { E2E_INTERNAL } from "../playwright.config";
 
+test.use({ storageState: { cookies: [], origins: [] } });
+
 /** The sign-up box at the bottom of public pages: says what it is for, keeps the reasons apart, and the team sees who came for what. */
 test("email sign-up: pick why you are here, land on the right next step, show up on the team's page", async ({ page, browser }) => {
   for (const [from, pick, email, next] of [
@@ -19,6 +21,7 @@ test("email sign-up: pick why you are here, land on the right next step, show up
     await expect(page.getByTestId("signed-up")).toBeVisible();
     await expect(page.getByRole("main").getByRole("link").first()).toHaveAttribute("href", next);
     await expect(page.getByTestId("email-signup")).toHaveCount(0);
+    await page.evaluate(() => localStorage.clear()); // a new visitor each time
   }
   expect(await page.locator('meta[name="robots"]').getAttribute("content")).toContain("noindex");
 
@@ -43,4 +46,62 @@ test("email sign-up: a wrong address is refused in words, a robot is not saved, 
     await page.goto(path);
     await expect(page.getByTestId("email-signup"), path).toHaveCount(0);
   }
+});
+
+test("the form everybody fills in: the first page is free, the second waits, and a real answer opens everything", async ({ page, browser }) => {
+  await page.goto("/categories/ferris-wheels");
+  await page.waitForTimeout(500);
+  const form = page.getByTestId("visitor-form");
+  await expect(form).toHaveCount(0);
+  // From one page to the next inside the site, without loading it anew.
+  await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" }).click();
+  await expect(form).toBeVisible();
+  for (const key of ["Escape", "Escape", "Escape"]) await page.keyboard.press(key);
+  await expect(form).toBeVisible();
+  await page.reload();
+  await expect(form).toBeVisible();
+  // Never in the way of the privacy page, or of operators who want to list their rides.
+  await form.getByRole("link", { name: "Privacy" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /Privacy/ })).toBeVisible();
+  await expect(form).toHaveCount(0);
+  await page.goto("/ohio/columbus");
+  await expect(form).toBeVisible();
+  // Nothing is picked for them, and a made-up answer doesn't open it.
+  await expect(form.getByRole("radio", { checked: true })).toHaveCount(0);
+  await form.getByLabel("Rent rides for an event").check();
+  await form.getByLabel("Your name").fill("Vera Visitor");
+  await form.getByLabel("Phone").fill("555-555-5555");
+  await form.getByLabel("Email").fill("vera@gmial.com");
+  await form.getByRole("button", { name: "Open the directory" }).click();
+  await expect(form.getByRole("alert")).toHaveText("Did you mean vera@gmail.com?");
+  await form.getByLabel("Email").fill("vera.visitor@fastmail.com");
+  await form.getByRole("button", { name: "Open the directory" }).click();
+  await expect(form.getByRole("alert")).toContainText("phone number");
+  await form.getByLabel("Phone").fill("614 228 0177");
+  await form.getByRole("button", { name: "Open the directory" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(page).toHaveURL(/\/ohio\/columbus$/);
+  for (const path of ["/", "/rides-for-sale", "/rentals"]) { await page.goto(path); await page.waitForTimeout(200); await expect(form, path).toHaveCount(0); }
+  // Not asked a second time by the box at the bottom either, and the team has the number.
+  await expect(page.getByTestId("email-signup")).toHaveCount(0);
+  const ctx = await browser.newContext({ httpCredentials: E2E_INTERNAL, baseURL: "http://localhost:3100" });
+  const team = await ctx.newPage();
+  await team.goto("/internal/demand");
+  await expect(team.getByTestId("signups").locator("li").filter({ hasText: "vera.visitor@fastmail.com" })).toContainText(/Vera Visitor\s*\(614\) 228-0177/);
+  await ctx.close();
+});
+
+test("the form fits a phone and is not in the page search engines read", async ({ browser, request }) => {
+  const ctx = await browser.newContext({ baseURL: "http://localhost:3100", viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true, storageState: { cookies: [], origins: [] } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await page.goto("/rides");
+  const form = page.getByTestId("visitor-form");
+  await expect(form).toBeVisible();
+  await form.getByRole("button", { name: "Open the directory" }).scrollIntoViewIfNeeded();
+  await expect(form.getByRole("button", { name: "Open the directory" })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  for (const size of await form.locator("input:not([type=hidden]):not([type=radio]):not([name=website])").evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)))) expect(size).toBeGreaterThanOrEqual(16);
+  await ctx.close();
+  expect(await (await request.get("/rides")).text()).not.toContain("visitor-form");
 });

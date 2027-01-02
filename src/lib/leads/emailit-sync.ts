@@ -81,10 +81,10 @@ function signup(r: Row): Entry {
   return {
     table: "email_signups", list: kind.id, id: String(r.id), email: String(r.email),
     contact: {
-      email: String(r.email), name: null,
-      tags: ["carnival-ride-rental", "email-signup", kind.tag, ...(r.state ? [`state-${String(r.state).toLowerCase()}`] : [])],
+      email: String(r.email), name: str(r.name),
+      tags: ["carnival-ride-rental", r.phone ? "visitor-form" : "email-signup", kind.tag, ...(r.state ? [`state-${String(r.state).toLowerCase()}`] : [])],
       removeTags: kind.id === "info" ? [] : ["just-looking"],
-      fields: { state: str(r.state), signed_up_on: str(r.source_path), asked_on: String(r.created_at).slice(0, 10) },
+      fields: { state: str(r.state), phone: str(r.phone), signed_up_on: str(r.source_path), asked_on: String(r.created_at).slice(0, 10) },
     },
   };
 }

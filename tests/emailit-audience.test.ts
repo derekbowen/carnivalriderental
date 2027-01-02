@@ -130,7 +130,7 @@ describe("form entries in Emailit", () => {
   });
 
   it("the sign-up box takes only a real address and one of our answers", () => {
-    expect(readSignup({ email: " Pat@Fastmail.com ", kind: "rent", state: "oh", sourcePath: "/rides" })).toEqual({ email: "pat@fastmail.com", kind: "rent", state: "OH", sourcePath: "/rides" });
+    expect(readSignup({ email: " Pat@Fastmail.com ", kind: "rent", state: "oh", sourcePath: "/rides" })).toMatchObject({ email: "pat@fastmail.com", kind: "rent", state: "OH", sourcePath: "/rides" });
     expect(readSignup({ email: "pat@fastmail.com", kind: "info", state: "ZZ", sourcePath: "//evil.test/" })).toMatchObject({ state: null, sourcePath: null });
     for (const bad of [{ email: "pat", kind: "rent" }, { email: "pat@fastmail.com" }, { email: "pat@fastmail.com", kind: "other" }]) expect(() => readSignup(bad), JSON.stringify(bad)).toThrow();
   });

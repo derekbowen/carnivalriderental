@@ -54,17 +54,17 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
           <p className="mt-4 flex flex-wrap gap-3 text-sm">
             <a className="btn-primary" href={`/internal/api/demand?what=renters&days=${days}`} data-testid="download-renters">Download renters</a>
             <a className="btn-ghost" href={`/internal/api/demand?what=buyers&days=${days}`}>Download buyers</a>
-            <a className="btn-ghost" href={`/internal/api/demand?what=signups&days=${days}`}>Download email sign-ups</a>
+            <a className="btn-ghost" href={`/internal/api/demand?what=signups&days=${days}`}>Download visitors</a>
           </p>
           <ul className="mt-4 space-y-1 text-sm" data-testid="jobs">
             <li><strong>Emailit:</strong> {!sync ? "nothing sent to it yet." : sync.refused ? `not taking our contacts: ${sync.refused}. ${sync.waiting} waiting. It needs a key with full access; they are added by themselves once it works.` : `working, last run ${when(sync.at)}, ${sync.added} added${sync.failed ? `, ${sync.failed} failed and will be tried again` : ""}.`}</li>
             {scans.map(({ name, state }) => <li key={name}><strong>{name} scan:</strong> {!state?.lastGoodAt ? `not done yet${state?.error ? ` (${state.error})` : ""}.` : `${state.ads} ads on ${when(state.lastGoodAt)}, ${state.added} new and ${state.ended} ended.${state.error ? ` The latest try failed: ${state.error}.` : ""}`}</li>)}
           </ul>
-          <h2 className="mt-8 text-xl">Email sign-ups</h2>
+          <h2 className="mt-8 text-xl">Visitors who told us who they are</h2>
           <p className="mt-2 text-sm text-ink-soft" data-testid="signup-kinds">{d.signups.byKind.map((k) => `${k.label}: ${k.n}`).join(" · ")}. Each goes on its own list in Emailit.</p>
           {d.signups.latest.length > 0 && (
             <ul className="card mt-3 divide-y divide-line text-sm" data-testid="signups">
-              {d.signups.latest.map((s) => <li key={s.id} className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2"><a className="font-semibold underline" href={`mailto:${s.email}`}>{s.email}</a><span>{s.kind}{s.state ? `, ${s.state}` : ""}</span><span className="break-all text-muted">{s.page}</span><span className="text-muted">{when(s.at)}</span></li>)}
+              {d.signups.latest.map((s) => <li key={s.id} className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2">{s.name && <strong>{s.name}</strong>}{s.phone && <a className="underline" href={`tel:${s.phone.replace(/\D/g, "")}`}>{s.phone}</a>}<a className="font-semibold underline" href={`mailto:${s.email}`}>{s.email}</a><span>{s.kind}{s.state ? `, ${s.state}` : ""}</span><span className="break-all text-muted">{s.page}</span><span className="text-muted">{when(s.at)}</span></li>)}
             </ul>
           )}
           <h2 className="mt-8 text-xl">By ride</h2>

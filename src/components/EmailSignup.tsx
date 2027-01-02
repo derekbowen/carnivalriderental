@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ProtectedForm } from "@/components/access/ProtectedForm";
+import { isKnown } from "@/lib/leads/gate";
 import { SIGNUP_KINDS } from "@/lib/leads/signup-kinds";
 import { paths } from "@/lib/seo/routes";
 import { US_STATES } from "@/lib/taxonomy/states";
@@ -17,7 +18,10 @@ export function EmailSignup() {
   // Filled in after the page is up: fifty state names in the HTML of every page would only repeat themselves to search engines.
   const [states, setStates] = useState<typeof US_STATES>([]);
   useEffect(() => setStates(US_STATES), []);
-  if (AWAY.test(pathname)) return null;
+  // Gone for who already told us more in the form everybody fills in.
+  const [known, setKnown] = useState(false);
+  useEffect(() => setKnown(isKnown()), [pathname]);
+  if (known || AWAY.test(pathname)) return null;
   return (
     <section aria-labelledby="signup-heading" className="border-b border-white/10" data-testid="email-signup" data-chat-clear="">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-12">

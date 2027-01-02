@@ -5,6 +5,7 @@ import { BRAND, publicIndexingEnabled, SITE_DESCRIPTION, siteUrl } from "@/lib/c
 import "./globals.css";
 import { ChatWidget } from "@/components/concierge/ChatWidget";
 import { SupportChat } from "@/components/SupportChat";
+import { VisitorForm } from "@/components/VisitorForm";
 import { conciergeEnabled } from "@/lib/concierge/flags";
 import { supportChatUrl } from "@/lib/concierge/support-chat";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <VisitorForm />
         {chatUrl ? <SupportChat url={chatUrl} /> : conciergeEnabled() && <ChatWidget />}
       </body>
     </html>

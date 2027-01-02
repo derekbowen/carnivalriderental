@@ -266,13 +266,15 @@ CREATE TABLE IF NOT EXISTS sale_inquiries (
 );
 CREATE INDEX IF NOT EXISTS sale_inquiries_created ON sale_inquiries (created_at);
 
--- The sign-up box at the bottom of every page (src/lib/leads/signup.ts): who wants emails about what.
+-- The sign-up box at the bottom of every page and the form everybody fills in (src/lib/leads/signup.ts): who is here for what.
 CREATE TABLE IF NOT EXISTS email_signups (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL,
   kind TEXT NOT NULL,
   state TEXT,
   source_path TEXT,
+  name TEXT,
+  phone TEXT,
   crm_synced_at TEXT,
   created_at TEXT NOT NULL,
   UNIQUE (email, kind)

@@ -95,7 +95,7 @@ export interface Demand {
   buyers: { total: number; bySection: { label: string; n: number }[]; latest: BuyerRow[] };
   sellers: SellerRow[];
   /** The sign-up box: how many per reason, and the newest. */
-  signups: { byKind: { label: string; n: number }[]; latest: { id: string; at: string; email: string; kind: string; state: string; page: string }[] };
+  signups: { byKind: { label: string; n: number }[]; latest: { id: string; at: string; email: string; name: string; phone: string; kind: string; state: string; page: string }[] };
   clicks: { total: number; top: { id: string; title: string; n: number }[] };
 }
 
@@ -120,7 +120,7 @@ export async function demandReport(db: Sql, days: number): Promise<Demand> {
     sellers: sell.slice(0, 100).map((r) => ({ id: str(r.id), at: str(r.created_at), status: str(r.status), title: str(r.title), place: `${str(r.city)}, ${str(r.state)}`, name: str(r.name), phone: str(r.phone), email: str(r.email) })),
     signups: {
       byKind: SIGNUP_KINDS.map((k) => ({ label: k.label, n: signed.filter((r) => r.kind === k.id).length })),
-      latest: signed.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), email: str(r.email), kind: signupLabel(r), state: str(r.state), page: str(r.source_path) })),
+      latest: signed.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), email: str(r.email), name: str(r.name), phone: str(r.phone), kind: signupLabel(r), state: str(r.state), page: str(r.source_path) })),
     },
     clicks: { total: clicks.reduce((s, c) => s + Number(c.n), 0), top: clicks.slice(0, 15).map((c) => ({ id: String(c.listing_id), title: str(c.title) || String(c.listing_id), n: Number(c.n) })) },
   };
@@ -146,7 +146,7 @@ export async function rentersCsv(db: Sql, days: number): Promise<string> {
 }
 
 export async function signupsCsv(db: Sql, days: number): Promise<string> {
-  return csv(["Received", "Email", "Here to", "State", "Page"], (await signups(db, days)).map((r) => [r.created_at, r.email, signupLabel(r), r.state, r.source_path]));
+  return csv(["Received", "Name", "Phone", "Email", "Here to", "State", "Page"], (await signups(db, days)).map((r) => [r.created_at, r.name, r.phone, r.email, signupLabel(r), r.state, r.source_path]));
 }
 
 export async function buyersCsv(db: Sql, days: number): Promise<string> {
