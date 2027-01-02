@@ -1,0 +1,36 @@
+<mjml lang="en">
+<mj-head>
+<mj-title>What does a carnival ride cost?</mj-title>
+<mj-preview>Real prices that rental companies put on their own websites.</mj-preview>
+<mj-attributes>
+<mj-all font-family="Arial, Helvetica, sans-serif" />
+<mj-section background-color="#ffffff" />
+<mj-text color="#0b1b3f" font-size="16px" line-height="1.5" padding="8px 24px 0" />
+<mj-image padding="0 24px" border-radius="10px" />
+<mj-table color="#0b1b3f" font-size="16px" line-height="24px" padding="0 24px" />
+<mj-button background-color="#ffc629" color="#0b1b3f" font-size="17px" font-weight="700" border-radius="10px" inner-padding="15px 26px" align="left" padding="20px 24px 0" />
+<mj-class name="title" font-size="21px" font-weight="700" padding="16px 24px 0" />
+<mj-class name="small" color="#56627d" font-size="13px" />
+</mj-attributes>
+<mj-style inline="inline">a { color: #0b1b3f; font-weight: 700 } .small a { color: #56627d; font-weight: 400 } .top a { color: #ffffff; text-decoration: none } .costs td { border-bottom: 1px solid #e1e5ee; padding: 11px 0 }</mj-style>
+</mj-head>
+<mj-body background-color="#f3f5fa">
+<mj-section background-color="#0b1b3f" padding="10px 0 18px"><mj-column><mj-text css-class="top" font-size="18px"><a href="https://carnivalriderental.us/?utm_source=email&amp;utm_campaign=rides-4">Carnival Ride Rental</a></mj-text></mj-column></mj-section>
+<mj-section padding="20px 0"><mj-column>
+<mj-text font-size="30px" line-height="1.15" font-weight="700">What one ride costs</mj-text>
+<mj-text>These are prices that rental companies publish on their own websites, for one ride for a few hours or a day. Yours depends on the date, the drive and the site, so ask each company what’s included.</mj-text>
+</mj-column></mj-section>
+<mj-section padding="0 0 20px"><mj-column>
+<mj-table css-class="costs"><tr><td>Trackless trains</td><td align="right"><b>$700 to $2,250</b></td></tr><tr><td>Mechanical bulls and climbing walls</td><td align="right"><b>$850 to $1,800</b></td></tr><tr><td>Kiddie rides</td><td align="right"><b>$1,100 to $2,800</b></td></tr><tr><td>Mid-size family rides</td><td align="right"><b>$1,950 to $3,900</b></td></tr><tr><td>Full-size carousels</td><td align="right"><b>$6,800 to $6,900</b></td></tr><tr><td>Ferris wheels</td><td align="right"><b>$7,450 to $20,000</b></td></tr><tr><td>Full-size thrill rides</td><td align="right"><b>about $8,500</b></td></tr></mj-table>
+</mj-column></mj-section>
+<mj-section padding="0 0 32px"><mj-column>
+<mj-text>Tell us your date, place and budget, and we’ll show you phone numbers of companies that list what you want. It’s free, and you deal with them directly.</mj-text>
+<mj-button href="https://carnivalriderental.us/connect?utm_source=email&amp;utm_campaign=rides-4">Tell us about your event</mj-button>
+</mj-column></mj-section>
+<mj-section background-color="#f3f5fa" padding="12px 0 32px"><mj-column>
+<mj-text mj-class="small">You left your email on carnivalriderental.us and said you want to rent rides. Photos show the same kind of ride, not the exact one you would rent. Companies set their own prices and dates.</mj-text>
+<mj-text mj-class="small" css-class="small"><a href="{{unsubscribe_url}}">Unsubscribe</a></mj-text>
+<mj-text mj-class="small">Carnival Ride Rental, {{global.carnival_mailing_address}}</mj-text>
+</mj-column></mj-section>
+</mj-body>
+</mjml>

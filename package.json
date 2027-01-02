@@ -18,6 +18,7 @@
     "setup": "tsx scripts/setup.ts",
     "db:seed-demo": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts",
     "party:items": "tsx scripts/party-items.ts",
+    "emails:rides": "tsx scripts/ride-emails.ts",
     "operators:directory": "tsx --env-file-if-exists=.env.local scripts/operator-directory.ts",
     "sharetribe:check": "tsx --env-file-if-exists=.env.local scripts/sharetribe-check.ts",
     "sharetribe:inspect": "tsx --env-file-if-exists=.env.local scripts/sharetribe-inspect.ts",

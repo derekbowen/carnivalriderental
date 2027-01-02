@@ -4,9 +4,10 @@ import { CTA_BODY, RequestCta } from "@/components/RequestCta";
 import { figuresFaq } from "@/lib/inventory/ride-figures";
 import { FREE_FAQ } from "@/lib/access/free-copy";
 import { RideResult } from "@/components/search/RideResult";
-import { cityStats, countNear, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
+import { cityStats, countNear, isKeptPage, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
 import { countNoun, rideTypeCopy, titleCase } from "@/lib/inventory/ride-type-copy";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
+import { rideHub } from "@/lib/seo/ride-hub";
 import { pageGraph } from "@/lib/seo/structured-data";
 import type { Faq } from "@/lib/taxonomy";
 
@@ -152,7 +153,8 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
   const path = paths.rideCity(t.id, c.stateSlug, c.slug);
   const crumbs = [{ name: "Home", path: paths.home() }, { name: c.stateName, path: paths.state(c.stateSlug) }, { name: c.name, path: paths.city(c.stateSlug, c.slug) }, { name: `${copy.label} rentals`, path }];
   const { title, description } = rideCityCopy(c, t);
-  const otherTypes = cityStats(c).byType.filter((x) => x.type.id !== t.id && x.count >= PSEO_INVENTORY.rideCityMinRides);
+  // A page we keep links to pages we keep; the city's own page lists every type.
+  const otherTypes = cityStats(c).byType.filter((x) => x.type.id !== t.id && x.count >= PSEO_INVENTORY.rideCityMinRides && (!isKeptPage(path) || isKeptPage(paths.rideCity(x.type.id, c.stateSlug, c.slug))));
   // Symmetric: every page listed here lists this page back.
   const sameRideElsewhere = linkedRideCities(c, t.id);
   const lowerLabel = copy.label.charAt(0).toLowerCase() + copy.label.slice(1);
@@ -194,7 +196,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
 
       <LinkGrid title={`More ride types near ${c.name}`} links={otherTypes.map((x) => ({ href: paths.rideCity(x.type.id, c.stateSlug, c.slug), label: `${rideTypeCopy(x.type.id, x.type.name).label} rentals (${fmt(x.count)})` }))} />
       <LinkGrid title={`${copy.label} rentals in nearby cities`} links={sameRideElsewhere.map((x) => ({ href: paths.rideCity(t.id, x.stateSlug, x.slug), label: `${x.name}, ${x.state.toUpperCase()}` }))} />
-      <LinkGrid title="More" links={[{ href: paths.city(c.stateSlug, c.slug), label: `All carnival rides near ${c.name}` }, { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" }, { href: paths.guide("carnival-ride-space-requirements"), label: "How much space each ride needs" }, { href: paths.guide("carnival-ride-height-requirements"), label: "Rider height requirements" }, { href: paths.state(c.stateSlug), label: `Carnival rides in ${c.stateName}` }, { href: paths.directoryState(c.stateSlug), label: `All ${c.stateName} locations` }]} />
+      <LinkGrid title="More" links={[{ href: paths.city(c.stateSlug, c.slug), label: `All carnival rides near ${c.name}` }, rideHub({ rideType: t.id }), { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" }, { href: paths.guide("carnival-ride-space-requirements"), label: "How much space each ride needs" }, { href: paths.guide("carnival-ride-height-requirements"), label: "Rider height requirements" }, { href: paths.state(c.stateSlug), label: `Carnival rides in ${c.stateName}` }, { href: paths.directoryState(c.stateSlug), label: `All ${c.stateName} locations` }]} />
     </div>
   );
 }

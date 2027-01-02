@@ -1,14 +1,20 @@
 /**
  * Everyone who fills in one of our forms becomes a contact in the founder's Emailit dashboard (founder decision
- * 2026-12-31), in our own audience.
+ * 2026-12-31), on the list for what they came for (founder, 2027-01-02: "make sure we know which ones are which").
  *
- * The Emailit account is shared with another business. So this only ever touches the audience named below and the one
+ * The Emailit account is shared with another business. So this only ever touches the lists named below and the one
  * person who just wrote to us: it adds our tags and our own `crr_` fields and never changes anything else a contact
  * already has, never signs somebody up again who unsubscribed, and never lists or reads other contacts.
  *
  * Contacts need an API key with full access; the sending key alone is refused (401/403), which `EmailitRefused` reports.
  */
-export const AUDIENCE = "Carnival Ride Rental";
+export type ListId = "rent" | "equipment" | "info";
+/** One audience per reason to be here; the public name is what a person sees on Emailit's "manage subscriptions" page. */
+export const LISTS: Record<ListId, { name: string; public_name: string }> = {
+  rent: { name: "Carnival: wants to rent rides", public_name: "Carnival rides you can rent" },
+  equipment: { name: "Carnival: buying or selling equipment", public_name: "Carnival equipment for sale" },
+  info: { name: "Carnival: just looking", public_name: "Carnival Ride Rental news" },
+};
 const API = "https://api.emailit.com/v2";
 
 export interface AudienceContact {
@@ -48,11 +54,11 @@ async function call(key: string, method: string, path: string, body: Json | null
 
 const reason = (r: { status: number; json: Json }) => `HTTP ${r.status}${typeof r.json.error === "string" ? ` (${r.json.error.slice(0, 80)})` : ""}`;
 
-/** Our audience's id; created the first time. */
-export async function ourAudience(key: string, f: Fetch = fetch): Promise<string> {
-  const found = await call(key, "GET", `/audiences/${encodeURIComponent(AUDIENCE)}`, null, f);
+/** The list's id; created the first time. */
+export async function ourList(key: string, list: ListId, f: Fetch = fetch): Promise<string> {
+  const found = await call(key, "GET", `/audiences/${encodeURIComponent(LISTS[list].name)}`, null, f);
   if (found.status === 200 && typeof found.json.id === "string") return found.json.id;
-  const made = await call(key, "POST", "/audiences", { name: AUDIENCE, visibility: "private", double_opt_in: false }, f);
+  const made = await call(key, "POST", "/audiences", { ...LISTS[list], visibility: "private" }, f);
   if (typeof made.json.id === "string") return made.json.id;
   throw new EmailitRefused(`the audience couldn't be created: ${reason(made)}`);
 }

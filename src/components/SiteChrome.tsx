@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EmailSignup } from "@/components/EmailSignup";
 import { HeaderNav, OnSide, SideTabs, type SiteSide } from "./HeaderNav";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "lucide-react";
 import { appEnv, BRAND, publicIndexingEnabled, SOCIAL_LINKS } from "@/lib/config";
@@ -100,6 +101,7 @@ export function SiteFooter() {
   return (
     <footer className="safe-bottom mt-24 bg-ink text-white">
       <div className="awning h-3" aria-hidden="true" />
+      <EmailSignup />
       {/* Operator side, on every page (mirrored by operatorProgramNode in every JSON-LD graph). */}
       <div data-testid="operator-strip" className="border-b border-white/10">
         <Sale><p className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 text-sm text-white/80 sm:px-6 lg:px-10">

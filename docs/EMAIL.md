@@ -16,6 +16,21 @@ Update (2026-10-14, later): `EMAIL_MODE=live` is set on production (founder), so
 
 Update (2026-10-17): the founder set `BUSINESS_POSTAL_ADDRESS` and approved `lifecycle-v1` only (`EMAIL_APPROVED_CAMPAIGNS=lifecycle-v1`, production), and production was redeployed, so the follow-up templates (search and checkout abandonment) now send under the rules below. Operator outreach (`claim-invite-v1`) is **not** approved.
 
+## Lists and ride emails (founder, 2027-01-02)
+
+Who is on which list, in Emailit (our own three, all private; the rest of the account is another business's):
+
+| List | Who | Gets |
+|---|---|---|
+| Carnival: wants to rent rides | the renter's form (`/connect`) and the sign-up box, "Rent rides for an event" | the six ride emails |
+| Carnival: buying or selling equipment | the for-sale forms and "Buy or sell equipment" | nothing yet |
+| Carnival: just looking | "Just look around" | nothing yet |
+
+- **Sign-up box:** top of the footer on public pages (`src/components/EmailSignup.tsx` → `/api/signup` → table `email_signups` → `syncEntries`). Nothing is preselected. An address can be on more than one list, once each. Shown on `/internal/demand` with a file for Excel.
+- **Ride emails:** the words are in `src/lib/email/ride-emails.ts`; `npm run emails:rides` writes `emails/*.mjml`, which are the templates `carnival-rides-1` to `-6` in Emailit. After a change: run it, then update the template there. Photos are public-domain pictures in `public/email/` (JPG, because some mail programs can't show WebP).
+- **Schedule:** the Emailit automation "Carnival: ride emails for people who want to rent" starts when someone joins the first list: one email at once, one after 7 days, then one every 14 days. Unsubscribing or leaving the list stops it. It was saved as a **draft** on 2027-01-02 and sends nothing until the founder says so and the global value `carnival_mailing_address` (the postal address at the bottom of each email) is filled in.
+- People who filled in a form before the notice about emails was there are not added.
+
 ## Lifecycle email (founder decision 2026-10-14)
 
 Five approved templates, rendered by the app from ledger facts (`src/lib/lifecycle/templates.ts`). Rules decide who is due what (`engine.ts`); Vercel AI Gateway, when enabled, only picks among the templates already due and may add one validated intro line (`ai.ts`); the email API (Emailit, `src/lib/email`) sends. AI never writes an email, never sees the customer's address, and any line with a number that isn't a fact, a price, availability, booking, guarantee or urgency claim, a link or contact details is discarded for the default copy.

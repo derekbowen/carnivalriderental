@@ -1,0 +1,50 @@
+<mjml lang="en">
+<mj-head>
+<mj-title>Carnival rides you can rent</mj-title>
+<mj-preview>A Ferris wheel, a carousel, swings. They come to you.</mj-preview>
+<mj-attributes>
+<mj-all font-family="Arial, Helvetica, sans-serif" />
+<mj-section background-color="#ffffff" />
+<mj-text color="#0b1b3f" font-size="16px" line-height="1.5" padding="8px 24px 0" />
+<mj-image padding="0 24px" border-radius="10px" />
+<mj-table color="#0b1b3f" font-size="16px" line-height="24px" padding="0 24px" />
+<mj-button background-color="#ffc629" color="#0b1b3f" font-size="17px" font-weight="700" border-radius="10px" inner-padding="15px 26px" align="left" padding="20px 24px 0" />
+<mj-class name="title" font-size="21px" font-weight="700" padding="16px 24px 0" />
+<mj-class name="small" color="#56627d" font-size="13px" />
+</mj-attributes>
+<mj-style inline="inline">a { color: #0b1b3f; font-weight: 700 } .small a { color: #56627d; font-weight: 400 } .top a { color: #ffffff; text-decoration: none } .costs td { border-bottom: 1px solid #e1e5ee; padding: 11px 0 }</mj-style>
+</mj-head>
+<mj-body background-color="#f3f5fa">
+<mj-section background-color="#0b1b3f" padding="10px 0 18px"><mj-column><mj-text css-class="top" font-size="18px"><a href="https://carnivalriderental.us/?utm_source=email&amp;utm_campaign=rides-1">Carnival Ride Rental</a></mj-text></mj-column></mj-section>
+<mj-section padding="20px 0"><mj-column>
+<mj-text font-size="30px" line-height="1.15" font-weight="700">Yes, you can rent a Ferris wheel</mj-text>
+<mj-text>And a carousel, and the swings. Ride operators bring them on trailers, set them up and run them. Here are three to start with.</mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/ferris-wheel-2015634076.jpg" alt="A Ferris wheel with colorful cars" href="https://carnivalriderental.us/categories/ferris-wheels?utm_source=email&amp;utm_campaign=rides-1" />
+<mj-text mj-class="title">Ferris wheels</mj-text>
+<mj-text>The one everybody sees from the road. Published prices we found: $7,450 to $20,000.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/categories/ferris-wheels?utm_source=email&amp;utm_campaign=rides-1">See Ferris wheels</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/carousel-2017711610.jpg" alt="Painted carousel horses" href="https://carnivalriderental.us/categories/carousels?utm_source=email&amp;utm_campaign=rides-1" />
+<mj-text mj-class="title">Carousels</mj-text>
+<mj-text>Grandparents ride this one too. Published prices we found: $6,800 to $6,900.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/categories/carousels?utm_source=email&amp;utm_campaign=rides-1">See carousels</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/swings-2013630667.jpg" alt="A swing ride in the air" href="https://carnivalriderental.us/categories/swing-rides?utm_source=email&amp;utm_campaign=rides-1" />
+<mj-text mj-class="title">Swing rides</mj-text>
+<mj-text>Chairs on chains that fly out over the crowd. There are small ones for kids and big ones for everybody.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/categories/swing-rides?utm_source=email&amp;utm_campaign=rides-1">See swing rides</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="0 0 32px"><mj-column>
+<mj-button href="https://carnivalriderental.us/connect?utm_source=email&amp;utm_campaign=rides-1">Tell us about your event</mj-button>
+</mj-column></mj-section>
+<mj-section background-color="#f3f5fa" padding="12px 0 32px"><mj-column>
+<mj-text mj-class="small">You left your email on carnivalriderental.us and said you want to rent rides. Photos show the same kind of ride, not the exact one you would rent. Companies set their own prices and dates.</mj-text>
+<mj-text mj-class="small" css-class="small"><a href="{{unsubscribe_url}}">Unsubscribe</a></mj-text>
+<mj-text mj-class="small">Carnival Ride Rental, {{global.carnival_mailing_address}}</mj-text>
+</mj-column></mj-section>
+</mj-body>
+</mjml>

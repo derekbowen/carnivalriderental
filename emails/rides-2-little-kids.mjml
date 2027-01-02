@@ -1,0 +1,51 @@
+<mjml lang="en">
+<mj-head>
+<mj-title>Rides for little kids</mj-title>
+<mj-preview>Small rides that fit a school lot or a church picnic.</mj-preview>
+<mj-attributes>
+<mj-all font-family="Arial, Helvetica, sans-serif" />
+<mj-section background-color="#ffffff" />
+<mj-text color="#0b1b3f" font-size="16px" line-height="1.5" padding="8px 24px 0" />
+<mj-image padding="0 24px" border-radius="10px" />
+<mj-table color="#0b1b3f" font-size="16px" line-height="24px" padding="0 24px" />
+<mj-button background-color="#ffc629" color="#0b1b3f" font-size="17px" font-weight="700" border-radius="10px" inner-padding="15px 26px" align="left" padding="20px 24px 0" />
+<mj-class name="title" font-size="21px" font-weight="700" padding="16px 24px 0" />
+<mj-class name="small" color="#56627d" font-size="13px" />
+</mj-attributes>
+<mj-style inline="inline">a { color: #0b1b3f; font-weight: 700 } .small a { color: #56627d; font-weight: 400 } .top a { color: #ffffff; text-decoration: none } .costs td { border-bottom: 1px solid #e1e5ee; padding: 11px 0 }</mj-style>
+</mj-head>
+<mj-body background-color="#f3f5fa">
+<mj-section background-color="#0b1b3f" padding="10px 0 18px"><mj-column><mj-text css-class="top" font-size="18px"><a href="https://carnivalriderental.us/?utm_source=email&amp;utm_campaign=rides-2">Carnival Ride Rental</a></mj-text></mj-column></mj-section>
+<mj-section padding="20px 0"><mj-column>
+<mj-text font-size="30px" line-height="1.15" font-weight="700">Small rides for small people</mj-text>
+<mj-text>School carnival, church picnic, birthday with the whole class. These take less room than the big rides and cost a lot less.</mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/kiddie-planes-2013630660.jpg" alt="A helicopter ride for small children" href="https://carnivalriderental.us/categories/kiddie-rides?utm_source=email&amp;utm_campaign=rides-2" />
+<mj-text mj-class="title">Kiddie rides</mj-text>
+<mj-text>Little planes, cars and boats that go round and round. Published prices we found: $1,100 to $2,800.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/categories/kiddie-rides?utm_source=email&amp;utm_campaign=rides-2">See kiddie rides</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/family-coaster-2016630301.jpg" alt="A green caterpillar roller coaster" href="https://carnivalriderental.us/s?class=coaster&amp;utm_source=email&amp;utm_campaign=rides-2" />
+<mj-text mj-class="title">Small roller coasters</mj-text>
+<mj-text>A first coaster, close to the ground. Good practice for the big ones.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/s?class=coaster&amp;utm_source=email&amp;utm_campaign=rides-2">See roller coasters</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/tea-cups-2017880871.jpg" alt="Giant teacups" href="https://carnivalriderental.us/s?type=spinning-teacups&amp;utm_source=email&amp;utm_campaign=rides-2" />
+<mj-text mj-class="title">Spinning teacups</mj-text>
+<mj-text>You turn the wheel, so it’s your own fault how dizzy you get.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/s?type=spinning-teacups&amp;utm_source=email&amp;utm_campaign=rides-2">See teacups</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="0 0 32px"><mj-column>
+<mj-text>Short on room? <a href="https://carnivalriderental.us/rentals/trackless-train?utm_source=email&amp;utm_campaign=rides-2">Trackless trains</a> drive around the parking lot, no rails needed. Published prices we found: $700 to $2,250.</mj-text>
+<mj-button href="https://carnivalriderental.us/connect?utm_source=email&amp;utm_campaign=rides-2">Tell us about your event</mj-button>
+</mj-column></mj-section>
+<mj-section background-color="#f3f5fa" padding="12px 0 32px"><mj-column>
+<mj-text mj-class="small">You left your email on carnivalriderental.us and said you want to rent rides. Photos show the same kind of ride, not the exact one you would rent. Companies set their own prices and dates.</mj-text>
+<mj-text mj-class="small" css-class="small"><a href="{{unsubscribe_url}}">Unsubscribe</a></mj-text>
+<mj-text mj-class="small">Carnival Ride Rental, {{global.carnival_mailing_address}}</mj-text>
+</mj-column></mj-section>
+</mj-body>
+</mjml>

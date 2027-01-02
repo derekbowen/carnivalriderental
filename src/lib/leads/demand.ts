@@ -10,6 +10,7 @@ import { eventTypeNoun } from "../access/event-types";
 import { isTeamAddress } from "../lifecycle/leads";
 import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS, labelOf } from "../sale/inquiry";
 import { sectionById } from "../sale/sections";
+import { SIGNUP_KINDS } from "./signup-kinds";
 
 const MAX_ROWS = 5000;
 const str = (v: unknown) => (v === null || v === undefined ? "" : String(v));
@@ -25,7 +26,11 @@ const buyers = async (db: Sql, days: number) => (await db.query(`SELECT * FROM s
 
 const sellers = async (db: Sql, days: number) => (await db.query(`SELECT * FROM sale_own_ads WHERE created_at >= ? OR status IN ('waiting', 'up') ORDER BY created_at DESC LIMIT ?`, [since(days), MAX_ROWS])).filter((r) => !isTeamAddress(String(r.email)));
 
+const signups = async (db: Sql, days: number) => (await db.query(`SELECT * FROM email_signups WHERE created_at >= ? ORDER BY created_at DESC LIMIT ?`, [since(days), MAX_ROWS])).filter((r) => !isTeamAddress(String(r.email)));
+
 const rideOf = (r: Row) => requirementNoun(r.ride_type ? String(r.ride_type) : null, r.ride_class ? String(r.ride_class) : null);
+
+const signupLabel = (r: Row) => SIGNUP_KINDS.find((k) => k.id === str(r.kind))?.label ?? str(r.kind);
 
 export interface DemandRow {
   label: string;
@@ -89,14 +94,17 @@ export interface Demand {
   byState: DemandRow[];
   buyers: { total: number; bySection: { label: string; n: number }[]; latest: BuyerRow[] };
   sellers: SellerRow[];
+  /** The sign-up box: how many per reason, and the newest. */
+  signups: { byKind: { label: string; n: number }[]; latest: { id: string; at: string; email: string; kind: string; state: string; page: string }[] };
   clicks: { total: number; top: { id: string; title: string; n: number }[] };
 }
 
 export async function demandReport(db: Sql, days: number): Promise<Demand> {
-  const [rent, buy, sell, clicks] = await Promise.all([
+  const [rent, buy, sell, signed, clicks] = await Promise.all([
     renters(db, days),
     buyers(db, days),
     sellers(db, days),
+    signups(db, days),
     db.query(`SELECT c.listing_id, l.title, COUNT(*) AS n FROM sale_clicks c LEFT JOIN sale_listings l ON l.id = c.listing_id WHERE c.created_at >= ? GROUP BY c.listing_id, l.title ORDER BY COUNT(*) DESC LIMIT 500`, [since(days)]),
   ]);
   const sections = new Map<string, number>();
@@ -110,6 +118,10 @@ export async function demandReport(db: Sql, days: number): Promise<Demand> {
     byRide: group(rent, rideOf, (r) => String(r.state)), byState: group(rent, (r) => String(r.state), rideOf),
     buyers: { total: buy.length, bySection: [...sections.entries()].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n), latest: buy.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), name: str(r.name), phone: str(r.phone), email: str(r.email), wants: str(r.wants), state: str(r.state), budget: str(labelOf(BUY_BUDGETS, str(r.budget))), timing: str(labelOf(BUY_TIMINGS, str(r.timing))), paying: r.paying ? str(labelOf(BUY_PAYING, str(r.paying))) : "" })) },
     sellers: sell.slice(0, 100).map((r) => ({ id: str(r.id), at: str(r.created_at), status: str(r.status), title: str(r.title), place: `${str(r.city)}, ${str(r.state)}`, name: str(r.name), phone: str(r.phone), email: str(r.email) })),
+    signups: {
+      byKind: SIGNUP_KINDS.map((k) => ({ label: k.label, n: signed.filter((r) => r.kind === k.id).length })),
+      latest: signed.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), email: str(r.email), kind: signupLabel(r), state: str(r.state), page: str(r.source_path) })),
+    },
     clicks: { total: clicks.reduce((s, c) => s + Number(c.n), 0), top: clicks.slice(0, 15).map((c) => ({ id: String(c.listing_id), title: str(c.title) || String(c.listing_id), n: Number(c.n) })) },
   };
 }
@@ -131,6 +143,10 @@ export async function rentersCsv(db: Sql, days: number): Promise<string> {
       return [r.created_at, r.ready === null || r.ready === undefined ? "" : Number(r.ready) === 1 ? "yes" : "no", Number(r.passes) > 0 ? "yes" : "no", r.contact_name, r.phone, r.email, r.organization, rideOf(r), r.city, r.state, r.zip, r.event_date, eventTypeNoun(r.event_type ? String(r.event_type) : null) ?? "", ...questions.map((q) => answers.get(q) ?? ""), r.matched_operators, r.source_path, [r.a_source, r.a_campaign].filter(Boolean).join(" / ")];
     }),
   );
+}
+
+export async function signupsCsv(db: Sql, days: number): Promise<string> {
+  return csv(["Received", "Email", "Here to", "State", "Page"], (await signups(db, days)).map((r) => [r.created_at, r.email, signupLabel(r), r.state, r.source_path]));
 }
 
 export async function buyersCsv(db: Sql, days: number): Promise<string> {

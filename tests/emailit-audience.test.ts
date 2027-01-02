@@ -8,8 +8,9 @@ import { fixtureSource } from "@/lib/access/contacts";
 import { startEventRequest } from "@/lib/access/service";
 import type { EmailConfig } from "@/lib/email/config";
 import { emailConfig } from "@/lib/email/config";
-import { AUDIENCE } from "@/lib/email/audience";
+import { LISTS } from "@/lib/email/audience";
 import { lastSync, syncEntries } from "@/lib/leads/emailit-sync";
+import { readSignup } from "@/lib/leads/signup";
 
 interface Call { method: string; path: string; body: Record<string, unknown> | null }
 /** A stand-in for Emailit's API with the answers its documentation gives. */
@@ -21,7 +22,8 @@ function emailit(opts: { audience?: boolean; existing?: Record<string, unknown>;
     const method = init?.method ?? "GET";
     calls.push({ method, path, body: init?.body ? JSON.parse(String(init.body)) : null });
     if (opts.status) return json(opts.status, { error: "no" });
-    if (path === `/audiences/${encodeURIComponent(AUDIENCE)}`) return opts.audience === false ? json(404, { error: "Audience not found" }) : json(200, { id: "aud_1" });
+    const list = Object.entries(LISTS).find(([, l]) => path === `/audiences/${encodeURIComponent(l.name)}`)?.[0];
+    if (list) return opts.audience === false ? json(404, { error: "Audience not found" }) : json(200, { id: `aud_${list}` });
     if (path === "/audiences") return json(201, { id: "aud_new" });
     if (path === "/contacts") return opts.existing ? json(409, { error: "Contact already exists", existing: opts.existing }) : json(201, { id: "con_1" });
     if (method === "GET" && path.includes("/subscribers/")) return json(opts.subscriber ?? 404, opts.subscriber === 200 ? { email: "x", subscribed: false } : { error: "not found" });
@@ -47,7 +49,7 @@ describe("form entries in Emailit", () => {
     await add();
     const { f, calls } = emailit({ audience: false });
     expect(await syncEntries(db, { config: cfg, fetch: f })).toMatchObject({ added: 1, failed: 0, waiting: 0, refused: null });
-    expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual([`GET /audiences/${encodeURIComponent(AUDIENCE)}`, "POST /audiences", "POST /contacts"]);
+    expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual([`GET /audiences/${encodeURIComponent(LISTS.rent.name)}`, "POST /audiences", "POST /contacts"]);
     const made = calls[2].body!;
     expect(made).toMatchObject({ email: "pat@fastmail.com", first_name: "Pat", last_name: "Planner", audiences: ["aud_new"], tags: expect.arrayContaining(["wants-to-rent", "ready", "state-oh", "ride-ferris-wheel"]) });
     expect(made.custom_fields).toMatchObject({ crr_city: "Columbus", crr_budget: "$10,000 to $20,000", crr_phone: "(614) 555-0142", crr_ready: "yes" });
@@ -63,8 +65,8 @@ describe("form entries in Emailit", () => {
     expect(change).not.toHaveProperty("first_name");
     expect(change).not.toHaveProperty("tags"); // would replace theirs
     expect(change).not.toHaveProperty("unsubscribed");
-    expect(change).toMatchObject({ add_tags: expect.arrayContaining(["not-ready"]), remove_tags: ["ready"], custom_fields: { other_business: "keep me", crr_ready: "no" } });
-    expect(calls.at(-1)).toMatchObject({ method: "POST", path: "/audiences/aud_1/subscribers" });
+    expect(change).toMatchObject({ add_tags: expect.arrayContaining(["not-ready"]), remove_tags: ["ready", "just-looking"], custom_fields: { other_business: "keep me", crr_ready: "no" } });
+    expect(calls.at(-1)).toMatchObject({ method: "POST", path: "/audiences/aud_rent/subscribers" });
   });
 
   it("somebody who unsubscribed is never signed up again", async () => {
@@ -114,5 +116,22 @@ describe("form entries in Emailit", () => {
     await syncEntries(db, { config: cfg, fetch: f });
     expect(JSON.stringify(calls)).not.toContain("spam@fastmail.com");
     expect(calls.at(-1)!.body).toMatchObject({ email: "seller@fastmail.com", tags: expect.arrayContaining(["wants-to-sell", "state-fl"]), custom_fields: { crr_selling: "Chance Zipper", crr_city: "Ocala" } });
+  });
+
+  it("the sign-up box: each answer goes to its own list, tagged, and the three never mix", async () => {
+    for (const [kind, state] of [["rent", "TX"], ["equipment", null], ["info", null]])
+      await db.query(`INSERT INTO email_signups (id, email, kind, state, source_path, created_at) VALUES (?, ?, ?, ?, '/categories/ferris-wheels', ?)`, [`s-${kind}`, `${kind}@fastmail.com`, kind, state, new Date().toISOString()]);
+    const { f, calls } = emailit();
+    expect(await syncEntries(db, { config: cfg, fetch: f })).toMatchObject({ added: 3, failed: 0 });
+    const made = Object.fromEntries(calls.filter((c) => c.path === "/contacts").map((c) => [c.body!.email, c.body!]));
+    expect(made["rent@fastmail.com"]).toMatchObject({ audiences: ["aud_rent"], tags: ["carnival-ride-rental", "email-signup", "wants-to-rent", "state-tx"], custom_fields: { crr_signed_up_on: "/categories/ferris-wheels" } });
+    expect(made["equipment@fastmail.com"]).toMatchObject({ audiences: ["aud_equipment"], tags: expect.arrayContaining(["wants-equipment"]) });
+    expect(made["info@fastmail.com"]).toMatchObject({ audiences: ["aud_info"], tags: expect.arrayContaining(["just-looking"]) });
+  });
+
+  it("the sign-up box takes only a real address and one of our answers", () => {
+    expect(readSignup({ email: " Pat@Fastmail.com ", kind: "rent", state: "oh", sourcePath: "/rides" })).toEqual({ email: "pat@fastmail.com", kind: "rent", state: "OH", sourcePath: "/rides" });
+    expect(readSignup({ email: "pat@fastmail.com", kind: "info", state: "ZZ", sourcePath: "//evil.test/" })).toMatchObject({ state: null, sourcePath: null });
+    for (const bad of [{ email: "pat", kind: "rent" }, { email: "pat@fastmail.com" }, { email: "pat@fastmail.com", kind: "other" }]) expect(() => readSignup(bad), JSON.stringify(bad)).toThrow();
   });
 });

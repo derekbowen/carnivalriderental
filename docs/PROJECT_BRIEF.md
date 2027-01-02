@@ -10,7 +10,7 @@ The founder's reasoning: nobody has all of it in one place, so list everything w
 
 1. Anyone browses for free: every ride and piece of equipment has its own page, with a plain-English explanation for people outside the carnival business (`src/lib/explain`).
 2. To get an operator's phone number a visitor fills in the form at `/connect`: the event, what a ride really costs, their budget, who they are, and "are you ready?". **Contacts are free but only for people who qualify** (`src/lib/access/qualify.ts`): a real event with a place to put it, a budget that fits the ride, and a yes. The others see "You're not ready for this yet" and what to settle first. The server decides, from the saved answers.
-3. Every entry is saved either way, sent to the team by email, added to our own Emailit audience (`src/lib/leads/emailit-sync.ts`) and shown on `/internal/leads` and `/internal/demand` (with a file for Excel).
+3. Every entry is saved either way, sent to the team by email, added to our own Emailit lists, one for each reason people come (`src/lib/leads/emailit-sync.ts`; `docs/EMAIL.md`) and shown on `/internal/leads` and `/internal/demand` (with a file for Excel).
 4. The customer and the operator deal directly. We are not a party to the rental.
 
 **Rides for sale is a separate side of the site** (`/rides-for-sale`: own tab, menu, footer, data and form; never mixed with rentals). A daily scan (`src/lib/sale/scan.ts`) reads the ads other websites list. We keep facts only (title, price, date, link), write our own explanation, and send the visitor to the ad. No seller contacts, descriptions or photos are copied.

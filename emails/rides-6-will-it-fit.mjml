@@ -1,0 +1,50 @@
+<mjml lang="en">
+<mj-head>
+<mj-title>Will it fit?</mj-title>
+<mj-preview>Three things to check before you call anybody.</mj-preview>
+<mj-attributes>
+<mj-all font-family="Arial, Helvetica, sans-serif" />
+<mj-section background-color="#ffffff" />
+<mj-text color="#0b1b3f" font-size="16px" line-height="1.5" padding="8px 24px 0" />
+<mj-image padding="0 24px" border-radius="10px" />
+<mj-table color="#0b1b3f" font-size="16px" line-height="24px" padding="0 24px" />
+<mj-button background-color="#ffc629" color="#0b1b3f" font-size="17px" font-weight="700" border-radius="10px" inner-padding="15px 26px" align="left" padding="20px 24px 0" />
+<mj-class name="title" font-size="21px" font-weight="700" padding="16px 24px 0" />
+<mj-class name="small" color="#56627d" font-size="13px" />
+</mj-attributes>
+<mj-style inline="inline">a { color: #0b1b3f; font-weight: 700 } .small a { color: #56627d; font-weight: 400 } .top a { color: #ffffff; text-decoration: none } .costs td { border-bottom: 1px solid #e1e5ee; padding: 11px 0 }</mj-style>
+</mj-head>
+<mj-body background-color="#f3f5fa">
+<mj-section background-color="#0b1b3f" padding="10px 0 18px"><mj-column><mj-text css-class="top" font-size="18px"><a href="https://carnivalriderental.us/?utm_source=email&amp;utm_campaign=rides-6">Carnival Ride Rental</a></mj-text></mj-column></mj-section>
+<mj-section padding="20px 0"><mj-column>
+<mj-text font-size="30px" line-height="1.15" font-weight="700">Three things to check first</mj-text>
+<mj-text>Know these before you call, and the call takes five minutes.</mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/ferris-wheel-2013633010.jpg" alt="A Ferris wheel at sunset" href="https://carnivalriderental.us/guides/carnival-ride-space-requirements?utm_source=email&amp;utm_campaign=rides-6" />
+<mj-text mj-class="title">How much room do you have?</mj-text>
+<mj-text>Here is what each ride takes up, from the rides listed with us. Hold it against your lot.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/guides/carnival-ride-space-requirements?utm_source=email&amp;utm_campaign=rides-6">Space each ride needs</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/kiddie-cars-2015631917.jpg" alt="Little cars on a ride for children" href="https://carnivalriderental.us/guides/carnival-ride-height-requirements?utm_source=email&amp;utm_campaign=rides-6" />
+<mj-text mj-class="title">How tall are your riders?</mj-text>
+<mj-text>Most rides have a height rule. Pick rides your crowd can really go on.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/guides/carnival-ride-height-requirements?utm_source=email&amp;utm_campaign=rides-6">Height rules by ride</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/swings-2013633014.jpg" alt="A swing ride at a fair at dusk" href="https://carnivalriderental.us/guides/ride-owner-vs-rental-broker?utm_source=email&amp;utm_campaign=rides-6" />
+<mj-text mj-class="title">Who brings it?</mj-text>
+<mj-text>Some companies own their rides and some book them from others. Ask. Here’s what to say.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/guides/ride-owner-vs-rental-broker?utm_source=email&amp;utm_campaign=rides-6">Owner or broker?</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="0 0 32px"><mj-column>
+<mj-button href="https://carnivalriderental.us/connect?utm_source=email&amp;utm_campaign=rides-6">Tell us about your event</mj-button>
+</mj-column></mj-section>
+<mj-section background-color="#f3f5fa" padding="12px 0 32px"><mj-column>
+<mj-text mj-class="small">You left your email on carnivalriderental.us and said you want to rent rides. Photos show the same kind of ride, not the exact one you would rent. Companies set their own prices and dates.</mj-text>
+<mj-text mj-class="small" css-class="small"><a href="{{unsubscribe_url}}">Unsubscribe</a></mj-text>
+<mj-text mj-class="small">Carnival Ride Rental, {{global.carnival_mailing_address}}</mj-text>
+</mj-column></mj-section>
+</mj-body>
+</mjml>

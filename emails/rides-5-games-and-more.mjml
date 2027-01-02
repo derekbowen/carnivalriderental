@@ -1,0 +1,50 @@
+<mjml lang="en">
+<mj-head>
+<mj-title>Dunk your boss</mj-title>
+<mj-preview>Games, dunk tanks and obstacle courses, for when a big ride is too much.</mj-preview>
+<mj-attributes>
+<mj-all font-family="Arial, Helvetica, sans-serif" />
+<mj-section background-color="#ffffff" />
+<mj-text color="#0b1b3f" font-size="16px" line-height="1.5" padding="8px 24px 0" />
+<mj-image padding="0 24px" border-radius="10px" />
+<mj-table color="#0b1b3f" font-size="16px" line-height="24px" padding="0 24px" />
+<mj-button background-color="#ffc629" color="#0b1b3f" font-size="17px" font-weight="700" border-radius="10px" inner-padding="15px 26px" align="left" padding="20px 24px 0" />
+<mj-class name="title" font-size="21px" font-weight="700" padding="16px 24px 0" />
+<mj-class name="small" color="#56627d" font-size="13px" />
+</mj-attributes>
+<mj-style inline="inline">a { color: #0b1b3f; font-weight: 700 } .small a { color: #56627d; font-weight: 400 } .top a { color: #ffffff; text-decoration: none } .costs td { border-bottom: 1px solid #e1e5ee; padding: 11px 0 }</mj-style>
+</mj-head>
+<mj-body background-color="#f3f5fa">
+<mj-section background-color="#0b1b3f" padding="10px 0 18px"><mj-column><mj-text css-class="top" font-size="18px"><a href="https://carnivalriderental.us/?utm_source=email&amp;utm_campaign=rides-5">Carnival Ride Rental</a></mj-text></mj-column></mj-section>
+<mj-section padding="20px 0"><mj-column>
+<mj-text font-size="30px" line-height="1.15" font-weight="700">No room for a Ferris wheel?</mj-text>
+<mj-text>You can have a good time without one. These fit almost anywhere.</mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/dunk-tank-wm-1c63f60a19.jpg" alt="A dunk tank right after a splash" href="https://carnivalriderental.us/rentals/dunk-tanks?utm_source=email&amp;utm_campaign=rides-5" />
+<mj-text mj-class="title">Dunk tanks</mj-text>
+<mj-text>One target, one cold bath. Good for raising money.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/rentals/dunk-tanks?utm_source=email&amp;utm_campaign=rides-5">See dunk tanks</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/game-stand-2013632987.jpg" alt="A carnival game stand" href="https://carnivalriderental.us/rentals/midway-and-booth-games?utm_source=email&amp;utm_campaign=rides-5" />
+<mj-text mj-class="title">Carnival games</mj-text>
+<mj-text>Ring toss, water guns, balloon darts. Bring your own prizes or ask the company.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/rentals/midway-and-booth-games?utm_source=email&amp;utm_campaign=rides-5">See carnival games</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="8px 0 20px"><mj-column>
+<mj-image src="https://carnivalriderental.us/email/obstacle-course-wm-65f6b1b04f.jpg" alt="A jungle-themed inflatable obstacle course on a lawn" href="https://carnivalriderental.us/rentals/obstacle-courses?utm_source=email&amp;utm_campaign=rides-5" />
+<mj-text mj-class="title">Obstacle courses</mj-text>
+<mj-text>Two people race, everybody else yells. Plan on a flat spot and a power outlet.</mj-text>
+<mj-text><a href="https://carnivalriderental.us/rentals/obstacle-courses?utm_source=email&amp;utm_campaign=rides-5">See obstacle courses</a></mj-text>
+</mj-column></mj-section>
+<mj-section padding="0 0 32px"><mj-column>
+<mj-button href="https://carnivalriderental.us/connect?utm_source=email&amp;utm_campaign=rides-5">Tell us about your event</mj-button>
+</mj-column></mj-section>
+<mj-section background-color="#f3f5fa" padding="12px 0 32px"><mj-column>
+<mj-text mj-class="small">You left your email on carnivalriderental.us and said you want to rent rides. Photos show the same kind of ride, not the exact one you would rent. Companies set their own prices and dates.</mj-text>
+<mj-text mj-class="small" css-class="small"><a href="{{unsubscribe_url}}">Unsubscribe</a></mj-text>
+<mj-text mj-class="small">Carnival Ride Rental, {{global.carnival_mailing_address}}</mj-text>
+</mj-column></mj-section>
+</mj-body>
+</mjml>

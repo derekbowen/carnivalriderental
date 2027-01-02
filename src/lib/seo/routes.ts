@@ -129,6 +129,8 @@ export const paths = {
   privacy: () => "/privacy",
   accessibility: () => "/accessibility",
   accessPolicy: () => "/access-policy",
+  /** After the sign-up box; `kind` picks the next step shown. Never indexed. */
+  signedUp: (kind: string) => `/signed-up?for=${kind}`,
   contact: () => "/contact",
   /** Who took the library photos; never indexed. */
   photoCredits: () => "/photo-credits",

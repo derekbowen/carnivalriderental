@@ -1,5 +1,5 @@
 /**
- * Form entries → the founder's Emailit audience (email/audience.ts). Runs right after an entry is saved and again on
+ * Form entries and sign-ups → the founder's Emailit lists (email/audience.ts), each on the list for what they want. Runs right after an entry is saved and again on
  * the ten-minute schedule, so an entry that couldn't be added (a refused key, an outage) is added as soon as it can be.
  * Only entries that saw the notice on the current forms; never our own test addresses.
  */
@@ -8,10 +8,11 @@ import { eventTypeNoun } from "../access/event-types";
 import { requirementNoun } from "../access/fallback";
 import { budgetLabel, CROWDS, type Answers } from "../access/qualify";
 import { emailConfig, type EmailConfig } from "../email/config";
-import { addToAudience, EmailitRefused, ourAudience, type AudienceContact } from "../email/audience";
+import { addToAudience, EmailitRefused, ourList, type AudienceContact, type ListId } from "../email/audience";
 import { isTeamAddress } from "../lifecycle/leads";
 import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS, labelOf } from "../sale/inquiry";
 import { sectionById } from "../sale/sections";
+import { SIGNUP_KINDS } from "./signup-kinds";
 
 export const JOB = "emailit-contacts";
 const MAX_AGE_DAYS = 90;
@@ -25,7 +26,8 @@ export interface SyncResult {
 }
 
 interface Entry {
-  table: "access_event_requests" | "sale_inquiries" | "sale_own_ads";
+  table: "access_event_requests" | "sale_inquiries" | "sale_own_ads" | "email_signups";
+  list: ListId;
   id: string;
   email: string;
   contact: AudienceContact;
@@ -38,11 +40,11 @@ function renter(r: Row): Entry {
   const ready = Number(r.ready) === 1;
   const state = String(r.state);
   return {
-    table: "access_event_requests", id: String(r.id), email: String(r.email),
+    table: "access_event_requests", list: "rent", id: String(r.id), email: String(r.email),
     contact: {
       email: String(r.email), name: str(r.contact_name),
       tags: ["carnival-ride-rental", "wants-to-rent", ready ? "ready" : "not-ready", `state-${state.toLowerCase()}`, ...(r.ride_type ? [`ride-${String(r.ride_type)}`] : [])],
-      removeTags: [ready ? "not-ready" : "ready"],
+      removeTags: [ready ? "not-ready" : "ready", "just-looking"],
       fields: {
         wants: requirementNoun(str(r.ride_type), str(r.ride_class)), city: str(r.city), state, zip: str(r.zip), event_date: str(r.event_date), event_type: eventTypeNoun(str(r.event_type)),
         crowd: CROWDS.find((c) => c.id === a?.crowd)?.label, budget: budgetLabel(a?.budget), ready: ready ? "yes" : "no", phone: str(r.phone), organization: str(r.organization), details: a?.details, asked_on: String(r.created_at).slice(0, 10),
@@ -54,7 +56,7 @@ function renter(r: Row): Entry {
 function buyer(r: Row): Entry {
   const section = sectionById(str(r.section) ?? "");
   return {
-    table: "sale_inquiries", id: String(r.id), email: String(r.email),
+    table: "sale_inquiries", list: "equipment", id: String(r.id), email: String(r.email),
     contact: {
       email: String(r.email), name: str(r.name),
       tags: ["carnival-ride-rental", "wants-to-buy", ...(r.paying === "finance" || r.paying === "part" ? ["needs-financing"] : []), ...(r.state ? [`state-${String(r.state).toLowerCase()}`] : []), ...(section ? [`buy-${section.id}`] : [])],
@@ -65,7 +67,7 @@ function buyer(r: Row): Entry {
 
 function seller(r: Row): Entry {
   return {
-    table: "sale_own_ads", id: String(r.id), email: String(r.email),
+    table: "sale_own_ads", list: "equipment", id: String(r.id), email: String(r.email),
     contact: {
       email: String(r.email), name: str(r.name),
       tags: ["carnival-ride-rental", "wants-to-sell", `state-${String(r.state).toLowerCase()}`, `sell-${String(r.section)}`],
@@ -74,13 +76,27 @@ function seller(r: Row): Entry {
   };
 }
 
+function signup(r: Row): Entry {
+  const kind = SIGNUP_KINDS.find((k) => k.id === String(r.kind)) ?? SIGNUP_KINDS[2];
+  return {
+    table: "email_signups", list: kind.id, id: String(r.id), email: String(r.email),
+    contact: {
+      email: String(r.email), name: null,
+      tags: ["carnival-ride-rental", "email-signup", kind.tag, ...(r.state ? [`state-${String(r.state).toLowerCase()}`] : [])],
+      removeTags: kind.id === "info" ? [] : ["just-looking"],
+      fields: { state: str(r.state), signed_up_on: str(r.source_path), asked_on: String(r.created_at).slice(0, 10) },
+    },
+  };
+}
+
 async function waiting(db: AccessDb, since: string, limit: number): Promise<Entry[]> {
-  const [renters, buyers, sellers] = await Promise.all([
+  const [renters, buyers, sellers, signups] = await Promise.all([
     db.query(`SELECT * FROM access_event_requests WHERE ready IS NOT NULL AND crm_synced_at IS NULL AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
     db.query(`SELECT * FROM sale_inquiries WHERE crm_synced_at IS NULL AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
     db.query(`SELECT * FROM sale_own_ads WHERE crm_synced_at IS NULL AND status <> 'declined' AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
+    db.query(`SELECT * FROM email_signups WHERE crm_synced_at IS NULL AND created_at >= ? ORDER BY created_at LIMIT ?`, [since, limit]),
   ]);
-  return [...renters.map(renter), ...buyers.map(buyer), ...sellers.map(seller)];
+  return [...renters.map(renter), ...buyers.map(buyer), ...sellers.map(seller), ...signups.map(signup)];
 }
 
 const canSync = (cfg: EmailConfig) => cfg.mode === "live" && cfg.provider === "emailit" && !!cfg.apiKey;
@@ -94,7 +110,7 @@ export async function syncEntries(db: AccessDb, opts: { config?: EmailConfig; fe
   if (!entries.length) return result;
   const mark = (e: Entry, value: string) => db.query(`UPDATE ${e.table} SET crm_synced_at = ? WHERE id = ?`, [value, e.id]);
   const started = now.toISOString();
-  let audience: string | null = null;
+  const lists: Partial<Record<ListId, string>> = {};
   for (const e of entries) {
     if (isTeamAddress(e.email)) {
       await mark(e, "skipped");
@@ -105,8 +121,8 @@ export async function syncEntries(db: AccessDb, opts: { config?: EmailConfig; fe
       continue;
     }
     try {
-      audience ??= await ourAudience(cfg.apiKey!, opts.fetch);
-      await addToAudience(cfg.apiKey!, audience, e.contact, opts.fetch);
+      const list = (lists[e.list] ??= await ourList(cfg.apiKey!, e.list, opts.fetch));
+      await addToAudience(cfg.apiKey!, list, e.contact, opts.fetch);
       await mark(e, nowIso());
       result.added++;
     } catch (err) {

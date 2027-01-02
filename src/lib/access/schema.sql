@@ -266,6 +266,19 @@ CREATE TABLE IF NOT EXISTS sale_inquiries (
 );
 CREATE INDEX IF NOT EXISTS sale_inquiries_created ON sale_inquiries (created_at);
 
+-- The sign-up box at the bottom of every page (src/lib/leads/signup.ts): who wants emails about what.
+CREATE TABLE IF NOT EXISTS email_signups (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  state TEXT,
+  source_path TEXT,
+  crm_synced_at TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE (email, kind)
+);
+CREATE INDEX IF NOT EXISTS email_signups_created ON email_signups (created_at);
+
 -- Ads people place with us (/rides-for-sale/place-an-ad, src/lib/sale/own.ts). Nothing is public until a person on the
 -- team puts it up; the seller's name, phone and email never are. A copy of the public part goes to sale_listings.
 CREATE TABLE IF NOT EXISTS sale_own_ads (
