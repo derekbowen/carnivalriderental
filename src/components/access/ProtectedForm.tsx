@@ -5,6 +5,8 @@ import { fillIn, remember as markKnown } from "@/lib/leads/gate";
 
 /** The long forms: find operators, want to buy, place an ad, post a job, apply for one. They ask who it is, so nobody is asked twice (gate.ts). */
 const LONG = /^\/api\/(access\/start|sale\/(inquiry|ads)|jobs\/(post|apply))$/;
+/** The sign-up box takes only an email, the same route with a phone number is a whole introduction. */
+const tellsWho = (action: string, said: FormData) => LONG.test(action) || (action === "/api/signup" && !!said.get("phone"));
 
 /**
  * A form that posts with fetch, so a refusal shows here instead of on a blank page,
@@ -16,7 +18,7 @@ export function ProtectedForm({ action, className, children, testId, onSend }: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const root = useRef<HTMLFormElement>(null);
-  useEffect(() => { if (root.current && LONG.test(action)) fillIn(root.current); }, [action]);
+  useEffect(() => { if (root.current && (LONG.test(action) || action === "/api/signup")) fillIn(root.current); }, [action]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,7 +31,7 @@ export function ProtectedForm({ action, className, children, testId, onSend }: {
       const res = await fetch(action, { method: "POST", body: said, headers: { Accept: "application/json" } });
       const body = (await res.json().catch(() => null)) as { location?: string; error?: string } | null;
       if (body?.location) {
-        if (LONG.test(action) && !/[?&]error=/.test(body.location)) markKnown(said);
+        if (tellsWho(action, said) && !/[?&]error=/.test(body.location)) markKnown(said);
         window.location.assign(body.location);
         return;
       }

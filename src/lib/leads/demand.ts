@@ -96,16 +96,20 @@ export interface Demand {
   sellers: SellerRow[];
   /** The sign-up box: how many per reason, and the newest. */
   signups: { byKind: { label: string; n: number }[]; latest: { id: string; at: string; email: string; name: string; phone: string; kind: string; state: string; page: string }[] };
+  /** Jobs: open ones, and the ads employers placed with us, with how many people applied. */
+  jobs: { open: number; own: (SellerRow & { applied: number })[] };
   clicks: { total: number; top: { id: string; title: string; n: number }[] };
 }
 
 export async function demandReport(db: Sql, days: number): Promise<Demand> {
-  const [rent, buy, sell, signed, clicks] = await Promise.all([
+  const [rent, buy, sell, signed, clicks, open, posted] = await Promise.all([
     renters(db, days),
     buyers(db, days),
     sellers(db, days),
     signups(db, days),
     db.query(`SELECT c.listing_id, l.title, COUNT(*) AS n FROM sale_clicks c LEFT JOIN sale_listings l ON l.id = c.listing_id WHERE c.created_at >= ? GROUP BY c.listing_id, l.title ORDER BY COUNT(*) DESC LIMIT 500`, [since(days)]),
+    db.query(`SELECT COUNT(*) AS n FROM jobs WHERE status = 'up' AND apply_by >= ?`, [new Date().toISOString().slice(0, 10)]),
+    db.query(`SELECT j.id, j.status, j.title, j.city, j.state, p.name, p.phone, p.email, p.created_at, (SELECT COUNT(*) FROM job_applications a WHERE a.job_id = j.id) AS applied FROM jobs j JOIN job_posters p ON p.job_id = j.id WHERE p.created_at >= ? ORDER BY p.created_at DESC LIMIT 100`, [since(days)]),
   ]);
   const sections = new Map<string, number>();
   for (const b of buy) {
@@ -122,6 +126,7 @@ export async function demandReport(db: Sql, days: number): Promise<Demand> {
       byKind: SIGNUP_KINDS.map((k) => ({ label: k.label, n: signed.filter((r) => r.kind === k.id).length })),
       latest: signed.slice(0, 50).map((r) => ({ id: str(r.id), at: str(r.created_at), email: str(r.email), name: str(r.name), phone: str(r.phone), kind: signupLabel(r), state: str(r.state), page: str(r.source_path) })),
     },
+    jobs: { open: Number(open[0]?.n ?? 0), own: posted.map((r) => ({ id: str(r.id), at: str(r.created_at), status: str(r.status), title: str(r.title), place: `${str(r.city)}, ${str(r.state)}`, name: str(r.name), phone: str(r.phone), email: str(r.email), applied: Number(r.applied) })) },
     clicks: { total: clicks.reduce((s, c) => s + Number(c.n), 0), top: clicks.slice(0, 15).map((c) => ({ id: String(c.listing_id), title: str(c.title) || String(c.listing_id), n: Number(c.n) })) },
   };
 }

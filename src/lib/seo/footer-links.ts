@@ -55,6 +55,9 @@ export const FOOTER_INDUSTRY: FooterLink[] = [
   { href: paths.industry(), label: "Industry directory" },
 ];
 
+/** The job board. */
+export const FOOTER_JOBS: FooterLink[] = [{ href: paths.jobs(), label: "Carnival jobs" }, { href: paths.postJob(), label: "Post a job, free" }];
+
 /** Fairs: the states with the most of them. */
 export const FOOTER_FAIRS: FooterLink[] = [
   ...fairStates().sort((a, b) => fairsIn(b.code).length - fairsIn(a.code).length).slice(0, 4).map((s) => ({ href: paths.fairsIn(s.slug), label: `Fairs in ${s.name}` })),

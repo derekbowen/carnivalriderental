@@ -186,7 +186,7 @@ export function FairPage({ fair: f, today }: { fair: Fair; today: string }) {
             ) : (
               <>
                 <p className="font-display text-2xl font-bold leading-tight">The {FAIR_YEAR} dates aren&rsquo;t out yet</p>
-                <p className="mt-2 text-ink-soft">{f.last ? <>In {LAST} it ran <strong className="text-ink">{daysText(f.last, false)}</strong>. Most fairs keep to the same week each year.</> : <>We found no published dates. {site ? "The fair’s website has them first." : ""}</>}</p>
+                <p className="mt-2 text-ink-soft">{f.last ? <>In {LAST} it ran <strong className="text-ink">{daysText(f.last, false)}</strong>. Many fairs keep to about the same week every year.</> : <>We found no published dates. {site ? "The fair’s website has them first." : ""}</>}</p>
               </>
             )}
             {site && <p className="mt-5"><a href={site} target="_blank" rel="nofollow noopener" className="btn-primary inline-flex">Go to the fair&rsquo;s website</a></p>}

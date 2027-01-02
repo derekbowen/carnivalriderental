@@ -4,7 +4,7 @@ import { HeaderNav, OnSide, SideTabs, type SiteSide } from "./HeaderNav";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "lucide-react";
 import { appEnv, BRAND, publicIndexingEnabled, SOCIAL_LINKS } from "@/lib/config";
 import { CTA_LABEL } from "@/lib/access/free-copy";
-import { FOOTER_CITIES, FOOTER_COUNTS, FOOTER_EVENTS, FOOTER_FAIRS, FOOTER_GUIDES, FOOTER_INDUSTRY, FOOTER_PARTY, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
+import { FOOTER_CITIES, FOOTER_COUNTS, FOOTER_EVENTS, FOOTER_FAIRS, FOOTER_GUIDES, FOOTER_INDUSTRY, FOOTER_JOBS, FOOTER_PARTY, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
 import { LISTS } from "@/lib/industry";
 import { SALE_SECTIONS } from "@/lib/sale/sections";
 import { paths } from "@/lib/seo/routes";
@@ -163,6 +163,7 @@ export function SiteFooter() {
             <FooterColumn title="Popular cities" links={FOOTER_CITIES} />
             <div className="space-y-9">
               <FooterColumn title="Guides" links={FOOTER_GUIDES} />
+              <FooterColumn title="Jobs" links={FOOTER_JOBS} />
             </div>
             <div className="space-y-9">
               <FooterColumn title="Fairs" links={FOOTER_FAIRS} />

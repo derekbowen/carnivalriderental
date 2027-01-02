@@ -3,9 +3,8 @@ import { jobUpEmail, sendNow } from "@/lib/access/email";
 import { isFlood } from "@/lib/access/flood";
 import { inBackground, refuse, respond } from "@/lib/access/runtime";
 import { siteUrl } from "@/lib/config";
-import { decideJob, isJobId, jobKey, ownJob, whoseKey } from "@/lib/jobs/own";
+import { decideJob, isJobId, jobKey, ownJob, whoseKey, type Decision } from "@/lib/jobs/own";
 import { jobPath } from "@/lib/jobs/store";
-import type { Decision } from "@/lib/sale/own";
 import { paths } from "@/lib/seo/routes";
 
 export const runtime = "nodejs";

@@ -18,12 +18,13 @@ Update (2026-10-17): the founder set `BUSINESS_POSTAL_ADDRESS` and approved `lif
 
 ## Lists and ride emails (founder, 2027-01-02)
 
-Who is on which list, in Emailit (our own three, all private; the rest of the account is another business's):
+Who is on which list, in Emailit (our own four, all private; the rest of the account is another business's):
 
 | List | Who | Gets |
 |---|---|---|
 | Carnival: wants to rent rides | the renter's form (`/connect`) and the sign-up box, "Rent rides for an event" | the six ride emails |
 | Carnival: buying or selling equipment | the for-sale forms and "Buy or sell equipment" | nothing yet |
+| Carnival: wants to work at a carnival | "Find a carnival job" and "Put my name down" on the job board. Who applies for one job is not added | nothing yet |
 | Carnival: just looking | "Just look around" | nothing yet |
 
 - **Form everybody fills in:** over the second page somebody opens (`src/components/VisitorForm.tsx`, `src/lib/leads/gate.ts`), same route, table and lists as the sign-up box, plus a name and a phone number (tag `visitor-form`). Who filled it in no longer sees the box and is not asked again in that browser (a 400-day cookie). Off switch: `GATE.enabled`.

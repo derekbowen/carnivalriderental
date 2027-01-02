@@ -9,8 +9,8 @@ import { SIGNUP_KINDS } from "@/lib/leads/signup-kinds";
 import { paths } from "@/lib/seo/routes";
 import { US_STATES } from "@/lib/taxonomy/states";
 
-/** Not where somebody is filling in another form or looking at their own list of contacts. */
-const AWAY = /^\/(connect|pass|internal|concierge|signed-up)(\/|$)|^\/rides-for-sale\/(thanks|ad-sent|manage|place-an-ad|financing)$/;
+/** Not where somebody is filling in another form or looking at their own list of contacts, nor on the job lists, which ask job seekers themselves. */
+const AWAY = /^\/(connect|pass|internal|concierge|signed-up)(\/|$)|^\/rides-for-sale\/(thanks|ad-sent|manage|place-an-ad|financing)$|^\/jobs(\/[a-z-]+)?$/;
 
 /** Top of the footer, on every public page (founder, 2027-01-02): an email and what the person is here for. Nothing is chosen for them, or the lists would be wrong. */
 export function EmailSignup() {

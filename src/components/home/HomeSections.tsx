@@ -24,8 +24,8 @@ export function Heading({ id, title, children, more }: { id: string; title: stri
 }
 
 /**
- * The three sides of the site as booths on a midway, each with its own awning. Founder's yes, 2027-01-01: the home page
- * is the one place that points to all three. They stay separate behind their doors: no ads, counts or listings of one
+ * The sides of the site as booths on a midway, each with its own awning. Founder's yes, 2027-01-01: the home page
+ * is the one place that points to all of them (jobs and fairs since 2027-01-02). They stay separate behind their doors: no ads, counts or listings of one
  * side are shown next to another's.
  */
 const BOOTHS = [
@@ -40,6 +40,16 @@ const BOOTHS = [
     links: [{ label: "Rides", href: paths.saleSection("carnival-rides") }, { label: "Games", href: paths.saleSection("games") }, { label: "Food stands", href: paths.saleSection("food-stands") }, { label: "Place an ad", href: paths.salePlaceAd() }],
   },
   {
+    name: "Carnivals are hiring", href: paths.jobs(), stripe: "#0f766e", photo: "food-stand-2016630295", crop: "50% 50%",
+    text: "Jobs on rides, games, food stands and crew. Most travel with the show.",
+    links: [{ label: "Open jobs", href: paths.jobs() }, { label: "Post a job", href: paths.postJob() }],
+  },
+  {
+    name: "Fairs near you", href: paths.fairs(), stripe: "#7c3aed", photo: "midway-2013633013", crop: "50% 50%",
+    text: "State fairs, county fairs and carnivals across the country, with their dates.",
+    links: [{ label: "Coming up", href: `${paths.fairs()}#coming-up` }, { label: "By state", href: `${paths.fairs()}#states` }],
+  },
+  {
     name: "Industry", href: paths.industry(), stripe: "#0b1b3f", photo: "wooden-coaster-2017881027", crop: "50% 50%",
     text: "The businesses around the rides: who insures them, builds them and runs them.",
     links: [{ label: "Insurance", href: paths.industryList("ride-insurance") }, { label: "Amusement parks", href: paths.industryList("amusement-parks") }, { label: "Ride makers", href: paths.industryList("ride-manufacturers") }, { label: "Game suppliers", href: paths.industryList("game-suppliers") }],
@@ -50,10 +60,10 @@ export function Booths() {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-10 lg:pt-14" aria-labelledby="booths-heading">
       <h2 id="booths-heading" className="text-[28px] leading-tight sm:text-4xl">What are you here for?</h2>
-      <ul className="mt-5 grid gap-4 md:grid-cols-3 md:gap-5" data-testid="booths">
-        {BOOTHS.map((b) => (
-          <li key={b.name} className="flex flex-col overflow-hidden rounded-t-md rounded-b-2xl border border-line bg-surface">
-            <div className="relative h-28 sm:h-40">
+      <ul className="mt-5 grid gap-4 md:grid-cols-6 md:gap-5" data-testid="booths">
+        {BOOTHS.map((b, i) => (
+          <li key={b.name} className={`${i < 3 ? "md:col-span-2" : "md:col-span-3"} flex flex-col overflow-hidden rounded-t-md rounded-b-2xl border border-line bg-surface`}>
+            <div className="relative h-24 sm:h-40">
               {/* eslint-disable-next-line @next/next/no-img-element -- already the right size */}
               <img src={photoNamed(b.photo)!.src} alt="" width={960} height={640} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: b.crop }} />
               <div className="booth-awning absolute inset-x-0 top-0" style={{ "--stripe": b.stripe } as React.CSSProperties} aria-hidden="true" />

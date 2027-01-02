@@ -59,10 +59,18 @@ def slugify(s: str) -> str:
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s)).strip("-")[:80].strip("-")
 
 
+with open(os.path.join(HERE, "scripts/fairs-dead-sites.json"), encoding="utf-8") as f:
+    DEAD = json.load(f)
+
+
 def site(u, where: str):
     if not u:
         return None
     u = u.strip()
+    if u in DEAD:
+        u = DEAD[u]
+        if not u.startswith("http"):
+            return None
     if u.startswith("http://") or u.startswith("https://"):
         p = urlsplit(u)
         if p.hostname and "." in p.hostname and " " not in u:
@@ -85,6 +93,9 @@ for path in sorted(glob.glob(os.path.join(src, "??.json"))):
             problems.append(f"{where}: kind {r['kind']}")
         city = (r.get("city") or "").strip() or None
         county = re.sub(r" (county|parish|borough)$", "", (r.get("county") or "").strip(), flags=re.I) or None
+        if not city and not county:
+            print(f"left out, nobody says where it is: {where}")
+            continue
         slug = slugify(name)
         if slug in used:
             slug = slugify(f"{name} {city or county or ''}")

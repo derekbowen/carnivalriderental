@@ -14,6 +14,9 @@ import { US_STATES } from "../taxonomy/states";
 import { JOB_KINDS } from "./kinds";
 import { OWN_JOB, saveJobs, today, toJob, type Job, type PayPer } from "./store";
 
+/** Who may do what with an ad is the same rule as for equipment ads. */
+export { mayDecide, type Decision } from "../sale/own";
+
 /** An ad comes down by itself after this long. */
 export const JOB_DAYS = 60;
 export const PAY_PER: Option[] = [{ id: "hour", label: "An hour" }, { id: "day", label: "A day" }, { id: "week", label: "A week" }, { id: "month", label: "A month" }];

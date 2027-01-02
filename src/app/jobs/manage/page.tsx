@@ -4,14 +4,13 @@ import { ProtectedForm } from "@/components/access/ProtectedForm";
 import { accessDb } from "@/lib/access/db";
 import { BRAND } from "@/lib/config";
 import { kindById } from "@/lib/jobs/kinds";
-import { isJobId, ownJob, whoseKey, type JobStatus } from "@/lib/jobs/own";
+import { isJobId, mayDecide, ownJob, whoseKey, type Decision, type JobStatus } from "@/lib/jobs/own";
 import { dayText, isOpen, jobPath, payText } from "@/lib/jobs/store";
-import { mayDecide, type Decision } from "@/lib/sale/own";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: `Your job ad | ${BRAND.name}`, robots: { index: false, follow: false }, referrer: "no-referrer" };
 
-const STATUS: Record<JobStatus, string> = { waiting: "Waiting for a look. Nobody can see it yet.", up: "It’s up. Everyone can see it.", declined: "Not put up.", down: "Taken down." };
+const STATUS: Record<JobStatus, string> = { waiting: "Waiting for a look. Nobody can see it yet.", up: "It’s up. Everyone can see it. The lists show it within half an hour.", declined: "Not put up.", down: "Taken down. Nobody can apply any more; the lists drop it within half an hour." };
 const BUTTONS: { to: Decision; team: string; seller: string }[] = [{ to: "up", team: "Put it up", seller: "" }, { to: "declined", team: "Say no", seller: "" }, { to: "down", team: "Take it down", seller: "Take my ad down" }];
 
 /** One job ad, opened with the private link in the email: the team says yes or no, the employer can end it. */

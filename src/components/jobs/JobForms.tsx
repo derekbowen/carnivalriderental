@@ -67,6 +67,21 @@ export function PostJobForm({ kinds, per, yesNo, states }: { kinds: Option[]; pe
   );
 }
 
+/** "Put your name down": somebody who wants to work at a carnival, on their own email list (api/signup, signup-kinds.ts). */
+export function WorkSignup({ page, states }: { page: string; states: State[] }) {
+  return (
+    <ProtectedForm action="/api/signup" testId="work-signup">
+      <input type="hidden" name="form" value="everybody" />
+      <input type="hidden" name="kind" value="work" />
+      <input type="hidden" name="sourcePath" value={page} />
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div className="grid gap-4 sm:grid-cols-2"><Person prefix="w" /><StatePick id="w-state" label="Your state" states={states} optional /></div>
+      <button type="submit" className="btn-primary mt-5 w-full sm:w-auto">Put my name down</button>
+      <p className="mt-3 text-xs text-muted">We may email or call you about carnival jobs, nothing else. No texts, and you can stop it any time. We don&rsquo;t pass your name on. <Link className="underline" href={paths.privacy()}>Privacy</Link></p>
+    </ProtectedForm>
+  );
+}
+
 /** "Apply": the answers go to the employer's email (api/jobs/apply). */
 export function ApplyForm({ jobId, states, yesNo, experience, startWhen }: { jobId: string; states: State[]; yesNo: Option[]; experience: Option[]; startWhen: Option[] }) {
   return (

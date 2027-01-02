@@ -2,6 +2,7 @@ import Link from "next/link";
 import { accessDb } from "@/lib/access/db";
 import { demandReport, type Demand, type DemandRow } from "@/lib/leads/demand";
 import { lastSync } from "@/lib/leads/emailit-sync";
+import { jobKey } from "@/lib/jobs/own";
 import { adKey } from "@/lib/sale/own";
 import { scanState, SOURCES } from "@/lib/sale/scan";
 import { paths } from "@/lib/seo/routes";
@@ -26,6 +27,8 @@ function Table({ id, first, rows, where }: { id: string; first: string; rows: De
     </div>
   );
 }
+
+const STATUS: Record<string, string> = { waiting: "Waiting for your yes", up: "Up", declined: "Not put up" };
 
 /** Who wants which ride, where, and are they ready: what the free directory collects (lib/leads/demand.ts). */
 export default async function DemandPage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
@@ -67,6 +70,21 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
               {d.signups.latest.map((s) => <li key={s.id} className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2">{s.name && <strong>{s.name}</strong>}{s.phone && <a className="underline" href={`tel:${s.phone.replace(/\D/g, "")}`}>{s.phone}</a>}<a className="font-semibold underline" href={`mailto:${s.email}`}>{s.email}</a><span>{s.kind}{s.state ? `, ${s.state}` : ""}</span><span className="break-all text-muted">{s.page}</span><span className="text-muted">{when(s.at)}</span></li>)}
             </ul>
           )}
+          <h2 className="mt-8 text-xl">Jobs</h2>
+          <p className="mt-2 text-sm text-ink-soft">{d.jobs.open} open on <Link className="underline" href={paths.jobs()}>the job board</Link>. Ads employers placed with us:{d.jobs.own.length === 0 && " none yet."}</p>
+          {d.jobs.own.length > 0 && (
+            <ul className="card mt-3 divide-y divide-line text-sm" data-testid="own-jobs">
+              {d.jobs.own.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3">
+                  <strong>{STATUS[a.status] ?? "Taken down"}</strong>
+                  <a className="font-semibold underline" href={paths.jobManage(a.id, jobKey(a.id, "team"))}>{a.title}</a>
+                  <span>{a.applied} applied</span>
+                  <span className="text-ink-soft">{a.place}, {a.name}, {a.phone}, {a.email}</span>
+                  <span className="text-muted">{when(a.at)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <h2 className="mt-8 text-xl">By ride</h2>
           <Table id="by-ride" first="Ride" rows={d.byRide} where="Where" />
           <h2 className="mt-8 text-xl">By state</h2>
@@ -97,7 +115,7 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
             <ul className="card mt-3 divide-y divide-line text-sm" data-testid="own-ads">
               {d.sellers.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3">
-                  <strong>{a.status === "waiting" ? "Waiting for your yes" : a.status === "up" ? "Up" : a.status === "declined" ? "Not put up" : "Taken down"}</strong>
+                  <strong>{STATUS[a.status] ?? "Taken down"}</strong>
                   <a className="font-semibold underline" href={paths.saleManage(a.id, adKey(a.id, "team"))}>{a.title}</a>
                   <span className="text-ink-soft">{a.place}, {a.name}, {a.phone}, {a.email}</span>
                   <span className="text-muted">{when(a.at)}</span>

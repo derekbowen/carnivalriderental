@@ -11,18 +11,17 @@ import { photoFor } from "@/lib/photos";
 import { paths } from "@/lib/seo/routes";
 import { jobPostingNode, pageGraph } from "@/lib/seo/structured-data";
 import { US_STATES } from "@/lib/taxonomy/states";
-import { ApplyForm } from "./JobForms";
+import { ApplyForm, WorkSignup } from "./JobForms";
 
 type State = (typeof US_STATES)[number];
 const HUB = { name: "Carnival jobs", path: paths.jobs() };
 const STATES = US_STATES.map((s) => ({ abbr: s.abbr, name: s.name }));
 const LAW = "https://www.ecfr.gov/current/title-20/section-655.20";
 const place = (j: Job) => `${j.city}, ${stateOfJob(j).name}`;
-/** "Ride and game worker" says little in a list of a hundred; the town tells them apart. */
 const OFFICIAL = "Official job order";
 
 function JobRow({ j }: { j: Job }) {
-  const facts = [j.openings && j.openings > 1 ? `${j.openings} openings` : null, j.housing ? "Housing" : null, j.startsOn ? `Starts ${dayText(j.startsOn).replace(/, \d{4}$/, "")}` : null].filter(Boolean);
+  const facts = [j.openings && j.openings > 1 ? `${j.openings} openings` : null, j.housing ? (j.source === OWN_JOB ? "Housing" : "Help with housing") : null, j.startsOn ? `Starts ${dayText(j.startsOn).replace(/, \d{4}$/, "")}` : null].filter(Boolean);
   return (
     <li className="relative flex h-full flex-col rounded-xl border border-line bg-surface p-4 hover:border-ink">
       <h3 className="font-sans text-base font-bold leading-snug"><Link href={jobPath(j)} className="after:absolute after:inset-0 hover:underline">{j.title}</Link></h3>
@@ -46,6 +45,13 @@ const States = ({ jobs, but }: { jobs: readonly Job[]; but?: string }) => (
     {jobStates(jobs).filter((s) => s.code !== but).map((s) => <li key={s.code}><Link href={paths.jobsIn(s.slug)} className="inline-flex min-h-10 items-center rounded-full border border-line-strong bg-surface px-3.5 text-sm font-semibold hover:border-ink">{s.name}<span className="ml-1.5 font-normal text-muted">{s.jobs}</span></Link></li>)}
   </ul>
 );
+const PutNameDown = ({ page }: { page: string }) => (
+  <section className="mt-14 rounded-2xl border border-line bg-surface p-5 sm:p-8" aria-labelledby="name-down" data-chat-clear="">
+    <h2 id="name-down" className="text-2xl">Want to work at a carnival?</h2>
+    <p className="mb-5 mt-1 max-w-2xl text-ink-soft">Put your name down and we&rsquo;ll write to you when carnivals are hiring.</p>
+    <WorkSignup page={page} states={STATES} />
+  </section>
+);
 const Official = () => (
   <p className="mt-6 max-w-3xl text-sm text-muted">Most of these are official job orders from the U.S. Department of Labor. A show that wants to bring workers in from abroad has to offer the job here first, and <a className="underline" href={LAW} target="_blank" rel="nofollow noopener">has to hire any qualified U.S. worker who applies</a> until three weeks before the start.</p>
 );
@@ -63,8 +69,8 @@ export function JobsHub({ jobs }: { jobs: Job[] }) {
       <Breadcrumbs items={[HOME, HUB]} />
       <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_24rem]">
         <div>
-          <h1 className="text-4xl sm:text-5xl">Carnival jobs</h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">{jobs.length ? <>{count(openings(jobs), "opening", "openings")} in {count(jobs.length, "job", "jobs")} across {count(states.length, "state", "states")}: rides, games, food stands and crew.{pay ? ` The hourly jobs pay ${pay}.` : ""} Most travel with the show and come with a place to sleep.</> : "Jobs with traveling carnivals and fairs. None are open today; they fill up from November to spring."}</p>
+          <h1 className="text-4xl sm:text-5xl">{jobs.length ? "Carnivals are hiring" : "Carnival jobs"}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-ink-soft">{jobs.length ? <>{count(jobs.length, "carnival job", "carnival jobs")} with {count(openings(jobs), "opening", "openings")}, from shows in {count(states.length, "state", "states")}: rides, games, food stands and crew.{pay ? ` The hourly jobs pay ${pay}.` : ""} Most travel with the show, and most give you a place to sleep or help you find one.</> : "Jobs with traveling carnivals and fairs. None are open today; they fill up from November to spring."}</p>
           <p className="mt-5 flex flex-wrap gap-3">{jobs.length > 0 && <a href="#jobs" className="btn-primary inline-flex">See the jobs</a>}<Link href={paths.postJob()} className={`${jobs.length ? "btn-ghost" : "btn-primary"} inline-flex`}>Post a job, free</Link></p>
         </div>
         <figure className="max-lg:hidden"><Picture photo={photo} className="aspect-[3/2] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-xs text-muted"><PhotoCredit photo={photo} /></figcaption></figure>
@@ -74,10 +80,11 @@ export function JobsHub({ jobs }: { jobs: Job[] }) {
       )}
       <div id="jobs" className="scroll-mt-24">
         {JOB_KINDS.map((k) => ({ k, list: jobs.filter((j) => j.kind === k.id) })).filter((x) => x.list.length).map(({ k, list }) => (
-          <section key={k.id} className="mt-10" aria-labelledby={`k-${k.id}`}><h2 id={`k-${k.id}`} className="text-2xl">{k.label} <span className="font-sans text-base font-normal text-muted">{list.length}</span></h2><Rows jobs={list} testId="jobs" /></section>
+          <section key={k.id} className="mt-10" aria-labelledby={`k-${k.id}`}><h2 id={`k-${k.id}`} className="text-2xl">{k.label} <span className="font-sans text-base font-normal text-muted">{list.length}</span></h2><Rows jobs={list.slice(0, 9)} testId="jobs" />{list.length > 9 && <details className="group mt-3"><summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-line-strong bg-surface px-4 font-semibold hover:border-ink group-open:hidden">Show {list.length - 9} more</summary><Rows jobs={list.slice(9)} /></details>}</section>
         ))}
       </div>
       {jobs.some((j) => j.source !== OWN_JOB) && <Official />}
+      <PutNameDown page={HUB.path} />
       <Hiring />
     </Shell>
   );
@@ -100,6 +107,7 @@ export function StateJobsPage({ state, jobs }: { state: State; jobs: Job[] }) {
       {here.length > 0 && <Rows jobs={here} testId="jobs" />}
       {rest.length > 0 && <section className="mt-12" aria-labelledby="elsewhere"><h2 id="elsewhere" className="text-2xl">{here.length ? "Shows in other states" : "Hiring now"}</h2><Rows jobs={rest.slice(0, here.length ? 6 : 12)} /><States jobs={jobs} but={state.code} /></section>}
       {jobs.some((j) => j.source !== OWN_JOB) && <Official />}
+      <PutNameDown page={path} />
       <Hiring />
       {fairsIn(state.code).length > 0 && <p className="mt-8"><Link href={paths.fairsIn(state.slug)} className="font-semibold text-accent-strong hover:underline">Fairs and carnivals in {state.name} <ArrowRightIcon className="inline h-4 w-4" aria-hidden="true" /></Link></p>}
     </Shell>
@@ -108,8 +116,8 @@ export function StateJobsPage({ state, jobs }: { state: State; jobs: Job[] }) {
 
 // ------------------------------------------------------------------------------ /jobs/{state}/{title}-{id}
 export const jobMeta = (j: Job) => ({
-  title: `${j.title} Job in ${j.city}, ${j.state}`,
-  description: `${j.title}${j.company ? ` with ${j.company}` : ""}, based in ${place(j)}. Pay: ${payText(j)}.${j.openings && j.openings > 1 ? ` ${j.openings} openings.` : ""}${j.housing ? " Housing." : ""} Apply by ${dayText(j.applyBy)}.`,
+  title: `${j.title.replace(/\b[a-z]/g, (c, at: number) => (/^(and|or|of|for|the|in|at|to)\b/.test(j.title.slice(at)) ? c : c.toUpperCase()))} Job in ${j.city}, ${j.state}`,
+  description: `${j.title}${j.company ? ` with ${j.company}` : ""}, based in ${place(j)}. Pay: ${payText(j)}.${j.openings && j.openings > 1 ? ` ${j.openings} openings.` : ""}${j.housing ? (j.source === OWN_JOB ? " Housing." : " Help with housing.") : ""} Apply by ${dayText(j.applyBy)}.`,
 });
 const Fact = ({ icon: Icon, label, children }: { icon: typeof MapPinIcon; label: string; children: React.ReactNode }) => (
   <div className="flex gap-3"><Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent-strong" aria-hidden="true" /><div><dt className="text-sm text-muted">{label}</dt><dd className="mt-0.5 font-semibold">{children}</dd></div></div>

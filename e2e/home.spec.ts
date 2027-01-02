@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /** The home page (founder, 2027-01-01, "Redo the home page"): everything one tap away, rides first, short on a phone. */
-test("home: three doors, rides by name, prices, rides near you, and every link works", async ({ page, request }) => {
+test("home: five doors, rides by name, prices, rides near you, and every link works", async ({ page, request }) => {
   await page.goto("/");
   const booths = page.getByTestId("booths").locator("> li");
-  await expect(booths.getByRole("heading")).toHaveText(["Rent rides", "Rides for sale", "Industry"]);
-  for (const [name, href] of [["Party rentals", "/rentals"], ["Place an ad", "/rides-for-sale/place-an-ad"], ["Insurance", "/industry/ride-insurance"], ["Amusement parks", "/industry/amusement-parks"]]) await expect(booths.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+  await expect(booths.getByRole("heading")).toHaveText(["Rent rides", "Rides for sale", "Carnivals are hiring", "Fairs near you", "Industry"]);
+  for (const [name, href] of [["Party rentals", "/rentals"], ["Place an ad", "/rides-for-sale/place-an-ad"], ["Post a job", "/jobs/post"], ["Insurance", "/industry/ride-insurance"], ["Amusement parks", "/industry/amusement-parks"]]) await expect(booths.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   await expect(page.getByTestId("named-rides").getByRole("link").first()).toContainText("Ferris wheels");
   await expect(page.getByTestId("price-board")).toContainText(/Ferris wheels.*\$[\d,]+ to \$[\d,]+/);
   await expect(page.getByTestId("nearby-rides").getByRole("listitem")).toHaveCount(8);
