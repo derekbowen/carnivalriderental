@@ -273,18 +273,20 @@ function Explained({ kind, sure }: { kind: Kind; sure: boolean }) {
 function Value({ l, rate, others }: { l: SaleListing; rate: GoingRate; others: number }) {
   const own = rate.below === null ? null : l.priceCents!;
   const low = Math.min(rate.cheapestCents, own ?? Infinity), high = Math.max(rate.dearestCents, own ?? 0);
-  const x = (cents: number) => 10 + (high > low ? (Math.log(cents / low) / Math.log(high / low)) * 580 : 290);
+  const x = (cents: number) => (high > low ? (Math.log(cents / low) / Math.log(high / low)) * 100 : 50);
+  const from = x(Math.max(rate.lowCents, low)), to = x(Math.min(rate.highCents, high));
   return (
     <PriceFacts className="mt-5" testId="sale-value" title={`What ${rate.of} go for right now`}
-      facts={[["Half ask between", rateText(rate)], ["Others out there", String(others)]]}
+      facts={[...(own === null ? [] : [["This one asks", dollars(own)] as [string, string]]), ["Half ask between", rateText(rate)], ["Others out there", String(others)]]}
       note={`From the ${rate.prices} others with a price on the websites we check. ${dollars(rate.middleCents)} is the middle. These are asking prices, not what they sold for: age, size, condition and a trailer explain most of the difference.`}>
-      <svg viewBox="0 0 600 64" className="mt-3 w-full" role="img" aria-label={`Asking prices from ${dollars(low)} to ${dollars(high)}${own === null ? "" : `, this one at ${dollars(own)}`}`}>
-        <rect x="10" y="30" width="580" height="8" rx="4" className="fill-line-strong" />
-        <rect x={x(Math.max(rate.lowCents, low)).toFixed(1)} y="30" width={Math.max(8, x(Math.min(rate.highCents, high)) - x(Math.max(rate.lowCents, low))).toFixed(1)} height="8" rx="4" className="fill-ok" />
-        {own !== null && <><circle cx={x(own).toFixed(1)} cy="34" r="10" className="fill-pop" /><text x={Math.min(560, Math.max(40, x(own))).toFixed(1)} y="16" textAnchor="middle" fontSize="16" fontWeight="700" className="fill-ink">This one</text></>}
-        <text x="10" y="61" fontSize="16" className="fill-muted">{dollars(low)}</text>
-        <text x="590" y="61" textAnchor="end" fontSize="16" className="fill-muted">{dollars(high)}</text>
-      </svg>
+      <div className="mt-4" role="img" aria-label={`Asking prices from ${dollars(low)} to ${dollars(high)}${own === null ? "" : `, this one at ${dollars(own)}`}`}>
+        {own !== null && <p className="relative h-6 text-sm font-bold"><span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${Math.min(90, Math.max(10, x(own))).toFixed(1)}%` }}>This one</span></p>}
+        <p className="relative h-2 rounded-full bg-line-strong">
+          <span className="absolute h-2 rounded-full bg-ok" style={{ left: `${from.toFixed(1)}%`, width: `${Math.max(2, to - from).toFixed(1)}%` }} />
+          {own !== null && <span className="absolute -top-1.5 h-5 w-5 -translate-x-1/2 rounded-full bg-pop" style={{ left: `${Math.min(98, Math.max(2, x(own))).toFixed(1)}%` }} />}
+        </p>
+        <p className="mt-2.5 flex justify-between text-sm text-muted"><span>{dollars(low)}</span><span>{dollars(high)}</span></p>
+      </div>
     </PriceFacts>
   );
 }
@@ -315,7 +317,7 @@ export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleLi
           {rate && <Value l={l} rate={rate} others={othersLike(l, ads) ?? rate.prices} />}
           <dl className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" data-testid="sale-facts">
             {([
-              ["Asking price", priceText(l)],
+              ...(rate && rate.below !== null ? [] : [["Asking price", priceText(l)] as [string, string]]),
               ["What it is", sure ? kind.name : section.name],
               ["Section", section.name],
               ...(own ? [["Where it is", `${own.city}, ${own.state}`] as [string, string], ["New or used", own.condition === "new" ? "New" : "Used"] as [string, string]] : []),

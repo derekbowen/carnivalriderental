@@ -184,12 +184,6 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
         Browse {countNoun(matches.length, copy)} from operators based within {R} miles of {c.name}.
       </p>
       <p className="mt-1 text-sm text-muted">{DISTANCE_NOTE}</p>
-      {operators >= 2 && (
-        <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-xl bg-accent-wash px-4 py-3 text-sm text-ink-soft" data-testid="multi-operator">
-          <strong className="shrink-0 text-ink">More than one option.</strong>
-          <span>{copy.label} rentals near {c.name} are listed by {operators} operators serving the area, so you have more companies to contact if one is booked or outside your budget.</span>
-        </p>
-      )}
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {matches.slice(0, 24).map((r) => <li key={r.id}><RideResult card={toCard(r)} /></li>)}
       </ul>

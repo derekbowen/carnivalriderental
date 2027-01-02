@@ -39,7 +39,7 @@ export function partyRoutes(): { path: string; family: string; gate: GateResult 
     ]),
   ];
 }
-/** The items search engines may have, from storage. None while the site is being built; they join at the first refresh. */
+/** The items search engines may have, from storage. None while the site is being built. */
 export async function partyItemRoutes(): Promise<{ path: string; family: string; gate: GateResult }[]> {
   if (!storeReady()) return [];
   const ids = [...(await allItemIds()), ...(thinPagesHeldBack() ? [] : await shortItemIds())];

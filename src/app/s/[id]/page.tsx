@@ -96,8 +96,7 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
       <Breadcrumbs items={crumbs} />
     <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_340px]">
       <div>
-        <RideGallery key={ride.id} photos={ride.photos} title={ride.title} />
-        <div className="mt-7 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {ride.rideClassLabel && <span className="rounded-full bg-accent-wash px-3 py-1 text-xs font-semibold text-accent-strong">{ride.rideClassLabel}</span>}
           <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-muted">Independent operator listing</span>
         </div>
@@ -106,6 +105,7 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
           <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-soft"><MapPinIcon className="h-4 w-4" aria-hidden="true" /> Operator based in {ride.homeState}</p>
         )}
         {guide && <PriceFacts className="mt-5" testId="rent-guide" title={`What ${guide.many} rent for`} facts={[["Plan on", costText(guide.cost)], ["Out there", guide.listed.toLocaleString("en-US")], ["Companies that list them", guide.companies.toLocaleString("en-US")]]} note={GUIDE_NOTE} />}
+        <div className="mt-6"><RideGallery key={ride.id} photos={ride.photos} title={ride.title} /></div>
         <section className="mt-7 rounded-2xl border border-line bg-surface p-6 sm:p-7" aria-labelledby="ride-description-heading">
           <p className="eyebrow">Ride overview</p>
           <h2 id="ride-description-heading" className="mt-2 text-2xl">About {ride.title}</h2>

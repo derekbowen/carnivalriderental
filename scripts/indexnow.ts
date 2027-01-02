@@ -8,7 +8,7 @@
  *
  * The list is exactly the live sitemap: the pages our gates open, evaluated with indexing on and an empty managed catalog
  * (retired), plus the for-sale ads and party rental items, which live in the site's own stores. It stops if the two differ,
- * as they do for about ten minutes after a release. The key is the public file public/<key>.txt, which the
+ * as they do while a release is going out. The key is the public file public/<key>.txt, which the
  * engines fetch to confirm the submission comes from this site. Run it after a deploy that opens pages.
  */
 import fs from "node:fs";
@@ -38,7 +38,7 @@ process.env.SITE_URL = SITE;
   const urls = [...all];
   const inMap = new Set(listed);
   const apart = [...urls.filter((u) => !inMap.has(u)), ...listed.filter((u) => !all.has(u))];
-  if (apart.length || items.length === 0 || sale.length === 0) throw new Error(`The live sitemap is not complete yet (${listed.length} pages, ${apart.length} differ). Try again in ten minutes. ${apart.slice(0, 3).join(" ")}`);
+  if (apart.length || items.length === 0 || sale.length === 0) throw new Error(`The live sitemap is not complete yet (${listed.length} pages, ${apart.length} differ). Try again when the release is out. ${apart.slice(0, 3).join(" ")}`);
   const byFamily = routes.reduce<Record<string, number>>((a, r) => ((a[r.family] = (a[r.family] ?? 0) + 1), a), {});
   console.log(`${urls.length} indexable URLs ${JSON.stringify({ ...byFamily, sale: sale.length, items: items.length })}`);
   if (!urls.every((u) => u.startsWith(`${SITE}/`) || u === SITE)) throw new Error("Refusing: a URL is not on the production host");

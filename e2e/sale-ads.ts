@@ -14,7 +14,7 @@ export const SALE_ADS = [
   ad(7, "kiddie-rides", "Allan Herschell Merry Go Round", 45000),
   // Six priced wheels in all: enough others for a going rate (market.ts).
   ad(8, "carnival-rides", "Ferris Wheel 20 Seat", 150000),
-  ad(9, "carnival-rides", "Ferris Wheel for Parts", 60000),
+  ad(9, "carnival-rides", "Older Ferris Wheel", 60000),
   ad(0, "carnival-rides", "Park Model Ferris Wheel", 320000),
 ] as const;
 
