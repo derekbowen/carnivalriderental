@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { accessDb } from "@/lib/access/db";
 import { isFlood } from "@/lib/access/flood";
+import { knownCookie } from "@/lib/leads/gate";
 import { OperatorApplications, submitOperatorApplication } from "@/lib/operators/applications";
 
 export const runtime = "nodejs";
@@ -16,7 +17,7 @@ export async function POST(req: Request) {
   }
   try {
     const r = await submitOperatorApplication(body, new OperatorApplications(await accessDb()));
-    return NextResponse.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store", ...(r.status === 201 ? { "Set-Cookie": knownCookie() } : {}) } });
   } catch (e) {
     // e.g. the ledger could not be reached. Never report success.
     console.error("[operators] application not saved:", (e as Error).message);

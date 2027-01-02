@@ -4,6 +4,7 @@ import { isFlood } from "@/lib/access/flood";
 import { AnswerError } from "@/lib/access/qualify";
 import { clientIp, inBackground, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { syncEntries } from "@/lib/leads/emailit-sync";
+import { knownCookie } from "@/lib/leads/gate";
 import { takesMail } from "@/lib/leads/real-contact";
 import { readSignup, SignupProblem, signupProblem } from "@/lib/leads/signup";
 import { paths } from "@/lib/seo/routes";
@@ -26,7 +27,8 @@ export async function POST(req: Request) {
        ON CONFLICT (email, kind) DO UPDATE SET name = excluded.name, phone = excluded.phone, crm_synced_at = NULL WHERE email_signups.phone IS NULL AND excluded.phone IS NOT NULL`,
       [crypto.randomUUID(), s.email, s.kind, s.state, s.sourcePath, s.name, s.phone, nowIso()]);
     inBackground(() => syncEntries(db, { limit: 5 }));
-    return respond(req, paths.signedUp(s.kind));
+    // The small box gives only an email: who leaves that is still asked who they are.
+    return respond(req, paths.signedUp(s.kind), s.phone ? { "Set-Cookie": knownCookie() } : {});
   } catch (e) {
     if (e instanceof AnswerError) return refuse(req, 422, e instanceof SignupProblem ? e.words : signupProblem(e.field));
     console.error("[signup] failed:", (e as Error).message);

@@ -24,7 +24,7 @@ test("operator applies; the team sees it in the console; nothing else is created
   await page.getByLabel("Company name").fill("E2E Example Amusements");
   await page.getByLabel("Your name").fill("Pat Example");
   await page.getByLabel("Email", { exact: true }).fill("pat@example.test");
-  await page.getByLabel("Mobile phone").fill("555-010-0000");
+  await page.getByLabel("Mobile phone").fill("614-228-0100");
   await page.getByLabel("Home base state").selectOption("tx");
   await page.getByLabel("States you serve (optional)").fill("TX, OK");
   await page.getByLabel("Your rides").fill("1 Ferris wheel, 2 kiddie rides");

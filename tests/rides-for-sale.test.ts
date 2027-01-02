@@ -57,7 +57,7 @@ describe("reading an ad", () => {
   });
   it("titles lose shouting, phone numbers and web addresses", () => {
     expect(cleanTitle("ALLAN HERSCHELL CAROUSEL")).toBe("Allan Herschell Carousel");
-    for (const t of ["Carousel call 614-555-0142", "Carousel (614) 555 0142 now", "Carousel bob@example.com", "Carousel www.example.com"]) expect(cleanTitle(t) ?? "", t).not.toMatch(/555|@|example/);
+    for (const t of ["Carousel call 614-228-0142", "Carousel (614) 228 0142 now", "Carousel bob@example.com", "Carousel www.example.com"]) expect(cleanTitle(t) ?? "", t).not.toMatch(/555|@|example/);
     expect(titleSlug("Tilt & Whirl!")).toMatch(/^[a-z0-9-]+$/);
   });
 });
@@ -178,7 +178,7 @@ describe("the pages", () => {
 
 describe("the buyers' form", () => {
   const SITE = "https://carnivalriderental.us";
-  const good = { email: "Buyer@Fastmail.com", name: "Bo Buyer", phone: "614 555 0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", timing: "season", experience: "new", paying: "finance", sourcePath: "/rides-for-sale" };
+  const good = { email: "Buyer@Fastmail.com", name: "Bo Buyer", phone: "614 228 0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", timing: "season", experience: "new", paying: "finance", sourcePath: "/rides-for-sale" };
   const post = async (fields: Record<string, string>) => {
     const { POST } = await import("@/app/api/sale/inquiry/route");
     const form = new FormData();
@@ -191,7 +191,7 @@ describe("the buyers' form", () => {
   });
   it("saves who wants what", async () => {
     await post(good);
-    expect((await saved())[0]).toMatchObject({ email: "buyer@fastmail.com", phone: "(614) 555-0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", paying: "finance" });
+    expect((await saved())[0]).toMatchObject({ email: "buyer@fastmail.com", phone: "(614) 228-0142", wants: "A used carousel", section: "carnival-rides", state: "OH", budget: "25000-100000", paying: "finance" });
   });
   it("says which answer is wrong and saves nothing", async () => {
     const before = (await saved()).length;

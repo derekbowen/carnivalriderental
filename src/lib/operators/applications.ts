@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { US_STATE_CODES } from "../contract";
 import type { Sql } from "../access/db";
+import { cleanPhone } from "../leads/phone";
 
 /**
  * Early-access applications from ride operators. Internal only (shown in the team console);
@@ -23,7 +24,7 @@ export const operatorApplicationSchema = z
     companyName: text(2, 120),
     contactName: text(2, 120),
     email: z.string().trim().toLowerCase().email().max(200),
-    phone: z.string().trim().regex(/^\+?[0-9 ().-]{7,25}$/, "enter a phone number"),
+    phone: z.string().trim().max(40).refine((p) => cleanPhone(p) !== null, "enter a real phone number, with the area code"),
     homeState: stateCode,
     statesServed: stateList.prefault(""),
     rides: text(3, 2000),

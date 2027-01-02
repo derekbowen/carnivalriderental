@@ -11,7 +11,7 @@ import { paths } from "@/lib/seo/routes";
 const SITE = "https://carnivalriderental.us";
 const GOOD = {
   title: "1998 CHANCE ZIPPER ON TRAILER", section: "carnival-rides", condition: "used", price: "$185,000", video: "https://www.youtube.com/watch?v=abc123", city: "Ocala", state: "FL",
-  details: "Runs every week. Last inspected in June.\nCall me at 352-555-0142 or sam@seller.example or https://seller.example/zipper", name: "Sam Seller", phone: "352 555 0142", email: "Sam@Fastmail.com", organization: "Seller Shows", rights: "yes",
+  details: "Runs every week. Last inspected in June.\nCall me at 352-228-0142 or sam@seller.example or https://seller.example/zipper", name: "Sam Seller", phone: "352 228 0142", email: "Sam@Fastmail.com", organization: "Seller Shows", rights: "yes",
 };
 const PRIVATE = /Sam Seller|555-?0142|fastmail|seller\.example|Seller Shows/i;
 
@@ -40,13 +40,13 @@ beforeEach(async () => {
 
 describe("the form", () => {
   it("tidies the title and price, and takes contact details out of the text", () => {
-    expect(readAd(GOOD)).toMatchObject({ title: "1998 Chance Zipper on Trailer", priceCents: 18_500_000, email: "sam@fastmail.com", phone: "(352) 555-0142", state: "FL" });
+    expect(readAd(GOOD)).toMatchObject({ title: "1998 Chance Zipper on Trailer", priceCents: 18_500_000, email: "sam@fastmail.com", phone: "(352) 228-0142", state: "FL" });
     expect(readAd(GOOD).details).toBe("Runs every week. Last inspected in June.");
     expect(readAd(GOOD).details).not.toMatch(PRIVATE);
-    expect(readAd({ ...GOOD, details: `${GOOD.details} 3525550142 (352) 555 0142` }).details).not.toMatch(/555/);
+    expect(readAd({ ...GOOD, details: `${GOOD.details} 3522280142 (352) 228 0142` }).details).not.toMatch(/228/);
     expect(readAd({ ...GOOD, price: "" }).priceCents).toBeNull();
     expect(readAd({ ...GOOD, details: "Serial number 98765432, built 1998, runs well." }).details).toContain("98765432");
-    expect(readAd({ ...GOOD, details: "Call before you come, it is on the road. Text me at 352 555 0142, thanks." }).details).toBe("Call before you come, it is on the road. thanks.");
+    expect(readAd({ ...GOOD, details: "Call before you come, it is on the road. Text me at 352 228 0142, thanks." }).details).toBe("Call before you come, it is on the road. thanks.");
   });
   it("says which answer is wrong", () => {
     for (const [field, value] of [["title", "a"], ["details", "Nice"], ["price", "make offer"], ["price", "1"], ["video", "https://evil.example/x"], ["video", "javascript:alert(1)"], ["state", "ZZ"], ["section", "jets"], ["condition", "odd"], ["rights", ""], ["email", "x"], ["phone", "555"], ["name", "1"], ["city", ""]])
@@ -148,12 +148,12 @@ describe("the page of an ad placed with us", () => {
       if (/\/emails$/.test(String(url))) { const b = JSON.parse(String(init!.body)); mails.push({ to: String(b.to), html: b.html }); }
       return new Response(JSON.stringify({ id: "x", data: [] }), { status: 200, headers: { "content-type": "application/json" } });
     });
-    const r = await post("inquiry", { email: "bo@fastmail.net", name: "Bo Buyer", phone: "614 555 0177", wants: l.title, listing: l.id, section: l.section, state: "OH", budget: "100000-500000", timing: "now", experience: "own", paying: "cash", details: "See https://evil.example/pay" });
+    const r = await post("inquiry", { email: "bo@fastmail.com", name: "Bo Buyer", phone: "614 228 0177", wants: l.title, listing: l.id, section: l.section, state: "OH", budget: "100000-500000", timing: "now", experience: "own", paying: "cash", details: "See https://evil.example/pay" });
     const answer = await r.text();
     expect([r.status, answer]).toEqual([200, expect.not.stringMatching(PRIVATE)]);
     await vi.waitFor(() => expect(mails.length).toBeGreaterThanOrEqual(2));
     const toSeller = mails.find((m) => m.to.includes("sam@fastmail.com"))!;
-    expect(toSeller.html).toContain("(614) 555-0177");
+    expect(toSeller.html).toContain("(614) 228-0177");
     expect(toSeller.html).not.toContain("evil.example");
     vi.unstubAllGlobals();
   });

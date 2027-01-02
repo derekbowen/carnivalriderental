@@ -7,6 +7,8 @@ import { AnswerError } from "@/lib/access/qualify";
 import { clientIp, inBackground, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { siteUrl } from "@/lib/config";
 import { syncEntries } from "@/lib/leads/emailit-sync";
+import { knownCookie } from "@/lib/leads/gate";
+import { emailTrouble } from "@/lib/leads/real-contact";
 import { isTeamAddress } from "@/lib/lifecycle/leads";
 import { paths } from "@/lib/seo/routes";
 import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS, labelOf, problemText, readInquiry } from "@/lib/sale/inquiry";
@@ -23,6 +25,8 @@ export async function POST(req: Request) {
   if (rateLimited(`sale-inquiry:${clientIp(req) ?? "anon"}`, 10, 10 * 60e3)) return refuse(req, 429, "Too many requests");
   try {
     const i = readInquiry(Object.fromEntries((await req.formData()).entries()));
+    const trouble = await emailTrouble(i.email);
+    if (trouble) return refuse(req, 422, trouble);
     const db = await accessDb();
     const listing = i.listingId ? await listingById(db, i.listingId) : null;
     const id = crypto.randomUUID();
@@ -39,7 +43,7 @@ export async function POST(req: Request) {
       await sendNow(teamAddress(), saleInquiryEmail({ ...said, adUrl: listing ? `${siteUrl()}${listingPath(listing)}` : null }), `sale-inquiry:${id}`);
       await syncEntries(db, { limit: 5 });
     });
-    return respond(req, paths.saleThanks());
+    return respond(req, paths.saleThanks(), { "Set-Cookie": knownCookie() });
   } catch (e) {
     if (e instanceof AnswerError) return refuse(req, 422, problemText(e.field));
     console.error("[sale] inquiry failed:", (e as Error).message);

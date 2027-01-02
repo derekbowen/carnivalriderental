@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { remember } from "@/lib/leads/gate";
 
 type StateOption = { code: string; name: string };
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind: "error"; message: string; fields: Record<string, string> };
 
-/** Early-access application. Posts JSON to /api/operator-applications; stores nothing in the browser. */
+/** Early-access application. Posts JSON to /api/operator-applications. Who sends it is not asked again who they are (gate.ts). */
 export function OperatorApplicationForm({ states, brandName }: { states: StateOption[]; brandName: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -28,7 +29,7 @@ export function OperatorApplicationForm({ states, brandName }: { states: StateOp
     try {
       const res = await fetch("/api/operator-applications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const json = await res.json().catch(() => null);
-      if (res.status === 201 && json?.ok) return setStatus({ kind: "done" });
+      if (res.status === 201 && json?.ok) { fd.set("name", body.contactName); remember(fd); return setStatus({ kind: "done" }); }
       if (res.status === 400 && json?.fields) return setStatus({ kind: "error", message: "Please check the highlighted fields.", fields: json.fields });
       setStatus({ kind: "error", message: "We couldn't save your application. Please try again in a moment.", fields: {} });
     } catch {

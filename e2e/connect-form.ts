@@ -13,7 +13,7 @@ export const READY = {
   duration: "day",
   site: "grass",
   name: "Pat Planner",
-  phone: "614 555 0142",
+  phone: "614 228 0142",
   email: "buyer@example.com",
   role: "decide",
   timing: "now",

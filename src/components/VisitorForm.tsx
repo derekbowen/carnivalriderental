@@ -32,10 +32,11 @@ export function VisitorForm() {
     if (busy) return;
     setBusy(true);
     setError(null);
+    const said = new FormData(e.currentTarget);
     try {
-      const res = await fetch("/api/signup", { method: "POST", body: new FormData(e.currentTarget), headers: { Accept: "application/json" } });
+      const res = await fetch("/api/signup", { method: "POST", body: said, headers: { Accept: "application/json" } });
       const body = (await res.json().catch(() => null)) as { error?: string } | null;
-      if (res.ok) { remember(); setAsking(false); return; }
+      if (res.ok) { remember(said); setAsking(false); return; }
       setError(res.status === 422 && body?.error ? body.error : res.status === 429 ? "Too many tries. Please wait a few minutes and try again." : "We couldn’t save that. Please try again in a minute.");
     } catch {
       setError("We couldn’t reach the server. Check your connection and try again.");

@@ -35,7 +35,7 @@ function emailit(opts: { audience?: boolean; existing?: Record<string, unknown>;
 const cfg = { ...emailConfig({}), provider: "emailit", mode: "live", apiKey: "test-key" } as EmailConfig;
 const entry = {
   email: "pat@fastmail.com", eventDate: "2030-06-01", city: "Columbus", state: "OH", rideType: "ferris-wheel", eventType: "city-festival", stage: "confirmed", crowd: "500-2000", duration: "day", site: "grass",
-  permission: "yes", budget: "10000-20000", role: "decide", timing: "now", name: "Pat Planner", phone: "6145550142", ready: "yes",
+  permission: "yes", budget: "10000-20000", role: "decide", timing: "now", name: "Pat Planner", phone: "6142280142", ready: "yes",
 };
 let db: AccessDb;
 beforeEach(() => {
@@ -52,7 +52,7 @@ describe("form entries in Emailit", () => {
     expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual([`GET /audiences/${encodeURIComponent(LISTS.rent.name)}`, "POST /audiences", "POST /contacts"]);
     const made = calls[2].body!;
     expect(made).toMatchObject({ email: "pat@fastmail.com", first_name: "Pat", last_name: "Planner", audiences: ["aud_new"], tags: expect.arrayContaining(["wants-to-rent", "ready", "state-oh", "ride-ferris-wheel"]) });
-    expect(made.custom_fields).toMatchObject({ crr_city: "Columbus", crr_budget: "$10,000 to $20,000", crr_phone: "(614) 555-0142", crr_ready: "yes" });
+    expect(made.custom_fields).toMatchObject({ crr_city: "Columbus", crr_budget: "$10,000 to $20,000", crr_phone: "(614) 228-0142", crr_ready: "yes" });
     expect(await syncEntries(db, { config: cfg, fetch: f })).toMatchObject({ added: 0 });
     expect(calls).toHaveLength(3);
   });
@@ -103,7 +103,7 @@ describe("form entries in Emailit", () => {
   });
 
   it("buyers go in with what they want, in words", async () => {
-    await db.query(`INSERT INTO sale_inquiries (id, email, name, phone, wants, section, state, budget, timing, experience, paying, created_at) VALUES ('i1', 'buyer@fastmail.com', 'Bo Buyer', '(614) 555-0142', 'A used carousel', 'carnival-rides', 'OH', '25000-100000', 'season', 'new', 'part', ?)`, [new Date().toISOString()]);
+    await db.query(`INSERT INTO sale_inquiries (id, email, name, phone, wants, section, state, budget, timing, experience, paying, created_at) VALUES ('i1', 'buyer@fastmail.com', 'Bo Buyer', '(614) 228-0142', 'A used carousel', 'carnival-rides', 'OH', '25000-100000', 'season', 'new', 'part', ?)`, [new Date().toISOString()]);
     const { f, calls } = emailit();
     await syncEntries(db, { config: cfg, fetch: f });
     expect(calls.at(-1)!.body).toMatchObject({ tags: expect.arrayContaining(["wants-to-buy", "needs-financing", "buy-carnival-rides"]), custom_fields: { crr_buying: "A used carousel", crr_buying_budget: "$25,000 to $100,000", crr_buying_when: "Before next season", crr_paying: "Some of each" } });
@@ -111,7 +111,7 @@ describe("form entries in Emailit", () => {
 
   it("sellers of an ad go in as people who want to sell, unless we declined the ad", async () => {
     for (const [id, status, email] of [["c100000001", "waiting", "seller@fastmail.com"], ["c100000002", "declined", "spam@fastmail.com"]])
-      await db.query(`INSERT INTO sale_own_ads (id, status, condition, title, section, details, city, state, photos, name, phone, email, created_at) VALUES (?, ?, 'used', 'Chance Zipper', 'carnival-rides', 'Runs well, stored indoors.', 'Ocala', 'FL', 0, 'Sam Seller', '(352) 555-0142', ?, ?)`, [id, status, email, new Date().toISOString()]);
+      await db.query(`INSERT INTO sale_own_ads (id, status, condition, title, section, details, city, state, photos, name, phone, email, created_at) VALUES (?, ?, 'used', 'Chance Zipper', 'carnival-rides', 'Runs well, stored indoors.', 'Ocala', 'FL', 0, 'Sam Seller', '(352) 228-0142', ?, ?)`, [id, status, email, new Date().toISOString()]);
     const { f, calls } = emailit();
     await syncEntries(db, { config: cfg, fetch: f });
     expect(JSON.stringify(calls)).not.toContain("spam@fastmail.com");

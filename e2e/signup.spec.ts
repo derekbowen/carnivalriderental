@@ -70,7 +70,7 @@ test("the form everybody fills in: the first page is free, the second waits, and
   await expect(form.getByRole("radio", { checked: true })).toHaveCount(0);
   await form.getByLabel("Rent rides for an event").check();
   await form.getByLabel("Your name").fill("Vera Visitor");
-  await form.getByLabel("Phone").fill("555-555-5555");
+  await form.getByLabel("Phone").fill("000-000-0000");
   await form.getByLabel("Email").fill("vera@gmial.com");
   await form.getByRole("button", { name: "Open the directory" }).click();
   await expect(form.getByRole("alert")).toHaveText("Did you mean vera@gmail.com?");
@@ -82,6 +82,14 @@ test("the form everybody fills in: the first page is free, the second waits, and
   await expect(form).toHaveCount(0);
   await expect(page).toHaveURL(/\/ohio\/columbus$/);
   for (const path of ["/", "/rides-for-sale", "/rentals"]) { await page.goto(path); await page.waitForTimeout(200); await expect(form, path).toHaveCount(0); }
+  // Asked once: the browser may forget what the page wrote, the cookie from the server still stands.
+  const kept = (await page.context().cookies()).find((c) => c.name === "crr_known")!;
+  expect(kept.expires - Date.now() / 1000).toBeGreaterThan(390 * 86400);
+  // What they typed is waiting for them on the form that opens the phone numbers.
+  await page.goto("/connect?type=ferris-wheel");
+  for (const [field, value] of [["name", "Vera Visitor"], ["phone", "614 228 0177"], ["email", "vera.visitor@fastmail.com"]]) await expect(page.locator(`[data-testid=connect-form] [name=${field}]`)).toHaveValue(value);
+  await page.evaluate(() => localStorage.clear());
+  for (const path of ["/rides", "/texas"]) { await page.goto(path); await page.waitForTimeout(300); await expect(form, path).toHaveCount(0); }
   // Not asked a second time by the box at the bottom either, and the team has the number.
   await expect(page.getByTestId("email-signup")).toHaveCount(0);
   const ctx = await browser.newContext({ httpCredentials: E2E_INTERNAL, baseURL: "http://localhost:3100" });

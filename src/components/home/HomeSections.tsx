@@ -88,7 +88,7 @@ export function NamedRides({ rides }: { rides: NamedRide[] }) {
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-sm text-muted">Photos show the kind of ride, not a particular one. <Link href={paths.photoCredits()} className="underline">Photo credits</Link></p>
+      <p className="mt-5 text-sm text-muted">Photos show the kind of ride, not a particular one.</p>
     </section>
   );
 }

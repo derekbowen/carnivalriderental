@@ -5,7 +5,8 @@
  */
 import { AnswerError } from "../access/qualify";
 import { US_STATES } from "../taxonomy";
-import { emailProblem, realPhone } from "./real-contact";
+import { cleanPhone } from "./phone";
+import { emailProblem } from "./real-contact";
 import { SIGNUP_KINDS, type SignupKind } from "./signup-kinds";
 
 export interface Signup {
@@ -18,7 +19,7 @@ export interface Signup {
   phone: string | null;
 }
 
-const PROBLEMS: Record<string, string> = { email: "That email address doesn’t look right. Please check it.", kind: "Please pick what you’re here for.", name: "Please tell us your name.", phone: "That phone number doesn’t look right. Please use a U.S. number we can reach you at." };
+const PROBLEMS: Record<string, string> = { email: "That email address doesn’t look right. Please check it.", kind: "Please pick what you’re here for.", name: "Please tell us your name.", phone: "That phone number doesn’t look right. Please use a real one, with the area code." };
 export const signupProblem = (field: string) => PROBLEMS[field] ?? "Please check your answers.";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -34,7 +35,7 @@ export function readSignup(raw: Record<string, unknown>): Signup {
   const wrong = emailProblem(email);
   if (wrong) throw new SignupProblem("email", wrong);
   const everybody = raw.form === "everybody";
-  const name = text(raw.name, 80).replace(/\s+/g, " "), phone = everybody ? realPhone(text(raw.phone, 40)) : null;
+  const name = text(raw.name, 80).replace(/\s+/g, " "), phone = everybody ? cleanPhone(text(raw.phone, 40)) : null;
   if (everybody && !/\p{L}{2}/u.test(name)) throw new AnswerError("name");
   if (everybody && !phone) throw new AnswerError("phone");
   const kind = SIGNUP_KINDS.find((k) => k.id === text(raw.kind, 20));

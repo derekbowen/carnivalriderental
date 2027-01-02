@@ -4,7 +4,8 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { accessDb } from "@/lib/access/db";
-import { BUDGET_CHOICES, budgetLabel, reasonsNotReady, cleanPhone, readAnswers, whatToSettle, type Answers } from "@/lib/access/qualify";
+import { cleanPhone } from "@/lib/leads/phone";
+import { BUDGET_CHOICES, budgetLabel, reasonsNotReady, readAnswers, whatToSettle, type Answers } from "@/lib/access/qualify";
 import { accessRuntime } from "@/lib/access/runtime";
 import { showContacts, startEventRequest } from "@/lib/access/service";
 import { ANY_RIDE_COST, COST_RANGES, costFor, costText, PUBLISHED_PRICES } from "@/lib/pricing/published-prices";
@@ -18,7 +19,7 @@ const SITE = "https://carnivalriderental.us";
 const READY = {
   email: "planner@fastmail.com", eventDate: "2030-06-01", city: "Columbus", state: "OH", ride: "ferris-wheel", eventType: "city-festival",
   stage: "confirmed", crowd: "500-2000", duration: "day", site: "pavement", permission: "yes", budget: "10000-20000", role: "decide", timing: "now",
-  name: "Pat Planner", phone: "614-555-0142", organization: "Columbus Fall Festival", details: "", ready: "yes",
+  name: "Pat Planner", phone: "614-228-0142", organization: "Columbus Fall Festival", details: "", ready: "yes",
 };
 const post = (handler: (r: Request) => Promise<Response>, path: string, fields: Record<string, string>) => {
   const form = new FormData();
@@ -43,7 +44,7 @@ describe("who gets the phone numbers", () => {
     const res = await post(start, "/api/access/start", READY);
     expect(whereTo(res)).toMatch(/\/pass\//);
     expect(await passes()).toBeGreaterThan(0);
-    expect(await last()).toMatchObject({ contact_name: "Pat Planner", phone: "(614) 555-0142", organization: "Columbus Fall Festival", ready: 1 });
+    expect(await last()).toMatchObject({ contact_name: "Pat Planner", phone: "(614) 228-0142", organization: "Columbus Fall Festival", ready: 1 });
   });
 
   it.each([
@@ -116,8 +117,8 @@ describe("the rules", () => {
   });
 
   it("takes US phone numbers as people write them", () => {
-    for (const p of ["6145550142", "(614) 555-0142", "+1 614.555.0142", "1-614-555-0142 x12"]) expect(cleanPhone(p), p).toBe("(614) 555-0142");
-    for (const p of ["555-0142", "1111111111", "0145550142", "call me"]) expect(cleanPhone(p), p).toBeNull();
+    for (const p of ["6142280142", "(614) 228-0142", "+1 614.228.0142", "1-614-228-0142 x12"]) expect(cleanPhone(p), p).toBe("(614) 228-0142");
+    for (const p of ["228-0142", "1111111111", "0142280142", "call me"]) expect(cleanPhone(p), p).toBeNull();
   });
 
   it("prices are the founder's figures of 2027-01-02, else published ones with a source, and are called a guide", () => {
@@ -155,7 +156,7 @@ describe("what the team sees", () => {
     expect(csv).toContain(`"'=HYPERLINK(""http://evil.example"")"`);
     expect(csv).not.toMatch(/"=HYPERLINK/);
     const leads = await leadsReport(db, 30);
-    expect(leads.find((l) => l.email === "one@fastmail.com")).toMatchObject({ outcome: "got_contacts", name: "Pat Planner", phone: "(614) 555-0142" });
+    expect(leads.find((l) => l.email === "one@fastmail.com")).toMatchObject({ outcome: "got_contacts", name: "Pat Planner", phone: "(614) 228-0142" });
     expect(leads.find((l) => l.email === "two@fastmail.com")).toMatchObject({ outcome: "not_ready", ready: false });
   });
 });

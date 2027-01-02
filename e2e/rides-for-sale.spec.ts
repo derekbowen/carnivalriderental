@@ -114,7 +114,7 @@ test("buyers tell us what they want, and the team sees it with the renters, behi
   for (const [id, i] of [["b-budget", 3], ["b-timing", 1], ["b-experience", 1], ["b-paying", 2]] as const) await page.selectOption(`#${id}`, { index: i });
   await page.selectOption("#b-state", "OH");
   await page.fill("#b-name", "=Robin Buyer");
-  await page.fill("#b-phone", "(614) 555-0177");
+  await page.fill("#b-phone", "(614) 228-0177");
   await page.fill("#b-email", "robin@fastmail.com");
   await page.getByRole("button", { name: "Send what I need" }).click();
   await expect(page).toHaveURL(/\/rides-for-sale\/thanks/);
@@ -144,11 +144,11 @@ test("a seller places an ad with a photo: hidden until the team says yes, no con
   for (const [id, v] of [["s-section", "carnival-rides"], ["s-condition", "used"], ["s-state", "FL"]]) await page.selectOption(`#${id}`, v);
   await page.fill("#s-price", "185,000");
   await page.fill("#s-city", "Ocala");
-  await page.fill("#s-details", "Runs every week of the season, last inspected in June. Call me at 352-555-0142.");
+  await page.fill("#s-details", "Runs every week of the season, last inspected in June. Call me at 352-228-0142.");
   await page.setInputFiles("#s-photos", "public/brand/logo-header.webp");
   await expect(page.getByText("1 photo ready.")).toBeVisible();
   await page.fill("#s-name", "Sam Seller");
-  await page.fill("#s-phone", "(352) 555-0142");
+  await page.fill("#s-phone", "(352) 228-0142");
   await page.fill("#s-email", "sam.seller@fastmail.com");
   await page.check('input[name="rights"]');
   await page.getByRole("button", { name: "Send my ad" }).click();
@@ -167,7 +167,7 @@ test("a seller places an ad with a photo: hidden until the team says yes, no con
   await team.getByRole("link", { name: "See its page" }).click();
   await expect(team.getByTestId("sale-title")).toHaveText("1998 Chance Zipper on Trailer");
   await expect(team.getByTestId("seller-says")).toContainText("last inspected in June.");
-  expect(await team.content()).not.toMatch(/555-?0142|fastmail|Sam Seller/);
+  expect(await team.content()).not.toMatch(/228-?0142|fastmail|Sam Seller/);
   const photo = await request.get(`/ad-photos/${id}/1`);
   expect([photo.status(), photo.headers()["content-type"]]).toEqual([200, "image/jpeg"]);
   await team.getByTestId("sale-ask").click();

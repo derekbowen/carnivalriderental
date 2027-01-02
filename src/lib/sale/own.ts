@@ -5,7 +5,8 @@
  */
 import crypto from "node:crypto";
 import { nowIso, type AccessDb, type Row, type Sql } from "../access/db";
-import { AnswerError, cleanPhone, type Option } from "../access/qualify";
+import { AnswerError, type Option } from "../access/qualify";
+import { cleanPhone } from "../leads/phone";
 import { sessionSecret } from "../access/session";
 import { siteUrl } from "../config";
 import { US_STATES } from "../taxonomy";
@@ -100,7 +101,7 @@ const PROBLEMS: Record<string, string> = {
   state: "Choose the state the equipment is in.",
   rights: "Tick the box to say you may sell it and may use the photos.",
   email: "Check your email address and try again.",
-  phone: "Check your phone number. It needs 10 digits, with the area code.",
+  phone: "Check your phone number. We need a real one, with the area code.",
   name: "Enter your name.",
 };
 export const adProblem = (field: string) => PROBLEMS[field] ?? "One answer is missing. Please check the form and send it again.";

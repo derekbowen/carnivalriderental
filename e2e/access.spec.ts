@@ -74,7 +74,7 @@ test("a budget below any price, or 'not yet', stops the visitor: no contacts, wh
   const row = await saved(id);
   expect(row).toMatchObject({ email: "low@example.com", contact_name: "Pat Planner", city: "Columbus", state: "OH" });
   expect(Boolean(row.ready)).toBe(false);
-  expect(String(row.phone).replace(/\D/g, "")).toContain("6145550142");
+  expect(String(row.phone).replace(/\D/g, "")).toContain("6142280142");
   expect(JSON.parse(String(row.answers_json))).toMatchObject({ budget: "under-1000", stage: "confirmed", ready: false });
 
   // "I've sorted it": back to the form with the ride and the other answers still filled in, and then through.

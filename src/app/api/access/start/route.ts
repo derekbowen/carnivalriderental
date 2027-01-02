@@ -2,9 +2,11 @@ import { AccessError, startEventRequest } from "@/lib/access/service";
 import { isFlood } from "@/lib/access/flood";
 import { freeDirectory } from "@/lib/access/mode";
 import { openContacts } from "@/lib/access/show-contacts";
-import { accessRuntime, clientIp, inBackground, parseCookie, rateLimited, refuse, respond } from "@/lib/access/runtime";
+import { accessRuntime, clientIp, inBackground, parseCookie, rateLimited, refuse, respond, wantsJson } from "@/lib/access/runtime";
 import { ATTRIBUTION_COOKIE, decodeAttribution, recordAttribution } from "@/lib/attribution";
 import { syncEntries } from "@/lib/leads/emailit-sync";
+import { knownCookie } from "@/lib/leads/gate";
+import { emailTrouble } from "@/lib/leads/real-contact";
 import { alertTeamOfSearch } from "@/lib/lifecycle/team-alerts";
 import { paths } from "@/lib/seo/routes";
 
@@ -29,13 +31,18 @@ export async function POST(req: Request) {
   if (ride.startsWith("class:")) raw.rideClass ||= ride.slice("class:".length);
   else if (ride) raw.rideType ||= ride;
   try {
+    // A made-up address gets no phone numbers. Said in words on the form; without JavaScript the page names the field.
+    const trouble = await emailTrouble(raw.email);
+    if (trouble && wantsJson(req)) return refuse(req, 422, trouble);
+    if (trouble) throw new AccessError("invalid", "email: not one that takes mail");
     const rt = await accessRuntime();
     const { event, sellable } = await startEventRequest(rt.db, rt.source, raw);
     await recordAttribution(rt.db, event.id, decodeAttribution(parseCookie(req.headers.get("cookie"), ATTRIBUTION_COOKIE)));
     inBackground(() => alertTeamOfSearch(rt.db, event.id));
     inBackground(() => syncEntries(rt.db, { limit: 5 }));
-    if (sellable && event.ready && freeDirectory()) return await openContacts(req, rt, event.id);
-    return respond(req, paths.connectMatches(event.id));
+    const res = sellable && event.ready && freeDirectory() ? await openContacts(req, rt, event.id) : respond(req, paths.connectMatches(event.id));
+    res.headers.append("Set-Cookie", knownCookie());
+    return res;
   } catch (e) {
     if (e instanceof AccessError) {
       const back = new URLSearchParams();

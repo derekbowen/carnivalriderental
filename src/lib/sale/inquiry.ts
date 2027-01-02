@@ -1,5 +1,6 @@
 /** The buyers' form: who wants to buy what, saved for the founder (founder decision 2026-12-31). Pure; no database. */
-import { AnswerError, cleanPhone, type Option } from "../access/qualify";
+import { AnswerError, type Option } from "../access/qualify";
+import { cleanPhone } from "../leads/phone";
 import { US_STATES } from "../taxonomy";
 import { sectionById } from "./sections";
 
@@ -84,7 +85,7 @@ export function readInquiry(raw: Record<string, unknown>): Inquiry {
 
 const PROBLEMS: Record<string, string> = {
   email: "Check your email address and try again.",
-  phone: "Check your phone number. It needs 10 digits, with the area code.",
+  phone: "Check your phone number. We need a real one, with the area code.",
   name: "Enter your name.",
   wants: "Tell us what you’re looking for.",
 };

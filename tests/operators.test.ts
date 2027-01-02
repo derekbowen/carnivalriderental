@@ -8,7 +8,7 @@ const valid = {
   companyName: "Example Amusements LLC",
   contactName: "Pat Example",
   email: "Pat@Example.test ",
-  phone: "+1 (555) 010-0000",
+  phone: "+1 (614) 228-0100",
   homeState: "TX",
   statesServed: "tx, OK;la",
   rides: "1 Ferris wheel, 2 kiddie rides",

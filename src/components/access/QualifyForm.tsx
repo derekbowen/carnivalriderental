@@ -30,7 +30,7 @@ export interface QualifyFormProps {
 const STEP_OF: Record<string, number> = { budget: 1, duration: 1, site: 1, name: 2, phone: 2, email: 2, organization: 2, role: 2, timing: 2, ready: 2, details: 2 };
 const FIELD_ERRORS: Record<string, string> = {
   email: "Check your email address and try again.",
-  phone: "Check your phone number. It needs 10 digits, with the area code.",
+  phone: "Check your phone number. We need a real one, with the area code.",
   name: "Enter your name.",
   eventDate: "Choose a date from today on.",
   city: "Enter the event’s city.",

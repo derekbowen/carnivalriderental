@@ -7,6 +7,7 @@
  * always made on the server, from the saved answers.
  */
 import { costFor, costText, usdText, type CostRange } from "../pricing/published-prices";
+import { cleanPhone } from "../leads/phone";
 
 export interface Option {
   id: string;
@@ -107,13 +108,6 @@ export const answerRows = (a: Answers): [string, string][] => [
   ...(a.details ? [["In their words", a.details] as [string, string]] : []),
 ];
 export const budgetLabel = (id: string | null | undefined): string | null => BUDGETS.find((b) => b.id === id)?.label ?? null;
-
-/** A US or Canadian number as "(512) 555-0142", or null when it can't be one. */
-export function cleanPhone(raw: string): string | null {
-  const digits = raw.replace(/(ext|x)\.?\s*\d+\s*$/i, "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
-  if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits) || /^(\d)\1{9}$/.test(digits)) return null;
-  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
-}
 
 export interface Person {
   name: string;

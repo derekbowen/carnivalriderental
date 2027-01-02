@@ -5,6 +5,8 @@ import { AnswerError } from "@/lib/access/qualify";
 import { clientIp, inBackground, rateLimited, refuse, respond } from "@/lib/access/runtime";
 import { siteUrl } from "@/lib/config";
 import { syncEntries } from "@/lib/leads/emailit-sync";
+import { knownCookie } from "@/lib/leads/gate";
+import { emailTrouble } from "@/lib/leads/real-contact";
 import { adKey, adProblem, newAdId, readAd, saveAd } from "@/lib/sale/own";
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, savePhotos } from "@/lib/sale/photos";
 import { sectionById } from "@/lib/sale/sections";
@@ -24,6 +26,8 @@ export async function POST(req: Request) {
   try {
     const form = await req.formData();
     const ad = readAd(Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === "string")));
+    const trouble = await emailTrouble(ad.email);
+    if (trouble) return refuse(req, 422, trouble);
     const db = await accessDb();
     const id = newAdId();
     const photos = await savePhotos(id, form.getAll("photos").filter((f): f is File => typeof f !== "string"));
@@ -34,7 +38,7 @@ export async function POST(req: Request) {
       await sendNow(ad.email, adReceivedEmail({ ...facts, url: `${siteUrl()}${paths.saleManage(id, adKey(id, "seller"))}` }), `sale-ad-received:${id}`);
       await syncEntries(db, { limit: 5 });
     });
-    return respond(req, paths.saleAdSent());
+    return respond(req, paths.saleAdSent(), { "Set-Cookie": knownCookie() });
   } catch (e) {
     if (e instanceof AnswerError) return refuse(req, 422, adProblem(e.field));
     console.error("[sale] placing an ad failed:", (e as Error).message);

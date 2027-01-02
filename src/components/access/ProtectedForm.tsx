@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
-import { remember as markKnown } from "@/lib/leads/gate";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { fillIn, remember as markKnown } from "@/lib/leads/gate";
+
+/** The long forms: find operators, want to buy, place an ad. They ask who it is, so nobody is asked twice (gate.ts). */
+const LONG = /^\/api\/(access\/start|sale\/(inquiry|ads))$/;
 
 /**
  * A form that posts with fetch, so a refusal shows here instead of on a blank page,
@@ -12,6 +15,8 @@ import { remember as markKnown } from "@/lib/leads/gate";
 export function ProtectedForm({ action, className, children, testId, onSend }: { action: string; className?: string; children: ReactNode; testId?: string; onSend?: (form: HTMLFormElement) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const root = useRef<HTMLFormElement>(null);
+  useEffect(() => { if (root.current && LONG.test(action)) fillIn(root.current); }, [action]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,12 +24,12 @@ export function ProtectedForm({ action, className, children, testId, onSend }: {
     setBusy(true);
     setError(null);
     onSend?.(e.currentTarget);
+    const said = new FormData(e.currentTarget);
     try {
-      const res = await fetch(action, { method: "POST", body: new FormData(e.currentTarget), headers: { Accept: "application/json" } });
+      const res = await fetch(action, { method: "POST", body: said, headers: { Accept: "application/json" } });
       const body = (await res.json().catch(() => null)) as { location?: string; error?: string } | null;
       if (body?.location) {
-        // Who fills in one of the long forms is not asked again by the one everybody gets (gate.ts).
-        if (/^\/api\/(access\/start|sale\/)/.test(action)) markKnown();
+        if (LONG.test(action) && !/[?&]error=/.test(body.location)) markKnown(said);
         window.location.assign(body.location);
         return;
       }
@@ -37,7 +42,7 @@ export function ProtectedForm({ action, className, children, testId, onSend }: {
   }
 
   return (
-    <form method="post" action={action} className={className} onSubmit={onSubmit} aria-busy={busy} data-testid={testId}>
+    <form ref={root} method="post" action={action} className={className} onSubmit={onSubmit} aria-busy={busy} data-testid={testId}>
       {children}
       {error && (
         <p role="alert" className="mt-3 rounded-lg border border-pop/40 bg-pop/10 px-4 py-3 text-sm">
