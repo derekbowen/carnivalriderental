@@ -50,7 +50,7 @@ test("email sign-up: a wrong address is refused in words, a robot is not saved, 
 
 test("the form everybody fills in: the first page is free, the second waits, and a real answer opens everything", async ({ page, browser }) => {
   await page.goto("/categories/ferris-wheels");
-  await page.waitForTimeout(500);
+  await page.waitForFunction(() => localStorage.getItem("crr_seen"));
   const form = page.getByTestId("visitor-form");
   await expect(form).toHaveCount(0);
   // From one page to the next inside the site, without loading it anew.
@@ -95,9 +95,13 @@ test("the form fits a phone and is not in the page search engines read", async (
   const ctx = await browser.newContext({ baseURL: "http://localhost:3100", viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true, storageState: { cookies: [], origins: [] } });
   const page = await ctx.newPage();
   await page.goto("/");
+  await page.waitForFunction(() => localStorage.getItem("crr_seen")); // the free page is counted once it has loaded
   await page.goto("/rides");
   const form = page.getByTestId("visitor-form");
   await expect(form).toBeVisible();
+  // What we do with it is read before the button, not under it.
+  const y = async (l: ReturnType<typeof form.getByText>) => (await l.boundingBox())!.y;
+  expect(await y(form.getByText("We may call or email you"))).toBeLessThan(await y(form.getByRole("button", { name: "Open the directory" })));
   await form.getByRole("button", { name: "Open the directory" }).scrollIntoViewIfNeeded();
   await expect(form.getByRole("button", { name: "Open the directory" })).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

@@ -45,10 +45,10 @@ export function VisitorForm() {
   if (!asking) return null;
   return (
     <dialog ref={box} aria-labelledby="visitor-heading" onCancel={(e) => e.preventDefault()} data-testid="visitor-form" data-chat-clear=""
-      className="m-auto max-h-[100dvh] w-full max-w-md overflow-y-auto overscroll-contain bg-surface p-6 text-ink backdrop:bg-ink/80 max-sm:mb-0 max-sm:max-w-none max-sm:rounded-t-2xl sm:rounded-2xl sm:p-8">
+      className="m-auto max-h-[100dvh] w-full max-w-md overflow-y-auto overscroll-contain bg-surface p-5 text-ink backdrop:bg-ink/80 max-sm:mb-0 max-sm:max-w-none max-sm:rounded-t-2xl sm:rounded-2xl sm:p-8">
       <form onSubmit={send} aria-busy={busy}>
-        <h2 id="visitor-heading" className="text-2xl sm:text-3xl">It&rsquo;s free. Just tell us who you are.</h2>
-        <p className="mt-2 text-ink-soft">Once, and the whole directory is open: every ride, every ad, what they go for.</p>
+        <h2 id="visitor-heading" className="text-balance text-2xl sm:text-[27px]">It&rsquo;s free. Tell us who you are.</h2>
+        <p className="mt-2 text-ink-soft">Once, and the whole directory is open.</p>
         <input type="hidden" name="form" value="everybody" />
         <input type="hidden" name="sourcePath" value={pathname} />
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
@@ -62,17 +62,17 @@ export function VisitorForm() {
             ))}
           </div>
         </fieldset>
-        <div className="mt-4 grid gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-3">
           {([["name", "Your name", "text", "name", undefined], ["phone", "Phone", "tel", "tel", "tel"], ["email", "Email", "email", "email", "email"]] as const).map(([name, label, type, auto, mode]) => (
-            <label key={name} className="block text-sm font-semibold">{label}
+            <label key={name} className={`block min-w-0 text-sm font-semibold ${name === "email" ? "col-span-2" : ""}`}>{label}
               <input className="input mt-1 font-normal" name={name} type={type} required maxLength={name === "email" ? 200 : 80} autoComplete={auto} inputMode={mode} {...(name === "email" ? { autoCapitalize: "none", autoCorrect: "off", spellCheck: false } : {})} />
             </label>
           ))}
         </div>
+        <p className="mt-4 text-sm text-ink-soft">We may call or email you about what you&rsquo;re here for. No texts, and you can stop it any time. <Link href={paths.privacy()} className="underline">Privacy</Link></p>
         {error && <p role="alert" className="mt-3 rounded-lg border border-pop/40 bg-pop/10 px-4 py-3 text-sm">{error}</p>}
-        <button type="submit" disabled={busy} className="btn-primary mt-5 w-full">{busy ? "One moment…" : "Open the directory"}</button>
-        <p className="mt-3 text-sm text-muted">We may call or email you about what you&rsquo;re here for. No texts, and you can stop it any time. <Link href={paths.privacy()} className="underline">Privacy</Link></p>
-        <p className="mt-2 text-sm text-muted">Do you rent out rides yourself? <Link href={paths.operators()} className="font-semibold text-ink underline">List them free</Link></p>
+        <button type="submit" disabled={busy} className="btn-primary mt-4 w-full">{busy ? "One moment…" : "Open the directory"}</button>
+        <p className="mt-3 text-sm text-muted">Do you rent out rides yourself? <Link href={paths.operators()} className="font-semibold text-ink underline">List them free</Link></p>
       </form>
     </dialog>
   );
