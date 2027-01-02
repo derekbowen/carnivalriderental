@@ -101,7 +101,7 @@ test("a mistake or an odd link never breaks the form: it says what to fix and op
   await expect(page.locator("#state")).toHaveValue("MO");
   await page.goto((await post({ phone: "12" })).headers()["location"]);
   await expect(page.locator("#phone")).toBeVisible();
-  await expect(page.getByTestId("connect-form").getByRole("alert")).toContainText("It needs 10 digits");
+  await expect(page.getByTestId("connect-form").getByRole("alert")).toContainText("We need a real one, with the area code");
   for (const q of ["state=OH", "state=OH&city=Columbus", "state=ohio&city=New%20York", "state=zz&city=x", "state=%3Cb%3E", "state=ohio&state=texas", "error=invalid&field=constructor"]) expect((await request.get(`/connect?${q}`)).status(), q).toBe(200);
   // A link from a city page still says which page it came from.
   await page.goto("/connect?state=ohio&city=columbus");
