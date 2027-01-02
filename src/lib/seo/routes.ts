@@ -29,7 +29,7 @@ import { siteUrl } from "../config";
  *   /rentals/{type}/{item}                  one item (addresses fixed by the founder's sheet)
  *   /guides/{guide}                        buyer education (how to rent carnival rides)
  *   /rides-for-sale, /{section}, /{section}/{title}-{ad}   the for-sale side: ads on other websites, a page each
- *   /terms, /privacy, /accessibility, /access-policy, /contact
+ *   /terms, /privacy, /accessibility, /access-policy, /how-we-collect-data, /contact
  *
  * City slugs and occasion ids share the /{state}/… namespace; checkSlugNamespaces()
  * fails the build on a collision. Old /locations, /rides/{ride}/{state}/{city} and
@@ -144,6 +144,8 @@ export const paths = {
   privacy: () => "/privacy",
   accessibility: () => "/accessibility",
   accessPolicy: () => "/access-policy",
+  /** Where the information comes from, and the law on public facts. */
+  howWeCollect: () => "/how-we-collect-data",
   /** After the sign-up box; `kind` picks the next step shown. Never indexed. */
   signedUp: (kind: string) => `/signed-up?for=${kind}`,
   contact: () => "/contact",

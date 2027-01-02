@@ -103,6 +103,7 @@ const COMPANY_LINKS: FooterLink[] = [{ href: paths.about(), label: "About us" },
 const LEGAL_LINKS: FooterLink[] = [
   { href: paths.terms(), label: "Terms of Use" },
   { href: paths.privacy(), label: "Privacy" },
+  { href: paths.howWeCollect(), label: "How we collect data" },
   { href: paths.accessibility(), label: "Accessibility" },
   { href: paths.photoCredits(), label: "Photo credits" },
 ];

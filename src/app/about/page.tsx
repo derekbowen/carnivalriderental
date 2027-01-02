@@ -43,7 +43,7 @@ export default function AboutPage() {
 
       <h2 className="mt-10 text-2xl">Where the listings come from</h2>
       <p className="mt-4 text-ink-soft">
-        Many carnival companies publish their rides only on a basic website, in a PDF or on a Facebook page, so finding a ride near you means a lot of searching. We gather that public information into one place, sort it by ride type and location, and leave a detail out when we don&rsquo;t know it. Operators can <Link className="underline" href={paths.operators()}>claim, correct or remove a listing</Link> for free.
+        Many carnival companies publish their rides only on a basic website, in a PDF or on a Facebook page, so finding a ride near you means a lot of searching. We gather that public information into one place, sort it by ride type and location, and leave a detail out when we don&rsquo;t know it. Operators can <Link className="underline" href={paths.operators()}>claim, correct or remove a listing</Link> for free. <Link className="underline" href={paths.howWeCollect()}>Where every part of the site comes from, and the law on public facts</Link>.
       </p>
 
       <h2 className="mt-10 text-2xl">What we don&rsquo;t do</h2>

@@ -16,6 +16,7 @@ export const SITE_GUIDE: readonly { path: string; label: string; use: string }[]
   { path: paths.connect(), label: "Get operator contacts", use: "enter the ride, place and date and see the matching operators' phone, email and website, free" },
   { path: paths.concierge(), label: "Event form", use: "describe the event in a guided form" },
   { path: paths.passRecover(), label: "Find my saved contacts", use: "a fresh link to the operator contacts looked up before" },
+  { path: paths.howWeCollect(), label: "How we collect our information", use: "where listings, ads, jobs and fairs come from, and how to get something fixed or removed" },
   { path: paths.accessPolicy(), label: "How the free directory works", use: "what a search gives, what we don't promise, what we save" },
   { path: paths.sale(), label: "Rides for sale", use: "used and new rides, games, trailers and equipment others advertise for sale (separate from rentals)" },
   { path: paths.operators(), label: "For ride operators", use: "operators list their rides free" },

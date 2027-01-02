@@ -126,7 +126,7 @@ export function guideGate(id: string): GateResult {
 }
 
 /** Site pages with no supply of their own: the events index, legal and contact pages. */
-export const SITE_PAGES: readonly string[] = [paths.occasions(), paths.about(), paths.terms(), paths.privacy(), paths.accessibility(), paths.accessPolicy(), paths.contact()];
+export const SITE_PAGES: readonly string[] = [paths.occasions(), paths.about(), paths.terms(), paths.privacy(), paths.accessibility(), paths.accessPolicy(), paths.howWeCollect(), paths.contact()];
 
 export function sitePageGate(path: string): GateResult {
   const reasons = environment();

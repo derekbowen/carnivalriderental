@@ -13,7 +13,7 @@ const KNOWN = "crr_known", SEEN = "crr_seen", ME = "crr_me";
 export const knownCookie = (secure = process.env.APP_ENV !== "development"): string => `${KNOWN}=1; Path=/; Max-Age=34560000; SameSite=Lax${secure ? "; Secure" : ""}`;
 
 /** Never asked here: what people must be able to read first, ride operators, and pages with a form of their own. */
-const OPEN = /^\/(privacy|terms|accessibility|access-policy|contact|photo-credits|operators|connect|pass|internal|concierge|signed-up|preview)(\/|$)|^\/rides-for-sale\/(thanks|ad-sent|manage|place-an-ad|financing)$|^\/jobs\/(post|posted|sent|manage)$/;
+const OPEN = /^\/(privacy|terms|accessibility|access-policy|how-we-collect-data|contact|photo-credits|operators|connect|pass|internal|concierge|signed-up|preview)(\/|$)|^\/rides-for-sale\/(thanks|ad-sent|manage|place-an-ad|financing)$|^\/jobs\/(post|posted|sent|manage)$/;
 export const isOpenPage = (pathname: string) => OPEN.test(pathname);
 
 /** A browser that refuses storage is never asked: it could not remember the answer either. */
