@@ -324,6 +324,7 @@ and redeploy.
   - Rerun the script once the key file loads without a challenge.
 - Second run (2026-10-27, after deploy `b9c390c`): HTTP 200 for all 29,602 URLs in three batches. The key validated, so the 403 above was transient.
 - Third run (2027-01-01, after the near copies came out): HTTP 200 for all 21,102 URLs, for-sale ads and party rental items included.
+- Fourth run (2027-01-02, after all pages opened, deploy `f8e21bb`): HTTP 200 for all 61,887 URLs.
 
 **Rollback.**
 - Empty `WAVE_3.eventPaths` and `WAVE_3.guidePaths`, then redeploy.
