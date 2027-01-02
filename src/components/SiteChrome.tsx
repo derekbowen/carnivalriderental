@@ -4,7 +4,7 @@ import { HeaderNav, OnSide, SideTabs, type SiteSide } from "./HeaderNav";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "lucide-react";
 import { appEnv, BRAND, publicIndexingEnabled, SOCIAL_LINKS } from "@/lib/config";
 import { CTA_LABEL } from "@/lib/access/free-copy";
-import { FOOTER_CITIES, FOOTER_EVENTS, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
+import { FOOTER_CITIES, FOOTER_COUNTS, FOOTER_EVENTS, FOOTER_GUIDES, FOOTER_INDUSTRY, FOOTER_PARTY, FOOTER_RIDE_TYPES, FOOTER_STATES, type FooterLink } from "@/lib/seo/footer-links";
 import { LISTS } from "@/lib/industry";
 import { SALE_SECTIONS } from "@/lib/sale/sections";
 import { paths } from "@/lib/seo/routes";
@@ -86,10 +86,9 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
 
 const Rent = ({ children }: { children: React.ReactNode }) => <OnSide only="rent" saleRoot={paths.sale()}>{children}</OnSide>;
 const Sale = ({ children }: { children: React.ReactNode }) => <OnSide only="sale" saleRoot={paths.sale()}>{children}</OnSide>;
-/** The pages about us, the same on both sides. */
-const COMPANY_LINKS: FooterLink[] = [
-  { href: paths.about(), label: "About us" },
-  { href: paths.contact(), label: "Contact" },
+/** The pages about us, the same on both sides. The small print stands in the last line. */
+const COMPANY_LINKS: FooterLink[] = [{ href: paths.about(), label: "About us" }, { href: paths.contact(), label: "Contact" }];
+const LEGAL_LINKS: FooterLink[] = [
   { href: paths.terms(), label: "Terms of Use" },
   { href: paths.privacy(), label: "Privacy" },
   { href: paths.accessibility(), label: "Accessibility" },
@@ -115,61 +114,61 @@ export function SiteFooter() {
           <Link href={paths.operators()} className="font-semibold text-accent hover:underline">Claim or list your rides →</Link>
         </p></Rent>
       </div>
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10">
-        <div className="lg:col-span-4">
-          <Logo dark />
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-            <Rent>Carnival ride rentals from independent operators across the U.S. Find the ride, compare nearby options, then call the operator who lists it. Free.</Rent>
-            <Sale>Used and new carnival equipment for sale, checked every day and explained in plain English.</Sale>
-          </p>
-          <p className="mt-5 text-sm text-white/70">
-            Questions? <a className="font-semibold text-white hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-          </p>
-          <ul className="mt-5 flex gap-2" aria-label="Follow us" data-testid="social-links">
-            {SOCIAL_LINKS.map((s) => {
-              const Icon = SOCIAL_ICONS[s.name];
-              return (
-                <li key={s.name}>
-                  <a href={s.href} target="_blank" rel="me noopener noreferrer" aria-label={`${BRAND.name} on ${s.name}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-white hover:text-white">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <Rent><Link href={paths.connect()} className="btn-primary mt-5 inline-flex">{CTA_LABEL}</Link></Rent>
-          <Sale><Link href={SIDES[1].cta.href} className="btn-primary mt-5 inline-flex">{SIDES[1].cta.label}</Link></Sale>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
+        <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-10">
+          <div>
+            <Logo dark />
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
+              <Rent>A free directory of {FOOTER_COUNTS.rides.toLocaleString("en-US")} carnival rides and {FOOTER_COUNTS.party.toLocaleString("en-US")} party rentals, listed by independent companies across the U.S. Find what you want, then call the company that lists it.</Rent>
+              <Sale>Used and new carnival equipment for sale, checked every day and explained in plain English.</Sale>
+            </p>
+            <p className="mt-3 text-sm text-white/75">
+              Questions? <a className="font-semibold text-white hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-4 sm:flex-col sm:items-end">
+            <Rent><Link href={paths.connect()} className="btn-primary inline-flex">{CTA_LABEL}</Link></Rent>
+            <Sale><Link href={SIDES[1].cta.href} className="btn-primary inline-flex">{SIDES[1].cta.label}</Link></Sale>
+            <ul className="flex gap-2" aria-label="Follow us" data-testid="social-links">
+              {SOCIAL_LINKS.map((s) => {
+                const Icon = SOCIAL_ICONS[s.name];
+                return (
+                  <li key={s.name}>
+                    <a href={s.href} target="_blank" rel="me noopener noreferrer" aria-label={`${BRAND.name} on ${s.name}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-white hover:text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 lg:col-span-8">
+        <nav aria-label="Footer" className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9 text-sm sm:grid-cols-3 lg:grid-cols-6">
           <Rent>
-            <FooterColumn title="Ride types" links={FOOTER_RIDE_TYPES} />
-            <FooterColumn title="Popular cities" links={FOOTER_CITIES} />
+            <FooterColumn title="Carnival rides" links={FOOTER_RIDE_TYPES} />
+            <FooterColumn title="Party rentals" links={FOOTER_PARTY} />
             <FooterColumn title="Events" links={FOOTER_EVENTS} />
+            <FooterColumn title="Popular cities" links={FOOTER_CITIES} />
+            <div className="space-y-9">
+              <FooterColumn title="Guides" links={FOOTER_GUIDES} />
+            </div>
+            <div className="space-y-9">
+              <FooterColumn title="Industry" links={FOOTER_INDUSTRY} />
+              <FooterColumn
+                title={BRAND.name}
+                links={[
+                  { href: paths.search(), label: "Find a ride" },
+                  { href: paths.accessPolicy(), label: "How our free directory works" },
+                  { href: paths.operators(), label: "For ride operators" },
+                  { href: paths.directory(), label: "Site directory" },
+                  ...COMPANY_LINKS,
+                ]}
+              />
+            </div>
           </Rent>
           <Sale>
             <FooterColumn title="Rides for sale" links={SALE_LINKS.slice(0, 5)} />
             <FooterColumn title="More equipment" links={SALE_LINKS.slice(5)} />
-          </Sale>
-          <Rent>
-            <FooterColumn
-              title={BRAND.name}
-              links={[
-                { href: paths.search(), label: "Find a ride" },
-                { href: paths.rentals(), label: "Party rentals" },
-                { href: paths.guide("how-to-rent-carnival-rides"), label: "How to rent carnival rides" },
-                { href: paths.guide("ride-owner-vs-rental-broker"), label: "Ride owner vs. rental broker" },
-                { href: paths.guide("carnival-ride-space-requirements"), label: "Ride space requirements" },
-                { href: paths.guide("carnival-ride-height-requirements"), label: "Ride height requirements" },
-                { href: "/#how-it-works", label: "How it works" },
-                { href: paths.operators(), label: "For ride operators" },
-                { href: paths.industry(), label: "Industry directory" },
-                { href: paths.directory(), label: "Site directory" },
-                { href: paths.accessPolicy(), label: "How our free directory works" },
-                ...COMPANY_LINKS,
-              ]}
-            />
-          </Rent>
-          <Sale>
             <FooterColumn title="Buying and selling" links={[{ href: paths.salePlaceAd(), label: "Place an ad" }, { href: `${paths.sale()}#wanted`, label: "Tell us what you need" }, { href: paths.saleFinancing(), label: "Financing" }, { href: paths.saleHelp(), label: "Help" }]} />
             <FooterColumn title={BRAND.name} links={COMPANY_LINKS} />
           </Sale>
@@ -188,6 +187,10 @@ export function SiteFooter() {
       </nav></Rent>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
+          <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
+            <li>© {new Date().getFullYear()} {BRAND.name}</li>
+            {LEGAL_LINKS.map((l) => <li key={l.href}><Link className="hover:text-white" href={l.href}>{l.label}</Link></li>)}
+          </ul>
           <p className="text-xs text-white/60">
             {BRAND.name} is owned and operated by {BRAND.legalEntity}.{" "}
             <Rent>Ride operators listed here are independent businesses. This directory is free. The rental itself, including price, availability, contract and payment, is agreed directly with the operator.</Rent>

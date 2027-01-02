@@ -14,15 +14,21 @@ export interface Option {
 }
 
 /** Budget for the ride, before delivery and extras. `max` null: no upper end; undefined: not set yet. */
-export const BUDGETS: (Option & { min: number; max: number | null | undefined })[] = [
+export const BUDGETS: (Option & { min: number; max: number | null | undefined; old?: true })[] = [
   { id: "under-1000", label: "Under $1,000", min: 0, max: 999 },
   { id: "1000-2500", label: "$1,000 to $2,500", min: 1000, max: 2500 },
   { id: "2500-5000", label: "$2,500 to $5,000", min: 2500, max: 5000 },
   { id: "5000-10000", label: "$5,000 to $10,000", min: 5000, max: 10000 },
   { id: "10000-20000", label: "$10,000 to $20,000", min: 10000, max: 20000 },
-  { id: "over-20000", label: "More than $20,000", min: 20000, max: null },
+  { id: "20000-30000", label: "$20,000 to $30,000", min: 20000, max: 30000 },
+  { id: "over-30000", label: "More than $30,000", min: 30000, max: null },
+  // Saved with searches before 2027-01-02 and still accepted; no longer offered.
+  { id: "over-20000", label: "More than $20,000", min: 20000, max: null, old: true },
   { id: "none", label: "We haven’t set a budget yet", min: 0, max: undefined },
 ];
+
+/** The ones the form offers. */
+export const BUDGET_CHOICES = BUDGETS.filter((b) => !b.old);
 
 export const STAGES: Option[] = [
   { id: "confirmed", label: "It’s happening: date and place are set" },
@@ -167,9 +173,9 @@ export function whatToSettle(reason: Reason, cost: CostRange): { title: string; 
     case "no_place":
       return { title: "Find a place for it", text: "Rides come on trucks and need clear, level ground, and the owner has to say yes." };
     case "no_budget":
-      return { title: "Set a budget", text: cost.companies ? `Rental companies publish prices of ${costText(cost)} for ${cost.noun}, before delivery and extras.` : `Decide what you can spend on ${cost.noun}, with delivery on top. Companies ask, and it decides what they offer you.` };
+      return { title: "Set a budget", text: cost.known ? `Plan on ${costText(cost)} for ${cost.noun}, before delivery and extras.` : `Decide what you can spend on ${cost.noun}, with delivery on top. Companies ask, and it decides what they offer you.` };
     case "low_budget":
-      return { title: "Raise the budget or pick a smaller ride", text: `The lowest price we found published for ${cost.noun} is about ${usdText(cost.lowUsd)}, before delivery and extras.` };
+      return { title: "Raise the budget or pick a smaller ride", text: `Renting ${cost.noun} starts at about ${usdText(cost.lowUsd)}, before delivery and extras.` };
     case "not_ready":
       return { title: "Be ready to talk", text: "The operators are working companies. Call them when you can answer their questions and make a decision." };
   }

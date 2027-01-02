@@ -42,7 +42,7 @@ describe("policy answers without AI", () => {
     expect(faqAnswer("I lost my pass link")).toContain("/pass/recover");
     const price = faqAnswer("How much does it cost?")!;
     expect(price).toContain("Using the site is free");
-    expect(price).toContain("$700 to $20,000"); // published rental prices (lib/pricing/published-prices.ts), never ours
+    expect(price).toContain("$700 to $30,000"); // the guide range (lib/pricing/published-prices.ts), never a price of ours
     expect(faqAnswer("Can I book the carousel for Saturday?")).toContain("We don't book rides");
     expect(faqAnswer("I want to talk to a real person")).toContain("support@carnivalriderental.us");
   });

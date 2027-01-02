@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { categoryPageById } from "@/lib/content/category-pages";
 import { CITIES, cityBySlugs, countNear, inventoryRoutes, isKeptPage, linkedNearbyCities, linkedRideCities, moreInState, PSEO_INVENTORY, rideCitiesShowing, RIDES, rideHome, ridesNear } from "@/lib/inventory";
 import { partyCategory } from "@/lib/party/categories";
@@ -38,9 +38,15 @@ describe("internal links are bidirectional", () => {
       }
     }
   }, 30_000);
-  it("a near copy still shows its visitors other cities", () => {
-    const copy = CITIES.map(slugged).find((c) => countNear(c) >= PSEO_INVENTORY.cityMinRides && !isKeptPage(cityPath(c)))!;
-    expect(linkedNearbyCities(copy).length).toBeGreaterThanOrEqual(12);
+  it("while near copies are held back, kept pages link only to kept pages and a near copy still shows its visitors other cities", async () => {
+    vi.resetModules();
+    (await import("@/lib/inventory/pilot")).TRIM_NEAR_COPIES.enabled = true;
+    const inv = await import("@/lib/inventory");
+    const pages = CITIES.map(slugged).filter((c) => countNear(c) >= PSEO_INVENTORY.cityMinRides);
+    const copy = pages.find((c) => !inv.isKeptPage(cityPath(c)))!;
+    expect(inv.linkedNearbyCities(copy).length).toBeGreaterThanOrEqual(12);
+    for (const c of pages.filter((x) => inv.isKeptPage(cityPath(x)))) for (const n of inv.linkedNearbyCities(c)) expect(inv.isKeptPage(cityPath(n)), `${key(c)} → ${key(n)}`).toBe(true);
+    vi.resetModules();
   });
   it("lists stay small (at most 40)", () => {
     expect(Math.max(...CITIES.map((c) => linkedNearbyCities(c).length))).toBeLessThanOrEqual(40);
@@ -78,8 +84,9 @@ describe("ride pages", () => {
 
 describe("site directory", () => {
   const existing = new Set(inventoryRoutes().map((r) => r.path));
-  it("covers every state and links only real, supply-sufficient pages", () => {
+  it("covers every state and every city, and links only real pages", () => {
     expect(directoryStates()).toHaveLength(51);
+    expect(directoryStates().reduce((n, s) => n + directoryForState(s.state).cities.length, 0)).toBe(CITIES.length);
     for (const s of ["ohio", "california", "alaska"]) {
       const { cities } = directoryForState(stateBySlug(s)!);
       for (const c of cities) {

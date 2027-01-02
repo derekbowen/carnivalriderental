@@ -10,8 +10,8 @@ from 225 rental companies in 38 states, imported from the founder's handoff of 2
 - 7 from an operator already in the ride directory, read from its own website on 2027-01-01 on the founder's word
   (`imports/party-rentals/source/added.json`, private, same columns as the sheet: put later single companies there too).
 
-**Short** items (16,506, fewer than two facts) are listed and have a page, but the page is noindex and not in the sitemap, and they don't count towards
-the floors that put a kind or state page in search engines. Still held: rows with a brand or character name, without a
+**Short** items (16,506, fewer than two facts) are listed and have a page, and since 2027-01-02 (founder: "all the pages go for Google") that page is
+in search engines and the sitemap too. `TRIM_THIN_PAGES` in `pilot.ts` takes them and the thin kind and state pages out again. Still held: rows with a brand or character name, without a
 clear kind, packages, and companies the sheet says to check first.
 
 ## What is where
@@ -58,9 +58,11 @@ photo booths, folding and round tables (1 each); big kinds therefore also borrow
 - `/rentals/{type}/{item}`: one item. Links to its kind, category and state and to six similar items, so every item is
   linked from others. Addresses come from the sheet's `page_url` and never change.
 
-Item, kind and kind-by-state pages are made on the first visit and kept for a week. In the sitemap: every item with
-two facts or more, kinds with 3 or more such items, kind-by-state pages with 8 or more (`PARTY_FLOORS` in `routes.ts`);
-thinner ones are noindex. A sitemap file holds at most 50,000 addresses; `tests/party.test.ts` checks the total.
+Item, kind and kind-by-state pages are made on the first visit and kept for a week. All of them are in the sitemap:
+the items in `/sitemap-rental-items.xml` (from the KV keys `v2/ids` and `v2/ids-short`), the rest in `/sitemap-rentals.xml`. The
+floors (`PARTY_FLOORS` in `routes.ts`) hold only while `TRIM_THIN_PAGES` is on. A sitemap file holds at most 50,000 addresses;
+`tests/party.test.ts` checks the total. Each item and kind page says how many are out there, and a price only for kinds
+`published-prices.ts` has one for.
 
 ## Who gets shown
 

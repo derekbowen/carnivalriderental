@@ -22,7 +22,7 @@ test("price answers say the site is free and what a rental costs, and site help 
   await chat.getByLabel("Message customer assistant").fill("How much is it");
   await chat.getByRole("button", { name: "Send", exact: true }).click();
   await expect(chat.getByText(/no fee, no commission/).first()).toBeVisible();
-  await expect(chat.getByText(/published prices run from \$/).first()).toBeVisible();
+  await expect(chat.getByText(/Plan on \$/).first()).toBeVisible();
   await chat.getByLabel("Message customer assistant").fill("I'm confused, where do I start?");
   await chat.getByRole("button", { name: "Send", exact: true }).click();
   await expect(chat.getByText(/three steps/).first()).toBeVisible();

@@ -17,7 +17,7 @@ interface Ride { photo: string; alt: string; title: string; text: string; href: 
 export interface RideEmail { id: string; waitDays: number; subject: string; preview: string; heading: string; intro: string; rides: Ride[]; table?: { label: string; cost: string }[]; after?: string; button: { label: string; href: string } }
 
 const cost = (id: CostGroupId) => { const r = COST_RANGES.find((c) => c.id === id)!; return costText(r); };
-const seen = (id: CostGroupId) => `Published prices we found: ${cost(id)}.`;
+const seen = (id: CostGroupId) => `Plan on ${cost(id)}.`;
 const kind = (label: string) => NAMED_RIDES.find((r) => r.label === label)!.href;
 const TELL = { label: "Tell us about your event", href: paths.connect() };
 
@@ -47,15 +47,15 @@ export const RIDE_EMAILS: RideEmail[] = [
     id: "3-big-thrills", waitDays: 14, subject: "The rides teenagers stand in line for", preview: "Upside down, sideways, and very fast.",
     heading: "The loud end of the midway", intro: "For a county fair, a college or a festival that wants a line of teenagers. These are big, so check your space and power first.",
     rides: [
-      { photo: "zipper-2013632992", alt: "A Zipper ride against a blue sky", title: "Thrill rides", text: `Zippers, drop towers and everything else that turns you over. Published prices we found: ${cost("big")} for one.`, href: kind("Thrill rides"), link: "See thrill rides" },
+      { photo: "zipper-2013632992", alt: "A Zipper ride against a blue sky", title: "Thrill rides", text: `Zippers, drop towers and everything else that turns you over. Plan on ${cost("big")} for one.`, href: kind("Thrill rides"), link: "See thrill rides" },
       { photo: "coaster-2017712043", alt: "A roller coaster car going over a hill", title: "Roller coasters", text: "Some coasters travel. They come apart, ride on trucks and go back together at your event.", href: kind("Roller coasters"), link: "See roller coasters" },
       { photo: "pirate-ship-2017712399", alt: "A swinging pirate ship ride", title: "Pirate ships", text: "Swings higher every time. The back row is the best one.", href: kind("Pirate ships"), link: "See pirate ships" },
     ],
     button: TELL,
   },
   {
-    id: "4-what-it-costs", waitDays: 14, subject: "What does a carnival ride cost?", preview: "Real prices that rental companies put on their own websites.",
-    heading: "What one ride costs", intro: "These are prices that rental companies publish on their own websites, for one ride for a few hours or a day. Yours depends on the date, the drive and the site, so ask each company what’s included.",
+    id: "4-what-it-costs", waitDays: 14, subject: "What does a carnival ride cost?", preview: "From a trackless train to a Ferris wheel, what to plan on.",
+    heading: "What one ride costs", intro: "This is what to plan on for one ride, for a few hours or a day. It’s a guide, not a quote. Yours depends on the date, the drive and the site, so ask each company what’s included.",
     rides: [], table: COST_RANGES.map((r) => ({ label: r.label, cost: costText(r) })),
     after: "Tell us your date, place and budget, and we’ll show you phone numbers of companies that list what you want. It’s free, and you deal with them directly.",
     button: TELL,

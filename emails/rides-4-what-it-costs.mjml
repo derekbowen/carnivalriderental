@@ -1,7 +1,7 @@
 <mjml lang="en">
 <mj-head>
 <mj-title>What does a carnival ride cost?</mj-title>
-<mj-preview>Real prices that rental companies put on their own websites.</mj-preview>
+<mj-preview>From a trackless train to a Ferris wheel, what to plan on.</mj-preview>
 <mj-attributes>
 <mj-all font-family="Arial, Helvetica, sans-serif" />
 <mj-section background-color="#ffffff" />
@@ -18,10 +18,10 @@
 <mj-section background-color="#0b1b3f" padding="10px 0 18px"><mj-column><mj-text css-class="top" font-size="18px"><a href="https://carnivalriderental.us/?utm_source=email&amp;utm_campaign=rides-4">Carnival Ride Rental</a></mj-text></mj-column></mj-section>
 <mj-section padding="20px 0"><mj-column>
 <mj-text font-size="30px" line-height="1.15" font-weight="700">What one ride costs</mj-text>
-<mj-text>These are prices that rental companies publish on their own websites, for one ride for a few hours or a day. Yours depends on the date, the drive and the site, so ask each company what’s included.</mj-text>
+<mj-text>This is what to plan on for one ride, for a few hours or a day. It’s a guide, not a quote. Yours depends on the date, the drive and the site, so ask each company what’s included.</mj-text>
 </mj-column></mj-section>
 <mj-section padding="0 0 20px"><mj-column>
-<mj-table css-class="costs"><tr><td>Trackless trains</td><td align="right"><b>$700 to $2,250</b></td></tr><tr><td>Mechanical bulls and climbing walls</td><td align="right"><b>$850 to $1,800</b></td></tr><tr><td>Kiddie rides</td><td align="right"><b>$1,100 to $2,800</b></td></tr><tr><td>Mid-size family rides</td><td align="right"><b>$1,950 to $3,900</b></td></tr><tr><td>Full-size carousels</td><td align="right"><b>$6,800 to $6,900</b></td></tr><tr><td>Ferris wheels</td><td align="right"><b>$7,450 to $20,000</b></td></tr><tr><td>Full-size thrill rides</td><td align="right"><b>about $8,500</b></td></tr></mj-table>
+<mj-table css-class="costs"><tr><td>Trackless trains</td><td align="right"><b>$700 to $2,250</b></td></tr><tr><td>Mechanical bulls and climbing walls</td><td align="right"><b>$850 to $1,800</b></td></tr><tr><td>Kiddie rides</td><td align="right"><b>$1,100 to $6,000</b></td></tr><tr><td>Mid-size family rides</td><td align="right"><b>$2,500 to $7,000</b></td></tr><tr><td>Full-size carousels</td><td align="right"><b>$6,800 to $6,900</b></td></tr><tr><td>Full-size thrill rides</td><td align="right"><b>$8,500 and up</b></td></tr><tr><td>Ferris wheels</td><td align="right"><b>$10,000 to $30,000</b></td></tr></mj-table>
 </mj-column></mj-section>
 <mj-section padding="0 0 32px"><mj-column>
 <mj-text>Tell us your date, place and budget, and we’ll show you phone numbers of companies that list what you want. It’s free, and you deal with them directly.</mj-text>

@@ -12,6 +12,10 @@ export const SALE_ADS = [
   ad(5, "carnival-rides", "Century Ferris Wheel on Trailer", 210000),
   ad(6, "carnival-rides", "Used Ferris Wheel 12 Tub", 98000),
   ad(7, "kiddie-rides", "Allan Herschell Merry Go Round", 45000),
+  // Six priced wheels in all: enough others for a going rate (market.ts).
+  ad(8, "carnival-rides", "Ferris Wheel 20 Seat", 150000),
+  ad(9, "carnival-rides", "Ferris Wheel for Parts", 60000),
+  ad(0, "carnival-rides", "Park Model Ferris Wheel", 320000),
 ] as const;
 
 /** Before any page is opened: the for-sale pages are cached, so an ad added later wouldn't show for ten minutes. */

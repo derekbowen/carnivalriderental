@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { memoryAccessDb, type AccessDb } from "@/lib/access/db";
 import { SaleAdPage, SaleHome, SaleSectionPage, adMeta } from "@/components/sale/SalePages";
 import { saleGate } from "@/lib/sale/gate";
+import { TRIM_THIN_PAGES } from "@/lib/inventory/pilot";
 import { saleRoutes } from "@/lib/sale/routes";
 import { scanSource, scanState } from "@/lib/sale/scan";
 import { SALE_SECTIONS, sectionById } from "@/lib/sale/sections";
@@ -153,7 +154,7 @@ describe("the pages", () => {
     expect(importers.filter((f) => !/^(rides-for-sale|api\/sale|ad-photos|internal|sitemap)/.test(f))).toEqual([]);
   });
 
-  it("ended ads and empty sections stay out of the sitemap and Google", async () => {
+  it("ended ads stay out of the sitemap and Google; empty sections do while thin pages are held back", async () => {
     await scan(RIDES, 1);
     await scan(RIDES.slice(1), 2);
     vi.stubEnv("PUBLIC_INDEXING", "true");
@@ -161,7 +162,11 @@ describe("the pages", () => {
     const open = (await saleRoutes(db)).filter((r) => r.gate.indexable).map((r) => r.path);
     expect(open).toContain(paths.sale());
     expect(open).toContain(paths.saleSection("carnival-rides"));
-    expect(open).not.toContain(paths.saleSection("generators"));
+    expect(open).toContain(paths.saleSection("generators"));
+    TRIM_THIN_PAGES.enabled = true;
+    const held = (await saleRoutes(db)).filter((r) => !r.gate.indexable).map((r) => r.path);
+    TRIM_THIN_PAGES.enabled = false;
+    expect(held).toContain(paths.saleSection("generators"));
     expect(open.some((p) => p.endsWith("-u101"))).toBe(false);
     expect(open.some((p) => p.endsWith("-u103"))).toBe(true);
     expect(saleGate({ ended: true }).indexable).toBe(false);

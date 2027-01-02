@@ -6,7 +6,7 @@
  * price, the team has approved it (listing metadata.priceApproved === true) and the unit is known.
  * Category, ride-size and marketplace rate-card figures (src/lib/pricing/rate-card.ts) are private
  * planning data and are never displayed as a listing's price. Everything else reads "Priced by the operator".
- * Never $0.
+ * Never $0. The guide range for the KIND of ride stands beside it since 2027-01-02 (inventory/rent-guide.ts), labelled as a guide.
  */
 export const REQUEST_A_QUOTE = "Priced by the operator";
 

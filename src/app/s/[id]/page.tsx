@@ -14,7 +14,10 @@ import { rideHub } from "@/lib/seo/ride-hub";
 import { pageGraph } from "@/lib/seo/structured-data";
 import { BRAND } from "@/lib/config";
 import { stateByCode } from "@/lib/taxonomy";
+import { PriceFacts } from "@/components/PriceBoard";
+import { GUIDE_NOTE, rentGuide } from "@/lib/inventory/rent-guide";
 import { REQUEST_A_QUOTE } from "@/lib/pricing/public-price";
+import { costText } from "@/lib/pricing/published-prices";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 
 export const revalidate = 600;
@@ -82,6 +85,7 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
   const typeLabel = snap?.rideType ? rideTypeCopy(snap.rideType, snap.rideType) : null;
   const explained = explainRide(snap ?? { title: ride.title, rideType: null, rideClass: null });
   const similar = snap ? similarRides(snap) : [];
+  const guide = snap ? rentGuide(snap) : null;
   const shown = new Set(similar.slice(0, 4).map((r) => r.id));
   const more = snap ? moreInState(snap).filter((r) => !shown.has(r.id)) : [];
   const otherOperators = operatorCount(similar);
@@ -101,6 +105,7 @@ export default async function RideListingPage({ params }: { params: Promise<P> }
         {ride.homeState && (
           <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-soft"><MapPinIcon className="h-4 w-4" aria-hidden="true" /> Operator based in {ride.homeState}</p>
         )}
+        {guide && <PriceFacts className="mt-5" testId="rent-guide" title={`What ${guide.many} rent for`} facts={[["Plan on", costText(guide.cost)], ["Out there", guide.listed.toLocaleString("en-US")], ["Companies that list them", guide.companies.toLocaleString("en-US")]]} note={GUIDE_NOTE} />}
         <section className="mt-7 rounded-2xl border border-line bg-surface p-6 sm:p-7" aria-labelledby="ride-description-heading">
           <p className="eyebrow">Ride overview</p>
           <h2 id="ride-description-heading" className="mt-2 text-2xl">About {ride.title}</h2>

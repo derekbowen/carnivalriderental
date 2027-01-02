@@ -12,6 +12,7 @@
  * engines fetch to confirm the submission comes from this site. Run it after a deploy that opens pages.
  */
 import fs from "node:fs";
+import { liveSitemap } from "./live-sitemap";
 
 const SITE = "https://carnivalriderental.us";
 process.env.APP_ENV = "production";
@@ -29,8 +30,7 @@ process.env.SITE_URL = SITE;
   const empty = { records: [], rejected: [], fetchedAt: new Date().toISOString(), source: "live-catalog" as const };
   const routes = sitemapRoutes(empty).filter((r) => r.gate.indexable);
   // For-sale ads and party rental items live in the site's database and key-value store: take them from the live sitemap.
-  const live = await (await fetch(`${SITE}/sitemap.xml`, { signal: AbortSignal.timeout(60_000) })).text();
-  const listed = [...live.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const listed = (await liveSitemap(SITE, SITE)).locs;
   const own = new Set(routes.map((r) => canonicalUrl(r.path)));
   const sale = listed.filter((u) => u.startsWith(`${SITE}/rides-for-sale`));
   const items = listed.filter((u) => u.startsWith(`${SITE}/rentals/`) && !own.has(u));

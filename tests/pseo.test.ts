@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { CatalogRecord } from "@/lib/catalog/normalize";
 import type { CatalogSnapshot } from "@/lib/catalog/source";
+import { TRIM_THIN_PAGES } from "@/lib/inventory/pilot";
 import { occasionGate, occasionStateGate, PSEO_THRESHOLDS, pseoRoutes, stateGate, supplyFor } from "@/lib/seo/pseo";
 import { checkSlugNamespaces, RESERVED_TOP_LEVEL } from "@/lib/seo/namespaces";
 import { paths } from "@/lib/seo/routes";
@@ -32,6 +33,7 @@ const TX = stateBySlug("texas")!;
 
 const env = { ...process.env };
 afterEach(() => {
+  TRIM_THIN_PAGES.enabled = false;
   process.env = { ...env };
 });
 const indexingOn = () => {
@@ -96,6 +98,8 @@ describe("live supply + gates", () => {
     // Alaska has none: only enough live, non-test managed offerings accepting requests there qualify it.
     const AK = stateBySlug("alaska")!;
     const ak = (k: number, over: Partial<CatalogRecord> = {}) => snap(live(k, { requestableStates: ["ak"], ...over }));
+    expect(stateGate(AK, snap([])).indexable).toBe(true); // every public page (founder, 2027-01-02); the rest holds while thin pages are held back
+    TRIM_THIN_PAGES.enabled = true;
     expect(stateGate(AK, snap([])).indexable).toBe(false);
     expect(stateGate(AK, ak(n)).indexable).toBe(true);
     expect(stateGate(AK, ak(n - 1)).indexable).toBe(false);
@@ -129,8 +133,11 @@ describe("live supply + gates", () => {
   it("occasion + state needs both parents and suggested supply near the state (what the page shows)", () => {
     indexingOn();
     const o = approved("weddings");
-    // Operator inventory near Texas: the managed catalog can be empty. Only the trim of near copies holds it back (founder, 2027-01-01).
-    expect(occasionStateGate(o, TX, snap([]))).toEqual({ indexable: false, reasons: ["near-duplicate of the event's main page"] });
+    // Every public page is open (founder, 2027-01-02); the rest holds while thin pages are held back.
+    for (const s of [TX, stateBySlug("alaska")!]) expect(occasionStateGate(o, s, snap([]))).toEqual({ indexable: true, reasons: [] });
+    TRIM_THIN_PAGES.enabled = true;
+    // Operator inventory near Texas: the managed catalog can be empty.
+    expect(occasionStateGate(o, TX, snap([]))).toEqual({ indexable: true, reasons: [] });
     // Alaska: no inventory nearby, and offerings elsewhere or in other categories don't count.
     const AK = stateBySlug("alaska")!;
     const elsewhere = snap([...live(5, { requestableStates: ["az"] }), ...live(5, { categoryId: "thrill-rides", requestableStates: ["ak"] })]);

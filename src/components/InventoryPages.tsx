@@ -5,6 +5,9 @@ import { figuresFaq } from "@/lib/inventory/ride-figures";
 import { FREE_FAQ } from "@/lib/access/free-copy";
 import { RideResult } from "@/components/search/RideResult";
 import { cityStats, countNear, isKeptPage, linkedNearbyCities, linkedRideCities, operatorCount, PSEO_INVENTORY, ridesNear, toCard, type City, type RideType } from "@/lib/inventory";
+import { PriceFacts } from "@/components/PriceBoard";
+import { GUIDE_NOTE, rentGuide } from "@/lib/inventory/rent-guide";
+import { costText } from "@/lib/pricing/published-prices";
 import { countNoun, rideTypeCopy, titleCase } from "@/lib/inventory/ride-type-copy";
 import { canonicalUrl, paths } from "@/lib/seo/routes";
 import { rideHub } from "@/lib/seo/ride-hub";
@@ -14,8 +17,9 @@ import type { Faq } from "@/lib/taxonomy";
 /**
  * Inventory-backed pSEO templates (city; ride type + city). Customer-facing intro first, inventory
  * facts on a separate secondary line, computed from the ride snapshot. Nothing identifies an
- * operator. Prices are the operator's (src/lib/pricing/public-price.ts), so no dollar figures
- * appear in copy, FAQs, metadata or structured data. The CTA is the free search (/connect).
+ * operator. Prices are the operator's (src/lib/pricing/public-price.ts): the ride + city page shows the
+ * guide range for the kind (rent-guide.ts), and no dollar figure appears in FAQs, metadata or structured
+ * data. The CTA is the free search (/connect).
  *
  * Structured data is limited to what the page visibly shows: CollectionPage, BreadcrumbList, the
  * site's rental Service (as on every page), FAQPage for the visible FAQ, and an ItemList naming the
@@ -160,6 +164,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
   const lowerLabel = copy.label.charAt(0).toLowerCase() + copy.label.slice(1);
   const operators = operatorCount(matches);
   const figures = figuresFaq(t.id);
+  const guide = rentGuide({ rideType: t.id, rideClass: null });
   const intro = `${copy.hook} Explore ${/^[A-Z]/.test(copy.label) && !/^(Ferris|Scrambler|Zipper)/.test(copy.label) ? lowerLabel : copy.label} listings and connect with the ride operators who list them.`;
   const faq: Faq[] = [
     { q: `How many ${copy.many} can I browse near ${c.name}?`, a: `${countNoun(matches.length, copy)} from operators based within ${R} miles of ${c.name}, ${c.stateAbbr}. Availability on your date and delivery are confirmed with the operator directly.` },
@@ -174,6 +179,7 @@ export async function InventoryRideCityPage({ c, t }: { c: PlaceCity; t: RideTyp
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-6 text-4xl">{copy.label} rentals for your {c.name}, {c.stateAbbr} event.</h1>
       <p className="mt-4 max-w-3xl text-lg text-ink-soft">{intro}</p>
+      {guide && <PriceFacts className="mt-5 max-w-3xl" testId="rent-guide" title={`What ${copy.many} rent for`} facts={[["Plan on", costText(guide.cost)], [`Within ${R} miles`, fmt(matches.length)], ["Companies that list them", fmt(operators)]]} note={GUIDE_NOTE} />}
       <p className="mt-3 text-sm text-muted" data-testid="inventory-line">
         Browse {countNoun(matches.length, copy)} from operators based within {R} miles of {c.name}.
       </p>

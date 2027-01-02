@@ -25,10 +25,10 @@ describe("price answers say the site is free and the operator sets the price", (
     expect(withPriceContext("Tell me where your event is.")).toBe("Tell me where your event is.");
   });
 
-  it("the no-AI price answer: free here, and what companies publish for a rental", () => {
+  it("the no-AI price answer: free here, and what to plan on for a rental", () => {
     const price = faqAnswer("How much is it")!;
     expect(price).toContain("Using the site is free: no fee, no commission");
-    expect(price).toContain("$700 to $20,000");
+    expect(price).toContain("$700 to $30,000");
     expect(price).toContain(paths.connect());
     expect(price).not.toMatch(/19\.99|\$199\b|Event Access/);
   });

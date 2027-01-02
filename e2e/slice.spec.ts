@@ -75,7 +75,7 @@ test("internal console is protected, and status updates reach the customer witho
   expect(bad.status()).toBe(404);
 });
 
-test("SEO surfaces: canonicals, noindex, empty sitemap, valid internal links", async ({ page, request }) => {
+test("SEO surfaces: canonicals, noindex, empty sitemap files, valid internal links", async ({ page, request }) => {
   const origins = new Set<string>();
   for (const path of ["/rides/ferris-wheel-rental", "/texas/austin", "/texas/austin/ferris-wheel-rental", "/categories/ferris-wheels"]) {
     const res = await request.get(path);
@@ -107,8 +107,16 @@ test("SEO surfaces: canonicals, noindex, empty sitemap, valid internal links", a
   const sitemapRes = await request.get("/sitemap.xml");
   expect(sitemapRes.status()).toBe(200);
   const sitemap = await sitemapRes.text();
-  expect(sitemap).toContain("<urlset");
-  expect(sitemap).not.toContain("<url>");
+  expect(sitemap).toContain("<sitemapindex");
+  expect(sitemap).not.toContain("<sitemap>");
+  for (const f of ["pages", "rides", "cities", "city-rides", "events", "rentals", "rental-items", "industry", "for-sale"]) {
+    const file = await request.get(`/sitemap-${f}.xml`);
+    expect(file.status(), f).toBe(200);
+    expect(file.headers()["content-type"], f).toContain("application/xml");
+    const xml = await file.text();
+    expect(xml, f).toContain("<urlset");
+    expect(xml, f).not.toContain("<url>");
+  }
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
   expect((await request.get("/rides/not-a-ride")).status()).toBe(404);
 });

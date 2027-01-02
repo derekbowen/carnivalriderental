@@ -94,5 +94,5 @@ test("an invalid source record (Console edit) cannot become content", async ({ r
 });
 
 test("preview pages are never in the sitemap", async ({ request }) => {
-  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/preview/");
+  for (const f of ["sitemap", "sitemap-pages", "sitemap-rides"]) expect(await (await request.get(`/${f}.xml`)).text()).not.toContain("/preview/");
 });

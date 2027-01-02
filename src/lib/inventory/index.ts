@@ -14,7 +14,7 @@ import rideTypesFile from "../taxonomy/ride-types.json";
 import contract from "../../../contract/operator-listing-contract.json";
 import citiesFile from "../geo/cities.json";
 import eligibleFile from "./index-eligible.json";
-import { approvedForIndexing, nearCopiesHeldBack, OPEN_INDEXING } from "./pilot";
+import { approvedForIndexing, nearCopiesHeldBack, OPEN_INDEXING, thinPagesHeldBack } from "./pilot";
 import operatorsFile from "./operators.json";
 import ridesFile from "./rides.json";
 import testToLiveFile from "./test-to-live.json";
@@ -431,16 +431,17 @@ export function duplicateGateReason(path: string): string | null {
 /**
  * Indexable only when ALL hold: public indexing on for the environment; the page is approved for
  * indexing (open indexing, or the template copy approved, or the exact path in an approved wave:
- * pilot.ts); the page meets its supply threshold; and, while near copies are
- * held back (pilot.ts), no page we keep shows nearly the same rides. Approval never bypasses the environment or supply gates.
+ * pilot.ts); while thin pages are held back (pilot.ts), the page meets its supply threshold; and, while near copies are
+ * held back, no page we keep shows nearly the same rides. A ride + city page under its threshold does not exist at all (404).
  */
 export function inventoryCityGate(c: City): GateResult {
   const reasons: string[] = [];
   if (!publicIndexingEnabled()) reasons.push("public indexing disabled in this environment");
   if (!PSEO_INVENTORY.copyApproved && !approvedForIndexing(inventoryCityPath(c))) reasons.push("city template copy not founder-approved");
   const total = countNear(c);
-  if (total < PSEO_INVENTORY.cityMinRides) reasons.push(`only ${total} rides within ${PSEO_INVENTORY.radiusMiles} mi`);
-  else if (nearCopiesHeldBack()) {
+  if (total < PSEO_INVENTORY.cityMinRides) {
+    if (thinPagesHeldBack()) reasons.push(`only ${total} rides within ${PSEO_INVENTORY.radiusMiles} mi`);
+  } else if (nearCopiesHeldBack()) {
     const dup = duplicateGateReason(inventoryCityPath(c));
     if (dup) reasons.push(dup);
   }
@@ -512,13 +513,13 @@ export function rideListingGate(id: string): GateResult {
 export const listingRoutes = (): { path: string; family: string; gate: GateResult }[] =>
   RIDES.map((r) => ({ path: paths.rideListing(r.id), family: "listing", gate: rideListingGate(r.id) }));
 
-/** Every inventory page that would exist (has supply), with its gate. For the sitemap and docs. */
+/** Every inventory page (while thin pages are held back, every one with supply), with its gate. For the sitemap and docs. */
 export function inventoryRoutes(): { path: string; family: string; gate: GateResult }[] {
   const out: { path: string; family: string; gate: GateResult }[] = [];
   for (const c of CITIES) {
     const st = US_STATES.find((s) => s.code === c.state)!;
     const near = ridesNear(c.lat, c.lng);
-    if (near.length === 0) continue;
+    if (near.length === 0 && thinPagesHeldBack()) continue;
     out.push({ path: `/${st.slug}/${c.slug}`, family: "city", gate: inventoryCityGate(c) });
     const counts = new Map<string, number>();
     for (const r of near) if (r.rideType) counts.set(r.rideType, (counts.get(r.rideType) ?? 0) + 1);

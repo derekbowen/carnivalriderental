@@ -135,7 +135,8 @@ export function packItems(items: StoredItem[]): { key: string; value: string }[]
     put(`type/${type}`, mixed([...of.filter((i) => !i.short), ...of.filter((i) => i.short)], 24));
     for (const s of new Set(of.map((i) => i.state))) put(`list/${type}/${s}`, of.filter((i) => i.state === s).sort((a, b) => Number(a.short) - Number(b.short)).map(cardOf));
   }
-  // For the sitemap: pages that stay out of search engines are not in it.
+  // For the sitemap. Apart, so the short ones can be left out of it again (inventory/pilot.ts, TRIM_THIN_PAGES).
   put("ids", items.filter((i) => !i.short).map((i) => i.id));
+  put("ids-short", items.filter((i) => i.short).map((i) => i.id));
   return out;
 }

@@ -5,8 +5,9 @@ import { BuyerForm } from "@/components/sale/BuyerForm";
 import type { Kind } from "@/lib/explain";
 import { artOf, type SaleArt } from "@/lib/sale/art";
 import { PhotoCredit } from "@/components/PhotoCredit";
+import { PriceBoard, PriceFacts } from "@/components/PriceBoard";
 import { BUY_BUDGETS, BUY_EXPERIENCE, BUY_PAYING, BUY_TIMINGS } from "@/lib/sale/inquiry";
-import { badges, goingRate, ratesByKind, rateText, type Badge, type GoingRate } from "@/lib/sale/market";
+import { badges, goingRate, othersLike, ratesByKind, rateText, sectionRate, type Badge, type GoingRate } from "@/lib/sale/market";
 import { OWN, type PublicAd } from "@/lib/sale/own";
 import { SOURCES, sourceById } from "@/lib/sale/scan";
 import { SALE_SECTIONS, sectionById, type SaleSection } from "@/lib/sale/sections";
@@ -36,6 +37,7 @@ const Chip = ({ b }: { b: Badge }) => <span className={`inline-block rounded-ful
 function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; picture: boolean }) {
   const { kind, sure } = kindOf(l);
   const chips = badges(l, ads).slice(0, 2);
+  const rate = goingRate(l, ads);
   return (
     <div className="card relative flex h-full flex-col overflow-hidden transition-colors hover:border-ink">
       {picture && (
@@ -50,6 +52,7 @@ function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; pictu
         {/* The whole card opens our page about the ad; the button below lies on top of it and opens the ad itself. */}
         <Link href={listingPath(l)} className="mt-1 font-bold leading-snug after:absolute after:inset-0" data-testid="sale-card">{l.title}</Link>
         <span className="mt-1 text-sm text-ink-soft">{sure ? kind.name : sectionById(l.section)?.name}{l.place ? `, ${l.place}` : ""}</span>
+        {rate && <span className="mt-2 text-sm" data-testid="card-rate"><span className="text-muted">Going rate</span> <strong>{rateText(rate)}</strong> <span className="text-muted">from {rate.prices} others</span></span>}
         {chips.length > 0 && <span className="mt-3 flex flex-wrap gap-1.5" data-testid="sale-badges">{chips.map((b) => <Chip key={b.id} b={b} />)}</span>}
         <span className="mt-auto pt-3 text-xs text-muted">{l.postedOn ? `Advertised ${shortDay(l.postedOn)} on` : "On"} {sourceName(l)}</span>
         {picture && l.source !== OWN && !l.endedAt && <a href={paths.saleGo(l.id)} rel="nofollow noopener" target="_blank" className="btn-ghost relative z-10 mt-3 self-start text-sm" data-testid="sale-see-photos">{SEE_PHOTOS} <ExternalLinkIcon className="h-4 w-4" aria-hidden="true" /></a>}
@@ -60,25 +63,26 @@ function AdCard({ l, ads, picture }: { l: SaleListing; ads: SaleListing[]; pictu
 
 const Cards = ({ show, ads, pictures = true }: { show: SaleListing[]; ads: SaleListing[]; pictures?: boolean }) => <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="sale-list">{show.map((l) => <li key={l.id}><AdCard l={l} ads={ads} picture={pictures} /></li>)}</ul>;
 
+const kindAnchor = (id: string) => `kind-${id}`;
 /** Every ad of a long section as a plain list, by kind, so none is more than one click away. */
 function ByKind({ show }: { show: SaleListing[] }) {
-  const groups = new Map<string, { name: string; ads: SaleListing[] }>();
+  const groups = new Map<string, { id?: string; name: string; ads: SaleListing[] }>();
   const rest: SaleListing[] = [];
   for (const l of show) {
     const { kind, sure } = kindOf(l);
     if (!sure) rest.push(l);
     else if (groups.has(kind.id)) groups.get(kind.id)!.ads.push(l);
-    else groups.set(kind.id, { name: kind.many, ads: [l] });
+    else groups.set(kind.id, { id: kind.id, name: kind.many, ads: [l] });
   }
   const many = [...groups.values()].filter((g) => g.ads.length > 1).sort((a, b) => b.ads.length - a.ads.length);
   const single = [...groups.values()].filter((g) => g.ads.length === 1).map((g) => g.ads[0]);
-  const lists = [...many, ...(single.length ? [{ name: "one of each", ads: single }] : []), ...(rest.length ? [{ name: "everything else", ads: rest }] : [])];
+  const lists: { id?: string; name: string; ads: SaleListing[] }[] = [...many, ...(single.length ? [{ name: "one of each", ads: single }] : []), ...(rest.length ? [{ name: "everything else", ads: rest }] : [])];
   return (
     <section className="mt-14" aria-labelledby="all-ads">
       <h2 id="all-ads" className="text-2xl">All {show.length} ads, by kind</h2>
       <div className="mt-4 gap-8 sm:columns-2 lg:columns-3" data-testid="sale-by-kind">
         {lists.map((g) => (
-          <div key={g.name} className="mb-6 break-inside-avoid-column">
+          <div key={g.name} id={g.id && kindAnchor(g.id)} className="mb-6 scroll-mt-28 break-inside-avoid-column">
             <h3 className="font-sans text-base font-bold tracking-normal">{g.name.charAt(0).toUpperCase() + g.name.slice(1)} <span className="font-normal text-muted">({g.ads.length})</span></h3>
             <ul className="mt-1.5 space-y-1 text-sm">
               {g.ads.map((l) => <li key={l.id}><Link href={listingPath(l)} className="underline decoration-line-strong underline-offset-2 hover:decoration-ink">{l.title}</Link>{l.priceCents !== null && !maybePlaceholder(l.priceCents) && <span className="text-muted">, {dollars(l.priceCents)}</span>}</li>)}
@@ -90,19 +94,18 @@ function ByKind({ show }: { show: SaleListing[] }) {
   );
 }
 
-function Rates({ show, ads }: { show: SaleListing[]; ads: SaleListing[] }) {
-  const rates = ratesByKind(show, ads).slice(0, 12);
+/**
+ * How many of each kind are out there and what they go for (founder, 2027-01-02: not at the bottom, but part of the
+ * category). Each row leads to the ads of that kind.
+ */
+function GoingRates({ show, ads, here }: { show: SaleListing[]; ads: SaleListing[]; here?: string }) {
+  const rates = ratesByKind(show, ads);
   if (!rates.length) return null;
   return (
-    <section className="mt-14" aria-labelledby="rates" data-testid="sale-rates">
+    <section className="mt-8" aria-labelledby="rates" data-testid="sale-rates">
       <h2 id="rates" className="text-2xl">What they go for right now</h2>
-      <p className="mt-2 max-w-3xl text-ink-soft">Half of today&rsquo;s ads with a price ask between these two numbers. They&rsquo;re asking prices, not what anything sold for.</p>
-      <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
-        <table className="w-full text-left text-sm">
-          <thead className="text-muted"><tr><th scope="col" className="px-5 py-3 font-medium">What</th><th scope="col" className="px-5 py-3 font-medium">Half ask between</th><th scope="col" className="hidden px-5 py-3 font-medium sm:table-cell">In the middle</th><th scope="col" className="px-5 py-3 font-medium">Ads with a price</th></tr></thead>
-          <tbody className="divide-y divide-line border-t border-line">{rates.map((r) => <tr key={r.id}><th scope="row" className="px-5 py-3 font-bold">{r.name.charAt(0).toUpperCase() + r.name.slice(1)}</th><td className="px-5 py-3">{rateText(r)}</td><td className="hidden px-5 py-3 sm:table-cell">{dollars(r.middleCents)}</td><td className="px-5 py-3">{r.prices}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <PriceBoard className="mt-3" rows={rates.map((r) => ({ id: r.id, href: `${r.section === here ? "" : paths.saleSection(r.section)}#${kindAnchor(r.id)}`, name: r.name.charAt(0).toUpperCase() + r.name.slice(1), count: `${r.ads} out there`, price: rateText(r) }))} />
+      <p className="mt-2 text-sm text-muted">Half of today&rsquo;s ads with a price ask between these two numbers. Asking prices, not what anything sold for.</p>
     </section>
   );
 }
@@ -118,13 +121,14 @@ function Buyers({ listing, section, sourcePath }: { listing?: SaleListing; secti
   );
 }
 
-function SectionLinks({ counts, current }: { counts: Map<string, number>; current?: string }) {
+function SectionLinks({ ads, current }: { ads: SaleListing[]; current?: string }) {
+  const bySection = new Map(SALE_SECTIONS.map((s) => [s.id, ads.filter((l) => l.section === s.id)]));
   return (
     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {SALE_SECTIONS.filter((s) => s.id !== current).map((s) => (
         <li key={s.id}>
           <Link href={paths.saleSection(s.id)} className="card flex h-full items-center justify-between gap-3 p-4 transition-colors hover:border-ink">
-            <span><span className="block font-bold">{s.name}</span><span className="text-sm text-muted">{counts.get(s.id) ?? 0} ad{counts.get(s.id) === 1 ? "" : "s"}</span></span>
+            <SectionFacts name={s.name} mine={bySection.get(s.id)!} />
             <ArrowRightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </li>
@@ -132,7 +136,15 @@ function SectionLinks({ counts, current }: { counts: Map<string, number>; curren
     </ul>
   );
 }
-const countBySection = (ads: SaleListing[]) => ads.reduce((m, l) => m.set(l.section, (m.get(l.section) ?? 0) + 1), new Map<string, number>());
+function SectionFacts({ name, mine }: { name: string; mine: SaleListing[] }) {
+  const rate = sectionRate(mine);
+  return (
+    <span>
+      <span className="block font-bold">{name}</span>
+      <span className="block text-sm text-muted">{mine.length} ad{mine.length === 1 ? "" : "s"}{rate ? <>, half ask <strong className="text-ink">{rateText(rate)}</strong></> : ""}</span>
+    </span>
+  );
+}
 
 export function SaleHome({ ads }: { ads: SaleListing[] }) {
   const names = SOURCES.filter((s) => ads.some((l) => l.source === s.id)).map((s) => s.name);
@@ -148,7 +160,8 @@ export function SaleHome({ ads }: { ads: SaleListing[] }) {
         Each one has its own page that says in plain English what it is, what it needs and what to check before you buy.
       </p>
       <h2 className="mt-10 text-2xl">Pick a section</h2>
-      <SectionLinks counts={countBySection(ads)} />
+      <SectionLinks ads={ads} />
+      <GoingRates show={ads} ads={ads} />
       {ads.length > 0 && (
         <section className="mt-12" aria-labelledby="newest">
           <h2 id="newest" className="text-2xl">Newest ads</h2>
@@ -156,7 +169,6 @@ export function SaleHome({ ads }: { ads: SaleListing[] }) {
         </section>
       )}
       <p className="mt-10 rounded-2xl border border-line bg-surface p-6"><strong>Selling something?</strong> <span className="text-ink-soft">The ad is free, and buyers tell you their budget before they get to you.</span> <Link href={paths.salePlaceAd()} className="font-semibold underline">Place an ad</Link></p>
-      <Rates show={ads} ads={ads} />
       {sites > 0 && (
         <section className="mt-14" aria-labelledby="sources">
           <h2 id="sources" className="text-2xl">Where the ads come from</h2>
@@ -192,9 +204,10 @@ export function SaleSectionPage({ section, ads }: { section: SaleSection; ads: S
       {mine.length > 0 ? (
         <>
           <p className="mt-3 text-sm text-muted">{mine.length} ad{mine.length === 1 ? "" : "s"}{priced.length >= 5 ? `, asking ${dollars(priced[0])} to ${dollars(priced[priced.length - 1])}` : ""}. {mine.length > CARDS ? `The newest ${CARDS} come first, then a list of all of them.` : "Newest first."}</p>
+          <GoingRates show={mine} ads={ads} here={section.id} />
+          <h2 className="mt-10 text-2xl">{mine.length > CARDS ? "Newest ads" : "The ads"}</h2>
           <Cards show={mine.slice(0, CARDS)} ads={ads} />
           {mine.length > CARDS && <ByKind show={mine} />}
-          <Rates show={mine} ads={ads} />
         </>
       ) : (
         <p className="card mt-6 p-6 text-ink-soft">Nothing is advertised here right now. We check every day. Tell us what you want below and we&rsquo;ll get in touch when we know of one.</p>
@@ -202,7 +215,7 @@ export function SaleSectionPage({ section, ads }: { section: SaleSection; ads: S
       <Buyers section={section} sourcePath={path} />
       <section className="mt-14" aria-labelledby="more-sections">
         <h2 id="more-sections" className="text-2xl">More equipment for sale</h2>
-        <SectionLinks counts={countBySection(ads)} current={section.id} />
+        <SectionLinks ads={ads} current={section.id} />
       </section>
     </div>
   );
@@ -253,27 +266,26 @@ function Explained({ kind, sure }: { kind: Kind; sure: boolean }) {
   );
 }
 
-/** Where this ad sits among the others. The scale is by ratio, so one very dear ad doesn't squeeze the rest. */
-function Value({ l, rate }: { l: SaleListing; rate: GoingRate }) {
+/**
+ * Right under the title (founder, 2027-01-02): how many others are out there, what they go for and where this ad sits
+ * among them. The scale is by ratio, so one very dear ad doesn't squeeze the rest.
+ */
+function Value({ l, rate, others }: { l: SaleListing; rate: GoingRate; others: number }) {
   const own = rate.below === null ? null : l.priceCents!;
   const low = Math.min(rate.cheapestCents, own ?? Infinity), high = Math.max(rate.dearestCents, own ?? 0);
   const x = (cents: number) => 10 + (high > low ? (Math.log(cents / low) / Math.log(high / low)) * 580 : 290);
   return (
-    <section className="mt-10" aria-labelledby="value" data-testid="sale-value">
-      <h2 id="value" className="text-2xl">Current value</h2>
-      <p className="mt-3 text-xl font-extrabold">{rateText(rate)}</p>
-      <p className="mt-2 leading-relaxed text-ink-soft">
-        That is what the middle half of the {rate.prices} other {rate.of} with a price ask today, on the websites we check. {dollars(rate.middleCents)} is the middle; the cheapest asks {dollars(rate.cheapestCents)} and the dearest {dollars(rate.dearestCents)}.
-      </p>
-      <svg viewBox="0 0 600 64" className="mt-4 w-full max-w-xl" role="img" aria-label={`Asking prices from ${dollars(low)} to ${dollars(high)}${own === null ? "" : `, this one at ${dollars(own)}`}`}>
+    <PriceFacts className="mt-5" testId="sale-value" title={`What ${rate.of} go for right now`}
+      facts={[["Half ask between", rateText(rate)], ["Others out there", String(others)]]}
+      note={`From the ${rate.prices} others with a price on the websites we check. ${dollars(rate.middleCents)} is the middle. These are asking prices, not what they sold for: age, size, condition and a trailer explain most of the difference.`}>
+      <svg viewBox="0 0 600 64" className="mt-3 w-full" role="img" aria-label={`Asking prices from ${dollars(low)} to ${dollars(high)}${own === null ? "" : `, this one at ${dollars(own)}`}`}>
         <rect x="10" y="30" width="580" height="8" rx="4" className="fill-line-strong" />
         <rect x={x(Math.max(rate.lowCents, low)).toFixed(1)} y="30" width={Math.max(8, x(Math.min(rate.highCents, high)) - x(Math.max(rate.lowCents, low))).toFixed(1)} height="8" rx="4" className="fill-ok" />
-        {own !== null && <><circle cx={x(own).toFixed(1)} cy="34" r="10" className="fill-pop" /><text x={Math.min(560, Math.max(40, x(own))).toFixed(1)} y="16" textAnchor="middle" fontSize="14" fontWeight="700" className="fill-ink">This one</text></>}
-        <text x="10" y="60" fontSize="13" className="fill-muted">{dollars(low)}</text>
-        <text x="590" y="60" textAnchor="end" fontSize="13" className="fill-muted">{dollars(high)}</text>
+        {own !== null && <><circle cx={x(own).toFixed(1)} cy="34" r="10" className="fill-pop" /><text x={Math.min(560, Math.max(40, x(own))).toFixed(1)} y="16" textAnchor="middle" fontSize="16" fontWeight="700" className="fill-ink">This one</text></>}
+        <text x="10" y="61" fontSize="16" className="fill-muted">{dollars(low)}</text>
+        <text x="590" y="61" textAnchor="end" fontSize="16" className="fill-muted">{dollars(high)}</text>
       </svg>
-      <p className="mt-3 text-sm text-muted">These are asking prices, not what they sold for. Age, size, condition and whether a trailer comes with it explain most of the difference.</p>
-    </section>
+    </PriceFacts>
   );
 }
 
@@ -300,13 +312,13 @@ export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleLi
           <p className="eyebrow">{ended ? "No longer advertised" : "For sale"}</p>
           <h1 className="mt-2 text-4xl" data-testid="sale-title">{l.title}</h1>
           {ended && <p role="status" className="mt-4 rounded-lg border border-line bg-accent-wash px-4 py-3" data-testid="sale-ended">This ad is gone from {sourceName(l)}, so it may be sold. Similar equipment is below.</p>}
+          {rate && <Value l={l} rate={rate} others={othersLike(l, ads) ?? rate.prices} />}
           <dl className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" data-testid="sale-facts">
             {([
               ["Asking price", priceText(l)],
               ["What it is", sure ? kind.name : section.name],
               ["Section", section.name],
               ...(own ? [["Where it is", `${own.city}, ${own.state}`] as [string, string], ["New or used", own.condition === "new" ? "New" : "Used"] as [string, string]] : []),
-              ...(rate ? [["What others ask", rateText(rate)] as [string, string]] : []),
               l.postedOn ? ["Advertised", day(l.postedOn)] : ["We first saw it", day(l.firstSeenAt)],
               ...(l.source === OWN ? [] : [["Where the ad is", `${sourceName(l)}${source?.adNumbers ? `, ad ${l.id.slice(1)}` : ""}`] as [string, string]]),
               ...(l.source === OWN && !ended ? [] : [[ended ? "Ended" : "Last checked", day(l.endedAt ?? l.lastSeenAt)] as [string, string]]),
@@ -340,7 +352,6 @@ export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleLi
           <div className="card p-6 lg:sticky lg:top-36">
             <p className="text-sm text-muted">Asking price</p>
             <p className="mt-1 text-3xl font-extrabold">{priceText(l)}</p>
-            {rate && <p className="mt-1 text-sm text-ink-soft">Others ask {rateText(rate)}</p>}
             {chips.length > 0 && <ul className="mt-4 space-y-3" data-testid="sale-badges">{chips.map((b) => <li key={b.id}><Chip b={b} /><span className="mt-1 block text-xs leading-relaxed text-ink-soft">{b.why}</span></li>)}</ul>}
             {ended ? (
               <Link href="#wanted" className="btn-primary mt-5 w-full">Find me one like it</Link>
@@ -361,7 +372,6 @@ export function SaleAdPage({ l, ads, own = null }: { l: SaleListing; ads: SaleLi
         </aside>
         <div className="min-w-0 lg:col-start-1">
           <Explained kind={kind} sure={sure} />
-          {rate && <Value l={l} rate={rate} />}
           <section className="mt-10" aria-labelledby="checks">
             <h2 id="checks" className="text-2xl">Before you buy</h2>
             <ol className="mt-4 list-decimal space-y-2.5 pl-5 leading-relaxed text-ink-soft">{checks.map((c) => <li key={c}>{c}</li>)}</ol>

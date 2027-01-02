@@ -44,6 +44,8 @@ const rounded = (cents: number) => {
   return Math.round(cents / step) * step;
 };
 
+const half = (prices: number[]) => ({ lowCents: rounded(at(prices, 0.25)), highCents: rounded(at(prices, 0.75)), middleCents: rounded(at(prices, 0.5)) });
+
 export interface GoingRate {
   /** "carousels" */
   of: string;
@@ -69,7 +71,7 @@ export function goingRate(l: SaleListing, ads: SaleListing[]): GoingRate | null 
   const others = mine >= 0 ? [...all.slice(0, mine), ...all.slice(mine + 1)] : all;
   if (others.length < ENOUGH) return null;
   return {
-    of: kind.many, prices: others.length, lowCents: rounded(at(others, 0.25)), highCents: rounded(at(others, 0.75)), middleCents: rounded(at(others, 0.5)),
+    of: kind.many, prices: others.length, ...half(others),
     cheapestCents: others[0], dearestCents: others[others.length - 1],
     below: own === null ? null : others.filter((p) => p < own).length, above: own === null ? null : others.filter((p) => p > own).length,
   };
@@ -108,17 +110,34 @@ export function badges(l: SaleListing, ads: SaleListing[], now = Date.now()): Ba
   return out.slice(0, 3);
 }
 
-/** The going rate of every kind of thing in a list of ads that has enough prices, most ads first. */
-export function ratesByKind(some: SaleListing[], ads: SaleListing[]): { id: string; name: string; prices: number; lowCents: number; highCents: number; middleCents: number }[] {
-  const here = new Map<string, { name: string; n: number }>();
+/** How many other ads we list for the same kind of thing; null when we can't tell what it is. */
+export function othersLike(l: SaleListing, ads: SaleListing[]): number | null {
+  const { kind, sure } = kindOf(l);
+  return sure ? (market(ads).get(kind.id)?.ads ?? 0) - (l.endedAt ? 0 : 1) : null;
+}
+
+export interface KindRate { id: string; name: string; section: string; ads: number; prices: number; lowCents: number; highCents: number; middleCents: number }
+/** The going rate of every kind of thing in a list of ads that has enough prices, most ads first. `section`: where most of its ads are. */
+export function ratesByKind(some: SaleListing[], ads: SaleListing[]): KindRate[] {
+  const here = new Map<string, { name: string; n: number; sections: Map<string, number> }>();
   for (const l of some) {
     const { kind, sure } = kindOf(l);
-    if (sure) here.set(kind.id, { name: kind.many, n: (here.get(kind.id)?.n ?? 0) + 1 });
+    if (!sure) continue;
+    const k = here.get(kind.id) ?? { name: kind.many, n: 0, sections: new Map<string, number>() };
+    k.n++;
+    k.sections.set(l.section, (k.sections.get(l.section) ?? 0) + 1);
+    here.set(kind.id, k);
   }
-  return [...here].sort((a, b) => b[1].n - a[1].n).flatMap(([id, { name }]) => {
-    const prices = market(ads).get(id)!.prices;
-    return prices.length > ENOUGH ? [{ id, name, prices: prices.length, lowCents: rounded(at(prices, 0.25)), highCents: rounded(at(prices, 0.75)), middleCents: rounded(at(prices, 0.5)) }] : [];
+  return [...here].sort((a, b) => b[1].n - a[1].n).flatMap(([id, { name, sections }]) => {
+    const m = market(ads).get(id)!;
+    if (m.prices.length <= ENOUGH) return [];
+    return [{ id, name, section: [...sections].sort((a, b) => b[1] - a[1])[0][0], ads: m.ads, prices: m.prices.length, ...half(m.prices) }];
   });
+}
+/** The same over a whole section, whatever is in it. */
+export function sectionRate(mine: SaleListing[]): { lowCents: number; highCents: number; middleCents: number } | null {
+  const prices = mine.filter((l) => l.priceCents !== null && !maybePlaceholder(l.priceCents)).map((l) => l.priceCents!).sort((a, b) => a - b);
+  return prices.length > ENOUGH ? half(prices) : null;
 }
 
 export const rateText = (r: Pick<GoingRate, "lowCents" | "highCents">) => (r.lowCents === r.highCents ? dollars(r.lowCents) : `${dollars(r.lowCents)} to ${dollars(r.highCents)}`);

@@ -24,7 +24,7 @@ The matcher (`src/lib/inventory/match.ts`) maps titles to exactly the 50 canonic
 | City | `/{state}/{city}` (`paths.city`) | every Census city; an honest empty state when nothing is within the radius | ≥ 10 rides within 200 mi |
 | Ride type + city | `/{state}/{city}/{rideType}` (`paths.rideCity`) | only when ≥ 5 matching rides are within 200 mi; otherwise **404** | same |
 
-- **Thin pages:** pages below the supply gate get `noindex` and **no canonical**. Supply-sufficient pages keep a self-canonical while the approval and environment gates are closed.
+- **Thin pages** (only while `TRIM_THIN_PAGES` is on; off since 2027-01-02): pages below the supply gate get `noindex` and **no canonical**. Supply-sufficient pages keep a self-canonical while the approval and environment gates are closed.
 - **Sitemap:** includes only pages that pass every gate, and never query or filter URLs.
 - **Unknown values:** unknown state, city or ride-type slugs return 404.
 - **Demo content:** a demo content location with the same slug as a real city is ignored.

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ProtectedForm } from "@/components/access/ProtectedForm";
 import { EVENT_TYPES } from "@/lib/access/event-types";
-import { BUDGETS, CROWDS, DURATIONS, PERMISSIONS, ROLES, SITES, STAGES, TIMINGS, type Option } from "@/lib/access/qualify";
-import { costFor, costText, NO_PRICES, PRICES_CHECKED } from "@/lib/pricing/published-prices";
+import { BUDGET_CHOICES, BUDGETS, CROWDS, DURATIONS, PERMISSIONS, ROLES, SITES, STAGES, TIMINGS, type Option } from "@/lib/access/qualify";
+import { costFor, costText, NO_PRICES } from "@/lib/pricing/published-prices";
 import { paths } from "@/lib/seo/routes";
 
 export interface RideOption {
@@ -42,7 +42,6 @@ const STEPS = ["Your event", "What it costs", "Who to call back"];
 const MEMORY = "crr-event";
 const NOT_REMEMBERED = new Set(["ride", "listingId", "rideType", "rideClass", "sourcePath", "ready"]);
 
-const checkedOn = new Date(`${PRICES_CHECKED}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 function Field({ id, label, hint, wide, children }: { id: string; label: ReactNode; hint?: string; wide?: boolean; children: ReactNode }) {
   return (
@@ -192,9 +191,9 @@ export function QualifyForm({ locked, classOptions, typeOptions, partyOptions, s
           <legend tabIndex={-1} className="mb-4 text-xl font-bold outline-none">What it costs</legend>
           <div className="rounded-2xl border border-line bg-accent-wash p-5" data-testid="cost-guide">
             <p className="text-sm font-semibold">Renting {cost.noun}</p>
-            {cost.companies > 0 && <p className="mt-1 text-3xl font-extrabold" data-testid="cost-range">{costText(cost)}</p>}
+            {cost.known && <p className="mt-1 text-3xl font-extrabold" data-testid="cost-range">{costText(cost)}</p>}
             <p className="mt-2 text-sm text-ink-soft">
-              {cost.companies === 0 ? NO_PRICES : <>{cost.companies === 1 ? "That’s the price one U.S. rental company publishes" : `That’s what ${cost.companies} U.S. rental companies publish`} for one, for a few hours up to a day, checked {checkedOn}. The operators you call set their own prices.</>}
+              {cost.known ? "Plan on this for one, for a few hours up to a day. It’s a guide, not a quote. The operators you call set their own prices." : NO_PRICES}
             </p>
             <p className="mt-3 text-sm font-semibold">Usually on top of that</p>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-soft">
@@ -205,10 +204,10 @@ export function QualifyForm({ locked, classOptions, typeOptions, partyOptions, s
             </ul>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Pick id="budget" label={cost.companies ? "What can you spend on the ride?" : "What can you spend on it?"} options={BUDGETS} value={budget} onChange={setBudget} wide />
+            <Pick id="budget" label={cost.known ? "What can you spend on the ride?" : "What can you spend on it?"} options={BUDGET_CHOICES} value={budget} onChange={setBudget} wide />
             {tooLow && (
               <p role="status" className="rounded-lg border border-pop/40 bg-pop/10 px-4 py-3 text-sm sm:col-span-2" data-testid="budget-low">
-                That’s below any price we found for {cost.noun}. We only give out phone numbers when the budget fits the ride, so pick a smaller ride or a higher budget.
+                That won’t rent {cost.noun}. We only give out phone numbers when the budget fits the ride, so pick a smaller ride or a higher budget.
               </p>
             )}
             <Pick id="duration" label="How long should it run?" options={DURATIONS} />
@@ -233,7 +232,7 @@ export function QualifyForm({ locked, classOptions, typeOptions, partyOptions, s
           </div>
           <div role="radiogroup" aria-labelledby="ready-q" className="mt-6 rounded-2xl border border-line-strong p-5">
             <p id="ready-q" className="font-bold">This is a real rental with real money. Are you ready?</p>
-            <p className="mt-1 text-sm text-ink-soft">{cost.companies > 0 ? `Expect ${costText(cost)} for ${cost.noun}, plus delivery and extras.` : `You pay the company for ${cost.noun}, plus delivery and extras.`} The numbers we give you belong to working ride companies.</p>
+            <p className="mt-1 text-sm text-ink-soft">{cost.known ? `Expect ${costText(cost)} for ${cost.noun}, plus delivery and extras.` : `You pay the company for ${cost.noun}, plus delivery and extras.`} The numbers we give you belong to working ride companies.</p>
             <label className="mt-4 flex items-start gap-3"><input type="radio" name="ready" value="yes" required className="mt-1 h-5 w-5 shrink-0" /><span>Yes. I have a real event and I’m ready to talk to ride companies.</span></label>
             <label className="mt-3 flex items-start gap-3"><input type="radio" name="ready" value="no" required className="mt-1 h-5 w-5 shrink-0" /><span>Not yet. Tell me what to settle first.</span></label>
           </div>
